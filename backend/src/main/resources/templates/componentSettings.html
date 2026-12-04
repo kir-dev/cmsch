@@ -558,7 +558,7 @@
                                 <input type="text"
                                        th:name="${input.property}"
                                        th:id="${input.property}"
-                                       th:value="${input.getStringValue()}"
+                                       th:value="${input.serializer.serialize(input.getValue(), false)}"
                                        autocomplete="off"
                                        style="display: none"
                                 />
