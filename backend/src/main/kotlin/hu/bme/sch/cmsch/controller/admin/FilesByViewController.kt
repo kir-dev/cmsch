@@ -126,9 +126,10 @@ class FilesByViewController(
         val objectPath = requestPath.split("/admin/control/files/delete/")[1]
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
-        if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
+        if (deletePermission.validate(user).not()) {
+            model.addAttribute("permission", deletePermission.permissionString)
             model.addAttribute("user", user)
+            auditLog.admin403(user, "files", "GET /delete/$objectPath", deletePermission.permissionString)
             return "admin403"
         }
 
@@ -146,10 +147,11 @@ class FilesByViewController(
         val requestPath = request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE).toString()
         val objectPath = requestPath.split("/admin/control/files/delete/")[1]
         val user = auth.getUser()
-        if (showPermission.validate(user).not()) {
+        if (deletePermission.validate(user).not()) {
             adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", showPermission.permissionString)
+            model.addAttribute("permission", deletePermission.permissionString)
             model.addAttribute("user", user)
+            auditLog.admin403(user, "files", "POST /delete/$objectPath", deletePermission.permissionString)
             return "admin403"
         }
 
