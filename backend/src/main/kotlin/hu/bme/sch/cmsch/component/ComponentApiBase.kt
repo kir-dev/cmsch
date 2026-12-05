@@ -67,16 +67,14 @@ abstract class ComponentApiBase(
         )
     }
 
-    /** Renders admin403 and audits the denial; [auditPermission] is what goes into the audit row. */
+    /** Renders admin403 showing [permission] and audits the denial with it. */
     protected fun forbidden(
         model: Model,
         user: CmschUser,
         endpoint: String,
         permission: PermissionValidator,
-        auditPermission: PermissionValidator = permission,
     ): String = permissionDenied(
-        model, user, adminMenuService, auditLogService, component.component, endpoint,
-        auditPermission.permissionString, permission.permissionString
+        model, user, adminMenuService, auditLogService, component.component, endpoint, permission.permissionString
     )
 
     @GetMapping("/docs")

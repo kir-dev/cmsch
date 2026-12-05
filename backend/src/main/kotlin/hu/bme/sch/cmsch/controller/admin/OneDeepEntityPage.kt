@@ -255,16 +255,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         buttonActions.sortBy { it.order }
     }
 
-    /** Renders admin403 and audits the denial; [auditPermission] is what goes into the audit row. */
+    /** Renders admin403 showing [permission] and audits the denial with it. */
     protected fun forbidden(
         model: Model,
         user: CmschUser,
         endpoint: String,
         permission: PermissionValidator,
-        auditPermission: PermissionValidator = permission,
     ): String = permissionDenied(
-        model, user, adminMenuService, auditLog, component.component, endpoint,
-        auditPermission.permissionString, permission.permissionString
+        model, user, adminMenuService, auditLog, component.component, endpoint, permission.permissionString
     )
 
     /** Renders admin403 after a failed `editPermissionCheck()`; no permission is shown on the page. */
