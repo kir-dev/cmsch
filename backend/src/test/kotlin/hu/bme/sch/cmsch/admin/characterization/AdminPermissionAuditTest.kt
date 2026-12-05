@@ -647,7 +647,11 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         val groups = groupRepository.findAll().sortedBy { it.id }
         val ownGroup = groups[0].id
         val otherGroup = groups[1].id
-        val member = persona("debt-group", RoleType.STAFF).copy(groupId = ownGroup, groupName = groups[0].name)
+        // The database puts the member in ownGroup; the session principal still carries otherGroup from an earlier
+        // login, so the check must use the stored group (A5)
+        val stored = persona("debt-group", RoleType.STAFF)
+        userRepository.save(userRepository.findById(stored.id).orElseThrow().also { it.group = groups[0] })
+        val member = stored.copy(groupId = otherGroup, groupName = groups[1].name)
         val own = soldProductRepository.save(
             SoldProductEntity(product = "V4 own", price = 10, ownerId = 1, ownerName = "owner", responsibleGroupId = ownGroup)
         )

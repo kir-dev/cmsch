@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.debt
 
+import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.controller.admin.ControlAction
 import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.INVALID_ID_ERROR
@@ -71,7 +72,7 @@ class DebtsOfMyGroupAdminController(
             model.addAttribute("user", user)
             return "admin404"
         }
-        if (entity.responsibleGroupId != user.groupId) {
+        if (entity.responsibleGroupId != currentGroupId(user)) {
             return forbidden(model, user, "GET /$view/payed/$id (debt of another group)", payPermission)
         }
 
@@ -97,7 +98,7 @@ class DebtsOfMyGroupAdminController(
             model.addAttribute("user", user)
             return "admin404"
         }
-        if (entity.responsibleGroupId != user.groupId) {
+        if (entity.responsibleGroupId != currentGroupId(user)) {
             return forbidden(model, user, "POST /$view/payed/$id (debt of another group)", payPermission)
         }
 
@@ -108,5 +109,8 @@ class DebtsOfMyGroupAdminController(
         }
         return "redirect:/admin/control/debts-of-my-group"
     }
+
+    /** The user's group as stored now; the session principal keeps the group the user had at login. */
+    private fun currentGroupId(user: CmschUser): Int? = userService.getByUserId(user.id).groupId
 
 }
