@@ -123,7 +123,7 @@ class ResponsesController(
             .toList()
         val submissionData = responses.map { listOf(
             it.submitterGroupId?:"", it.submitterGroupName, it.submitterUserId?:"", it.submitterUserName,
-            Date(it.creationDate).toString(), it.accepted, it.rejected
+            Date(it.creationDate * 1000).toString(), it.accepted, it.rejected
         ) }
 
         val entries = submissionData.zip(submissions) { a, b -> a + b }

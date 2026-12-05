@@ -884,6 +884,22 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- C20: form responses CSV dates
+
+    @Test
+    fun formResponsesCsvShowsTheCreationYear() {
+        val csv = perform(superuser, get("/admin/control/signup-responses/export/csv/1"))
+        val body = csv.result?.response?.contentAsString ?: ""
+        val year = java.time.Year.now().value.toString()
+
+        checkAll(
+            { assertNull(csv.error, "exception") },
+            { assertEquals(200, csv.result?.response?.status, "status") },
+            { assertFalse(body.contains(" 1970"), "creation date in 1970: $body") },
+            { assertTrue(body.lines().getOrNull(1)?.contains(year) == true, "creation year $year: $body") },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
