@@ -1,10 +1,12 @@
 package hu.bme.sch.cmsch.component.team
 
 import hu.bme.sch.cmsch.component.form.FormService
+import hu.bme.sch.cmsch.component.leaderboard.LeaderBoardComponent
 import hu.bme.sch.cmsch.component.leaderboard.LeaderBoardService
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.component.qrfight.QrFightService
 import hu.bme.sch.cmsch.component.race.DEFAULT_CATEGORY
+import hu.bme.sch.cmsch.component.race.RaceComponent
 import hu.bme.sch.cmsch.component.race.RaceService
 import hu.bme.sch.cmsch.component.riddle.RiddleReadonlyService
 import hu.bme.sch.cmsch.component.task.TasksService
@@ -18,6 +20,7 @@ import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.StorageService
 import hu.bme.sch.cmsch.service.TimeService
+import hu.bme.sch.cmsch.util.isAvailableForRole
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.resilience.annotation.Retryable
@@ -42,7 +45,9 @@ class TeamService(
     private val teamJoinRequestRepository: TeamJoinRequestRepository,
     private val teamIntroductionRepository: TeamIntroductionRepository,
     private val leaderBoardService: Optional<LeaderBoardService>,
+    private val leaderBoardComponent: Optional<LeaderBoardComponent>,
     private val raceService: Optional<RaceService>,
+    private val raceComponent: Optional<RaceComponent>,
     private val startupPropertyConfig: StartupPropertyConfig,
     private val tasksService: Optional<TasksService>,
     private val formsService: Optional<FormService>,
@@ -162,6 +167,9 @@ class TeamService(
             return TeamLeaveStatus.LEADERS_CANNOT_LEAVE
 
         val userEntity = userRepository.findById(user.id).orElseThrow()
+        val currentGroup = userEntity.group
+        if (currentGroup != null && !currentGroup.manuallyCreated && !currentGroup.leaveable)
+            return TeamLeaveStatus.NOT_LEAVEABLE
         userEntity.groupName = ""
         userEntity.group = null
         userRepository.save(userEntity)
@@ -249,7 +257,11 @@ class TeamService(
                 && teamComponent.leaveEnabled
                 && user.groupId == team.id
                 && user.role.value < RoleType.PRIVILEGED.value
-        val score = leaderBoardService.map { it.getScoreOfGroup(team.name) }.orElse(null)
+        val viewerRole = user?.role ?: RoleType.GUEST
+        val score = if (teamComponent.showTeamScore && scoresVisibleFor(viewerRole))
+            leaderBoardService.map { it.getScoreOfGroup(team.name) }.orElse(null)
+        else
+            null
         val members = if (teamComponent.showTeamMembersPublicly || ownTeam) mapMembers(team, user?.id) else null
         val requests = if (user != null && user.role.value >= RoleType.PRIVILEGED.value && ownTeam) mapRequests(team) else null
 
@@ -276,7 +288,7 @@ class TeamService(
             leaveEnabled = leaveEnabled,
             joinCancellable = joinCancellable,
             ownTeam = ownTeam,
-            stats = mapStats(team),
+            stats = mapStats(team, viewerRole),
             taskCategories = if (ownTeam && teamComponent.showTasks && user != null) mapTasks(team, user) else listOf(),
             forms = if (user != null && ownTeam && teamComponent.showAdvertisedForms) mapForms(user) else listOf(),
             leaderNotes = if (ownTeam && ((user?.role?.value ?: RoleType.GUEST.value) >= RoleType.PRIVILEGED.value)) teamComponent.leaderNotes else ""
@@ -324,7 +336,16 @@ class TeamService(
         return forms.doesGroupFilled(groupId, formId)
     }
 
-    private fun mapStats(group: GroupEntity): List<TeamStatView> {
+    private fun leaderBoardVisibleFor(role: RoleType): Boolean =
+        leaderBoardComponent.map { it.minRole.isAvailableForRole(role) }.orElse(false)
+
+    private fun scoresVisibleFor(role: RoleType): Boolean =
+        leaderBoardVisibleFor(role) && leaderBoardComponent.map { it.showScores }.orElse(false)
+
+    private fun raceVisibleFor(role: RoleType): Boolean =
+        raceComponent.map { it.visible && it.minRole.isAvailableForRole(role) }.orElse(false)
+
+    private fun mapStats(group: GroupEntity, viewerRole: RoleType): List<TeamStatView> {
         val stats = mutableListOf<TeamStatView>()
 
         if (teamComponent.membersStatEnabled) {
@@ -338,19 +359,19 @@ class TeamService(
             )
         }
 
-        if (teamComponent.placeStatEnabled) {
+        if (teamComponent.placeStatEnabled && leaderBoardVisibleFor(viewerRole)) {
             val place = leaderBoardService.map { it.getPlaceOfGroup(group) }.orElse(0)
             if (place > 0)
                 stats.add(TeamStatView(teamComponent.placeStatHeader, "$place.", null, "/leaderboard"))
         }
 
-        if (teamComponent.scoreStatEnabled) {
+        if (teamComponent.scoreStatEnabled && scoresVisibleFor(viewerRole)) {
             val score = leaderBoardService.map { it.getScoreOfGroup(group.name) }.orElse(null)
             if (score != null)
                 stats.add(TeamStatView(teamComponent.scoreStatHeader, "$score pont", null, "/leaderboard"))
         }
 
-        if (teamComponent.raceStatEnabled) {
+        if (teamComponent.raceStatEnabled && raceVisibleFor(viewerRole)) {
             val race = raceService
                 .map { service ->
                     when (startupPropertyConfig.raceOwnershipMode) {
@@ -383,7 +404,7 @@ class TeamService(
                     name = teamComponent.qrTowerStatHeader,
                     value1 = "${qrs.getTowerCountForGroup(group.id)} db",
                     value2 = null,
-                    navigate = "/qrfight"
+                    navigate = "/qr-fight"
                 ))
             }
         }
@@ -584,13 +605,15 @@ class TeamService(
     @Retryable(value = [ SQLException::class ], maxRetries = 5, delay = 500L, multiplier = 1.5)
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     fun setDescriptionAndLogo(description: String, logo: MultipartFile?, user: CmschUser): TeamEditStatus {
-        val groupId = user.groupId ?: throw IllegalStateException("The user is not member of a group yet")
+        if (!teamComponent.teamEditEnabled)
+            return TeamEditStatus.ERROR
+        val groupId = user.groupId ?: return TeamEditStatus.ERROR
 
         if (logo != null && !teamComponent.teamLogoUploadEnabled) {
             return TeamEditStatus.ERROR
         }
         if (logo != null && !isImageNameValid(logo)) {
-            throw IllegalStateException("Invalid image format")
+            return TeamEditStatus.ERROR
         }
 
         val group = groupRepository.findById(groupId).getOrNull() ?: return TeamEditStatus.ERROR

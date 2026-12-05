@@ -12,6 +12,8 @@ import org.springframework.security.core.Authentication
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.multipart.MultipartFile
 
+private const val MAX_DESCRIPTION_LENGTH = 10_000
+
 @RestController
 @RequestMapping("/api")
 @ConditionalOnBean(TeamComponent::class)
@@ -46,8 +48,10 @@ class TeamApiController(
         auth: Authentication?,
     ): TeamEditStatus {
         val user = auth?.getUserEntityFromDatabaseOrNull(userService)
-        if (user == null || user.role.value < RoleType.PRIVILEGED.value)
-            throw IllegalStateException("Insufficient permissions")
+        if (user == null || !teamComponent.adminMinRole.isAvailableForRole(user.role))
+            return TeamEditStatus.ERROR
+        if (description.length > MAX_DESCRIPTION_LENGTH)
+            return TeamEditStatus.ERROR
 
         return teamService.setDescriptionAndLogo(description, logo, user)
     }

@@ -96,7 +96,11 @@ export const TeamResponses = {
   CREATION_DISABLED: 'CREATION_DISABLED',
   INSUFFICIENT_PERMISSIONS: 'INSUFFICIENT_PERMISSIONS',
   OK_RELOG_REQUIRED: 'OK_RELOG_REQUIRED',
-  LEAVE_DISABLED: 'LEAVE_DISABLED',
+  LEAVING_DISABLED: 'LEAVING_DISABLED',
+  LEADERS_CANNOT_LEAVE: 'LEADERS_CANNOT_LEAVE',
+  NOT_LEAVEABLE: 'NOT_LEAVEABLE',
+  GROUP_NOT_FOUND: 'GROUP_NOT_FOUND',
+  INTERNAL_ERROR: 'INTERNAL_ERROR',
   ERROR: 'ERROR'
 }
 export type TeamResponses = (typeof TeamResponses)[keyof typeof TeamResponses]
@@ -112,7 +116,11 @@ export const TeamResponseMessages: Record<TeamResponses, string> = {
   [TeamResponses.CREATION_DISABLED]: 'Létrehozás letiltva.',
   [TeamResponses.INSUFFICIENT_PERMISSIONS]: 'Nincs jogosultságod.',
   [TeamResponses.OK_RELOG_REQUIRED]: 'Sikeres, újbóli bejelentkezés szükséges.',
-  [TeamResponses.LEAVE_DISABLED]: 'Távozás letiltva.',
+  [TeamResponses.LEAVING_DISABLED]: 'Távozás letiltva.',
+  [TeamResponses.LEADERS_CANNOT_LEAVE]: 'Csapatkapitányként nem hagyhatod el a csapatot.',
+  [TeamResponses.NOT_LEAVEABLE]: 'Ezt a csoportot nem hagyhatod el.',
+  [TeamResponses.GROUP_NOT_FOUND]: 'A csapat nem található.',
+  [TeamResponses.INTERNAL_ERROR]: 'Belső hiba történt.',
   [TeamResponses.ERROR]: 'Sikertelen művelet!'
 }
 

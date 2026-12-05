@@ -8,9 +8,11 @@ import hu.bme.sch.cmsch.dto.Preview
 import hu.bme.sch.cmsch.model.ManagedEntity
 import hu.bme.sch.cmsch.model.RoleType
 import jakarta.persistence.*
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.core.env.Environment
 
 @Entity
+@ConditionalOnBean(TeamComponent::class)
 @Table(
     name = "teamLabel",
     indexes = [Index(columnList = "groupId")]

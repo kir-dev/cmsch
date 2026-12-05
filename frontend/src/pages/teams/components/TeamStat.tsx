@@ -26,7 +26,7 @@ export function TeamStat({ stat, className }: TeamStatProps) {
           <div className="text-2xl font-bold">{value1}</div>
           <div className="text-xs text-muted-foreground">{value2}</div>
         </div>
-        {typeof percentage !== 'undefined' && <CircularProgress value={percentage} size={48} strokeWidth={3} label="" />}
+        {percentage != null && <CircularProgress value={percentage} size={48} strokeWidth={3} label="" />}
       </div>
     </div>
   )
