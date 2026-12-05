@@ -15,6 +15,7 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 
 
 private const val VIEW = "form-vote"
@@ -63,15 +64,23 @@ class VoteByFormDashboard(
     )
 
     @GetMapping("/{id}")
-    fun viewForm(@PathVariable id: Int, model: Model, auth: Authentication): String {
+    fun viewForm(
+        @PathVariable id: Int,
+        model: Model,
+        auth: Authentication,
+        @RequestParam requestParams: Map<String, String>
+    ): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
             return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
-        // No card and message attributes here (C8)
-        return renderDashboard(model, user, getFormComponents(user, id), card = null, message = null)
+        return renderDashboard(
+            model, user, getFormComponents(user, id),
+            requestParams.getOrDefault("card", "-1").toIntOrNull(),
+            requestParams.getOrDefault("message", "")
+        )
     }
 
     private fun getFormComponents(adminUser: CmschUser, formId: Int): List<DashboardComponent> {
