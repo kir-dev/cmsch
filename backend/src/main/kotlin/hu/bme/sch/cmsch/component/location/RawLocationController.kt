@@ -34,11 +34,9 @@ class RawLocationController(
     editPermission =   StaffPermissions.PERMISSION_EDIT_LOCATIONS,
     deletePermission = StaffPermissions.PERMISSION_DELETE_LOCATIONS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "place",
     adminMenuPriority = 2,

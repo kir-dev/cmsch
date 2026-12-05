@@ -37,11 +37,8 @@ class StaticPageController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "article",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<StaticPageEntity>(false)
 ) {

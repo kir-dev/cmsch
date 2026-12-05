@@ -41,11 +41,9 @@ class ScriptResultController(
     deletePermission = ImplicitPermissions.PERMISSION_SUPERUSER_ONLY,
 
     showEnabled = false,
-    createEnabled = false,
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "history",
     adminMenuPriority = 2,

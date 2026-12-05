@@ -47,8 +47,6 @@ class PermissionGroupController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "shield_person",
     adminMenuPriority = 4,

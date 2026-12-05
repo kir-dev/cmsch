@@ -33,11 +33,8 @@ class NewsController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "newspaper",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<NewsEntity>(false)
 )

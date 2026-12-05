@@ -34,11 +34,8 @@ class TaskController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "task",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<TaskEntity>(false)
 ) {

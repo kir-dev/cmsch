@@ -34,10 +34,8 @@ class BountyRegistrationController(
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "how_to_reg",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<BountyRegistrationEntity>(false)
 )

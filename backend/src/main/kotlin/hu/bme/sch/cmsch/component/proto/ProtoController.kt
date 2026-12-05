@@ -33,11 +33,8 @@ class ProtoController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "http",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ProtoEntity>(false)
 )

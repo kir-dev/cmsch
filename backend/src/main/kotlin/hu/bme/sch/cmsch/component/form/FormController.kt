@@ -49,11 +49,8 @@ class FormController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "view_list",
-    adminMenuPriority = 1,
 
     controlActions = controlActionsBuilder(sheetsComponent.isPresent),
 

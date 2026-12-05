@@ -33,10 +33,7 @@ class EmailController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "mail",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<EmailTemplateEntity>(true)
 )

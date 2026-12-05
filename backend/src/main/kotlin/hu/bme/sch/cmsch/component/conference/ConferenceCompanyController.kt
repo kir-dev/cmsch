@@ -33,8 +33,6 @@ class ConferenceCompanyController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "apartment",
     adminMenuPriority = 2,

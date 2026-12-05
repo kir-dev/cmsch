@@ -33,8 +33,6 @@ class ConferenceOrganizerController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "person",
     adminMenuPriority = 5,

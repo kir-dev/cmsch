@@ -33,8 +33,6 @@ class TicketController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "local_activity",
     adminMenuPriority = 4,

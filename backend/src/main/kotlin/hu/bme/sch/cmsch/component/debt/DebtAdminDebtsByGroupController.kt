@@ -55,9 +55,7 @@ class DebtAdminDebtsByGroupController(
     editPermission =   PERMISSION_EDIT_DEBTS,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
     editEnabled   = true,
-    deleteEnabled = false,
     importEnabled = false,
     exportEnabled = false,
 

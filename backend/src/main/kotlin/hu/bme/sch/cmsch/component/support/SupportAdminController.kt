@@ -41,14 +41,9 @@ class SupportAdminController(
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
     showEnabled   = false,
-    createEnabled = false,
-    editEnabled   = false,
-    deleteEnabled = false,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "support_agent",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<SupportThreadEntity>(false),
 

@@ -33,11 +33,9 @@ class SoldProductController(
     editPermission =   StaffPermissions.PERMISSION_EDIT_DEBTS,
     deletePermission = StaffPermissions.PERMISSION_DELETE_DEBTS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "sync_alt",
     adminMenuPriority = 2,

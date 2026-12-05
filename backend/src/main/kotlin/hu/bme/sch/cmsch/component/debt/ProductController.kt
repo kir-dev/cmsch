@@ -33,11 +33,8 @@ class ProductController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "inventory_2",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ProductEntity>(false)
 )

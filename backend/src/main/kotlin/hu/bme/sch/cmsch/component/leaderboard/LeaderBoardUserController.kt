@@ -39,7 +39,6 @@ class LeaderBoardUserController(
     component,
 
     adminMenuIcon = "leaderboard",
-    adminMenuPriority = 1,
 
     buttonActions = mutableListOf(
         ButtonAction(

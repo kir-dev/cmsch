@@ -33,11 +33,8 @@ class QrLevelController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "apartment",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<QrLevelEntity>(false)
 )

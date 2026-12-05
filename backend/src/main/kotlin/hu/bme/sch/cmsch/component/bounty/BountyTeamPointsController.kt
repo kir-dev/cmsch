@@ -56,11 +56,7 @@ class BountyTeamPointsController(
     editPermission = ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
-    editEnabled = false,
-    deleteEnabled = false,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "leaderboard",
     adminMenuPriority = 5,

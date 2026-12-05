@@ -32,9 +32,7 @@ class TeamIntroductionReviewController(
     editPermission = StaffPermissions.PERMISSION_EDIT_TEAM_INTRODUCTIONS,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
     editEnabled = true,
-    deleteEnabled = false,
     importEnabled = false,
     exportEnabled = false,
 

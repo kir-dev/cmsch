@@ -33,10 +33,7 @@ class GalleryController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "collections",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<GalleryEntity>(true)
 )

@@ -36,8 +36,6 @@ class RoleToUserMappingController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "admin_panel_settings",
     adminMenuPriority = 5,

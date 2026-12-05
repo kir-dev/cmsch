@@ -33,8 +33,6 @@ class SupportScheduleAdminController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "schedule",
     adminMenuPriority = 2,

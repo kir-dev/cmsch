@@ -43,11 +43,9 @@ class SubmittedTaskController(
     editPermission =   ControlPermissions.PERMISSION_CONTROL_TASKS,
     deletePermission = ControlPermissions.PERMISSION_CONTROL_TASKS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "raw_on",
     adminMenuPriority = 5,

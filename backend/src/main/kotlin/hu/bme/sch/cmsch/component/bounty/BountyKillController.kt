@@ -34,7 +34,6 @@ class BountyKillController(
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "my_location",
     adminMenuPriority = 4,

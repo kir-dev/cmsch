@@ -67,11 +67,8 @@ class TokenSubmissionsController(
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = ControlPermissions.PERMISSION_CONTROL_TOKEN,
 
-    createEnabled = false,
-    editEnabled   = false,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "raw_on",
     adminMenuPriority = 6,

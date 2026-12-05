@@ -34,7 +34,6 @@ class BountyTeamController(
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "groups",
     adminMenuPriority = 3,

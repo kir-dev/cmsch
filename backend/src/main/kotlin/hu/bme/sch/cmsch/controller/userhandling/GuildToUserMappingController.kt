@@ -36,8 +36,6 @@ class GuildToUserMappingController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "badge",
     adminMenuPriority = 4,

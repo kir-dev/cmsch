@@ -34,11 +34,8 @@ class BmejegyController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "local_activity",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<BmejegyRecordEntity>(false)
 )

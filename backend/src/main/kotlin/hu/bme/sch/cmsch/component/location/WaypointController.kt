@@ -33,8 +33,6 @@ class WaypointController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "push_pin",
     adminMenuPriority = 6,

@@ -48,11 +48,8 @@ class CommunitiesController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "supervised_user_circle",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<CommunityEntity>(false),
 

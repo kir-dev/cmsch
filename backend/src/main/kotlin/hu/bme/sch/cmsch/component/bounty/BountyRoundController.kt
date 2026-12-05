@@ -32,8 +32,6 @@ class BountyRoundController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "event",
     adminMenuPriority = 2,

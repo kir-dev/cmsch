@@ -76,11 +76,8 @@ class RaceRecordController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "timer",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<RaceRecordEntity>(false)
 ) {

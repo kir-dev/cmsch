@@ -67,8 +67,6 @@ class FreestyleRaceRecordController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "time_auto",
     adminMenuPriority = 4,

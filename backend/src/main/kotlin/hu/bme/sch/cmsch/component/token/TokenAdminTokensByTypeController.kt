@@ -55,8 +55,6 @@ class TokenAdminTokensByTypeController(
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = StaffPermissions.PERMISSION_EDIT_TOKEN_SUBMISSIONS,
 
-    createEnabled = false,
-    editEnabled   = false,
     deleteEnabled = true,
     importEnabled = false,
     exportEnabled = false,

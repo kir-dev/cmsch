@@ -52,7 +52,6 @@ class TinderInteractionController(
     editPermission = StaffPermissions.PERMISSION_EDIT_COMMUNITIES,
     deletePermission = StaffPermissions.PERMISSION_DELETE_COMMUNITIES,
 
-    createEnabled = false,
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,

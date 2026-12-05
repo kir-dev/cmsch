@@ -37,11 +37,8 @@ class ScriptController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "code_blocks",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<ScriptEntity>(false),
 
     controlActions = mutableListOf(

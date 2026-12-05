@@ -34,8 +34,6 @@ class ExtraMenuController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuCategory = ApplicationComponent.CONTENT_CATEGORY,
     adminMenuIcon = "new_label",

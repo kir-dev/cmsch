@@ -52,8 +52,6 @@ class GroupController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "groups",
     adminMenuPriority = 2,

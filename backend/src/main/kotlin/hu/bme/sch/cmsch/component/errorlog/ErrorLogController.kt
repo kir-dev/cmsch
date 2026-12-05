@@ -30,13 +30,9 @@ class ErrorLogController(
     editPermission = ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = StaffPermissions.PERMISSION_DELETE_ERROR_LOG,
 
-    createEnabled = false,
-    editEnabled = false,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "error",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<ErrorLogEntity>(true)
 )

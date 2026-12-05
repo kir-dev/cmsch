@@ -55,10 +55,8 @@ class UserController(
     editEnabled = true,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "person",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<UserEntity>(fuzzy = false)
 ) {

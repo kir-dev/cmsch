@@ -33,8 +33,6 @@ class ConferencePresenterController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "mic",
     adminMenuPriority = 3,

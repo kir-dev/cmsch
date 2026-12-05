@@ -33,8 +33,6 @@ class ConferencePresentationController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "school",
     adminMenuPriority = 4,

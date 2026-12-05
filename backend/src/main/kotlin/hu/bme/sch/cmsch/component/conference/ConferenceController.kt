@@ -33,11 +33,8 @@ class ConferenceController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "podium",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ConferenceEntity>(false)
 )

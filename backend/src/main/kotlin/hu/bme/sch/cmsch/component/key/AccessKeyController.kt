@@ -33,11 +33,8 @@ class AccessKeyController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "key",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<AccessKeyEntity>(false)
 )

@@ -56,7 +56,6 @@ class TaskAdminRateController(
     editPermission =   StaffPermissions.PERMISSION_RATE_TASKS,
     deletePermission = StaffPermissions.PERMISSION_RATE_TASKS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,

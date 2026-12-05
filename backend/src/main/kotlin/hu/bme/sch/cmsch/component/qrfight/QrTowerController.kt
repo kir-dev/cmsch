@@ -33,8 +33,6 @@ class QrTowerController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "cell_tower",
     adminMenuPriority = 2,

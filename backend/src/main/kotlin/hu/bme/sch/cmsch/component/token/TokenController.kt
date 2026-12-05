@@ -37,11 +37,8 @@ class TokenController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "token",
-    adminMenuPriority = 1,
 
     buttonActions = mutableListOf(
         ButtonAction(

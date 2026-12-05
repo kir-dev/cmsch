@@ -33,10 +33,7 @@ class EventController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "event",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<EventEntity>(true)
 )

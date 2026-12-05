@@ -70,7 +70,6 @@ class ResponsesController(
     editPermission =   StaffPermissions.PERMISSION_EDIT_FORM_RESULTS,
     deletePermission = StaffPermissions.PERMISSION_DELETE_FORM_RESULTS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,

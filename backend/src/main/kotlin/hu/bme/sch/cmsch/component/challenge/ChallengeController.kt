@@ -66,11 +66,8 @@ class ChallengeController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "task_alt",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ChallengeSubmissionEntity>(false)
 ) {

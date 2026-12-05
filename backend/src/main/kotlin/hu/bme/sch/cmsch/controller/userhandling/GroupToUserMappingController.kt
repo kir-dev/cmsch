@@ -40,8 +40,6 @@ class GroupToUserMappingController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "people",
     adminMenuPriority = 3,

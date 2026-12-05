@@ -58,9 +58,7 @@ class DebtAdminDebtsByUsersController(
     editPermission =   PERMISSION_EDIT_DEBTS,
     deletePermission = PERMISSION_NOBODY,
 
-    createEnabled = false,
     editEnabled   = true,
-    deleteEnabled = false,
     importEnabled = false,
     exportEnabled = false,
 

@@ -33,11 +33,8 @@ class SheetsController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "integration_instructions",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<SheetsEntity>(false)
 )

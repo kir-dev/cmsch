@@ -33,8 +33,6 @@ class TeamController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "group_add",
     adminMenuPriority = 2,
