@@ -10,3 +10,4 @@ change the paths in the templates, delete the old folder and update the table be
 | Folder | Library | Source |
 |---|---|---|
 | `flatpickr-4.6.13/` | flatpickr 4.6.13 (`dist/flatpickr.min.js`) | https://registry.npmjs.org/flatpickr/-/flatpickr-4.6.13.tgz |
+| `luxon-3.7.2/` | Luxon 3.7.2 (`build/global/luxon.min.js`) | https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz |
