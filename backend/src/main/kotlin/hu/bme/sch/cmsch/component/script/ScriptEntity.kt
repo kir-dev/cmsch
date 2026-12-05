@@ -6,7 +6,6 @@ import hu.bme.sch.cmsch.admin.GenerateOverview
 import hu.bme.sch.cmsch.admin.InputType
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.component.EntityConfig
-import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.dto.Edit
 import hu.bme.sch.cmsch.dto.FullDetails
 import hu.bme.sch.cmsch.dto.Preview
@@ -71,7 +70,7 @@ data class ScriptEntity(
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other == null || Hibernate.getClass(this) != Hibernate.getClass(other)) return false
-        other as NewsEntity
+        other as ScriptEntity
 
         return id != 0 && id == other.id
     }

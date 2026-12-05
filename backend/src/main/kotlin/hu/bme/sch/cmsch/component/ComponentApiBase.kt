@@ -8,7 +8,7 @@ import hu.bme.sch.cmsch.setting.MutableSetting
 import hu.bme.sch.cmsch.setting.Setting
 import hu.bme.sch.cmsch.setting.SettingType
 import hu.bme.sch.cmsch.util.getUser
-import hu.bme.sch.cmsch.util.markdownToHtml
+import hu.bme.sch.cmsch.util.trustedMarkdownToHtml
 import hu.bme.sch.cmsch.util.permissionDenied
 import jakarta.annotation.PostConstruct
 import org.slf4j.LoggerFactory
@@ -88,7 +88,7 @@ abstract class ComponentApiBase(
         model.addAttribute("title", docsTitle)
         model.addAttribute(
             "markdownContent",
-            markdownToHtml((documentationMarkdown ?: "").trimIndent())
+            trustedMarkdownToHtml((documentationMarkdown ?: "").trimIndent())
         )
 
         return "docs"

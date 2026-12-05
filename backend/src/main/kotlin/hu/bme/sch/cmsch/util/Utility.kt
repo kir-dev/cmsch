@@ -76,19 +76,36 @@ fun Set<RoleType>.isAvailableForRole(role: RoleType): Boolean = role in this
 
 private val markdownExtensions = listOf(TablesExtension.create())
 private val markdownParser: Parser = Parser.builder().extensions(markdownExtensions).build()
-private val markdownRenderer = HtmlRenderer.builder().extensions(markdownExtensions).build()
+private val markdownRenderer = HtmlRenderer.builder()
+    .extensions(markdownExtensions)
+    .escapeHtml(true)
+    .sanitizeUrls(true)
+    .build()
+private val trustedMarkdownRenderer = HtmlRenderer.builder().extensions(markdownExtensions).build()
 
+/**
+ * Renders user or staff written markdown: raw HTML is escaped and unsafe link targets (e.g. `javascript:`) are removed.
+ */
 fun markdownToHtml(markdown: String): String {
     val document: Node = markdownParser.parse(markdown)
     return markdownRenderer.render(document)
 }
 
+/**
+ * Renders markdown that comes from the source code only (documentation), raw HTML is kept.
+ * Never pass user or staff editable text to this.
+ */
+fun trustedMarkdownToHtml(markdown: String): String {
+    val document: Node = markdownParser.parse(markdown)
+    return trustedMarkdownRenderer.render(document)
+}
+
 @Service
 class ThymeleafUtility {
 
-    fun convertMarkdownToHtml(markdown: String): String = markdownToHtml(markdown)
+    fun convertMarkdownToHtml(markdown: String): String = trustedMarkdownToHtml(markdown)
 
-    fun convertMarkdownToHtmlAndTrimIdent(markdown: String): String = markdownToHtml(markdown.trimIndent())
+    fun convertMarkdownToHtmlAndTrimIdent(markdown: String): String = trustedMarkdownToHtml(markdown.trimIndent())
 
     fun dashboardCardTypes(components: List<DashboardComponent>) = components.map { it.type }.distinct().toList()
 

@@ -61,4 +61,21 @@ data class StartupPropertyConfig @ConstructorBinding constructor(
         log.info("StartupPropertyConfig settings: {}", this.toString())
     }
 
+    private fun mask(secret: String) = if (secret.isEmpty()) "" else "***"
+
+    // Keep secrets out of the logs, the generated data class toString() would print them
+    override fun toString(): String =
+        "StartupPropertyConfig(distributedMode=$distributedMode, sysadmins=$sysadmins, zoneId=$zoneId, " +
+                "secretKey=${mask(secretKey)}, sessionValiditySeconds=$sessionValiditySeconds, " +
+                "mailgunToken=${mask(mailgunToken)}, profileQrPrefix=$profileQrPrefix, profileSalt=${mask(profileSalt)}, " +
+                "taskOwnershipMode=$taskOwnershipMode, riddleOwnershipMode=$riddleOwnershipMode, " +
+                "tokenOwnershipMode=$tokenOwnershipMode, challengeOwnershipMode=$challengeOwnershipMode, " +
+                "raceOwnershipMode=$raceOwnershipMode, increasedSessionTime=$increasedSessionTime, " +
+                "masterRole=$masterRole, riddleMicroserviceEnabled=$riddleMicroserviceEnabled, " +
+                "managementToken=${mask(managementToken)}, nodeName=$nodeName, " +
+                "storageImplementation=$storageImplementation, storageCacheMaxAge=$storageCacheMaxAge, " +
+                "filesystemStoragePath=$filesystemStoragePath, s3AccessKey=${mask(s3AccessKey)}, " +
+                "s3SecretKey=${mask(s3SecretKey)}, s3Region=$s3Region, s3Bucket=$s3Bucket, s3Endpoint=$s3Endpoint, " +
+                "s3PublicEndpoint=$s3PublicEndpoint)"
+
 }

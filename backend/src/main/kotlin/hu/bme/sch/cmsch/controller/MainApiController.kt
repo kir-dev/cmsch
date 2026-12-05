@@ -7,7 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
 import org.springframework.web.bind.annotation.RestController
-import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.format.DateTimeFormatter
 
 val UNKNOWN_USER = UserEntity(0, fullName = "Feature Not Available")
 
@@ -18,7 +19,7 @@ class MainApiController(
     private val clock: TimeService
 ) {
 
-    private val formatter = SimpleDateFormat("yyyy.MM.dd. HH:mm:ss")
+    private val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm:ss").withZone(clock.timeZone)
 
     @ResponseBody
     @GetMapping("/version")
@@ -26,6 +27,6 @@ class MainApiController(
 
     @ResponseBody
     @GetMapping("/time")
-    fun time(): String = formatter.format(clock.getTimeInSeconds() * 1000)
+    fun time(): String = formatter.format(Instant.ofEpochSecond(clock.getTimeInSeconds()))
 
 }

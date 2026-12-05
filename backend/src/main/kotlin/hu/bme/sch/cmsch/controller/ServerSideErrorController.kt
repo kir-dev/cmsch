@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.util.getUserOrNull
 import jakarta.servlet.RequestDispatcher
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.webmvc.error.ErrorController
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -12,7 +13,10 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
-class ServerSideErrorController(private val adminMenuService: AdminMenuService) : ErrorController {
+class ServerSideErrorController(
+    private val adminMenuService: AdminMenuService,
+    @param:Value("\${spring.web.error.include-stacktrace:never}") private val includeStacktrace: String,
+) : ErrorController {
 
     @RequestMapping("/error")
     fun handleError(model: Model, auth: Authentication?, req: HttpServletRequest, res: HttpServletResponse): String {
@@ -21,9 +25,11 @@ class ServerSideErrorController(private val adminMenuService: AdminMenuService) 
                 adminMenuService.addPartsForMenu(it, model)
                 model.addAttribute("isStaff", true)
 
-                val exception = req.getAttribute(RequestDispatcher.ERROR_EXCEPTION)
-                val message = if (exception is Throwable) exception.stackTraceToString() else exception?.toString()
-                model.addAttribute("exceptionMessage", message)
+                if (includeStacktrace.equals("always", ignoreCase = true)) {
+                    val exception = req.getAttribute(RequestDispatcher.ERROR_EXCEPTION)
+                    val message = if (exception is Throwable) exception.stackTraceToString() else exception?.toString()
+                    model.addAttribute("exceptionMessage", message)
+                }
             }
         }
 

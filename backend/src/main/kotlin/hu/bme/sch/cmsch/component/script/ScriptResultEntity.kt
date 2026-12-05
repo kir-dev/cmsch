@@ -2,7 +2,6 @@ package hu.bme.sch.cmsch.component.script
 
 import hu.bme.sch.cmsch.admin.*
 import hu.bme.sch.cmsch.component.EntityConfig
-import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.model.ManagedEntity
 import hu.bme.sch.cmsch.service.StaffPermissions
 import jakarta.persistence.*
@@ -84,7 +83,7 @@ data class ScriptResultEntity(
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other == null || Hibernate.getClass(this) != Hibernate.getClass(other)) return false
-        other as NewsEntity
+        other as ScriptResultEntity
 
         return id != 0 && id == other.id
     }

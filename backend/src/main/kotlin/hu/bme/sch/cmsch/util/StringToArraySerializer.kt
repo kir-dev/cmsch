@@ -12,7 +12,7 @@ class StringToArraySerializer : ValueSerializer<String>() {
         gen.writeStartArray()
         if (value.isNotEmpty()) {
             for (part in value.replace("\r", "").replace("\n", "").split(",")) {
-                gen.writeString(part.replace("\"", "\\\"").trim())
+                gen.writeString(part.trim())
             }
         }
         gen.writeEndArray()
