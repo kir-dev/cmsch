@@ -13,10 +13,7 @@
     <div th:class="|field-group ${generateInput.style}${!generateInput.enabled || readOnly ? ' disabled' : ''}|"
          th:id="|_${index}|">
 
-        <label th:for="|input${index}|"
-               th:text="${generateInput.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/details/_label :: fieldLabel(${index}, ${generateInput})}"></th:block>
         <textarea
                 th:name="${property.name}"
                 th:id="|input${index}|"

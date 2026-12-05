@@ -1,0 +1,13 @@
+<!--/* Label partials shared by the details input fragments. The file name starts with "_" so it can't clash with an
+       InputType template name. The bodies keep the indentation of the fragments that include them. */-->
+
+<!--/* The input's label, linked to input<index>, and the clearing div below it. */-->
+<th:block th:fragment="fieldLabel(index, generateInput)"><label th:for="|input${index}|"
+               th:text="${generateInput.label}">
+        </label>
+        <div style="clear: both"></div></th:block>
+
+<!--/* The same without the for attribute, for fields that have no input element. */-->
+<th:block th:fragment="labelOnly(generateInput)"><label th:text="${generateInput.label}">
+        </label>
+        <div style="clear: both"></div></th:block>

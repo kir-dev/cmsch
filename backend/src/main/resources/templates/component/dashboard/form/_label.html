@@ -1,0 +1,13 @@
+<!--/* Label partials shared by the dashboard form inputs. The file name starts with "_" so it can't clash with a
+       FormElementType template name. The bodies keep the indentation of the inputs that include them. */-->
+
+<!--/* The input's label, linked to input<index>, and the clearing div below it. */-->
+<th:block th:fragment="fieldLabel(input, index)"><label th:for="|input${index}|"
+               th:text="${input.label}">
+        </label>
+        <div style="clear: both"></div></th:block>
+
+<!--/* The same without the for attribute, for inputs that only display something. */-->
+<th:block th:fragment="labelOnly(input)"><label th:text="${input.label}">
+        </label>
+        <div style="clear: both"></div></th:block>

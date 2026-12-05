@@ -4,21 +4,9 @@
 <!--@thymesVar id="component" type="hu.bme.sch.cmsch.admin.dashboard.DashboardCard"-->
 <!--@thymesVar id="view" type="String"-->
 
-<object th:fragment="dashboardFormInput (input, index, component, view)" th:remove="tag">
-
-    <div class="field-group">
-        <label th:for="|input${index}|"
-               th:text="${input.label}">
-        </label>
-        <div style="clear: both"></div>
-        <p th:id="|input${index}|"
-           th:text="${input.values}"
-           style="color: #f9a825"
-        />
-        <span class="note" th:text="${input.note}" th:if="${input.note != ''}"></span>
-    </div>
-
-</object>
+<!--/* text-box with a different colour. The file stays, because the template is picked by the FormElementType name. */-->
+<object th:fragment="dashboardFormInput (input, index, component, view)"
+        th:replace="~{component/dashboard/form/text-box :: textBox(${input}, ${index}, '#f9a825')}"></object>
 
 <object th:fragment="dashboardFormScript (components)" th:remove="tag">
 </object>
