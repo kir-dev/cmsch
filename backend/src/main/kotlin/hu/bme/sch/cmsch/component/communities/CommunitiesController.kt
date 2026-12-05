@@ -76,12 +76,7 @@ class CommunitiesController(
     private val showDesc = "Tinder válaszok megtekintése"
     private val editDesc = "Tinder válaszok szerkesztése"
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = DashboardPermissionCard.forPermission(showPermission)
 
     private val reader = objectMapper.readerFor(object: TypeReference<Map<String, String>>(){})
 

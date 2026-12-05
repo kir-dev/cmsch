@@ -53,12 +53,7 @@ class FormMasterFillDashboard(
     adminMenuPriority = 1
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     private val formNotFound = DashboardCard(
         id = 2,

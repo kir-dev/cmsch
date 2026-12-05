@@ -83,12 +83,7 @@ class TszImportDashboard(
         )
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     fun getLastImport(user: CmschUser): DashboardComponent {
         return DashboardStatusTableCard(

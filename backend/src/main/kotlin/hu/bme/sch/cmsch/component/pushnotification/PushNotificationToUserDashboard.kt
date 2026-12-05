@@ -3,7 +3,6 @@ package hu.bme.sch.cmsch.component.pushnotification
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
 import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
@@ -55,12 +54,7 @@ class PushNotificationToUserDashboard(
         )
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak a megnyitásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard(description = "Ez a jog szükséges ennek az oldalnak a megnyitásához.")
 
     fun getUserNotificationForm(requestParams: Map<String, String>): DashboardFormCard {
         return DashboardFormCard(

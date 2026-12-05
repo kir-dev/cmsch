@@ -42,12 +42,7 @@ class SupportStatsDashboard(
     2
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = wide
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         if (!showPermission.validate(user)) return listOf(permissionCard)

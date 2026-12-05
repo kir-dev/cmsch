@@ -97,12 +97,7 @@ class EmergencyDashboard(
             .toTypedArray()
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 5000,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard(id = 5000)
 
     @PostMapping("/activate")
     fun activate(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {

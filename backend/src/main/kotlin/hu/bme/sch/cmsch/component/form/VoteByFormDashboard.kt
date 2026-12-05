@@ -44,12 +44,7 @@ class VoteByFormDashboard(
     val formStructReader = objectMapper.readerFor(object : TypeReference<List<FormElement>>() {})
     val submittedFieldsReader = objectMapper.readerFor(object : TypeReference<Map<String, String>>() {})
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = wide
-    )
+    private val permissionCard = permissionCard()
 
     private val error404 = DashboardCard(
         id = 2,
