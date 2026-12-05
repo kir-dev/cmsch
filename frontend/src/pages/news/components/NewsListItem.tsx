@@ -15,6 +15,7 @@ type Props = {
 export const NewsListItem = ({ news, fontSize, useLink }: Props) => {
   return (
     <div
+      id={news.url}
       className={cn(
         'rounded-md border p-4 transition-colors',
         news.highlighted ? 'border-primary' : 'border-border',

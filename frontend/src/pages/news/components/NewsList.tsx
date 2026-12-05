@@ -1,6 +1,7 @@
 import debounce from 'lodash/debounce'
 import { Search, X } from 'lucide-react'
-import { createRef, useMemo, useState } from 'react'
+import { createRef, useEffect, useMemo, useState } from 'react'
+import { useLocation } from 'react-router'
 
 import { useConfigContext } from '@/api/contexts/config/ConfigContext'
 import { Input } from '@/components/ui/input'
@@ -15,6 +16,7 @@ interface NewsListProps {
 const NewsList = ({ newsList }: NewsListProps) => {
   const news = useConfigContext()?.components?.news
   const [search, setSearch] = useState('')
+  const { hash } = useLocation()
   const sortedNewsList = useMemo(() => [...newsList].sort((a, b) => b.timestamp - a.timestamp), [newsList])
   const filteredNews = useMemo(() => {
     return sortedNewsList?.filter((c) => {
@@ -31,6 +33,15 @@ const NewsList = ({ newsList }: NewsListProps) => {
     if (!searchFieldValue) setSearch('')
     else setSearch(searchFieldValue)
   }
+  useEffect(() => {
+    if (!hash) return
+    try {
+      document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+    } catch {
+      // malformed hash, nothing to scroll to
+    }
+  }, [hash, newsList])
+
   const highlighted = filteredNews.filter((news) => news.highlighted)
   const common = filteredNews.filter((news) => !news.highlighted)
 

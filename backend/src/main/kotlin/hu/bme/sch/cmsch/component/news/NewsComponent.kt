@@ -17,7 +17,7 @@ class NewsComponent(
     "news",
     "/news",
     "Hírek",
-    ControlPermissions.PERMISSION_CONTROL_APP,
+    ControlPermissions.PERMISSION_CONTROL_NEWS,
     listOf(NewsEntity::class),
     env
 ) {
