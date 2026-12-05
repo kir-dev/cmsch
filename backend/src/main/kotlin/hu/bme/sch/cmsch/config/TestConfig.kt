@@ -89,6 +89,11 @@ class TestConfig(
 ) {
 
     private var now = System.currentTimeMillis() / 1000
+
+    // Fixed seeds keep the generated data identical between runs (the admin characterization tests rely on it)
+    private val seededRandom = kotlin.random.Random(42)
+    private var seededIdCounter = 0L
+    private fun seededInternalId() = Uuid.fromLongs(0x0195_0000_0000_7000L, 0x8000_0000_0000_0000UL.toLong() + ++seededIdCounter).toString()
     private var user1: UserEntity? = null
     private var inited: Boolean = false
 
@@ -286,18 +291,18 @@ class TestConfig(
         var collected = hashSetOf<Pair<Int, Int>>()
 
         for (i in 1..100) {
-            val token = visibleTokens.random()
+            val token = visibleTokens.random(seededRandom)
             val received = now - (i * 1000)
             when (startupPropertyConfig.tokenOwnershipMode) {
                 OwnershipType.USER -> {
-                    val user = users.random()
+                    val user = users.random(seededRandom)
                     if (collected.contains(user.id to token.id))
                         continue
                     collected.add(user.id to token.id)
                     tokenPropertyRepository.save(TokenPropertyEntity(0, user, null, token, received))
                 }
                 OwnershipType.GROUP -> {
-                    val group = competingGroups.random()
+                    val group = competingGroups.random(seededRandom)
                     if (collected.contains(group.id to token.id))
                         continue
                     collected.add(group.id to token.id)
@@ -899,7 +904,7 @@ class TestConfig(
     private fun addUsers(): MutableList<UserEntity> {
         val users = mutableListOf<UserEntity>()
         user1 = UserEntity(
-                internalId = Uuid.generateV7().toString(),
+                internalId = seededInternalId(),
                 neptun = "HITMAN",
                 email = "hitman@beme.hu",
                 major = MajorType.EE,
@@ -914,7 +919,7 @@ class TestConfig(
         users.add(user1!!)
 
         val u2 = UserEntity(
-                internalId = Uuid.generateV7().toString(),
+                internalId = seededInternalId(),
                 neptun = "BATMAN",
                 email = "batman@beme.hu",
                 major = MajorType.IT,
@@ -929,7 +934,7 @@ class TestConfig(
         users.add(u2)
 
         val u3 = UserEntity(
-                internalId = Uuid.generateV7().toString(),
+                internalId = seededInternalId(),
                 neptun = "FITYMA",
                 email = "fityma@beme.hu",
                 major = MajorType.BPROF,
@@ -941,10 +946,10 @@ class TestConfig(
         userRepository.save(u3)
         users.add(u3)
 
-        val random = Random()
+        val random = Random(42)
         for (i in 0..2000) {
             val un = UserEntity(
-                internalId = Uuid.generateV7().toString(),
+                internalId = seededInternalId(),
                 neptun = "NE" + i,
                 email = "${random.nextLong()}@beme.hu",
                 major = MajorType.BPROF,
