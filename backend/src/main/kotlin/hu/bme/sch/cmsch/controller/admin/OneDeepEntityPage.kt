@@ -474,6 +474,9 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return forbidden(model, user, "POST /$view/delete/$id", deletePermission)
         }
 
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
+
         val result = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
             val entity = dataSource.findById(id).getOrNull()
             if (entity == null)
@@ -481,9 +484,6 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             if (!editPermissionCheck(user, entity, null)) {
                 return@transaction forbiddenByEditCheck(model, user, "POST /$view/delete/$id")
             }
-
-            if (!deleteEnabled)
-                return@transaction "redirect:/admin/control/$view"
 
             auditLog.delete(user, component.component, "delete ${entity.id} $entity")
             dataSource.delete(entity)
