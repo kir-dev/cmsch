@@ -71,16 +71,11 @@ class ScriptRunnerDashboard(
                 ?: throw IllegalStateException("No script found")
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", listOf(getExecuteCard(scriptEntity)))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(
+            model, user, listOf(getExecuteCard(scriptEntity)),
+            requestParams.getOrDefault("card", "-1").toIntOrNull(),
+            requestParams.getOrDefault("message", "")
+        )
     }
 
     fun getExecuteCard(script: ScriptEntity): DashboardFormCard {

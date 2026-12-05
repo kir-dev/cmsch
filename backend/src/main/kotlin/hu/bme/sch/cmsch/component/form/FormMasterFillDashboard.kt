@@ -86,16 +86,11 @@ class FormMasterFillDashboard(
             return forbidden(model, user, "GET /$view/form/$formId", showPermission)
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", getFormComponents(user, requestParams, formId))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(
+            model, user, getFormComponents(user, requestParams, formId),
+            requestParams.getOrDefault("card", "-1").toIntOrNull(),
+            requestParams.getOrDefault("message", "")
+        )
     }
 
     fun getFormComponents(user: CmschUser, requestParams: Map<String, String>, formId: Int): List<DashboardComponent> {

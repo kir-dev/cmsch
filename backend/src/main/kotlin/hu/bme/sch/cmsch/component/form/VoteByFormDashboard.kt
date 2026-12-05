@@ -70,14 +70,8 @@ class VoteByFormDashboard(
             return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", getFormComponents(user, id))
-        model.addAttribute("user", user)
-
-        return "dashboard"
+        // No card and message attributes here (C8)
+        return renderDashboard(model, user, getFormComponents(user, id), card = null, message = null)
     }
 
     private fun getFormComponents(adminUser: CmschUser, formId: Int): List<DashboardComponent> {

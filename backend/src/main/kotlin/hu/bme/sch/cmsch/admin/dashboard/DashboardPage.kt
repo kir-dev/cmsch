@@ -92,20 +92,7 @@ abstract class DashboardPage(
         components: List<DashboardComponent>,
         card: Int?,
         message: String?,
-    ): String {
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", components)
-        model.addAttribute("user", user)
-        if (card != null)
-            model.addAttribute("card", card)
-        if (message != null)
-            model.addAttribute("message", message)
-
-        return "dashboard"
-    }
+    ): String = renderDashboardPage(model, user, title, description, view, wide, components, card, message)
 
     /** The permission card for [showPermission]. */
     protected fun permissionCard(
@@ -170,4 +157,33 @@ abstract class DashboardPage(
         }
     }
 
+}
+
+/**
+ * Fills the dashboard template's model and returns the view name; a null [card] or [message] leaves that attribute
+ * out of the model. For dashboards rendered outside a [DashboardPage].
+ */
+internal fun renderDashboardPage(
+    model: Model,
+    user: CmschUser,
+    title: String,
+    description: String,
+    view: String,
+    wide: Boolean,
+    components: List<DashboardComponent>,
+    card: Int?,
+    message: String?,
+): String {
+    model.addAttribute("title", title)
+    model.addAttribute("description", description)
+    model.addAttribute("view", view)
+    model.addAttribute("wide", wide)
+    model.addAttribute("components", components)
+    model.addAttribute("user", user)
+    if (card != null)
+        model.addAttribute("card", card)
+    if (message != null)
+        model.addAttribute("message", message)
+
+    return "dashboard"
 }

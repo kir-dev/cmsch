@@ -4,6 +4,7 @@ import hu.bme.sch.cmsch.admin.dashboard.DashboardCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
+import hu.bme.sch.cmsch.admin.dashboard.renderDashboardPage
 import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.controller.admin.ControlAction
@@ -88,16 +89,10 @@ class CommunitiesController(
             return forbidden(model, user, "GET /$view/tinder/show/$id", showPermission)
         }
 
-        model.addAttribute("title", showDesc)
-        model.addAttribute("description", "Körhöz tartozó tinder válaszok megtekintése")
-        model.addAttribute("view", "community/tinder/show/$id")
-        model.addAttribute("user", user)
-        model.addAttribute("wide", false)
-        model.addAttribute("components", getTinderShowComponents(id))
-        model.addAttribute("card", -1)
-        model.addAttribute("message", "")
-
-        return "dashboard"
+        return renderDashboardPage(
+            model, user, showDesc, "Körhöz tartozó tinder válaszok megtekintése", "community/tinder/show/$id", false,
+            getTinderShowComponents(id), card = -1, message = ""
+        )
     }
 
 
@@ -109,16 +104,10 @@ class CommunitiesController(
             return forbidden(model, user, "GET /$view/tinder/edit/$id", editPermission)
         }
 
-        model.addAttribute("title", editDesc)
-        model.addAttribute("description", "Körhöz tartozó tinder válaszok szerkesztése")
-        model.addAttribute("view", "community/tinder/edit/$id")
-        model.addAttribute("user", user)
-        model.addAttribute("wide", false)
-        model.addAttribute("components", getTinderEditComponents(id))
-        model.addAttribute("card", -1)
-        model.addAttribute("message", "")
-
-        return "dashboard"
+        return renderDashboardPage(
+            model, user, editDesc, "Körhöz tartozó tinder válaszok szerkesztése", "community/tinder/edit/$id", false,
+            getTinderEditComponents(id), card = -1, message = ""
+        )
     }
 
 
