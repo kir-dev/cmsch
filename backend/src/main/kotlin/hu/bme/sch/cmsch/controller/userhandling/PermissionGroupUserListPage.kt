@@ -106,7 +106,7 @@ class PermissionGroupUserListPage(
             ButtonAction(
                 "Jogkör kiosztása",
                 "$id/assign-permissions",
-                StaffPermissions.PERMISSION_EDIT_USERS,
+                StaffPermissions.PERMISSION_SHOW_USERS,
                 120,
                 "shield_person",
                 true
@@ -117,6 +117,10 @@ class PermissionGroupUserListPage(
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
             return forbidden(model, user, "GET /$view/$id", showPermission)
+        }
+        // The page lists users' names, neptun codes and roles
+        if (StaffPermissions.PERMISSION_SHOW_USERS.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/$id", StaffPermissions.PERMISSION_SHOW_USERS)
         }
 
         val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).getOrNull() }

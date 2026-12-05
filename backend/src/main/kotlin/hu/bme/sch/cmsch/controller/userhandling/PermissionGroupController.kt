@@ -99,6 +99,18 @@ class PermissionGroupController(
         permissionGroupService.invalidatePermissionCaches()
     }
 
+    override fun onEntityDeleted(entity: PermissionGroupEntity) {
+        permissionGroupService.invalidatePermissionCaches()
+    }
+
+    override fun onImported() {
+        permissionGroupService.invalidatePermissionCaches()
+    }
+
+    override fun onEntitiesPurged() {
+        permissionGroupService.invalidatePermissionCaches()
+    }
+
     @GetMapping("/users/{id}")
     fun redirectToUsersView(@PathVariable id: Int) = "redirect:/admin/control/permission-groups-for-users/$id"
 

@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.repository.GroupToUserMappingRepository
 import hu.bme.sch.cmsch.repository.GuildToUserMappingRepository
 import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.repository.UserSelectorView
+import org.slf4j.LoggerFactory
 import org.springframework.resilience.annotation.Retryable
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Isolation
@@ -26,6 +27,7 @@ open class UserService(
     private val objectMapper: ObjectMapper
 ) {
 
+    private val log = LoggerFactory.getLogger(javaClass)
     private val userConfigReader = objectMapper.readerFor(UserConfig::class.java)
 
     @Retryable(value = [SQLException::class], maxRetries = 5, delay = 500L, multiplier = 1.5)
@@ -68,20 +70,27 @@ open class UserService(
 
     @Transactional(readOnly = true)
     open fun allMembersOfGroup(groupName: String): Collection<GroupMemberVirtualEntity> {
+        if (groupName.isBlank())
+            return listOf()
+        val groupUsers = users.findAllByGroupName(groupName)
+        val userNeptuns = groupUsers.map { it.neptun }.filter { isRealNeptun(it) }.toSet()
+        val userEmails = groupUsers.mapNotNull { it.email?.lowercase() }.filter { it.isNotBlank() }.toSet()
+
+        // Users are listed one by one; a mapping row only when it isn't one of those users (by neptun or email),
+        // and mapping rows are merged by neptun only when it is a real neptun code (not blank or "N/A")
         val mappings = groupMapping.findAllByGroupName(groupName)
-            .asSequence()
+            .filter { it.neptun !in userNeptuns && it.email?.lowercase() !in userEmails }
+            .groupBy { if (isRealNeptun(it.neptun)) it.neptun else "#${it.id}" }
+            .values
+            .map { it.first() }
             .map { GroupMemberVirtualEntity(0, it.fullName, it.neptun ?: "", findGuildFor(it.neptun ?: ""), "-") }
-        val users = users.findAllByGroupName(groupName)
-            .asSequence()
+        val members = groupUsers
             .map { GroupMemberVirtualEntity(0, it.fullName, it.neptun, it.guild.displayName, resolveRoleStatus(it)) }
 
-        return (mappings + users)
-            .groupBy { it.neptun }
-            .mapValues { (_, values) -> values.maxByOrNull { it.roleName }!! }
-            .values
-            .sortedBy { it.name }
-
+        return (mappings + members).sortedBy { it.name }
     }
+
+    private fun isRealNeptun(neptun: String?) = !neptun.isNullOrBlank() && neptun != "N/A"
 
     private fun resolveRoleStatus(it: UserEntity) =
         if (it.role.value <= RoleType.BASIC.value) "Résztvevő"
@@ -97,7 +106,12 @@ open class UserService(
     fun resolveConfig(config: String): UserConfig {
         if (config.isBlank())
             return UserConfig()
-        return userConfigReader.readValue(config)
+        return try {
+            userConfigReader.readValue(config)
+        } catch (e: Exception) {
+            log.warn("Invalid user config, using the defaults: {}", e.message)
+            UserConfig()
+        }
     }
 
     @Transactional(readOnly = false)

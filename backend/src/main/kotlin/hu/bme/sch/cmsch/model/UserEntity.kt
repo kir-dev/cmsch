@@ -95,7 +95,7 @@ data class UserEntity(
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = false)
     @property:GenerateInput(order = 1, label = "PéK internal id",
-        note = "Ez módosítható eseti hiba kezelésre", enabled = true)
+        note = "Ez módosítható eseti hiba kezelésre", enabled = true, minimumRole = RoleType.ADMIN)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     override var internalId: String = "",
@@ -131,14 +131,14 @@ data class UserEntity(
 
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = true)
-    @property:GenerateInput(order = 6, label = "Email cím")
+    @property:GenerateInput(order = 6, label = "Email cím", minimumRole = RoleType.ADMIN)
     @property:GenerateOverview(columnName = "Email", order = 4, useForSearch = true)
     @property:ImportFormat
     var email: String? = null,
 
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = true)
-    @property:GenerateInput(order = 7, label = "Másodlagos email",
+    @property:GenerateInput(order = 7, label = "Másodlagos email", minimumRole = RoleType.ADMIN,
         note = "Authsch-ből jövő email, ha nincs sAMAccountName. Innen megy a kiküldés, ha az elsődleges üres.")
     @property:GenerateOverview(columnName = "Másodlagos email", order = 5, useForSearch = true)
     @property:ImportFormat
@@ -183,7 +183,8 @@ data class UserEntity(
 
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = false)
-    @property:GenerateInput(order = 12, label = "Forrás", note = "Honnan jön az adat (authsch, google, keycloak)")
+    @property:GenerateInput(order = 12, label = "Forrás", note = "Honnan jön az adat (authsch, google, keycloak)",
+        minimumRole = RoleType.ADMIN)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var provider: String = "",
@@ -217,7 +218,8 @@ data class UserEntity(
 
     @Column(nullable = false, columnDefinition = "TEXT")
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(order = 17, label = "Konfigurációs beállítások", type = InputType.BLOCK_TEXT)
+    @property:GenerateInput(order = 17, label = "Konfigurációs beállítások", type = InputType.BLOCK_TEXT,
+        minimumRole = RoleType.SUPERUSER)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var config: String = "",
@@ -238,7 +240,8 @@ data class UserEntity(
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = false)
     @ColumnDefault("false")
-    @property:GenerateInput(type = InputType.SWITCH, order = 20, label = "Service Account", note = "Lehet-e API keyekkel irányitani")
+    @property:GenerateInput(type = InputType.SWITCH, order = 20, label = "Service Account", note = "Lehet-e API keyekkel irányitani",
+        minimumRole = RoleType.ADMIN)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var isServiceAccount: Boolean = false,

@@ -15,6 +15,7 @@ import org.springframework.ui.Model
 import java.security.MessageDigest
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 
 private fun String.md5(): String {
     val md = MessageDigest.getInstance("MD5")
@@ -42,7 +43,8 @@ class AdminMenuService(
 
     private val entries: MutableMap<String, MutableList<AdminMenuEntry>> = ConcurrentHashMap()
     private val categories: MutableMap<String, AdminMenuCategory> = ConcurrentHashMap()
-    private val searchableResources: MutableList<SearchableResource> = mutableListOf()
+    // Copy-on-write: the scheduled sort must not break request threads iterating the list
+    private val searchableResources: MutableList<SearchableResource> = CopyOnWriteArrayList()
     private val userContexts: MutableMap<String, UserSiteContext> = ConcurrentHashMap()
 
     private var siteContext: SiteContext = SiteContext(

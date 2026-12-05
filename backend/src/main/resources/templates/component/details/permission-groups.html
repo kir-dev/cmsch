@@ -45,7 +45,7 @@
                    th:placeholder="${generateInput.placeholder}"
                    th:disabled="${!generateInput.enabled || readOnly}"
                    th:autocomplete="${generateInput.autocomplete}"
-                   th:onchange="|changePermissionText(${index})|"
+                   th:onchange="|changePermissionGroupText(${index})|"
                    th:unless="${entityMode}"
             />
             <span class="note" th:text="${generateInput.note}"></span>
