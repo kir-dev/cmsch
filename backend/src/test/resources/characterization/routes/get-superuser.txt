@@ -216,7 +216,7 @@ GET /admin/control/component/race/docs -> 200 view=docs model=[context, markdown
 GET /admin/control/component/race/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Verseny testreszabása permission=RACE_CONTROL type=text/html body=d881914bfa6c
 GET /admin/control/component/riddle/docs -> 200 view=docs model=[context, markdownContent, menu, showStats, title, userContext] title=Riddleök Dokumentáció type=text/html body=97bc5b9f3faf
 GET /admin/control/component/riddle/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Riddleök testreszabása permission=RIDDLE_CONTROL type=text/html body=8ae5b049e42d
-GET /admin/control/component/script/docs -> 200 view=docs model=[context, markdownContent, menu, showStats, title, userContext] title=Script docs type=text/html body=36555c8e0dd5
+GET /admin/control/component/script/docs -> 200 view=docs model=[context, markdownContent, menu, showStats, title, userContext] title=Script docs type=text/html body=b98f5d5f3bf0
 GET /admin/control/component/script/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Scriptek testreszabása permission=SCRIPT_CONTROL type=text/html body=647a91d7c9f0
 GET /admin/control/component/service-accounts/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=0e2c0dd7ea92
     audit: UNAUTH | service-account | Unauthorized request to GET service-account/docs, required permission: NOBODY
@@ -844,7 +844,7 @@ GET /admin/control/role-to-user/show/1 -> 200 view=details model=[context, data,
 GET /admin/control/script-execute -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Script futtatása view=script-execute card=-1 message= wide=false type=text/html body=9c71173a5851
 GET /admin/control/script-execute/export/1 -> 200
 GET /admin/control/script-execute/1 -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Script futtatása view=script-execute card=-1 message= wide=false type=text/html body=e78b9455a735
-GET /admin/control/script-logs/1 -> 200 view=script-logs model=[context, enableEdit, menu, scriptName, scriptResultId, showStats, user, userContext] type=text/html body=230289bcef37
+GET /admin/control/script-logs/1 -> 200 view=script-logs model=[context, enableEdit, menu, scriptName, scriptResultId, showStats, user, userContext] type=text/html body=51137216d138
 GET /admin/control/script-logs/1/artifact/1 -> 200 view=script-artifacts model=[contentText, context, menu, name, scriptName, scriptResultId, showStats, user, userContext] type=text/html body=23f939a38d73
 GET /admin/control/script-results -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionDelete, permissionEdit, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Script logok view=script-results importEnabled=false exportEnabled=true type=text/html body=b9ddecaf05a5
 GET /admin/control/script-results/back -> 302 redirect=/admin/control/scripts model=[]

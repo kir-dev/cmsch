@@ -80,6 +80,14 @@
     let renderDebug = false;
     const rootPath = /*[[@{/}]]*/ '';
 
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function renderModel() {
         if (model.result) {
             document.getElementById('result').textContent = model.result;
@@ -95,13 +103,13 @@
                 logsJson.forEach((log) => {
                     if (log.severity === 'DEBUG') {
                         if (renderDebug)
-                            nextLog += `<div class="debug">[DEBUG] ${log.message}</div>`;
+                            nextLog += `<div class="debug">[DEBUG] ${escapeHtml(log.message)}</div>`;
                     } else if (log.severity === 'WARNING') {
-                        nextLog += `<div class="warning">[WARN ] ${log.message}</div>`;
+                        nextLog += `<div class="warning">[WARN ] ${escapeHtml(log.message)}</div>`;
                     } else if (log.severity === 'INFO') {
-                        nextLog += `<div class="info">[INFO ] ${log.message}</div>`;
+                        nextLog += `<div class="info">[INFO ] ${escapeHtml(log.message)}</div>`;
                     } else if (log.severity === 'ERROR' || log.severity === 'FATAL') {
-                        nextLog += `<div class="error">[ERROR] ${log.message}</div>`;
+                        nextLog += `<div class="error">[ERROR] ${escapeHtml(log.message)}</div>`;
                     }
                 })
             }
@@ -140,7 +148,7 @@
                 let artifactIndex = 0;
 
                 artifactJson.forEach((artifact) => {
-                    tableContent += `<tr><td>${artifact.artifactName}</td><td><a href="#" onclick="downloadArtifact(${artifactIndex}); return false">[Letölt]</a>`;
+                    tableContent += `<tr><td>${escapeHtml(artifact.artifactName)}</td><td><a href="#" onclick="downloadArtifact(${artifactIndex}); return false">[Letölt]</a>`;
                     if (artifact.type !== 'application/zip') {
                         tableContent += `<a href="${rootPath}admin/control/script-logs/${scriptResultId}/artifact/${artifactIndex}" target="_blank">[Megnyit]</a>`;
                     }

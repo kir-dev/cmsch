@@ -1,35 +1,13 @@
 package hu.bme.sch.cmsch.component.script
 
-import kotlinx.coroutines.runBlocking
 import kotlin.script.experimental.annotations.KotlinScript
 import kotlin.script.experimental.api.*
-import kotlin.script.experimental.dependencies.CompoundDependenciesResolver
-import kotlin.script.experimental.dependencies.maven.MavenDependenciesResolver
-import kotlin.script.experimental.dependencies.resolveFromScriptSourceAnnotations
 import kotlin.script.experimental.host.toScriptSource
-import kotlin.script.experimental.jvm.JvmDependency
 import kotlin.script.experimental.jvm.dependenciesFromCurrentContext
 import kotlin.script.experimental.jvm.jvm
 import kotlin.script.experimental.jvm.jvmTarget
 import kotlin.script.experimental.jvmhost.BasicJvmScriptingHost
 import kotlin.script.experimental.jvmhost.createJvmCompilationConfigurationFromTemplate
-
-object ScriptHelper {
-    val resolver = CompoundDependenciesResolver(MavenDependenciesResolver())
-
-    fun configureMavenDepsOnAnnotations(context: ScriptConfigurationRefinementContext): ResultWithDiagnostics<ScriptCompilationConfiguration> {
-        val annotations =
-            context.collectedData?.get(ScriptCollectedData.collectedAnnotations)?.takeIf { it.isNotEmpty() }
-                ?: return context.compilationConfiguration.asSuccess()
-        return runBlocking {
-            resolver.resolveFromScriptSourceAnnotations(annotations)
-        }.onSuccess {
-            context.compilationConfiguration.with {
-                dependencies.append(JvmDependency(it))
-            }.asSuccess()
-        }
-    }
-}
 
 object ScriptWithMavenDepsConfiguration : ScriptCompilationConfiguration(
     {

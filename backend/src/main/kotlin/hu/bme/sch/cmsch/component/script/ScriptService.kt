@@ -18,7 +18,9 @@ import org.springframework.transaction.TransactionDefinition
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
 import kotlin.script.experimental.api.KotlinType
+import kotlin.script.experimental.api.ResultValue
 import kotlin.script.experimental.api.ResultWithDiagnostics
+import kotlin.script.experimental.api.ScriptDiagnostic
 import kotlin.time.measureTimedValue
 
 @Service
@@ -88,10 +90,20 @@ class ScriptService(
             resultEntity.duration = timedResult.duration.inWholeMilliseconds
             when (result) {
                 is ResultWithDiagnostics.Success -> {
-                    log.info("Script runner {} | Finished successfully ${result.value.returnValue}", scriptEntity.id)
-                    resultEntity.result = result.value.returnValue.toString()
-                    resultEntity.success = true
+                    val returnValue = result.value.returnValue
+                    resultEntity.result = returnValue.toString()
                     resultEntity.running = false
+                    if (returnValue is ResultValue.Error) {
+                        log.info("Script runner {} | Failed with runtime exception", scriptEntity.id)
+                        resultEntity.success = false
+                        context.logs.add(ScriptLogLineDto(
+                            message = returnValue.error.stackTraceToString(),
+                            severity = ScriptDiagnostic.Severity.ERROR,
+                        ))
+                    } else {
+                        log.info("Script runner {} | Finished successfully ${returnValue}", scriptEntity.id)
+                        resultEntity.success = true
+                    }
                 }
 
                 is ResultWithDiagnostics.Failure -> {
@@ -114,10 +126,6 @@ class ScriptService(
                 isolation = TransactionDefinition.ISOLATION_READ_COMMITTED,
             ) {
                 scriptResultRepository.save(resultEntity)
-            }
-
-            context.artifacts.forEach {
-                println(it)
             }
             log.info("Script runner {} | Result saved", scriptEntity.id)
         }
@@ -159,7 +167,7 @@ class ScriptService(
         val filteredComponents = if (scriptEntity.entities.trim() == "*") {
             components
         } else {
-            components.filter { it::class.simpleName in supportedDependencies }
+            components.filter { it::class.simpleName?.lowercase() in supportedDependencies }
         }
 
         log.info("Script runner {} | Entities available: {}", scriptEntity.id, repositories.mapNotNull { repo ->
@@ -212,7 +220,7 @@ class ScriptService(
         } else {
             ScriptingContext(
                 modifyingDb = ModifyingScriptingDbContext(filteredRepositories, false),
-                modifyingComponents = ModifyingScriptingComponentContext(components),
+                modifyingComponents = ModifyingScriptingComponentContext(filteredComponents),
                 readOnlyDb = ReadOnlyScriptingDbContext(filteredRepositories),
                 updateLogs = updateLogsCallback
             )

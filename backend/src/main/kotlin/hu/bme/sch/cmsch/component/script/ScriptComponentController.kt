@@ -114,15 +114,6 @@ class ScriptComponentController(
     Hasonló mint a `csv`, csak JSON generálásra. Ez a két függvéány érhető el: `json.generatePrettyJson(value: Any)` és
     `json.generateJson(value: Any)`. A Pretty tesz bele sortöréseket és betördeli. A sima egybe írja kompaktra.
        
-    # Maven dependency importálása
-    
-    Tedd ezt a script tetejére, és akkor futtatáskor le fogja húzni és classpathra helyezi.
-    
-    ```kotlin
-        @file:Repository("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-        @file:DependsOn("org.jetbrains.kotlinx:kotlinx-html-jvm:0.7.3")
-    ```
-    
     # Nem találja a típusokat?
     
     Lehet, hogy be kell importálnod őket. Egy csomó package automatikusan be van importálva, de nem az összes.
@@ -203,26 +194,6 @@ class ScriptComponentController(
     
     ```kotlin
         context.modifyingComponents.component(TokenComponent::class).reportTitle
-    ```
-    
-    #### Maven import
-    
-    ```kotlin
-        @file:Repository("https://maven.pkg.jetbrains.space/public/p/kotlinx-html/maven")
-        @file:DependsOn("org.jetbrains.kotlinx:kotlinx-html-jvm:0.7.3")
-    
-        import kotlinx.html.*
-        import kotlinx.html.stream.*
-        import kotlinx.html.attributes.*
-        import hu.bme.sch.cmsch.repository.UserRepository
-    
-        context.info(
-            createHTML().html {
-                body {
-                    h1 { +"Hello World!" }
-                }
-            }
-        )
     ```
     
     #### Van fasza példa kódod? 

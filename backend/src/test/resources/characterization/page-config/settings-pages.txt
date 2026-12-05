@@ -327,7 +327,7 @@
   insertComponentCategory: true
   componentCategory: "ScriptComponent"
   docsTitle: "Script docs"
-  documentationMarkdown: sha=cb38ca63491b len=7567
+  documentationMarkdown: sha=c86bb6bc8767 len=6803
 == settings service-account
   permissionToShow: perm(NOBODY)
   componentCategoryName: "Service Account"
