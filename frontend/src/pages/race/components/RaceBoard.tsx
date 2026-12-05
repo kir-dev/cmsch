@@ -22,7 +22,10 @@ const RaceBoard = ({ data, component, isError, isLoading }: Props) => {
   if (!component || !component.visible) return <ComponentUnavailable />
   if (isError || isLoading || !data) return <PageStatus isLoading={isLoading} isError={isError} title={component.title} />
 
-  const tagsShown = component.leaderboardTags.split(',').map((tag) => tag.trim())
+  const tagsShown = component.leaderboardTags
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter(Boolean)
 
   return (
     <CmschPage title={data.categoryName}>

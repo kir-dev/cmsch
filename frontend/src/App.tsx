@@ -144,7 +144,6 @@ export function App() {
                 <Route path={Paths.EDIT_TEAM} element={<EditMyTeamPage />} />
                 <Route path={Paths.MY_TEAM}>
                   <Route index element={<TeamDetails />} />
-                  <Route path={Paths.RACE} element={<RaceByTeamPage />} />
                 </Route>
                 <Route path={Paths.TEAMS}>
                   <Route index element={<TeamListPage />} />

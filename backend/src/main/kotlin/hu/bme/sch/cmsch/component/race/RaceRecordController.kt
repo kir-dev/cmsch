@@ -85,6 +85,10 @@ class RaceRecordController(
     private val log = LoggerFactory.getLogger(javaClass)
 
     override fun onEntityPreSave(entity: RaceRecordEntity, auth: Authentication): Boolean {
+        if (entity.time <= 0f) {
+            log.error("Invalid time: {} so rejected", entity.time)
+            return false
+        }
         return when (startupPropertyConfig.raceOwnershipMode) {
             OwnershipType.USER -> processUserSubmission(entity)
             OwnershipType.GROUP -> processGroupSubmission(entity)
@@ -110,7 +114,7 @@ class RaceRecordController(
 
     private fun processUserSubmission(entity: RaceRecordEntity): Boolean {
         if (entity.userName.isNotBlank() && entity.userName != "-") {
-            val id = entity.userName.split("|")[1].trim().toIntOrNull() ?: 0
+            val id = entity.userName.split("|").getOrNull(1)?.trim()?.toIntOrNull() ?: 0
             val user = transactionManager.transaction(readOnly = true) { users.findById(id) }
 
             if (user.isPresent) {

@@ -4,6 +4,7 @@ import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.component.team.TeamIntroductionRepository
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
+import hu.bme.sch.cmsch.util.isAvailableForRole
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -90,7 +91,7 @@ open class RaceService(
         val board = getBoardForUsers(DEFAULT_CATEGORY, false)
             .filter { it.groupName == team.name }
 
-        val place = board.indexOfFirst { it.id == teamId }
+        val place = board.indexOfFirst { it.id == userId }
         return RaceView(
             team.name,
             introduction?.introduction ?: "",
@@ -284,17 +285,17 @@ open class RaceService(
     @Transactional(readOnly = true)
     open fun getRaceStats(user: CmschUser): RaceStatsView? {
 
-        // All records
-        val records: List<RaceRecordEntity> = raceRecordRepository.findAll().sortedBy { it.time }
+        // Same visibility rules as the race board itself
+        if (!raceComponent.visible || !raceComponent.minRole.isAvailableForRole(user.role))
+            return null
 
-        // All the records of this user
-        var userRecords = records.filter { it.userId == user.id }
+        // All the records of this user in the main category
+        val userRecords = raceRecordRepository.findAllByCategory(DEFAULT_CATEGORY).filter { it.userId == user.id }
         if( userRecords.isEmpty() ) return null
-        val bestTime = userRecords.minBy { it.time }.time
+        val bestTime = if (raceComponent.ascendingOrder) userRecords.minOf { it.time } else userRecords.maxOf { it.time }
 
-        // Best records of all users.
-        val bestTimes = records.groupBy { it.userId }.map { it.value.first() }.sortedBy { it.time } // Sort might be unnecessary, but just to be safe
-        val placement = bestTimes.indexOfFirst { it.userId == user.id } + 1
+        // Placement on the same board the race page shows
+        val placement = getBoardForUsers(DEFAULT_CATEGORY, false).indexOfFirst { it.id == user.id } + 1
 
         val timesParticipated = userRecords.count()
 
@@ -304,7 +305,7 @@ open class RaceService(
 
         // kcal of 0.5l of Soproni Lager
         val kcalPerPortion = 164
-        val kCaloriesPerSecond = kcalPerPortion / bestTime
+        val kCaloriesPerSecond = if (bestTime > 0) kcalPerPortion / bestTime else 0f
 
         return RaceStatsView(
             bestTime = bestTime,
