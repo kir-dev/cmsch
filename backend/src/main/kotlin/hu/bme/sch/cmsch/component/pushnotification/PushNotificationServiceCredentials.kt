@@ -1,9 +1,12 @@
 package hu.bme.sch.cmsch.component.pushnotification
 
 import io.jsonwebtoken.Jwts
+import io.netty.channel.ChannelOption
+import org.springframework.http.client.reactive.ReactorClientHttpConnector
 import org.springframework.web.reactive.function.BodyInserters
 import org.springframework.web.reactive.function.client.WebClient
 import org.springframework.web.reactive.function.client.bodyToMono
+import reactor.netty.http.client.HttpClient
 import tools.jackson.core.json.JsonReadFeature
 import tools.jackson.databind.ObjectMapper
 import tools.jackson.databind.json.JsonMapper
@@ -20,6 +23,7 @@ import kotlin.concurrent.withLock
 private const val MESSAGING_SCOPE = "https://www.googleapis.com/auth/firebase.messaging"
 private val TOKEN_VALIDITY = Duration.ofHours(1)
 private val EXPIRY_SKEW = Duration.ofMinutes(1)
+private val TOKEN_REQUEST_TIMEOUT = Duration.ofSeconds(15)
 
 class PushNotificationServiceCredentials(
     accountKey: String,
@@ -50,7 +54,11 @@ class PushNotificationServiceCredentials(
     }
 
     private val privateKey: PrivateKey = parsePrivateKey(key.privateKey)
-    private val tokenWebClient: WebClient = WebClient.builder().build()
+    private val tokenWebClient: WebClient = WebClient.builder()
+        .clientConnector(ReactorClientHttpConnector(HttpClient.create()
+            .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, TOKEN_REQUEST_TIMEOUT.toMillis().toInt())
+            .responseTimeout(TOKEN_REQUEST_TIMEOUT)))
+        .build()
 
     private val lock = ReentrantLock()
     private var accessToken: String? = null
@@ -90,7 +98,7 @@ class PushNotificationServiceCredentials(
             )
             .retrieve()
             .bodyToMono<String>()
-            .block() ?: throw IllegalStateException("Empty token response from ${key.tokenUri}")
+            .block(TOKEN_REQUEST_TIMEOUT) ?: throw IllegalStateException("Empty token response from ${key.tokenUri}")
 
         val node = objectMapper.readTree(body)
         return TokenResponse(
