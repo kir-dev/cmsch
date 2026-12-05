@@ -348,7 +348,7 @@ GET /admin/control/debts/resource -> 200 view=resource model=[context, exportEna
 GET /admin/control/debts/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Tranzakció view=debts editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=f8ecd4634f2a
 GET /admin/control/debug-dashboard -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Debug Dashboard view=debug-dashboard card=-1 message= wide=false type=text/html body=2712b30a1ed3
 GET /admin/control/debug-dashboard/export/1 -> 200
-GET /admin/control/debug-dashboard/headers -> SKIPPED (prints request headers)
+GET /admin/control/debug-dashboard/headers -> 200 type=text/plain body=2689367b205c
 GET /admin/control/email-sender -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Email küldés view=email-sender card=-1 message= wide=false type=text/html body=1231ef9dcb3a
 GET /admin/control/email-sender/export/1 -> 200
 GET /admin/control/email-templates -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Email sablonok view=email-templates importEnabled=true exportEnabled=true type=text/html body=0a7fa9fa8bf3

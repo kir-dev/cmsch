@@ -576,7 +576,8 @@ GET /admin/control/debts/show/1 -> 200 view=admin403 model=[context, menu, permi
 GET /admin/control/debug-dashboard -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=f4a2cc376d36
     audit: UNAUTH | app | Unauthorized request to GET /debug-dashboard, required permission: 
 GET /admin/control/debug-dashboard/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
-GET /admin/control/debug-dashboard/headers -> SKIPPED (prints request headers)
+GET /admin/control/debug-dashboard/headers -> 403 type=text/plain body=d26eae87829a
+    audit: UNAUTH | app | Unauthorized request to GET /debug-dashboard/headers, required permission: 
 GET /admin/control/email-sender -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_SEND type=text/html body=3befff95699d
     audit: UNAUTH | email | Unauthorized request to GET /email-sender, required permission: MESSAGING_SEND
 GET /admin/control/email-sender/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions

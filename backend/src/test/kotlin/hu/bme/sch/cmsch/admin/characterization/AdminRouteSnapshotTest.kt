@@ -188,7 +188,6 @@ class AdminRouteSnapshotTest : AdminTestSupport() {
         val SKIPPED_GET = mapOf(
             "/admin/control/component/bmejegy/action/clean" to "state-changing GET",
             "/admin/control/component/qrFight/execute-towers" to "state-changing GET",
-            "/admin/control/debug-dashboard/headers" to "prints request headers",
             "/admin/control/forms/refresh/{id}" to "calls Google Sheets",
             "/admin/control/group-toplist/refresh" to "state-changing GET",
             "/admin/control/user-toplist/refresh" to "state-changing GET",
