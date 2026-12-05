@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.groupselection
 
+import hu.bme.sch.cmsch.component.login.LoginComponent
 import hu.bme.sch.cmsch.model.UserEntity
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
@@ -10,12 +11,14 @@ import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Isolation
 import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
+import java.util.*
 
 @Service
 @ConditionalOnBean(GroupSelectionComponent::class)
 class GroupSelectionService(
     private val userRepository: UserRepository,
-    private val groupRepository: GroupRepository
+    private val groupRepository: GroupRepository,
+    private val loginComponent: Optional<LoginComponent>,
 ) {
 
     private val log = LoggerFactory.getLogger(javaClass)
@@ -31,6 +34,9 @@ class GroupSelectionService(
         if (leavable) {
             val newGroup = groupRepository.findById(groupId).orElse(null)
                     ?: return GroupSelectionResponse(GroupSelectionResponseType.INVALID_GROUP)
+            val fallbackGroupName = loginComponent.map { it.fallbackGroupName }.orElse("Vendég")
+            if (newGroup.manuallyCreated || (!newGroup.selectable && newGroup.name != fallbackGroupName))
+                return GroupSelectionResponse(GroupSelectionResponseType.INVALID_GROUP)
             user.group = newGroup
             user.groupName = newGroup.name
             userRepository.save(user)
