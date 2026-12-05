@@ -901,6 +901,19 @@ input[type="text"]:focus {
     margin: 0 10px;
 }
 
+.control-action-form {
+    display: inline;
+}
+
+button.control-action {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
 button.btn,
 input[type="submit"].btn,
 a.btn {

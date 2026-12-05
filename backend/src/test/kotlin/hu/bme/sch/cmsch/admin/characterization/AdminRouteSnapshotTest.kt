@@ -192,8 +192,6 @@ class AdminRouteSnapshotTest : AdminTestSupport() {
             "/admin/control/group-toplist/refresh" to "state-changing GET",
             "/admin/control/user-toplist/refresh" to "state-changing GET",
             "/admin/control/locations/refresh" to "state-changing GET",
-            "/admin/control/permission-groups-assign/{permissionGroupId}/add/{userId}" to "state-changing GET",
-            "/admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId}" to "state-changing GET",
             "/admin/control/settings/relog" to "changes the session user",
             "/admin/control/files/cdn/**" to "wildcard path",
             "/admin/control/files/delete/**" to "wildcard path",

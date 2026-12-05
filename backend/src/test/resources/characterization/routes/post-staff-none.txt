@@ -302,12 +302,16 @@ POST /admin/control/permission-groups-assign/delete/1 -> 200 view=admin403 model
 POST /admin/control/permission-groups-assign/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-assign/edit/1;client=127.0.0.1;session=<n>;user=characteriz
 POST /admin/control/permission-groups-assign/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups-assign/purge -> EXCEPTION IllegalStateException: Insufficient permissions
+POST /admin/control/permission-groups-assign/1/add/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=db78b0a75de7
+    audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-assign/1/add/1, required permission: USER_EDIT
 POST /admin/control/permission-groups-for-users/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-for-users/create;client=127.0.0.1;session=<n>;user=characte
 POST /admin/control/permission-groups-for-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=db49c2d8ca76
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-for-users/delete/1, required permission: NOBODY
 POST /admin/control/permission-groups-for-users/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-for-users/edit/1;client=127.0.0.1;session=<n>;user=characte
 POST /admin/control/permission-groups-for-users/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups-for-users/purge -> EXCEPTION IllegalStateException: Insufficient permissions
+POST /admin/control/permission-groups-for-users/1/remove/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=db78b0a75de7
+    audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-for-users/1/remove/1, required permission: USER_EDIT
 POST /admin/control/permission-groups/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups/create;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/permission-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_DELETE type=text/html body=84a759899e63
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups/delete/1, required permission: PERMISSION_GROUP_DELETE

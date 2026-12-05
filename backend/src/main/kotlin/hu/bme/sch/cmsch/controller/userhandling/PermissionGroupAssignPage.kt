@@ -23,6 +23,7 @@ import org.springframework.transaction.TransactionDefinition
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import kotlin.jvm.optionals.getOrNull
 
@@ -86,7 +87,8 @@ class PermissionGroupAssignPage(
                 addPermission,
                 200,
                 usageString = "Jogkör hozzárendelése",
-                basic = false
+                basic = false,
+                post = true,
             )
         )
         val buttonActionsForView = mutableListOf(
@@ -132,11 +134,11 @@ class PermissionGroupAssignPage(
         )
     }
 
-    @GetMapping("/{permissionGroupId}/add/{userId}")
+    @PostMapping("/{permissionGroupId}/add/{userId}")
     fun removePermissionGroupFromUser(auth: Authentication, model: Model, @PathVariable permissionGroupId: Int, @PathVariable userId: Int): String {
         val user = auth.getUser()
         if (addPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view/$permissionGroupId/add/$userId", addPermission)
+            return forbidden(model, user, "POST /$view/$permissionGroupId/add/$userId", addPermission)
         }
 
         val found = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {

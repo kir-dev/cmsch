@@ -542,7 +542,6 @@ GET /admin/control/permission-groups-assign/resource
 GET /admin/control/permission-groups-assign/show/{id}
 GET /admin/control/permission-groups-assign/{id}
 GET /admin/control/permission-groups-assign/{id}/back
-GET /admin/control/permission-groups-assign/{permissionGroupId}/add/{userId}
 GET /admin/control/permission-groups-for-users
 GET /admin/control/permission-groups-for-users/back
 GET /admin/control/permission-groups-for-users/create
@@ -556,7 +555,6 @@ GET /admin/control/permission-groups-for-users/resource
 GET /admin/control/permission-groups-for-users/show/{id}
 GET /admin/control/permission-groups-for-users/{id}
 GET /admin/control/permission-groups-for-users/{id}/assign-permissions
-GET /admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId}
 GET /admin/control/permission-groups/create
 GET /admin/control/permission-groups/delete/{id}
 GET /admin/control/permission-groups/duplicate/{id}
@@ -1356,11 +1354,13 @@ POST /admin/control/permission-groups-assign/delete/{id}
 POST /admin/control/permission-groups-assign/edit/{id}
 POST /admin/control/permission-groups-assign/import/csv
 POST /admin/control/permission-groups-assign/purge
+POST /admin/control/permission-groups-assign/{permissionGroupId}/add/{userId}
 POST /admin/control/permission-groups-for-users/create
 POST /admin/control/permission-groups-for-users/delete/{id}
 POST /admin/control/permission-groups-for-users/edit/{id}
 POST /admin/control/permission-groups-for-users/import/csv
 POST /admin/control/permission-groups-for-users/purge
+POST /admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId}
 POST /admin/control/permission-groups/create
 POST /admin/control/permission-groups/delete/{id}
 POST /admin/control/permission-groups/edit/{id}

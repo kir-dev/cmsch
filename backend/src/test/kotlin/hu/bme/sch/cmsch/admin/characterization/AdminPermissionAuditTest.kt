@@ -15,8 +15,10 @@ import hu.bme.sch.cmsch.component.riddle.RiddleComponent
 import hu.bme.sch.cmsch.component.support.SupportThreadEntity
 import hu.bme.sch.cmsch.component.support.SupportThreadRepository
 import hu.bme.sch.cmsch.component.support.SupportThreadStatus
+import hu.bme.sch.cmsch.model.PermissionGroupEntity
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.GroupRepository
+import hu.bme.sch.cmsch.repository.PermissionGroupRepository
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.setting.MutableSetting
@@ -73,6 +75,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var responseRepository: ResponseRepository
+
+    @Autowired
+    lateinit var permissionGroupRepository: PermissionGroupRepository
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -538,30 +543,70 @@ class AdminPermissionAuditTest : AdminTestSupport() {
     fun permissionGroupAddAndRemove() {
         val assign = "/admin/control/permission-groups-assign"
         val forUsers = "/admin/control/permission-groups-for-users"
-        val deniedAdd = perform(staffNone, get("$assign/1/add/1"))
-        val deniedRemove = perform(staffNone, get("$forUsers/1/remove/1"))
-        val badAdd = perform(superuser, get("$assign/999999/add/999999"))
-        val badRemove = perform(superuser, get("$forUsers/999999/remove/999999"))
+        val group = permissionGroupRepository.save(PermissionGroupEntity(key = "V4_PG", displayName = "V4 group"))
+        val target = persona("pg-target", RoleType.STAFF)
+
+        val deniedAdd = perform(staffNone, post("$assign/1/add/1"))
+        val deniedRemove = perform(staffNone, post("$forUsers/1/remove/1"))
+        val badAdd = perform(superuser, post("$assign/999999/add/999999"))
+        val badRemove = perform(superuser, post("$forUsers/999999/remove/999999"))
+        val getAdd = perform(superuser, get("$assign/${group.id}/add/${target.id}"))
+        val assignPage = perform(superuser, get("$assign/${group.id}"))
+        val added = perform(superuser, post("$assign/${group.id}/add/${target.id}"))
+        val groupsAfterAdd = userRepository.findById(target.id).orElseThrow().permissionGroups
+        val usersPage = perform(superuser, get("$forUsers/${group.id}"))
+        val removed = perform(superuser, post("$forUsers/${group.id}/remove/${target.id}"))
+        val groupsAfterRemove = userRepository.findById(target.id).orElseThrow().permissionGroups
+        val newsPage = perform(superuser, get(NEWS))
+
+        fun html(outcome: Outcome) = outcome.result?.response?.contentAsString ?: ""
 
         checkAll(
             { assertDenied(deniedAdd, "USER_EDIT") },
             {
                 assertAudit(
                     deniedAdd,
-                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to GET /permission-groups-assign/1/add/1, required permission: USER_EDIT",
+                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to POST /permission-groups-assign/1/add/1, required permission: USER_EDIT",
                 )
             },
             { assertDenied(deniedRemove, "USER_EDIT") },
             {
                 assertAudit(
                     deniedRemove,
-                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to GET /permission-groups-for-users/1/remove/1, required permission: USER_EDIT",
+                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to POST /permission-groups-for-users/1/remove/1, required permission: USER_EDIT",
                 )
             },
             { assertView(badAdd, "admin404") },
             { assertAudit(badAdd) },
             { assertView(badRemove, "admin404") },
             { assertAudit(badRemove) },
+            // A7: GET no longer changes anything
+            { assertEquals(405, getAdd.result?.response?.status, "GET add status") },
+            { assertAudit(getAdd) },
+            { assertView(assignPage, "overview4") },
+            { assertTrue(html(assignPage).contains("class=\"control-action-form\""), "POST form for the add action") },
+            { assertTrue(html(assignPage).contains("\"post\":true"), "add action marked as POST") },
+            { assertRedirect(added, "$assign/${group.id}") },
+            {
+                assertAudit(
+                    added,
+                    "EDIT | userHandling | ${actor(superuser)} | Added permission group: V4_PG to user ${target.userName}",
+                )
+            },
+            { assertTrue(groupsAfterAdd.split(",").contains("V4_PG"), "group added: $groupsAfterAdd") },
+            { assertView(usersPage, "overview4") },
+            { assertTrue(html(usersPage).contains("class=\"control-action-form\""), "POST form for the remove action") },
+            { assertRedirect(removed, "$forUsers/${group.id}") },
+            {
+                assertAudit(
+                    removed,
+                    "EDIT | userHandling | ${actor(superuser)} | Removed permission group: V4_PG for user ${target.userName}",
+                )
+            },
+            { assertFalse(groupsAfterRemove.split(",").contains("V4_PG"), "group removed: $groupsAfterRemove") },
+            // Pages without POST actions keep their old script: no CSRF constants, no "post" key
+            { assertFalse(html(newsPage).contains("csrfToken"), "CSRF constants on a page without POST actions") },
+            { assertFalse(html(newsPage).contains("\"post\""), "post key on a page without POST actions") },
         )
     }
 

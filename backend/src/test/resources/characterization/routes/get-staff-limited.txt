@@ -961,7 +961,6 @@ GET /admin/control/permission-groups-assign/show/1 -> 200 view=admin403 model=[c
 GET /admin/control/permission-groups-assign/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_SHOW type=text/html body=2c047aa0b9f1
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/1, required permission: USER_SHOW
 GET /admin/control/permission-groups-assign/1/back -> 302 redirect=/admin/control/permission-groups-for-users/1 model=[]
-GET /admin/control/permission-groups-assign/{permissionGroupId}/add/{userId} -> SKIPPED (state-changing GET)
 GET /admin/control/permission-groups-for-users -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_SHOW type=text/html body=f5c9c56c3994
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users, required permission: PERMISSION_GROUP_SHOW
 GET /admin/control/permission-groups-for-users/back -> 302 redirect=/admin/control/permission-groups model=[]
@@ -984,7 +983,6 @@ GET /admin/control/permission-groups-for-users/show/1 -> 200 view=admin403 model
 GET /admin/control/permission-groups-for-users/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_SHOW type=text/html body=f5c9c56c3994
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/1, required permission: PERMISSION_GROUP_SHOW
 GET /admin/control/permission-groups-for-users/1/assign-permissions -> 302 redirect=/admin/control/permission-groups-assign/1 model=[]
-GET /admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId} -> SKIPPED (state-changing GET)
 GET /admin/control/permission-groups/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_CREATE type=text/html body=53317e3a01e3
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups/create, required permission: PERMISSION_GROUP_CREATE
 GET /admin/control/permission-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_DELETE type=text/html body=3504a75d68a5

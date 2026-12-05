@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.controller.admin
 
 import com.fasterxml.jackson.annotation.JsonIgnore
+import com.fasterxml.jackson.annotation.JsonInclude
 import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.*
 import hu.bme.sch.cmsch.component.ComponentBase
@@ -46,7 +47,11 @@ data class ControlAction(
     val order: Int,
     val newPage: Boolean = false,
     var usageString: String = "",
-    var basic: Boolean = false
+    var basic: Boolean = false,
+
+    /** Rendered as a small POST form (with the CSRF token) instead of a link; left out of the JSON while false. */
+    @get:JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    val post: Boolean = false,
 )
 
 data class ButtonAction(
