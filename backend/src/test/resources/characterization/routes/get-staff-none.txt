@@ -663,6 +663,7 @@ GET /admin/control/extra-menus/resource -> 200 view=admin403 model=[context, men
 GET /admin/control/extra-menus/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=552faca1dbba
     audit: UNAUTH | app | Unauthorized request to GET /extra-menus/show/1, required permission: APP_CONTROL
 GET /admin/control/files -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FILE_SHOW type=text/html body=249c09fb323b
+    audit: UNAUTH | files | Unauthorized request to GET /files, required permission: FILE_SHOW
 GET /admin/control/files/cdn/** -> SKIPPED (wildcard path)
 GET /admin/control/files/delete/** -> SKIPPED (wildcard path)
 GET /admin/control/form-master-fill -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_EDIT type=text/html body=4ef53ab4eb6a

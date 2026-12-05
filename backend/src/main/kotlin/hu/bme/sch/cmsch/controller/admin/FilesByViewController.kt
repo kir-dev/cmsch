@@ -67,9 +67,10 @@ class FilesByViewController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "files",
+                "GET /files", showPermission.permissionString
+            )
         }
 
         model.addAttribute("title", titlePlural)
