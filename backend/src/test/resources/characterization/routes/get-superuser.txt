@@ -1262,7 +1262,7 @@ GET /admin/control/user-toplist/purge -> 200 view=admin403 model=[context, menu,
 GET /admin/control/user-toplist/refresh -> SKIPPED (state-changing GET)
 GET /admin/control/user-toplist/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/resource, required permission: NOBODY
-GET /admin/control/user-toplist/save/csv -> 200 type=application/octet-stream body=05eeca06251e disposition=attachment; filename="group-toplist-export.csv"
+GET /admin/control/user-toplist/save/csv -> 200 type=application/octet-stream body=05eeca06251e disposition=attachment; filename="user-toplist-export.csv"
 GET /admin/control/user-toplist/show/1 -> 302 redirect=/admin/control/user-toplist model=[]
 GET /admin/control/users -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Felhasználók view=users importEnabled=false exportEnabled=true type=text/html body=d6f4faedd9bf
 GET /admin/control/users/create -> 200 view=details model=[adminPermissionList, adminPermissions, context, customPermissionList, customPermissions, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, permissionGroupList, permissionGroups, readOnly, showStats, staffPermissionList, staffPermissions, title, user, userContext, view] title=Felhasználó view=users editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=b1296a43f711

@@ -811,9 +811,8 @@ class AdminPermissionAuditTest : AdminTestSupport() {
                 { assertNull(csv.error, "exception") },
                 { assertEquals(200, csv.result?.response?.status, "status") },
                 {
-                    // C6: the user toplist is downloaded under the group toplist's file name
                     assertEquals(
-                        "attachment; filename=\"group-toplist-export.csv\"",
+                        "attachment; filename=\"$view-export.csv\"",
                         csv.result?.response?.getHeader("Content-Disposition"),
                     )
                 },

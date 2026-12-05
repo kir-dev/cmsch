@@ -25,5 +25,5 @@ class LeaderBoardUserController(
 
     board = leaderBoardService::getBoardAnywaysForUsers,
     recalculate = leaderBoardService::forceRecalculateForUsers,
-    csvFileName = "group-toplist-export.csv",
+    csvFileName = "user-toplist-export.csv",
 )
