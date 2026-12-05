@@ -25,8 +25,7 @@ class TrackOneGroupController(
     "Csoport követése a térképen",
 
     services,
-    { locationService.getRecentLocations()
-        .map { TrackGroupVirtualEntity(it.id, it.groupName) }.distinct() },
+    { locationService.getRecentlyTrackedGroups() },
 
     permission = PERMISSION_TRACK_ONE_GROUP,
 

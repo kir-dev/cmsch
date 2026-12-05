@@ -162,7 +162,7 @@
             const data = await response.json();
             layer.getSource().clear();
 
-            let tableData = "";
+            const rows = [];
             const currentTime = Math.floor(Date.now() / 1000);
             for (const feature of data) {
                 let elapsed = currentTime - parseInt(feature.timestamp);
@@ -188,10 +188,21 @@
                     });
                     layer.getSource().addFeature(olFeature);
 
-                    tableData += `<tr><td><div class="cat cat-${category}"></td><td>${name}</td><td>${elapsedStr}</td><td>${feature.accuracy.toFixed(1)}</td><td>${feature.altitude.toFixed(0)}</td></tr>`;
+                    const row = document.createElement('tr');
+                    const catCell = document.createElement('td');
+                    const catDiv = document.createElement('div');
+                    catDiv.className = `cat cat-${category}`;
+                    catCell.appendChild(catDiv);
+                    row.appendChild(catCell);
+                    for (const text of [name, elapsedStr, feature.accuracy.toFixed(1), feature.altitude.toFixed(0)]) {
+                        const cell = document.createElement('td');
+                        cell.textContent = text;
+                        row.appendChild(cell);
+                    }
+                    rows.push(row);
                 }
             }
-            document.getElementById('data').innerHTML = tableData;
+            document.getElementById('data').replaceChildren(...rows);
         } catch (error) {
             console.error(error);
         }

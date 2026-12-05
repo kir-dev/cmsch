@@ -102,4 +102,8 @@ class LocationComponent(
         serverSideOnly = true, strictConversion = false,
         description = "Ennyi ideig látszódik frissítés nélkül egy marker (másodpercben)")
 
+    var retentionDuration by NumberSettingRef(86400, fieldName = "Pozíciók megőrzési ideje",
+        serverSideOnly = true, strictConversion = false,
+        description = "Az ennél régebben (másodpercben) frissített pozíciók törlődnek a memóriából")
+
 }

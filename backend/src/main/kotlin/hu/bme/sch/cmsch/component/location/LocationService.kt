@@ -54,6 +54,14 @@ class LocationService(
             }
         }
 
+        val currentUser = transactionManager.transaction(readOnly = true) {
+            userRepository.findByCmschId(startupPropertyConfig.profileQrPrefix + locationDto.token)
+        }.getOrNull()
+        if (currentUser == null || currentUser.role.value < RoleType.STAFF.value) {
+            tokenToLocationMapping.remove(locationDto.token)
+            return LocationResponse("jogosulatlan", "n/a")
+        }
+
         val entity = tokenToLocationMapping[locationDto.token]?.let {
             it.longitude = locationDto.longitude
             it.latitude = locationDto.latitude
@@ -63,7 +71,8 @@ class LocationService(
             it.altitudeAccuracy = locationDto.altitudeAccuracy
             it.heading = locationDto.heading
             it.timestamp = clock.getTimeInSeconds()
-            it.broadcast = locationDto.broadcastEnabled && shareLocationAllowed(locationDto.token)
+            it.broadcast = locationDto.broadcastEnabled
+                    && currentUser.hasPermission(StaffPermissions.PERMISSION_BROADCAST_LOCATION.permissionString)
             return@let it
         }
 
@@ -72,13 +81,6 @@ class LocationService(
         } else {
             LocationResponse("nem található", "n/a")
         }
-    }
-
-    private fun shareLocationAllowed(token: String): Boolean {
-        val user = transactionManager.transaction(readOnly = true) {
-            userRepository.findByCmschId(startupPropertyConfig.profileQrPrefix + token)
-        }
-        return user.getOrNull()?.hasPermission(StaffPermissions.PERMISSION_BROADCAST_LOCATION.permissionString) ?: false
     }
 
     private fun resolveColor(groupName: String): String {
@@ -98,7 +100,13 @@ class LocationService(
         }
     }
 
+    private fun dropExpired() {
+        val oldestAllowed = clock.getTimeInSeconds() - locationComponent.retentionDuration
+        tokenToLocationMapping.entries.removeIf { it.value.timestamp < oldestAllowed }
+    }
+
     fun findAllLocation(): MutableList<LocationEntity> {
+        dropExpired()
         return tokenToLocationMapping.values.toList()
                 .sortedBy { it.groupName }.toMutableList()
     }
@@ -120,6 +128,7 @@ class LocationService(
                             it.userName = u.fullName
                             it.alias = u.alias
                             it.groupName = u.groupName
+                            it.markerColor = resolveColor(u.groupName)
                         }
                     }
                 }
@@ -196,8 +205,19 @@ class LocationService(
     }
 
     fun getRecentLocations(): List<LocationEntity> {
-        val range = clock.getTimeInSeconds() + 600
-        return tokenToLocationMapping.values.filter { it.timestamp < range }
+        val range = clock.getTimeInSeconds() - locationComponent.visibleDuration
+        return tokenToLocationMapping.values.filter { it.timestamp > range }
+    }
+
+    fun getRecentlyTrackedGroups(): List<TrackGroupVirtualEntity> {
+        val userIds = getRecentLocations().map { it.userId }
+        if (userIds.isEmpty()) return emptyList()
+        return transactionManager.transaction(readOnly = true) {
+            userRepository.findAllById(userIds)
+                .mapNotNull { it.group }
+                .distinctBy { it.id }
+                .map { TrackGroupVirtualEntity(it.id, it.name) }
+        }
     }
 
     override fun findAll() = findAllLocation()

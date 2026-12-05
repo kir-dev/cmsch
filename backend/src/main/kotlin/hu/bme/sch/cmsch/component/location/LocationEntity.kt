@@ -38,18 +38,18 @@ data class LocationEntity(
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class, FullDetails::class ])
-    @property:GenerateInput(maxLength = 64, order = 1, label = "Felhasználó")
+    @property:GenerateInput(maxLength = 64, order = 1, label = "Felhasználó", enabled = false, ignore = true)
     @property:GenerateOverview(columnName = "Felhasználó", order = 1)
     var userName: String = "",
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class, FullDetails::class ])
-    @property:GenerateInput(maxLength = 64, order = 11, label = "Becenév")
+    @property:GenerateInput(maxLength = 64, order = 11, label = "Becenév", enabled = false, ignore = true)
     var alias: String = "",
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class, FullDetails::class ])
-    @property:GenerateInput(maxLength = 64, order = 1, label = "Csoport neve")
+    @property:GenerateInput(maxLength = 64, order = 1, label = "Csoport neve", enabled = false, ignore = true)
     @property:GenerateOverview(columnName = "Csoport", order = 2, centered = true)
     var groupName: String = "",
 
