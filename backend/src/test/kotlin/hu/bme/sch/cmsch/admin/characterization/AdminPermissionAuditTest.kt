@@ -141,12 +141,12 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
-    /** B8: the admin404 chosen inside the transaction is thrown away, the handler always redirects. */
+    /** B8 (fixed): a missing id renders admin404 instead of redirecting. */
     @Test
-    fun newsDeleteMissingIdAsSuperuserRedirects() {
+    fun newsDeleteMissingIdAsSuperuserIsNotFound() {
         val outcome = perform(superuser, post("$NEWS/delete/987654"))
         checkAll(
-            { assertRedirect(outcome, NEWS) },
+            { assertView(outcome, "admin404") },
             { assertAudit(outcome) },
         )
     }
