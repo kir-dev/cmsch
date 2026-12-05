@@ -42,12 +42,12 @@ class TokenAdminTokensByTeamController(
     transactionManager,
     object : ManualRepository<UserGroupTokenCount, Int>() {
         override fun findAll(): MutableIterable<UserGroupTokenCount> {
-            transactionManager.transaction(readOnly = true) {
+            return transactionManager.transaction(readOnly = true) {
                 val data = repo.countByAllUserGroup()
                 data.forEach { it.memberCount = userRepository.findAllByGroupName(it.groupName).size }
                 val highestTeamMemberCount = data.maxByOrNull { it.correctedPoints }?.memberCount ?: 0
                 data.forEach { it.finalPoints = (it.correctedPoints * highestTeamMemberCount).toInt() }
-                return data.toMutableList()
+                data.toMutableList()
             }
         }
     },
