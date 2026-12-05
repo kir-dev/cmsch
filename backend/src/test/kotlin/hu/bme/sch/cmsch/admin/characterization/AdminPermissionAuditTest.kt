@@ -312,6 +312,66 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    @Test
+    fun newsDuplicatePageDeniedWithCreatePermissionOnly() {
+        val createOnly = persona("news-create-only", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_CREATE_NEWS.permissionString))
+        val id = createNews("V4 create only").id
+        val page = perform(createOnly, get("$NEWS/duplicate/$id"))
+
+        checkAll(
+            // C21: create without show is denied as well, and the missing show permission is audited
+            { assertDenied(page, "NEWS_SHOW") },
+            {
+                assertAudit(
+                    page,
+                    "UNAUTH | news | ${actor(createOnly)} | Unauthorized request to GET /news/duplicate/$id, required permission: NEWS_SHOW",
+                )
+            },
+        )
+    }
+
+    // ---------------------------------------------------------------- B11: resource page and CSV import
+
+    @Test
+    fun newsResourceAuditsTheMissingPermission() {
+        val createOnly = persona("news-create-only", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_CREATE_NEWS.permissionString))
+        val showOnly = persona("news-show-only", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_SHOW_NEWS.permissionString))
+        val withoutShow = perform(createOnly, get("$NEWS/resource"))
+        val withoutCreate = perform(showOnly, get("$NEWS/resource"))
+        val allowed = perform(staffLimited, get("$NEWS/resource"))
+
+        checkAll(
+            { assertDenied(withoutShow, "NEWS_SHOW") },
+            {
+                assertAudit(
+                    withoutShow,
+                    "UNAUTH | news | ${actor(createOnly)} | Unauthorized request to GET /news/resource, required permission: NEWS_SHOW",
+                )
+            },
+            { assertDenied(withoutCreate, "NEWS_CREATE") },
+            {
+                assertAudit(
+                    withoutCreate,
+                    "UNAUTH | news | ${actor(showOnly)} | Unauthorized request to GET /news/resource, required permission: NEWS_CREATE",
+                )
+            },
+            { assertView(allowed, "resource") },
+            { assertAudit(allowed) },
+        )
+    }
+
+    @Test
+    fun newsCsvImportRequiresShowPermission() {
+        val createOnly = persona("news-create-only", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_CREATE_NEWS.permissionString))
+        val import = perform(createOnly, csvUpload("$EXPORT_HEADER\nbrief,content,false,STAFF,0,V4 import without show,v4-import-without-show,true\n"))
+
+        checkAll(
+            { assertThrew(import, "IllegalStateException: Insufficient permissions") },
+            { assertAudit(import) },
+            { assertEquals(0, newsByTitle("V4 import without show").size) },
+        )
+    }
+
     // ---------------------------------------------------------------- settings page
 
     @Test
