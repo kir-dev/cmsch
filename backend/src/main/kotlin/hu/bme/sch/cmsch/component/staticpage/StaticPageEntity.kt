@@ -68,12 +68,12 @@ data class StaticPageEntity(
     var open: Boolean = false,
 
     @Column(nullable = false)
-    @field:JsonView(value = [ Edit::class, FullDetails::class ])
+    @field:JsonView(value = [ Edit::class ])
     @property:GenerateInput(type = InputType.TEXT, order = 6, label = "Jog a szerkesztéshez", minimumRole = RoleType.ADMIN,
-        note = "pl.: `STATICPAGE_EDIT_CONTACTS` alapértelmezett: `STATICPAGE_EDIT` (ezt mindenki tudja szerkeszteni aki látja a menüt is)")
+        note = "pl.: `STATICPAGE_EDIT_CONTACTS` alapértelmezett: üres (ezt mindenki tudja szerkeszteni aki látja a menüt is)")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
-    var permissionToEdit: String = "EXTRAPAGE_EDIT",
+    var permissionToEdit: String = "",
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class ])
