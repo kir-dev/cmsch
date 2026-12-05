@@ -1,9 +1,10 @@
-.PHONY: all qpa-s qpa-l gb-s gb-l hack-s hack-l
+.PHONY: all qpa-s qpa-l gb-s gb-l hack-s hack-l gtb-s gtb-l
 
 all:
-	echo "qpa-s|qpa-l|gb-s|gb-l|hack-s|hack-l"
+	echo "qpa-s|qpa-l|gb-s|gb-l|hack-s|hack-l|gtb-s|gtb-l"
 
 qpa-s:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/qpa-staging
 	git reset --hard origin/staging
@@ -11,6 +12,7 @@ qpa-s:
 	git checkout staging
 
 qpa-l:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/qpa-live
 	git reset --hard origin/staging
@@ -18,6 +20,7 @@ qpa-l:
 	git checkout staging
 
 gb-s:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/golyabal-staging
 	git reset --hard origin/staging
@@ -25,6 +28,7 @@ gb-s:
 	git checkout staging
 
 gb-l:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/golyabal-live
 	git reset --hard origin/staging
@@ -32,6 +36,7 @@ gb-l:
 	git checkout staging
 
 hack-s:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/hackathon-staging
 	git reset --hard origin/staging
@@ -39,6 +44,7 @@ hack-s:
 	git checkout staging
 
 hack-l:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/hackathon-live
 	git reset --hard origin/staging
@@ -46,6 +52,7 @@ hack-l:
 	git checkout staging
 
 gtb-s:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/gtb-staging
 	git reset --hard origin/staging
@@ -53,6 +60,7 @@ gtb-s:
 	git checkout staging
 
 gtb-l:
+	git fetch origin staging
 	git checkout staging
 	git checkout deploy/gtb-live
 	git reset --hard origin/staging

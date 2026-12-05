@@ -71,7 +71,7 @@ ingress:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt
     kubernetes.io/tls-acme: 'true'
-    nginx.ingress.kubernetes.io/proxy-body-size: 20m
+    nginx.ingress.kubernetes.io/proxy-body-size: 30m  # keep in sync with spring.servlet.multipart limits
 
 blockActuatorEndpoints: true
 swaggerEnabled: false

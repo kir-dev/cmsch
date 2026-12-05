@@ -24,8 +24,7 @@ hu:
     sch:
       cmsch:
         login:
-          keycloakAdminAddresses:
-            balint.berente@gmail.com
+          keycloakAdminAddresses: ${KEYCLOAK_ADMIN_ADDRESSES:}
 #logging:
 #  level:
 #    org:
