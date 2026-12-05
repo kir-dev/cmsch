@@ -123,7 +123,7 @@ class ResponsesController(
             .toList()
         val submissionData = responses.map { listOf(
             it.submitterGroupId?:"", it.submitterGroupName, it.submitterUserId?:"", it.submitterUserName,
-            Date(it.creationDate * 1000).toString(), it.accepted, it.rejected
+            Date(creationDateMillis(it.creationDate)).toString(), it.accepted, it.rejected
         ) }
 
         val entries = submissionData.zip(submissions) { a, b -> a + b }
@@ -160,5 +160,10 @@ class ResponsesController(
     override fun onEntitiesPurged() {
         listeners.forEach { it.onResponsesPurged() }
     }
+
+    // creationDate is stored in seconds, but the master fill dashboard used to store milliseconds (C25).
+    // Values above 1e11 (year ~5138 in seconds, 1973 in milliseconds) can only be such legacy millisecond rows.
+    private fun creationDateMillis(creationDate: Long): Long =
+        if (creationDate > 100_000_000_000L) creationDate else creationDate * 1000
 
 }

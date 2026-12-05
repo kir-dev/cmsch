@@ -183,7 +183,7 @@ class FormMasterFillDashboard(
                 submitterGroupId = if (form.ownerIsGroup) allRequestParams[OWNER_ID_FIELD]?.toIntOrNull() else null,
                 submitterGroupName = if (form.ownerIsGroup) (allRequestParams[OWNER_NAME_FIELD] ?: "") else "",
                 formId = form.id,
-                creationDate = timeService.getTime(),
+                creationDate = timeService.getTimeInSeconds(),
                 accepted = false,
                 rejected = false,
                 email = allRequestParams[OWNER_EMAIL_FIELD] ?: "",

@@ -5,6 +5,8 @@ import hu.bme.sch.cmsch.component.debt.ProductRepository
 import hu.bme.sch.cmsch.component.debt.ProductType
 import hu.bme.sch.cmsch.component.debt.SoldProductEntity
 import hu.bme.sch.cmsch.component.debt.SoldProductRepository
+import hu.bme.sch.cmsch.component.form.ResponseEntity
+import hu.bme.sch.cmsch.component.form.ResponseRepository
 import hu.bme.sch.cmsch.component.login.CmschUserPrincipal
 import hu.bme.sch.cmsch.component.news.NewsComponent
 import hu.bme.sch.cmsch.component.news.NewsEntity
@@ -68,6 +70,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var supportThreadRepository: SupportThreadRepository
+
+    @Autowired
+    lateinit var responseRepository: ResponseRepository
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -897,6 +902,36 @@ class AdminPermissionAuditTest : AdminTestSupport() {
             { assertEquals(200, csv.result?.response?.status, "status") },
             { assertFalse(body.contains(" 1970"), "creation date in 1970: $body") },
             { assertTrue(body.lines().getOrNull(1)?.contains(year) == true, "creation year $year: $body") },
+        )
+    }
+
+    // ---------------------------------------------------------------- C25: master fill creation date
+
+    @Test
+    fun formMasterFillStoresSecondsAndLegacyMillisecondsExport() {
+        val before = System.currentTimeMillis() / 1000
+        val fill = perform(
+            superuser,
+            post("/admin/control/form-master-fill/form/1/send")
+                .param("__ownerId", "1")
+                .param("__ownerName", "V4 master fill")
+                .param("__ownerEmail", "")
+        )
+        val after = System.currentTimeMillis() / 1000
+        val stored = responseRepository.findTop1ByFormIdOrderByLineDesc(1).first()
+        responseRepository.save(
+            ResponseEntity(formId = 1, submitterUserName = "V4 legacy ms", creationDate = System.currentTimeMillis(), submission = "{}")
+        )
+        val csv = perform(superuser, get("/admin/control/signup-responses/export/csv/1"))
+        val legacyLine = csv.result?.response?.contentAsString?.lines()?.firstOrNull { it.contains("V4 legacy ms") } ?: ""
+        val year = java.time.Year.now().value.toString()
+
+        checkAll(
+            { assertNull(fill.error, "exception") },
+            { assertTrue(fill.result?.response?.redirectedUrl?.startsWith("/admin/control/form-master-fill/form/1?card=2&") == true, "redirect") },
+            { assertEquals("V4 master fill", stored.submitterUserName, "stored response") },
+            { assertTrue(stored.creationDate in before..after, "creation date in seconds: ${stored.creationDate}") },
+            { assertTrue(legacyLine.contains(year), "legacy millisecond row exported with year $year: $legacyLine") },
         )
     }
 
