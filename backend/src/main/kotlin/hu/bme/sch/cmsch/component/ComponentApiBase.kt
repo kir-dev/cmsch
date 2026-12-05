@@ -1,12 +1,14 @@
 package hu.bme.sch.cmsch.component
 
 import hu.bme.sch.cmsch.component.app.ComponentApiServices
+import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.setting.MutableSetting
 import hu.bme.sch.cmsch.setting.SettingType
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.markdownToHtml
+import hu.bme.sch.cmsch.util.permissionDenied
 import jakarta.annotation.PostConstruct
 import org.slf4j.LoggerFactory
 import org.springframework.security.core.Authentication
@@ -66,17 +68,24 @@ abstract class ComponentApiBase(
         onInit()
     }
 
+    /** Renders admin403 and audits the denial; [auditPermission] is what goes into the audit row. */
+    protected fun forbidden(
+        model: Model,
+        user: CmschUser,
+        endpoint: String,
+        permission: PermissionValidator,
+        auditPermission: PermissionValidator = permission,
+    ): String = permissionDenied(
+        model, user, adminMenuService, auditLogService, component.component, endpoint,
+        auditPermission.permissionString, permission.permissionString
+    )
+
     @GetMapping("/docs")
     fun docs(auth: Authentication, model: Model): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (permissionToShow.validate(user).not()) {
-            model.addAttribute("permission", permissionToShow.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(
-                user, component.component, "GET ${component.component}/docs", permissionToShow.permissionString
-            )
-            return "admin403"
+            return forbidden(model, user, "GET ${component.component}/docs", permissionToShow)
         }
 
         model.addAttribute("title", docsTitle)
@@ -93,11 +102,7 @@ abstract class ComponentApiBase(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (!permissionToShow.validate(user)) {
-            model.addAttribute("permission", permissionToShow.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, component.component,
-                "GET ${component.component}/settings", permissionToShow.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET ${component.component}/settings", permissionToShow)
         }
 
         model.addAttribute("component", component.component)
@@ -119,11 +124,7 @@ abstract class ComponentApiBase(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (!permissionToShow.validate(user)) {
-            model.addAttribute("permission", permissionToShow.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, component.component,
-                "POST ${component.component}/settings", permissionToShow.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST ${component.component}/settings", permissionToShow)
         }
         val newValues = StringBuilder("component-edit new value: ")
         component.allSettings.forEach { setting ->

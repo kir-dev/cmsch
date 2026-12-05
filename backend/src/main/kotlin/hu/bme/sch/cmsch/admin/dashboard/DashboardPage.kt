@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.PermissionValidator
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
@@ -57,15 +58,24 @@ abstract class DashboardPage(
         }
     }
 
+    /** Renders admin403 and audits the denial; [auditPermission] is what goes into the audit row. */
+    protected fun forbidden(
+        model: Model,
+        user: CmschUser,
+        endpoint: String,
+        permission: PermissionValidator,
+        auditPermission: PermissionValidator = permission,
+    ): String = permissionDenied(
+        model, user, adminMenuService, auditLog, component.component, endpoint,
+        auditPermission.permissionString, permission.permissionString
+    )
+
     @GetMapping("")
     fun view(model: Model, auth: Authentication, @RequestParam requestParams: Map<String, String>): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view", showPermission)
         }
 
         model.addAttribute("title", title)
