@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
+import java.security.MessageDigest
 
 @RestController
 @RequestMapping("/api/cheers")
@@ -21,8 +22,8 @@ class CheersController(
     
     @PostMapping
     fun updateTickets(@RequestBody cheers: CheersRequestBody, request: HttpServletRequest) {
-        if (cheers.token != token || token.isEmpty()) {
-            log.warn("Invalid cheers API request with token: $token (ip:${request.remoteAddr})")
+        if (token.isEmpty() || !MessageDigest.isEqual(cheers.token.toByteArray(), token.toByteArray())) {
+            log.warn("Invalid cheers API request (ip:${request.remoteAddr})")
             return
         }
         log.info("Updating ticket DB (size:${cheers.tickets.size}, ip:${request.remoteAddr})")

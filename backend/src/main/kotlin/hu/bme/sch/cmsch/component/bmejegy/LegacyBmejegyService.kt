@@ -26,13 +26,17 @@ import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.reactive.function.BodyInserters
 import org.springframework.web.reactive.function.client.ExchangeStrategies
 import org.springframework.web.reactive.function.client.WebClient
+import io.netty.channel.ChannelOption
 import reactor.netty.http.client.HttpClient
+import java.time.Duration
 import java.sql.SQLException
 import java.util.*
 
 const val USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Safari/537.36"
 
 const val LEGACY_BMEJEGY_CONFIG_PROPERTY = "hu.bme.sch.cmsch.legacy-bmejegy-url"
+private const val CONNECT_TIMEOUT_MILLIS = 10_000
+private val REQUEST_TIMEOUT: Duration = Duration.ofSeconds(60)
 
 @Service
 @ConditionalOnBean(BmejegyComponent::class)
@@ -234,6 +238,8 @@ class LegacyBmejegyService(
                 ReactorClientHttpConnector(HttpClient.create()
                     .followRedirect(true)
                     .keepAlive(true)
+                    .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, CONNECT_TIMEOUT_MILLIS)
+                    .responseTimeout(REQUEST_TIMEOUT)
                 )
             )
             .exchangeStrategies(strategies)
@@ -245,7 +251,7 @@ class LegacyBmejegyService(
             .accept(MediaType.TEXT_HTML, MediaType.APPLICATION_XHTML_XML)
             .retrieve()
             .toEntity(String::class.java)
-            .block()!!
+            .block(REQUEST_TIMEOUT)!!
 
         val nonce = extractNonceFromResponse(responseLogin1)
         log.info("[BMEJEGY] Nonce ok, {}", nonce)
@@ -264,7 +270,7 @@ class LegacyBmejegyService(
             )
             .retrieve()
             .toEntity(String::class.java)
-            .block()!!
+            .block(REQUEST_TIMEOUT)!!
 
         log.info("[BMEJEGY] Login {}", login.statusCode)
 
@@ -279,7 +285,7 @@ class LegacyBmejegyService(
             .accept(MediaType.TEXT_HTML, MediaType.APPLICATION_XHTML_XML)
             .retrieve()
             .toEntity(String::class.java)
-            .block()!!
+            .block(REQUEST_TIMEOUT)!!
 
         log.info("[BMEJEGY] Account {}", responseLogin2.statusCode)
 
@@ -290,7 +296,7 @@ class LegacyBmejegyService(
             .cookie(sessionCookieSite[0], sessionCookieSite[1])
             .retrieve()
             .toEntity(String::class.java)
-            .block()!!
+            .block(REQUEST_TIMEOUT)!!
 
         log.info("[BMEJEGY] Reports GET {}", reportResponse.statusCode)
 
@@ -329,12 +335,11 @@ class LegacyBmejegyService(
                 )
                 .retrieve()
                 .toEntity(String::class.java)
-                .block()!!
+                .block(REQUEST_TIMEOUT)!!
 
 
             val ajaxBody = ajaxResponse.body
             log.info("[BMEJEGY] Partial response page:{} is {} long", page, ajaxBody?.length ?: -1)
-            log.info("[BMEJEGY] Result: $ajaxBody")
             val response = objectMapper.readerFor(BmeJegyResponse::class.java).readValue<BmeJegyResponse>(ajaxBody ?: "{}")
             results.addAll(response?.rows ?: listOf())
 

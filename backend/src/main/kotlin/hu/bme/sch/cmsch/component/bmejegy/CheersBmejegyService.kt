@@ -47,7 +47,7 @@ class CheersBmejegyService(
                     fullName = ticket.buyerName ?: "",
                     status = ticket.status ?: "N/A",
                     orderKey = ticket.ticketCode ?: "",
-                    email = ticket.buyerEmail ?: "",
+                    email = (ticket.buyerEmail ?: "").trim().lowercase(),
                     qrCode = ticket.ticketId ?: "",
                     photoId = "",
                     date = ticket.purchasedAt ?: "",
@@ -92,8 +92,9 @@ class CheersBmejegyService(
             forms.forEach { form ->
                 formService.getSubmissions(form).forEach { raw ->
                     val submission = reader.readValue<MutableMap<String, String>>(raw.submission)
-                    val email = (submission[bmejegy.emailFieldName] ?: "").uppercase()
-                    val ticket = unmatched.firstOrNull { it.email == email }
+                    val email = (submission[bmejegy.emailFieldName] ?: "").trim().lowercase()
+                    val ticket = if (email.isBlank()) null
+                        else unmatched.firstOrNull { it.email.trim().lowercase() == email }
                     if (ticket != null) {
                         ticket.matchedUserId = raw.submitterUserId ?: 0
                         val user = updateUser(ticket.matchedUserId, ticket.item, group1, group2, group3)

@@ -34,7 +34,7 @@ class BmejegyComponentController(
     - **Szinkronizáció** – a bmejegy.hu-s automatikus letöltés főkapcsolója. Ha a jegyeket a Cheers rendszer küldi be API-n keresztül, ez a kapcsoló nem befolyásolja a beérkezést.
     - **Frissítési idő** – hány percenként nézze meg a bmejegy.hu-t (alapból 10).
     - **Buffer méret** – [ADVANCED] a letöltött válasz maximális mérete; csak akkor növeld, ha a szinkronizálás mérethirdő hibát ír a naplóba.
-    - A **NEM TÁMOGATOTT** jelölésű mezőket csak indokolt esetben módosítsd: a **Keresés NEPTUN alapján** nincs implementálva, a **Szig. szám mező neve** viszont az egyeztetéshez kell.
+    - **Ekkortól nézve**, **Ennyit töltsön le** – csak a bmejegy.hu-s letöltésnél számítanak.
 
     ## Fizetés utáni műveletek
 

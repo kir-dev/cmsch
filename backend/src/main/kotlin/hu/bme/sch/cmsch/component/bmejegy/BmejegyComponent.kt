@@ -42,27 +42,24 @@ class BmejegyComponent(
         fieldName = "Buffer méret",
         description = "[ADVANCED] Az API válasz mérete. Alapból 262144, de ez 300 entryig elég csak (kb).")
 
-    var completeByNeptun by BooleanSettingRef(serverSideOnly = true, fieldName = "Keresés NEPTUN alapján",
-        description = "Neptun alapján keresi a fizetett jegyeket (NINCS IMPLEMENTÁLVA)")
-
     var completeByEmail by BooleanSettingRef(serverSideOnly = true, fieldName = "Keresés EMAIL alapján",
-        description = "Email alapján keresi a fizetett jegyeket (NINCS IMPLEMENTÁLVA)")
+        description = "Email alapján keresi a fizetett jegyeket (Cheers feltöltés esetén)")
 
     var completeByPhotoId by BooleanSettingRef(serverSideOnly = true,
-        fieldName = "NEM TÁMOGATOTT | Keresés SZIGSZÁM alapján",
-        description = "Szigszám alapján keresi a fizetett jegyeket (ellenőrizni kell, hogy jó-e a formátum)")
+        fieldName = "Keresés SZIGSZÁM alapján",
+        description = "Szigszám alapján keresi a fizetett jegyeket (bmejegy.hu letöltés esetén; ellenőrizni kell, hogy jó-e a formátum)")
 
     var minTimestamp by NumberSettingRef(defaultValue = 1689858001000, serverSideOnly = true,
-        fieldName = "NEM TÁMOGATOTT | Ekkortól nézve", description = "Unix timestamp (ms pontossággal)")
+        fieldName = "Ekkortól nézve", description = "Unix timestamp (ms pontossággal), csak a bmejegy.hu letöltésnél számít")
 
     var countToFetch by NumberSettingRef(defaultValue = 10000, serverSideOnly = true,
-        fieldName = "NEM TÁMOGATOTT | Ennyit töltsön le", description = "Az első ennyi darabot syncelje fel")
+        fieldName = "Ennyit töltsön le", description = "Az első ennyi darabot syncelje fel (csak a bmejegy.hu letöltésnél számít)")
 
     var emailFieldName by StringSettingRef(defaultValue = "email", serverSideOnly = true,
         fieldName = "Email mező neve", description = "Hozzárendeléshez használatos (a formban ez a neve)")
 
     var szigFieldName by StringSettingRef(defaultValue = "szig", serverSideOnly = true,
-        fieldName = "NEM TÁMOGATOTT | Szig. szám mező neve", description = "Hozzárendeléshez használatos")
+        fieldName = "Szig. szám mező neve", description = "Hozzárendeléshez használatos (bmejegy.hu letöltés esetén)")
 
     /// -------------------------------------------------------------------------------------------------------------------
 

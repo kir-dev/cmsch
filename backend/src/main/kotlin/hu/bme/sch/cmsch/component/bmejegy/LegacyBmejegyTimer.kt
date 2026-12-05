@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProp
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
 @Service
 @ConditionalOnBean(BmejegyComponent::class)
@@ -17,10 +18,15 @@ class LegacyBmejegyTimer(
 
     private val log = LoggerFactory.getLogger(javaClass)
     private var executor = Executors.newSingleThreadExecutor()
+    private val running = AtomicBoolean(false)
 
     private var ticks = 65535
 
     fun synchronize() {
+        if (!running.compareAndSet(false, true)) {
+            log.info("[BMEJEGY] Synchronization already running, skipping")
+            return
+        }
         executor.submit {
             log.info("[BMEJEGY] Synchronizing started")
             try {
@@ -29,6 +35,8 @@ class LegacyBmejegyTimer(
                 legacyBmejegyService.updateUserStatuses()
             } catch (e: Throwable) {
                 log.error("[BMEJEGY] Exception during fetch", e)
+            } finally {
+                running.set(false)
             }
             log.info("[BMEJEGY] Synchronizing finished")
         }
@@ -42,6 +50,7 @@ class LegacyBmejegyTimer(
             log.error("Exception during executor cleanup")
         }
         executor = Executors.newSingleThreadExecutor()
+        running.set(false)
     }
 
     @Scheduled(fixedRate = 1000 * 60, initialDelay = 1000 * 10)
