@@ -1,0 +1,12 @@
+# Vendored front-end libraries of the admin panel
+
+Third-party files used by the Thymeleaf templates are served from here instead of a CDN. Each library lives in
+`<library>-<version>/`, so a new version gets a new URL (the static files are cached for a day in production). Only the
+dist files the templates load are copied, unchanged, next to the license file the package ships.
+
+To update a library: download the new package, copy the same dist files into a new `<library>-<version>/` folder,
+change the paths in the templates, delete the old folder and update the table below.
+
+| Folder | Library | Source |
+|---|---|---|
+| `flatpickr-4.6.13/` | flatpickr 4.6.13 (`dist/flatpickr.min.js`) | https://registry.npmjs.org/flatpickr/-/flatpickr-4.6.13.tgz |

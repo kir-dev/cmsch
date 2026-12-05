@@ -121,6 +121,7 @@ class SecurityConfig(
                 "/control/test-user",
                 "/images/**",
                 "/js/**",
+                "/vendor/**",
                 "/docs-icons/**",
                 "/files/**",
                 "/admin/logout",
