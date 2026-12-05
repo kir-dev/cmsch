@@ -260,4 +260,27 @@
             </div>
         </section>
 
+<!--/* The favourite star after a page title; name is the menu entry it stars. The continuation lines keep the
+       indentation of the page titles. */-->
+<span th:fragment="starButton(name)" class="material-symbols-outlined color-yellow star-button"
+                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, name) ? 'favorite' : ''}|"
+                      id="star-page"
+                      th:data-star="${name}"
+                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+
+<!--/* The "Jogosultságok" card that admins see, naming the permission the page needs. */-->
+<div th:fragment="permissionCard(permission, description, cardClass)" th:class="${cardClass}" th:if="${user.isAdmin()}">
+                <h4>Jogosultságok</h4>
+
+                <div class="options">
+                    <div class="option">
+                        <div><span class="material-symbols-outlined">local_police</span></div>
+                        <div>
+                            <h5 th:text="${permission}">PERMISSION_NAME</h5>
+                            <span th:text="${description}">Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
 </body>

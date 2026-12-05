@@ -25,19 +25,7 @@
                 </p>
             </div>
 
-            <div class="card wide-false" th:if="${user.isAdmin()}">
-                <h4>Jogosultságok</h4>
-
-                <div class="options">
-                    <div class="option">
-                        <div><span class="material-symbols-outlined">local_police</span></div>
-                        <div>
-                            <h5 th:text="${permission}">PERMISSION_NAME</h5>
-                            <span>Ez a jog szükséges az importálás használatához.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div th:replace="~{layout4 :: permissionCard(${permission}, 'Ez a jog szükséges az importálás használatához.', 'card wide-false')}"></div>
 
             <div class="card wide-false">
                 <h4>Importálás fájlból</h4>

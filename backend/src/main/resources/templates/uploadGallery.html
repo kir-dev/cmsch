@@ -33,11 +33,7 @@
         <div class="content">
             <h1 class="narrow">
                 <ins>Képfeltöltés</ins>
-                <span class="material-symbols-outlined color-yellow star-button"
-                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, 'Képfeltöltés') ? 'favorite' : ''}|"
-                      id="star-page"
-                      data-star="Képfeltöltés"
-                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+                <span th:replace="~{layout4 :: starButton('Képfeltöltés')}"></span>
             </h1>
 
             <div class="card wide-false" th:if="${uploaded != null && uploaded != 'no'}">
@@ -127,19 +123,7 @@
                 </form>
             </div>
 
-            <div class="card wide-false" th:if="${user.isAdmin()}">
-                <h4>Jogosultságok</h4>
-
-                <div class="options">
-                    <div class="option">
-                        <div><span class="material-symbols-outlined">local_police</span></div>
-                        <div>
-                            <h5 th:text="${permission}">PERMISSION_NAME</h5>
-                            <span>Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div th:replace="~{layout4 :: permissionCard(${permission}, 'Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.', 'card wide-false')}"></div>
         </div>
     </div>
 </div>
