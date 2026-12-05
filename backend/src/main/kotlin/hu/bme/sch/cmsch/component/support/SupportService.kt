@@ -37,6 +37,7 @@ class SupportService(
 
     companion object {
         private const val PARTIAL_SUBJECT_MIN_LENGTH = 10
+        const val MAX_TITLE_LENGTH = 255
     }
 
     fun formatHungarianDate(epochSeconds: Long): String {
@@ -243,9 +244,10 @@ class SupportService(
     }
 
     @Transactional
-    fun addAdminReply(threadId: Int, content: String, adminUser: CmschUser, displayName: String, internalOnly: Boolean) {
-        val thread = threadRepository.findById(threadId).orElse(null) ?: return
-        if (thread.status == SupportThreadStatus.DONE) return
+    fun addAdminReply(threadId: Int, content: String, adminUser: CmschUser, displayName: String, internalOnly: Boolean): Boolean {
+        val thread = threadRepository.findById(threadId).orElse(null) ?: return false
+        // Closed threads only accept internal notes; a public reply needs the thread to be reopened first
+        if (thread.status == SupportThreadStatus.DONE && !internalOnly) return false
         val now = clock.getTimeInSeconds()
         if (!internalOnly) {
             thread.status = SupportThreadStatus.WAITING_FOR_CUSTOMER
@@ -287,6 +289,7 @@ class SupportService(
                 log.warn("Email template '{}' not found, skipping notification", supportComponent.answerEmailTemplateSelector)
             }
         }
+        return true
     }
 
     @Transactional
@@ -331,37 +334,62 @@ class SupportService(
         val rawFrom = dto.addresses.from.address.trim()
         val toAddress = dto.addresses.to.address.trim()
         val resentFrom = dto.addresses.resentFrom.address.trim()
-        val subject = dto.subject.trim()
+        val subject = dto.subject.trim().take(MAX_TITLE_LENGTH)
         val body = stripEmailQuotes(dto.body.text.ifBlank { dto.body.html })
 
         if (rawFrom.isBlank() || subject.isBlank()) {
-            log.warn("Incoming email ignored: from='{}', subject='{}'", rawFrom, subject)
+            log.warn("Incoming email '{}' ignored: missing sender or subject", dto.id)
             return
         }
 
         val allowedTo = supportComponent.allowedToAddress.trim()
         if (allowedTo.isNotBlank() && !toAddress.equals(allowedTo, ignoreCase = true)) {
-            log.warn("Incoming email rejected: 'To' address '{}' does not match configured '{}'", toAddress, allowedTo)
+            log.warn("Incoming email '{}' rejected: 'To' address does not match the configured one", dto.id)
             return
         }
 
         val allowedResentFrom = supportComponent.allowedResentFromAddress.trim()
         if (allowedResentFrom.isNotBlank() && !resentFrom.equals(allowedResentFrom, ignoreCase = true)) {
-            log.warn("Incoming email rejected: 'Resent-From' '{}' does not match configured '{}'", resentFrom, allowedResentFrom)
+            log.warn("Incoming email '{}' rejected: 'Resent-From' does not match the configured one", dto.id)
             return
         }
 
         val realEmail = decodeSrsEmail(rawFrom)
 
+        // The From header can be forged: only trust it as an account identity when SPF passed
+        val spfPassed = dto.spf.trim().equals("pass", ignoreCase = true)
+        if (!spfPassed) {
+            log.warn("Incoming email '{}' has SPF result '{}', not binding it to an account", dto.id, dto.spf)
+        }
+        val user = if (spfPassed) userRepository.findByEmailIgnoreCase(realEmail).orElse(null) else null
+
+        if (isBlocked(user?.internalId ?: "", realEmail)) {
+            log.warn("Incoming email '{}' dropped: sender is blocked", dto.id)
+            return
+        }
+        if (isContentTooLong(body)) {
+            log.warn("Incoming email '{}' dropped: body is too long ({} chars)", dto.id, body.length)
+            return
+        }
+
         val normalized = normalizeSubject(subject)
+        // An unverified mail must not reopen a closed thread: it starts a new one instead
         val existing = findMatchingThread(normalized, realEmail)
-        val user = userRepository.findByEmailIgnoreCase(realEmail).orElse(null)
+            ?.takeIf { spfPassed || it.status != SupportThreadStatus.DONE }
         if (existing != null) {
+            if (hasTooManyConsecutiveCustomerResponses(existing.uuid)) {
+                log.warn("Incoming email '{}' dropped: too many consecutive customer messages on thread {}", dto.id, existing.id)
+                return
+            }
             if (existing.status == SupportThreadStatus.DONE) {
-                log.info("Incoming email reopens closed thread '{}' from '{}'", existing.uuid, realEmail)
+                log.info("Incoming email '{}' reopens closed thread {}", dto.id, existing.id)
             }
             addCustomerMessage(existing.uuid, body, user?.fullName ?: realEmail, realEmail, reopenIfClosed = true)
         } else {
+            if (countOpenThreadsForUser(user?.internalId ?: "", realEmail) >= supportComponent.maxOpenThreads) {
+                log.warn("Incoming email '{}' dropped: sender has too many open threads", dto.id)
+                return
+            }
             createThread(subject, body, user?.internalId ?: "", realEmail, user?.fullName ?: realEmail)
         }
     }
@@ -400,13 +428,11 @@ class SupportService(
     }
 
     private fun pickAvailableSupportUser(): Pair<String, String>? {
-        val nowTime = ZonedDateTime.now(clock.timeZone).toLocalTime()
+        val now = clock.getTimeInSeconds()
         val schedules = scheduleRepository.findAll().toList()
         val available = schedules.filter { schedule ->
             if (schedule.supportUserId.isBlank() || schedule.from <= 0 || schedule.to <= 0) return@filter false
-            val fromTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(schedule.from), clock.timeZone).toLocalTime()
-            val toTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(schedule.to), clock.timeZone).toLocalTime()
-            nowTime >= fromTime && nowTime <= toTime
+            schedule.from <= now && now <= schedule.to
         }
         if (available.isNotEmpty()) {
             val pickedId = available.random().supportUserId

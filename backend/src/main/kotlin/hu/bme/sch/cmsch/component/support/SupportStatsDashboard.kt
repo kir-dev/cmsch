@@ -11,8 +11,6 @@ import hu.bme.sch.cmsch.service.UserService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
-import java.time.Instant
-import java.time.ZonedDateTime
 
 private const val VIEW = "support-stats"
 
@@ -66,14 +64,12 @@ class SupportStatsDashboard(
     }
 
     private fun buildCurrentScheduleCard(): DashboardCard {
-        val nowTime = ZonedDateTime.now(clock.timeZone).toLocalTime()
+        val now = clock.getTimeInSeconds()
         val schedules = scheduleRepository.findAll().toList()
 
         val inSchedule = schedules.filter { schedule ->
             if (schedule.supportUserId.isBlank() || schedule.from <= 0 || schedule.to <= 0) return@filter false
-            val fromTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(schedule.from), clock.timeZone).toLocalTime()
-            val toTime = ZonedDateTime.ofInstant(Instant.ofEpochSecond(schedule.to), clock.timeZone).toLocalTime()
-            nowTime >= fromTime && nowTime <= toTime
+            schedule.from <= now && now <= schedule.to
         }
 
         val names: List<String> = when {

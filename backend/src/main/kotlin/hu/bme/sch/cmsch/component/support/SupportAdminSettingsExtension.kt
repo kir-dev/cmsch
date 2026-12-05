@@ -30,7 +30,7 @@ class SupportAdminSettingsExtension(
             <form action="/admin/control/support/settings/default-name" method="post">
                 <div class="field-group">
                     <label>Megjelenő név</label>
-                    <input type="text" name="supportDefaultName" value="${escapeHtml(currentName)}" placeholder="${userEntity.get().fullName}" maxlength="255">
+                    <input type="text" name="supportDefaultName" value="${escapeHtml(currentName)}" placeholder="${escapeHtml(userEntity.map { it.fullName }.orElse(""))}" maxlength="255">
                 </div>
                 <div class="button-group">
                     <button type="submit" class="btn btn-primary">

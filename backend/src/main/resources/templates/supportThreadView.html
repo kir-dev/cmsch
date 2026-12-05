@@ -120,6 +120,9 @@
 
             <div class="card reply-form" th:if="${canAnswer}">
                 <h4>Válasz / Megjegyzés</h4>
+                <p th:if="${thread.status.name() == 'DONE'}" style="opacity: 0.7;">
+                    Ez a szál le van zárva: csak belső megjegyzést lehet hozzáadni. Válaszhoz előbb nyisd újra a szálat.
+                </p>
 
                 <form th:action="|@{/admin/control/support/reply/}${thread.id}|" method="post" id="replyForm">
                     <div class="field-group">

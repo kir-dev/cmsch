@@ -45,7 +45,15 @@ const SupportNewPage = () => {
       {
         onSuccess: (data) => navigate(`${AbsolutePaths.SUPPORT}/${data.uuid}?secret=${data.uuidSecret}`, { replace: true }),
         onError: (err) => {
-          if (axios.isAxiosError(err) && err.response?.status === 429) {
+          if (axios.isAxiosError(err) && err.response?.status === 403) {
+            toast({
+              title: 'Nincs jogosultságod',
+              description: 'Ezzel a fiókkal nem indíthatsz ügyfélszolgálati üzenetváltást. Emailben továbbra is elérsz minket.',
+              variant: 'destructive'
+            })
+          } else if (axios.isAxiosError(err) && err.response?.status === 413) {
+            toast({ title: 'Túl hosszú üzenet', description: 'Rövidítsd le az üzenetet, és próbáld újra.', variant: 'destructive' })
+          } else if (axios.isAxiosError(err) && err.response?.status === 429) {
             toast({
               title: 'Túl sok nyitott megkeresés',
               description: `Egyszerre legfeljebb ${maxOpen} nyitott üzenetváltásod lehet.`,
@@ -86,7 +94,7 @@ const SupportNewPage = () => {
               Tárgy *
             </Label>
             <div className="mt-2">
-              <Input id="title" name="title" placeholder="Mi a kérdésed témája?" required />
+              <Input id="title" name="title" placeholder="Mi a kérdésed témája?" maxLength={255} required />
             </div>
           </div>
           <div className="mt-5">

@@ -43,7 +43,8 @@ const SupportListPage = () => {
 
       {!isLoggedIn ? (
         <p className="text-muted-foreground">
-          Bejelentkezés után láthatod az eddigi üzenetváltásaidat. Bejelentkezés nélkül is indíthatsz új üzenetet.
+          Bejelentkezés után láthatod az eddigi üzenetváltásaidat és indíthatsz új üzenetet. Bejelentkezés nélkül emailben veheted fel
+          velünk a kapcsolatot.
         </p>
       ) : isLoading || isError || !data ? (
         <PageStatus isLoading={isLoading} isError={isError} title={title} />

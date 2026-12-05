@@ -139,9 +139,12 @@ class SupportAdminController(
     ): String = threadAction(id, "reply", auth) { user ->
         if (content.isNotBlank()) {
             val displayName = solver.ifBlank { user.userName }
-            supportService.addAdminReply(id, content, user, displayName, internalOnly)
-            val type = if (internalOnly) "internal comment" else "reply"
-            "Admin $type on support thread $id"
+            if (supportService.addAdminReply(id, content, user, displayName, internalOnly)) {
+                val type = if (internalOnly) "internal comment" else "reply"
+                "Admin $type on support thread $id"
+            } else {
+                null
+            }
         } else {
             null
         }

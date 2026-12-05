@@ -37,7 +37,26 @@ class SupportApiController(
     )
     data class AddMessageRequest(val content: String = "", val authorName: String = "")
 
-    data class ThreadListView(val threads: List<SupportThreadEntity>)
+    data class ThreadListView(val threads: List<OwnSupportThreadView>)
+
+    data class OwnSupportThreadView(
+        val id: Int,
+        val uuid: String,
+        val uuidSecret: String,
+        val title: String,
+        val status: SupportThreadStatus,
+        val solver: String,
+        val createdAt: Long,
+        val updatedAt: Long,
+        val userEmail: String,
+        val userName: String
+    ) {
+        companion object {
+            fun from(t: SupportThreadEntity) = OwnSupportThreadView(
+                t.id, t.uuid, t.uuidSecret, t.title, t.status, t.solver, t.createdAt, t.updatedAt, t.userEmail, t.userName
+            )
+        }
+    }
 
     data class SupportThreadView(
         val id: Int,
@@ -78,30 +97,28 @@ class SupportApiController(
     @Operation(summary = "Create a new support thread")
     @ApiResponses(value = [
         ApiResponse(responseCode = "200", description = "Thread created"),
-        ApiResponse(responseCode = "400", description = "Missing required fields"),
+        ApiResponse(responseCode = "400", description = "Missing required fields or title too long"),
+        ApiResponse(responseCode = "401", description = "Not authenticated"),
+        ApiResponse(responseCode = "403", description = "Insufficient role or blocked"),
+        ApiResponse(responseCode = "413", description = "Content too long"),
         ApiResponse(responseCode = "429", description = "Open thread limit reached")
     ])
-    fun createThread(@RequestBody request: CreateThreadRequest, auth: Authentication?): ResponseEntity<SupportThreadEntity> {
-        if (request.title.isBlank()) return ResponseEntity.badRequest().build()
-        val user = auth?.getUserOrNull()
-        return if (user != null && supportComponent.minRole.isAvailableForRole(user.role)) {
-            val email = getEmail(user)
-            if (supportService.isBlockedUser(user.internalId, email))
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
-            if (supportService.countOpenThreadsForUser(user.internalId, "") >= supportComponent.maxOpenThreads)
-                return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).build()
-            ResponseEntity.ok(supportService.createThread(request.title, request.content, user.internalId, email, user.userName))
-        } else {
-            if (request.authorEmail.isBlank()) return ResponseEntity.badRequest().build()
-            if (supportService.isBlockedUser("", request.authorEmail))
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
-            if (supportService.countOpenThreadsForUser("", request.authorEmail) >= supportComponent.maxOpenThreads)
-                return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).build()
-            ResponseEntity.ok(supportService.createThread(
-                request.title, request.content, "", request.authorEmail,
-                request.authorName.ifBlank { request.authorEmail }
-            ))
-        }
+    fun createThread(@RequestBody request: CreateThreadRequest, auth: Authentication?): ResponseEntity<OwnSupportThreadView> {
+        val user = auth?.getUserOrNull() ?: return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
+        if (!supportComponent.minRole.isAvailableForRole(user.role))
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
+        if (request.title.isBlank() || request.title.length > SupportService.MAX_TITLE_LENGTH)
+            return ResponseEntity.badRequest().build()
+        if (supportService.isContentTooLong(request.content))
+            return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).build()
+        val email = getEmail(user)
+        if (supportService.isBlockedUser(user.internalId, email))
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
+        if (supportService.countOpenThreadsForUser(user.internalId, "") >= supportComponent.maxOpenThreads)
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).build()
+        return ResponseEntity.ok(OwnSupportThreadView.from(
+            supportService.createThread(request.title, request.content, user.internalId, email, user.userName)
+        ))
     }
 
     @GetMapping("/support/threads")
@@ -115,14 +132,14 @@ class SupportApiController(
         val user = auth?.getUserOrNull() ?: return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         if (!supportComponent.minRole.isAvailableForRole(user.role))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
-        return ResponseEntity.ok(ThreadListView(supportService.getThreadsForUser(user.internalId)))
+        return ResponseEntity.ok(ThreadListView(supportService.getThreadsForUser(user.internalId).map { OwnSupportThreadView.from(it) }))
     }
 
     @GetMapping("/support/thread/{uuid}")
     @Operation(summary = "Get a support thread by UUID (public)")
     @ApiResponses(value = [
         ApiResponse(responseCode = "200", description = "Thread with messages"),
-        ApiResponse(responseCode = "404", description = "Thread not found")
+        ApiResponse(responseCode = "404", description = "Thread not found, or neither the secret nor the owner matches")
     ])
     fun getThread(
         @PathVariable uuid: String,
@@ -134,7 +151,9 @@ class SupportApiController(
         val secretMatches = secret != null && thread.uuidSecret == secret
         val user = auth?.getUserOrNull()
         val isOwner = user != null && thread.userInternalId.isNotBlank() && thread.userInternalId == user.internalId
-        val canReply = (secretMatches || isOwner) && thread.status != SupportThreadStatus.DONE
+            && supportComponent.minRole.isAvailableForRole(user.role)
+        if (!secretMatches && !isOwner) return ResponseEntity.notFound().build()
+        val canReply = thread.status != SupportThreadStatus.DONE
 
         val messages = supportService.getPublicMessagesForThread(uuid).map { PublicMessageView.from(it) }
         return ResponseEntity.ok(ThreadDetailView(SupportThreadView.from(thread), messages, canReply))
@@ -161,6 +180,7 @@ class SupportApiController(
         val user = auth?.getUserOrNull()
         val secretMatches = secret != null && thread.uuidSecret == secret
         val isOwner = user != null && thread.userInternalId.isNotBlank() && thread.userInternalId == user.internalId
+            && supportComponent.minRole.isAvailableForRole(user.role)
 
         if (!secretMatches && !isOwner)
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
@@ -206,14 +226,14 @@ class SupportApiController(
         val dto = try {
             objectMapper.readValue(body, IncomingEmailDto::class.java)
         } catch (e: Exception) {
-            log.error("Failed to parse incoming email payload: {} | payload: {}", e.message, body.take(10000), e)
+            log.error("Failed to parse incoming email payload: {} | payload size: {} chars", e.message, body.length, e)
             return ResponseEntity.badRequest().body("invalid payload")
         }
 
         try {
             supportService.processIncomingEmail(dto)
         } catch (e: Exception) {
-            log.error("Failed to process incoming email id='{}' subject='{}'", dto.id, dto.subject, e)
+            log.error("Failed to process incoming email id='{}'", dto.id, e)
             return ResponseEntity.internalServerError().body("processing failed")
         }
         return ResponseEntity.ok("ok")

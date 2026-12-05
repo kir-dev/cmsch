@@ -19,7 +19,6 @@ export interface SupportThreadView {
 
 export interface SupportThreadEntity extends SupportThreadView {
   uuidSecret: string
-  userInternalId: string
 }
 
 export interface PublicMessageView {
