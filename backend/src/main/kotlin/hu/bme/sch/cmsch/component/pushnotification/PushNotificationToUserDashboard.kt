@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.pushnotification
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.dto.CmschNotification
@@ -62,11 +62,12 @@ class PushNotificationToUserDashboard(
             "Push Értesítés Felhasználónak",
             "Értesítés küldése egy felhasználónak. A felhasználó csak akkor kapja meg az értesítést, ha engedélyezte azokat.",
             listOf(
-                FormElement(
+                formElement(
                     "userId", "Felhasználó", FormElementType.SEARCHABLE_SELECT,
-                    ".*", "", getUserList(),
-                    "Akinek az értesítést küldöd",
-                    required = true, defaultValue = requestParams.getOrDefault("userId", "")
+                    values = getUserList(),
+                    note = "Akinek az értesítést küldöd",
+                    required = true,
+                    defaultValue = requestParams.getOrDefault("userId", ""),
                 ),
             ) + pushFields(requestParams),
             buttonCaption = "Küldés",

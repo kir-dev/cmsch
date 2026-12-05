@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.pushnotification
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.dto.CmschNotification
@@ -60,11 +60,12 @@ class PushNotificationToGroupDashboard(
             "Push Értesítés Csapatoknak",
             "Értesítés küldése egy csapat tagjainak. Egy felhasználó csak akkor kapja meg az értesítést, ha engedélyezte azokat.",
             listOf(
-                FormElement(
+                formElement(
                     "groupId", "Csapat", FormElementType.SEARCHABLE_SELECT,
-                    ".*", "", getGroupList(),
-                    "A csoport, ami tagjainak az értesítést küldöd",
-                    required = true, defaultValue = requestParams.getOrDefault("groupId", "")
+                    values = getGroupList(),
+                    note = "A csoport, ami tagjainak az értesítést küldöd",
+                    required = true,
+                    defaultValue = requestParams.getOrDefault("groupId", ""),
                 ),
             ) + pushFields(requestParams),
             buttonCaption = "Küldés",

@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.pushnotification
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.util.urlEncode
@@ -11,11 +12,11 @@ import hu.bme.sch.cmsch.util.urlEncode
 internal fun pushFields(requestParams: Map<String, String>, prefix: String = ""): List<FormElement> {
     fun field(name: String, label: String, note: String, required: Boolean): FormElement {
         val fieldName = if (prefix.isEmpty()) name else prefix + name.replaceFirstChar { it.uppercase() }
-        return FormElement(
+        return formElement(
             fieldName, label, FormElementType.TEXT,
-            ".*", "", "",
-            note,
-            required = required, permanent = false, defaultValue = requestParams.getOrDefault(fieldName, "")
+            note = note,
+            required = required,
+            defaultValue = requestParams.getOrDefault(fieldName, ""),
         )
     }
     return listOf(

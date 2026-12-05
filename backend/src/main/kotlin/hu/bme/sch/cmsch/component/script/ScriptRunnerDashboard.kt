@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.script
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.repository.UserRepository
@@ -80,54 +80,39 @@ class ScriptRunnerDashboard(
 
     fun getExecuteCard(script: ScriptEntity): DashboardFormCard {
         val content = mutableListOf(
-            FormElement(
-                fieldName = "_name", label = "Script neve", type = FormElementType.INFO_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
-                values = "",
+            formElement(
+                "_name", "Script neve", FormElementType.INFO_BOX,
                 note = script.name,
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ),
-            FormElement(
-                fieldName = "_description", label = "Leírás", type = FormElementType.INFO_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
-                values = "",
+            formElement(
+                "_description", "Leírás", FormElementType.INFO_BOX,
                 note = script.description,
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ),
         )
 
         if (!script.entities.isEmpty()) {
             if (script.entities.trim() == "*") {
-                content.add(FormElement(
-                    fieldName = "_entities", label = "Használt adatbázis entitások", type = FormElementType.WARNING_BOX,
-                    formatRegex = ".*", invalidFormatMessage = "",
+                content.add(formElement(
+                    "_entities", "Használt adatbázis entitások", FormElementType.WARNING_BOX,
                     values = "Az összes",
-                    note = "",
-                    required = true, permanent = false,
-                    defaultValue = ""
+                    required = true,
                 ))
             } else {
-                content.add(FormElement(
-                    fieldName = "_entities", label = "Használt adatbázis entitások", type = FormElementType.INFO_BOX,
-                    formatRegex = ".*", invalidFormatMessage = "",
-                    values = "",
+                content.add(formElement(
+                    "_entities", "Használt adatbázis entitások", FormElementType.INFO_BOX,
                     note = script.entities,
-                    required = true, permanent = false,
-                    defaultValue = ""
+                    required = true,
                 ))
             }
         }
 
         if (!script.readOnly) {
-            content.add(FormElement(
-                fieldName = "_notReadOnly", label = "FIGYELEM", type = FormElementType.WARNING_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
+            content.add(formElement(
+                "_notReadOnly", "FIGYELEM", FormElementType.WARNING_BOX,
                 values = "Ez a script képes az adatbázis és beállítások módosítására!",
-                note = "",
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ))
         }
 

@@ -3,8 +3,8 @@ package hu.bme.sch.cmsch.component.token
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
-import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -74,41 +74,42 @@ class BulkTokenGeneratorDashboard(
             title = "QR kódok kigenerálása",
             description = "Az összes tokenből generál egy QR kódot, amit egy zipben le lehet tölteni.",
             content = listOf(
-                FormElement(
-                    fieldName = NAMES, label = "Nevek", type = FormElementType.LONG_TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    NAMES, "Nevek", FormElementType.LONG_TEXT,
                     note = "A különböző nevek soronként",
-                    required = true, permanent = false, defaultValue = "Első\nMásodik"
+                    required = true,
+                    defaultValue = "Első\nMásodik",
                 ),
-                FormElement(
-                    fieldName = LENGTH, label = "Kódok hossza", type = FormElementType.SELECT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "12,20,30,40",
+                formElement(
+                    LENGTH, "Kódok hossza", FormElementType.SELECT,
+                    values = "12,20,30,40",
                     note = "Ilyen hosszú az egyedi része a kódnak",
-                    required = true, permanent = false, defaultValue = "12"
+                    required = true,
+                    defaultValue = "12",
                 ),
-                FormElement(
-                    fieldName = TYPE, label = "Típus", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    TYPE, "Típus", FormElementType.TEXT,
                     note = "Ez az típus lesz beállítva",
-                    required = true, permanent = false, defaultValue = "default"
+                    required = true,
+                    defaultValue = "default",
                 ),
-                FormElement(
-                    fieldName = ICON, label = "Ikon", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    ICON, "Ikon", FormElementType.TEXT,
                     note = "Ez az ikon lesz beállítva",
-                    required = true, permanent = false, defaultValue = "stamp"
+                    required = true,
+                    defaultValue = "stamp",
                 ),
-                FormElement(
-                    fieldName = SCORE, label = "Pont érték", type = FormElementType.NUMBER,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    SCORE, "Pont érték", FormElementType.NUMBER,
                     note = "Ennyi pontot fog érni a QR kód",
-                    required = true, permanent = false, defaultValue = "1"
+                    required = true,
+                    defaultValue = "1",
                 ),
-                FormElement(
-                    fieldName = UNTIL_DATE, label = "Hány napig érhető el", type = FormElementType.NUMBER,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    UNTIL_DATE, "Hány napig érhető el", FormElementType.NUMBER,
                     note = "Mostantól fogva hány egész napig legyen beolvasható",
-                    required = true, permanent = false, defaultValue = "7"
+                    required = true,
+                    defaultValue = "7",
                 ),
             ),
             buttonCaption = "Generálás",

@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.pushnotification
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.dto.CmschNotification
@@ -59,11 +59,12 @@ class PushNotificationToRoleDashboard(
             "Push Értesítés Jogosultságköröknek",
             "Értesítés küldése egy jogosultságkörbe tartozó felhasználóknak. Egy felhasználó csak akkor kapja meg az értesítést, ha engedélyezte azokat.",
             listOf(
-                FormElement(
+                formElement(
                     "role", "Jogosultság", FormElementType.SELECT,
-                    ".*", "", getAllRoles(),
-                    "A jogosultságkör, mely felhasználóinak értesítést akarsz küldeni",
-                    required = true, defaultValue = requestParams.getOrDefault("role", "")
+                    values = getAllRoles(),
+                    note = "A jogosultságkör, mely felhasználóinak értesítést akarsz küldeni",
+                    required = true,
+                    defaultValue = requestParams.getOrDefault("role", ""),
                 ),
             ) + pushFields(requestParams),
             buttonCaption = "Küldés",

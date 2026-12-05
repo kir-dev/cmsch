@@ -3,6 +3,7 @@ package hu.bme.sch.cmsch.component.task
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
@@ -68,22 +69,21 @@ class SubmittedTaskReviewDashboard(
             "Személyes beadás értékelése",
             "Válaszd ki a ${if (isUserOwnership) "felhasználót" else "csoportot"}, akinek a beadását értékelni akarod, majd a feladatot!",
             listOf(
-                FormElement(
+                formElement(
                     "author", if (isUserOwnership) "Felhasználó" else "Csoport", FormElementType.SEARCHABLE_SELECT,
-                    ".*", "", getAuthorList(isUserOwnership),
-                    "Akinek értékelni szeretnéd a beadott feladatát",
-                    required = true
+                    values = getAuthorList(isUserOwnership),
+                    note = "Akinek értékelni szeretnéd a beadott feladatát",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "task", "Feladat", FormElementType.SEARCHABLE_SELECT,
-                    ".*", "", taskList.keys.joinToString(","),
-                    "Az értékelendő feladat (automatikusan frissül miután a ${if (isUserOwnership) "felhasználót" else "csoportot"} kiválasztottad)",
-                    required = true
+                    values = taskList.keys.joinToString(","),
+                    note = "Az értékelendő feladat (automatikusan frissül miután a ${if (isUserOwnership) "felhasználót" else "csoportot"} kiválasztottad)",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "response", "Megjegyzés", FormElementType.TEXT,
-                    ".*", "", "",
-                    "Megjegyzés az értékeléshez"
+                    note = "Megjegyzés az értékeléshez",
                 ),
                 FormElement(
                     "maxScore", "Maximális pontszám", FormElementType.SELECTED_TEXT,
@@ -91,15 +91,15 @@ class SubmittedTaskReviewDashboard(
                     "A feladat maximális pontszáma (automatikusan frissül miután a feladatot kiválasztottad)",
                     sourceFieldName = "task"
                 ),
-                FormElement(
+                formElement(
                     "score", "Pontszám", FormElementType.NUMBER,
-                    ".*", "", "",
-                    required = true
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "decision", "Értékelés", FormElementType.SELECT,
-                    ".*", "", "Elfogad,Elutasít", "A beadás értékelése",
-                    required = true
+                    values = "Elfogad,Elutasít",
+                    note = "A beadás értékelése",
+                    required = true,
                 )
             ),
             buttonCaption = "Küldés",

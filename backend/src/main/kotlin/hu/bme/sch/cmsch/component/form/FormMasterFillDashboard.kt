@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.form
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import tools.jackson.core.JacksonException
 import tools.jackson.core.type.TypeReference
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -117,25 +118,19 @@ class FormMasterFillDashboard(
 
         val formElements = mutableListOf<FormElement>()
         formElements.addAll(listOf(
-            FormElement(
+            formElement(
                 OWNER_ID_FIELD, "Tulajdonos ID-je", FormElementType.TEXT,
-                ".*", "", "",
-                if (form.ownerIsGroup) "Csoport ID-je (opcionális)" else "Felhasználó ID-je (opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = if (form.ownerIsGroup) "Csoport ID-je (opcionális)" else "Felhasználó ID-je (opcionális)",
             ),
-            FormElement(
+            formElement(
                 OWNER_NAME_FIELD, "Tulajdonos neve", FormElementType.TEXT,
-                ".*", "", "",
-                if (form.ownerIsGroup) "Csoport neve (opcionális)" else "Felhasználó neve (opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = if (form.ownerIsGroup) "Csoport neve (opcionális)" else "Felhasználó neve (opcionális)",
             ),
         ))
         if (!form.ownerIsGroup) {
-            FormElement(
+            formElement(
                 OWNER_EMAIL_FIELD, "Felhasználó email címe", FormElementType.TEXT,
-                ".*", "", "",
-                "(opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = "(opcionális)",
             )
         }
         formElements.addAll(elements)

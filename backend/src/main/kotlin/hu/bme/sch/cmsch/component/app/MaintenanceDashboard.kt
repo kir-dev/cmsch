@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.app
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -65,11 +65,11 @@ class MaintenanceDashboard(
             title = "Szerver leállítása",
             description = "Redeploy miatt kényelmes lehet innen leállítani a szervert.",
             content = listOf(
-                FormElement(
-                    fieldName = SURE, label = "Biztos vagy benne?", type = FormElementType.CHECKBOX,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    SURE, "Biztos vagy benne?", FormElementType.CHECKBOX,
                     note = "Ha ezt bepipálod, akkor le fog állni a szerver.",
-                    required = true, permanent = false, defaultValue = "false"
+                    required = true,
+                    defaultValue = "false",
                 ),
             ),
             buttonCaption = "LEÁLLÍTÁS",

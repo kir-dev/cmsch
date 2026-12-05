@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.sheets
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.ObjectReader
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -144,23 +145,22 @@ class SheetsSetupWizard(
                 title = "Véglegesítés",
                 description = "Kövesd a fenti leírást, és írd be a Deployment URL-jét!",
                 content = listOf(
-                    FormElement(
-                        fieldName = "url", label = "Url", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "url", "Url", FormElementType.TEXT,
                         note = "Deployment URL. Így kell kinézzen: https://script.google.com/macros/s/.../exec",
-                        required = true, permanent = false, defaultValue = ""
+                        required = true,
                     ),
-                    FormElement(
-                        fieldName = "name", label = "Integráció neve", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "name", "Integráció neve", FormElementType.TEXT,
                         note = "Ezzel a névvel fogod a menüben megtalálni. Másra nincs használva.",
-                        required = true, permanent = false, defaultValue = name
+                        required = true,
+                        defaultValue = name,
                     ),
-                    FormElement(
-                        fieldName = "token", label = "Token", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "token", "Token", FormElementType.TEXT,
                         note = "Ez lesz a token. Ne írd át, ha nem tudod mit csinálsz.",
-                        required = true, permanent = false, defaultValue = token
+                        required = true,
+                        defaultValue = token,
                     ),
                 ),
                 buttonCaption = "Mehet",
