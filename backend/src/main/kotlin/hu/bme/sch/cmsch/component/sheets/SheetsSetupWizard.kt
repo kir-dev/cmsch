@@ -79,11 +79,7 @@ class SheetsSetupWizard(
             return forbidden(model, user, "GET /$view/form/$formId", showPermission)
         }
 
-        return renderDashboard(
-            model, user, getComponentsForForms(user, requestParams, formId),
-            requestParams.getOrDefault("card", "-1").toIntOrNull(),
-            requestParams.getOrDefault("message", "")
-        )
+        return renderDashboard(model, user, getComponentsForForms(user, requestParams, formId), requestParams)
     }
 
     fun getComponentsForForms(user: CmschUser, requestParams: Map<String, String>, formId: Int): List<DashboardComponent> {

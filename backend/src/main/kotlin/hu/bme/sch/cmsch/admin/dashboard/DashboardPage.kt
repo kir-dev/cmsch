@@ -77,21 +77,23 @@ abstract class DashboardPage(
             return forbidden(model, user, "GET /$view", showPermission)
         }
 
-        return renderDashboard(
-            model, user, getComponents(user, requestParams),
-            requestParams.getOrDefault("card", "-1").toIntOrNull(),
-            requestParams.getOrDefault("message", "")
-        )
+        return renderDashboard(model, user, getComponents(user, requestParams), requestParams)
     }
 
-    /** Renders the dashboard template; a null [card] or [message] leaves that attribute out of the model. */
+    /**
+     * Renders the dashboard template with the `card` and `message` request parameters (defaults -1 and ""); a
+     * non-numeric card leaves that attribute out of the model.
+     */
     protected fun renderDashboard(
         model: Model,
         user: CmschUser,
         components: List<DashboardComponent>,
-        card: Int?,
-        message: String?,
-    ): String = renderDashboardPage(model, user, title, description, view, wide, components, card, message)
+        requestParams: Map<String, String>,
+    ): String = renderDashboardPage(
+        model, user, title, description, view, wide, components,
+        requestParams.getOrDefault("card", "-1").toIntOrNull(),
+        requestParams.getOrDefault("message", "")
+    )
 
     /** The permission card for [showPermission]. */
     protected fun permissionCard(
@@ -159,8 +161,8 @@ abstract class DashboardPage(
 }
 
 /**
- * Fills the dashboard template's model and returns the view name; a null [card] or [message] leaves that attribute
- * out of the model. For dashboards rendered outside a [DashboardPage].
+ * Fills the dashboard template's model and returns the view name; a null [card] leaves that attribute out of the
+ * model. For dashboards rendered outside a [DashboardPage].
  */
 internal fun renderDashboardPage(
     model: Model,
@@ -171,7 +173,7 @@ internal fun renderDashboardPage(
     wide: Boolean,
     components: List<DashboardComponent>,
     card: Int?,
-    message: String?,
+    message: String,
 ): String {
     model.addAttribute("title", title)
     model.addAttribute("description", description)
@@ -181,8 +183,7 @@ internal fun renderDashboardPage(
     model.addAttribute("user", user)
     if (card != null)
         model.addAttribute("card", card)
-    if (message != null)
-        model.addAttribute("message", message)
+    model.addAttribute("message", message)
 
     return "dashboard"
 }

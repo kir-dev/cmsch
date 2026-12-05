@@ -76,11 +76,7 @@ class VoteByFormDashboard(
             return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
-        return renderDashboard(
-            model, user, getFormComponents(user, id),
-            requestParams.getOrDefault("card", "-1").toIntOrNull(),
-            requestParams.getOrDefault("message", "")
-        )
+        return renderDashboard(model, user, getFormComponents(user, id), requestParams)
     }
 
     private fun getFormComponents(adminUser: CmschUser, formId: Int): List<DashboardComponent> {
