@@ -13,6 +13,7 @@ import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.service.UserService
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.transaction
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -46,15 +47,10 @@ class AdmissionApiController(
     fun admission(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, admissionComponent.component,
                 "GET /admission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
             )
-            return "admin403"
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
@@ -66,15 +62,10 @@ class AdmissionApiController(
     fun ticketAdmission(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, admissionComponent.component,
                 "GET /admission/ticket", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
             )
-            return "admin403"
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
@@ -86,15 +77,10 @@ class AdmissionApiController(
     fun admissionForm(model: Model, auth: Authentication, @PathVariable formId: Int): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, admissionComponent.component,
                 "GET /admission/form/${formId}", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
             )
-            return "admin403"
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)

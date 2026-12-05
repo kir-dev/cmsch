@@ -90,10 +90,7 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/tinder/show/$id", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/tinder/show/$id", showPermission)
         }
 
         model.addAttribute("title", showDesc)
@@ -114,10 +111,7 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/tinder/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/tinder/edit/$id", editPermission)
         }
 
         model.addAttribute("title", editDesc)
@@ -138,10 +132,7 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/tinder/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/tinder/edit/$id", editPermission)
         }
 
         return tinderService.updateCommunityAnswer(user, id, params)

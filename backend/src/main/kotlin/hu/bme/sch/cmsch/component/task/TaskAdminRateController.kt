@@ -98,10 +98,7 @@ class TaskAdminRateController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (viewPermission.validate(user).not()) {
-            model.addAttribute("permission", viewPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/rate/$id", viewPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/rate/$id", viewPermission)
         }
 
         model.addAttribute("title", titlePlural)
@@ -133,10 +130,7 @@ class TaskAdminRateController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/grade/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/grade/$id", editPermission)
         }
 
         model.addAttribute("title", titleSingular)
@@ -176,11 +170,7 @@ class TaskAdminRateController(
     ): String {
         val user = auth.getUser()
         if (editPermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/grade", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/grade", editPermission)
         }
 
         val entity = transactionManager.transaction(readOnly = true) { submittedRepository.findById(id) }

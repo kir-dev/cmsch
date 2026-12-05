@@ -65,10 +65,7 @@ class SupportAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /support/view/$id", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /support/view/$id", showPermission)
         }
 
         val thread = transactionManager.transaction(readOnly = true) { threadRepo.findById(id) }

@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -58,10 +59,9 @@ class TokenPublicTokensStatsController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (!user.isAdmin() && user.groupName != loginComponent.organizerGroupName) {
-            model.addAttribute("user", user)
-            model.addAttribute("permission", "IN_ORGANIZER_GROUP")
-            auditLog.admin403(user, component.component, "GET /$view", "IN_ORGANIZER_GROUP")
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, component.component, "GET /$view", "IN_ORGANIZER_GROUP"
+            )
         }
 
         return super.view(model, auth)

@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.service.ImplicitPermissions.PERMISSION_IMPLICIT_HAS_GROU
 import hu.bme.sch.cmsch.service.UserService
 import hu.bme.sch.cmsch.util.getUserEntityFromDatabase
 import hu.bme.sch.cmsch.util.markdownToHtml
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
 import jakarta.annotation.PostConstruct
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -52,11 +53,10 @@ class LocationSharingController(
         val user = auth.getUserEntityFromDatabase(userService)
         adminMenuService.addPartsForMenu(user, model)
         if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, locationComponent.component, "GET /share-location",
-                permissionControl.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, locationComponent.component,
+                "GET /share-location", permissionControl.permissionString
+            )
         }
         val accessToken = user.cmschId.substring(startupPropertyConfig.profileQrPrefix.length)
         model.addAttribute("user", user)

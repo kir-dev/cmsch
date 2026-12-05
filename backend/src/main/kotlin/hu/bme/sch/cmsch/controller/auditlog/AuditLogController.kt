@@ -7,6 +7,7 @@ import hu.bme.sch.cmsch.controller.admin.ControlAction
 import hu.bme.sch.cmsch.model.AuditLogByDayEntry
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.HttpStatus
@@ -68,10 +69,10 @@ class AuditLogController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, AUDIT_LOG, "GET /auditlog", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, AUDIT_LOG,
+                "GET /auditlog", showPermission.permissionString
+            )
         }
 
         model.addAttribute("title", titlePlural)
@@ -98,10 +99,10 @@ class AuditLogController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, AUDIT_LOG, "GET /auditlog/view/$id", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, AUDIT_LOG,
+                "GET /auditlog/view/$id", showPermission.permissionString
+            )
         }
 
         model.addAttribute("id", id)

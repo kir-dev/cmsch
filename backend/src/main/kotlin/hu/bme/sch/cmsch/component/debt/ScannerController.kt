@@ -12,6 +12,7 @@ import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SELL_MERCH
 import hu.bme.sch.cmsch.service.UserService
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.getUserOrNull
+import hu.bme.sch.cmsch.util.permissionDenied
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.HttpStatus
@@ -43,11 +44,10 @@ class ScannerController(
         val product = productService.getProductById(id)
         if (!canSell(user, product.getOrNull())) {
             val permission = sellPermissionFor(product.getOrNull())
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", permission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /sell/$id", permission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, component.component,
+                "GET /sell/$id", permission.permissionString
+            )
         }
 
         model.addAttribute("itemName", product.map { it.name }.orElse("Hibás termék azonosító"))

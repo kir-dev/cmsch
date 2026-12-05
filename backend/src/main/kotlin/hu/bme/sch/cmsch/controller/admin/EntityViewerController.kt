@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.component.ComponentBase
 import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -54,10 +55,10 @@ class EntityViewerController(
         }
 
         if (config.showPermission.validate(user).not()) {
-            model.addAttribute("permission", config.showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "entity-view", "GET /entity/$entity", config.showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "entity-view",
+                "GET /entity/$entity", config.showPermission.permissionString
+            )
         }
 
         val actualEntity = classes[config.name]

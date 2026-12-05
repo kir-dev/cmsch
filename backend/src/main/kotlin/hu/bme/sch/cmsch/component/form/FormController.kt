@@ -75,11 +75,7 @@ class FormController(
         val user = auth.getUser()
         val permission = StaffPermissions.PERMISSION_CREATE_SHEETS
         if (permission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", permission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/refresh/$id", permission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/refresh/$id", permission)
         }
         return sheetsUpdaterService.orElseThrow().updateAllSheetsByForm(id)
     }

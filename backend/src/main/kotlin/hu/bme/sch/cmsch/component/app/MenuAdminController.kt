@@ -16,6 +16,7 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
@@ -104,10 +105,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /menu", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /menu", showPermission.permissionString
+            )
         }
 
         model.addAttribute("title", titlePlural)
@@ -137,10 +138,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /$view/edit/$id", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /$view/edit/$id", showPermission.permissionString
+            )
         }
         val role = RoleType.entries[id]
         model.addAttribute("id", id)
@@ -155,10 +156,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "POST /$view/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "POST /$view/edit/$id", editPermission.permissionString
+            )
         }
 
         val menus = mutableListOf<MenuSettingItem>()
@@ -208,10 +209,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /$view/import-csv", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /$view/import-csv", showPermission.permissionString
+            )
         }
 
         model.addAttribute("view", view)

@@ -62,11 +62,7 @@ class DebtsOfMyGroupAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (payPermission.validate(user).not()) {
-            model.addAttribute("permission", payPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/payed/$id",
-                payPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/payed/$id", payPermission)
         }
 
         val entity = productService.findTransactionById(id).getOrNull()
@@ -76,11 +72,7 @@ class DebtsOfMyGroupAdminController(
             return "admin404"
         }
         if (entity.responsibleGroupId != user.groupId) {
-            model.addAttribute("permission", payPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/payed/$id (debt of another group)",
-                payPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/payed/$id (debt of another group)", payPermission)
         }
 
         model.addAttribute("title", "Tartozás")
@@ -95,12 +87,7 @@ class DebtsOfMyGroupAdminController(
     fun payed(@PathVariable id: Int, model: Model, auth: Authentication): String {
         val user = auth.getUser()
         if (payPermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", payPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/payed/$id",
-                payPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/payed/$id", payPermission)
         }
 
         val entity = productService.findTransactionById(id).getOrNull()
@@ -111,12 +98,7 @@ class DebtsOfMyGroupAdminController(
             return "admin404"
         }
         if (entity.responsibleGroupId != user.groupId) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", payPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/payed/$id (debt of another group)",
-                payPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/payed/$id (debt of another group)", payPermission)
         }
 
         if (!entity.payed) {

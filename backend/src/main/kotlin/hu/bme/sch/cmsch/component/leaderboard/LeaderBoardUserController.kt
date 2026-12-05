@@ -66,12 +66,7 @@ class LeaderBoardUserController(
     fun refreshUserTopList(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         if (refreshPermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", refreshPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/refresh",
-                refreshPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/refresh", refreshPermission)
         }
 
         leaderBoardService.forceRecalculateForUsers()

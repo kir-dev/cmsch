@@ -4,6 +4,7 @@ import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.optimizeImage
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.resizeImage
 import hu.bme.sch.cmsch.util.urlEncode
 import jakarta.annotation.PostConstruct
@@ -52,10 +53,10 @@ class GalleryUploadController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "gallery-upload", "GET /gallery-upload", permissionControl.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "gallery-upload",
+                "GET /gallery-upload", permissionControl.permissionString
+            )
         }
 
         model.addAttribute("user", user)
@@ -79,10 +80,10 @@ class GalleryUploadController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "gallery-upload", "POST /gallery-upload", permissionControl.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "gallery-upload",
+                "POST /gallery-upload", permissionControl.permissionString
+            )
         }
 
         if (names.size != files.size) {
