@@ -11,5 +11,6 @@ import java.util.*
 interface EventRepository : CrudRepository<EventEntity, Int>, EntityPageDataSource<EventEntity, Int> {
     override fun findAll(): MutableIterable<EventEntity>
     fun findByUrl(url: String): Optional<EventEntity>
+    fun findByUrlAndVisibleTrue(url: String): Optional<EventEntity>
     fun findAllByVisibleTrueOrderByTimestampStart(): List<EventEntity>
 }

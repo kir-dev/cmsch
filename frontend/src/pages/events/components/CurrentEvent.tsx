@@ -28,8 +28,8 @@ const CurrentEvent = ({ event }: EventProps) => {
       <EventIndicator
         showLabel
         className="absolute top-5 right-5"
-        isCurrent={isCurrentEvent(now, event)}
-        isUpcoming={isUpcomingEvent(now, event)}
+        isCurrent={isCurrentEvent(now / 1000, event)}
+        isUpcoming={isUpcomingEvent(now / 1000, event)}
       />
       <CustomBreadcrumb items={breadcrumbItems} />
       <h2 className="text-3xl font-bold font-heading mt-2">{event.title}</h2>

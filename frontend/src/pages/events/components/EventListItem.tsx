@@ -21,12 +21,14 @@ const EventListItem = ({ event, useLink }: EventListItemProps) => {
     return <Navigate replace to={AbsolutePaths.ERROR} />
   }
 
+  const cardIsLink = !!config.components?.event?.enableDetailedView
+
   const innerComponent = (
     <div className="relative w-full overflow-hidden rounded-md border border-border">
       <div className="bg-cover bg-center" style={{ backgroundImage: event.previewImageUrl ? `url(${event.previewImageUrl})` : undefined }}>
         <div className={cn('p-4', event.previewImageUrl ? 'bg-background/70' : '')}>
           <h3 className="my-0 text-2xl font-bold">
-            {useLink ? (
+            {useLink && !cardIsLink ? (
               <Link to={`${AbsolutePaths.EVENTS}/${event.url}`} className="hover:underline">
                 {event.title}
               </Link>
@@ -51,11 +53,7 @@ const EventListItem = ({ event, useLink }: EventListItemProps) => {
 
   return (
     <div className="w-full">
-      {config.components?.event?.enableDetailedView ? (
-        <Link to={`${AbsolutePaths.EVENTS}/${event.url}`}> {innerComponent} </Link>
-      ) : (
-        innerComponent
-      )}
+      {cardIsLink ? <Link to={`${AbsolutePaths.EVENTS}/${event.url}`}> {innerComponent} </Link> : innerComponent}
     </div>
   )
 }

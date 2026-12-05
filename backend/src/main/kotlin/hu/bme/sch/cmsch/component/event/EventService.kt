@@ -18,6 +18,6 @@ class EventService(
             .filter { (user?.role ?: RoleType.GUEST).value >= it.minRole.value }
 
     @Transactional(readOnly = true)
-    fun getSpecificEvent(path: String) = eventsRepository.findByUrl(path)
+    fun getSpecificEvent(path: String) = eventsRepository.findByUrlAndVisibleTrue(path)
 
 }
