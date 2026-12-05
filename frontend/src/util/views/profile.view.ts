@@ -1,6 +1,5 @@
 import type { DebtView } from './debt.view'
 import type { GroupLeaderView } from './groupLeader.view'
-import type { GroupMemberLocationView } from './groupMemberLocation.view'
 import type { TokenView } from './token.view'
 
 export interface ProfileView {
@@ -35,7 +34,6 @@ export interface ProfileView {
 
   raceStats?: RaceStatsView
 
-  locations?: GroupMemberLocationView[]
   debts?: DebtView[]
 
   profileIsComplete?: boolean
@@ -96,6 +94,7 @@ export const MajorType = {
   UNKNOWN: 'UNKNOWN',
   IT: 'IT',
   EE: 'EE',
-  BPROF: 'BPROF'
+  BPROF: 'BPROF',
+  BIS: 'BIS'
 }
 export type MajorType = (typeof MajorType)[keyof typeof MajorType]

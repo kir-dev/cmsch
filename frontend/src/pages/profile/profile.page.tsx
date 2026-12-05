@@ -19,7 +19,7 @@ import React, { useEffect } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router'
 import { GroupLeaderContactList } from './components/GroupLeaderContactList'
 import { ProfileQR } from './components/ProfileQR'
-import { completedPercent, submittedPercent } from './util/percentFunctions'
+import { completedPercent, percent, submittedPercent } from './util/percentFunctions'
 
 import { CircularProgress } from '@/common-components/CircularProgress'
 
@@ -201,8 +201,8 @@ const ProfilePage = () => {
                 {component.riddleCounterName}
               </Link>
               <CircularProgress
-                value={((profile?.completedRiddleCount || 0) / (profile?.totalRiddleCount || 0)) * 100}
-                label={`${Math.round(((profile?.completedRiddleCount || 0) / (profile?.totalRiddleCount || 0)) * 100)}%`}
+                value={percent(profile?.completedRiddleCount || 0, profile?.totalRiddleCount || 0)}
+                label={`${Math.round(percent(profile?.completedRiddleCount || 0, profile?.totalRiddleCount || 0))}%`}
                 color="text-success"
               />
             </div>
@@ -216,8 +216,8 @@ const ProfilePage = () => {
                 {component.tokenCounterName}
               </Link>
               <CircularProgress
-                value={((profile?.collectedTokenCount || 0) / (profile?.totalTokenCount || 0)) * 100}
-                label={`${Math.round(((profile?.collectedTokenCount || 0) / (profile?.totalTokenCount || 0)) * 100)}%`}
+                value={percent(profile?.collectedTokenCount || 0, profile?.totalTokenCount || 0)}
+                label={`${Math.round(percent(profile?.collectedTokenCount || 0, profile?.totalTokenCount || 0))}%`}
                 color="text-success"
               />
             </div>

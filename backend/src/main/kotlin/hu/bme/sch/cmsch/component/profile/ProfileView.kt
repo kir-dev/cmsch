@@ -91,9 +91,6 @@ data class ProfileView(
     val incompleteTasks: List<String>? = null,
 
     @field:JsonView(FullDetails::class)
-    val locations: List<GroupMemberLocationDto>? = null,
-
-    @field:JsonView(FullDetails::class)
     val debts: List<DebtDto>? = null,
 
     @field:JsonView(FullDetails::class)

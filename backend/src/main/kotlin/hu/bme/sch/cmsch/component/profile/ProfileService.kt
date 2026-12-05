@@ -6,7 +6,6 @@ import hu.bme.sch.cmsch.component.debt.DebtDto
 import hu.bme.sch.cmsch.component.debt.SoldProductRepository
 import hu.bme.sch.cmsch.component.kirpay.KirPayAccountWithVouchersView
 import hu.bme.sch.cmsch.component.kirpay.KirPayService
-import hu.bme.sch.cmsch.component.location.LocationService
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.component.login.LoginComponent
 import hu.bme.sch.cmsch.component.race.RaceService
@@ -22,7 +21,6 @@ import hu.bme.sch.cmsch.model.GroupEntity
 import hu.bme.sch.cmsch.model.UserEntity
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
-import hu.bme.sch.cmsch.service.TimeService
 import hu.bme.sch.cmsch.util.isAvailableForRole
 import hu.bme.sch.cmsch.util.mapIfTrue
 import org.slf4j.LoggerFactory
@@ -33,7 +31,11 @@ import org.springframework.transaction.annotation.Isolation
 import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
 import java.util.*
+import java.util.regex.PatternSyntaxException
 import kotlin.jvm.optionals.getOrDefault
+
+private const val MAX_ALIAS_LENGTH = 64
+private const val FORBIDDEN_ALIAS_CHARS = "<>\"'&"
 
 @Service
 @ConditionalOnBean(ProfileComponent::class)
@@ -42,14 +44,12 @@ class ProfileService(
     private val userRepository: UserRepository,
     private val profileComponent: ProfileComponent,
     private val debtsRepository: Optional<SoldProductRepository>,
-    private val locationService: Optional<LocationService>,
     private val tokenService: Optional<TokenCollectorService>,
     private val tokenComponent: Optional<TokenComponent>,
     private val tasksService: Optional<TasksService>,
     private val riddleService: Optional<RiddleBusinessLogicService>,
     private val raceService: Optional<RaceService>,
     private val loginComponent: Optional<LoginComponent>,
-    private val clock: TimeService,
     private val startupPropertyConfig: StartupPropertyConfig,
     private val admissionService: Optional<AdmissionService>,
     private val cheersBmejegyService: CheersBmejegyService?,
@@ -91,7 +91,7 @@ class ProfileService(
             fallbackGroup = fetchFallbackGroup(),
 
             // Token component
-            tokens = tokenService.map { repo -> repo.getTokensForUser(user) }.orElse(null),
+            tokens = fetchTokens(user, group).orElse(null),
             collectedTokenCount = fetchCollectedTokenCount(user, group, tokenCategoryToDisplay).orElse(null),
             totalTokenCount = fetchTotalTokenCount(tokenCategoryToDisplay).orElse(null),
             minTokenToComplete = tokenComponent.map { it.collectRequiredTokens.toInt() }.orElse(null),
@@ -115,9 +115,6 @@ class ProfileService(
             // Race component
             raceStats = raceStats,
 
-            // Locations component
-            locations = profileComponent.showGroupLeadersLocations.mapIfTrue { fetchLocations(group).orElse(null) },
-
             // Debt controller
             debts = fetchDebts(user).orElse(null),
 
@@ -129,11 +126,11 @@ class ProfileService(
     private fun mapQr(user: UserEntity): String? {
         val canSeeQr = profileComponent.showQrMinRole.isAvailableForRole(user.role) && profileComponent.showQr
 
-        if (profileComponent.showQrOnlyIfTicketPresent && (canSeeQr || profileComponent.showProfilePicture)) {
+        if (profileComponent.showQrOnlyIfTicketPresent && canSeeQr) {
             return if (admissionService.map { it.hasTicket(user.cmschId) }.getOrDefault(false)) user.cmschId else null
         }
 
-        return if (canSeeQr || profileComponent.showProfilePicture) {
+        return if (canSeeQr) {
             if (profileComponent.bmejegyQrIfPresent)
                 fetchBmejegyTicket(user)
             else
@@ -158,8 +155,14 @@ class ProfileService(
             }
         }
 
+    private fun fetchTokens(user: CmschUser, group: GroupEntity?) =
+        when (startupPropertyConfig.tokenOwnershipMode) {
+            OwnershipType.USER -> tokenService.map { repo -> repo.getTokensForUser(user) }
+            OwnershipType.GROUP -> if (group == null) Optional.of(listOf()) else tokenService.map { repo -> repo.getTokensForGroup(group) }
+        }
+
     private fun fetchCollectedTokenCount(user: CmschUser, group: GroupEntity?, tokenCategoryToDisplay: String) =
-        when (startupPropertyConfig.riddleOwnershipMode) {
+        when (startupPropertyConfig.tokenOwnershipMode) {
             OwnershipType.USER -> tokenService.map { repo ->
                 if (tokenCategoryToDisplay == ALL_TOKEN_TYPE) {
                     repo.countTokensForUser(user)
@@ -196,21 +199,6 @@ class ProfileService(
             ).filter { it.name.isNotBlank() }
         }
 
-    private fun fetchLocations(group: GroupEntity?) =
-        locationService.map { repo ->
-            repo.findLocationsOfGroup(group?.id ?: 0)
-                .filter { it.timestamp + profileComponent.locationTimeout > clock.getTimeInSeconds() }
-                .map {
-                    GroupMemberLocationDto(
-                        it.alias.ifBlank { it.userName },
-                        it.longitude,
-                        it.latitude,
-                        it.accuracy,
-                        it.timestamp
-                    )
-                }
-        }
-
     private fun fetchDebts(user: UserEntity) = debtsRepository
         .map { repo ->
             repo.findAllByOwnerId(user.id)
@@ -242,7 +230,15 @@ class ProfileService(
     @Retryable(value = [SQLException::class], maxRetries = 5, delay = 500L, multiplier = 1.5)
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     fun changeAlias(user: UserEntity, newAlias: String): Boolean {
-        return if (newAlias.matches(Regex(profileComponent.aliasRegex))) {
+        if (newAlias.trim().length > MAX_ALIAS_LENGTH || newAlias.any { it in FORBIDDEN_ALIAS_CHARS || it.isISOControl() })
+            return false
+        val aliasRegex = try {
+            Regex(profileComponent.aliasRegex)
+        } catch (e: PatternSyntaxException) {
+            log.error("Invalid alias regex in profile settings: {}", e.message)
+            return false
+        }
+        return if (newAlias.matches(aliasRegex)) {
             user.alias = newAlias.trim()
             userRepository.save(user)
             true

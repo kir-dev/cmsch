@@ -57,9 +57,6 @@ class ProfileComponent(
     var tokenCounterName by StringSettingRef("QR kódok",
         fieldName = "Token számláló neve", description = "Ez a felirata a token számlálónak")
 
-    var tokenCounterCategory by StringSettingRef("default", serverSideOnly = true,
-        fieldName = "Token számláló kategóriái", description = "Ebből a kategóriából számolja a tokeneket. A '*' minden kategóriát jelent.")
-
     var showRaceStats by BooleanSettingRef(fieldName = "Mérés eredmény látható",
         description = "Legyen-e látható a mérés eredmény?")
 
@@ -138,10 +135,6 @@ class ProfileComponent(
 
     var showGroupLeadersLocations by BooleanSettingRef(fieldName = "Vezetők helyzetének mutatása",
         description = "A csoportvezetők aktuális pozíciójának megjelenítése")
-
-    var locationTimeout by NumberSettingRef(600, serverSideOnly = true,
-        fieldName = "Helyzet lejárata", strictConversion = false,
-        description = "Ennyi ideig (másodpercben) jelenjen meg a helyzet az utolsó frissítés után")
 
     /// -------------------------------------------------------------------------------------------------------------------
     ///
