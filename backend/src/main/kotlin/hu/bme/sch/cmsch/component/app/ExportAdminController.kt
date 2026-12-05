@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.setting.MutableSetting
 import hu.bme.sch.cmsch.setting.SettingRef
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -74,8 +75,7 @@ class ExportAdminController(
     ): ByteArray {
         val user = auth.getUser()
         permissionControl.requireFor(user)
-        response.setHeader("Content-Disposition",
-            "attachment; filename=\"application-live-${clock.getTime()}.properties\"")
+        response.setDownloadFileName("application-live-${clock.getTime()}.properties")
 
         val charset = if (useIsoEncoding) StandardCharsets.ISO_8859_1 else StandardCharsets.UTF_8
         response.contentType = MediaType(MediaType.APPLICATION_OCTET_STREAM, charset).toString()

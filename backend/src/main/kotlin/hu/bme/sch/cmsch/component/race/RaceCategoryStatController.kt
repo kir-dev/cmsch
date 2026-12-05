@@ -8,6 +8,7 @@ import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.MediaType
@@ -78,7 +79,7 @@ class RaceCategoryStatController(
     fun saveStatsAsCsv(@PathVariable id: Int, auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"race-category-export-${id}.csv\"")
+        response.setDownloadFileName("race-category-export-${id}.csv")
         return descriptor.exportToCsv(fetchSublist(id).toList()).toByteArray()
     }
 

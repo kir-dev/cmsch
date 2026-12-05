@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.support
 
+import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.controller.admin.ControlAction
 import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
@@ -135,56 +136,49 @@ class SupportAdminController(
         @RequestParam(defaultValue = "") solver: String,
         @RequestParam(defaultValue = "false") internalOnly: Boolean,
         auth: Authentication
-    ): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.validate(user).not()) {
-            auditLog.admin403(user, component.component, "POST /support/reply/$id", StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.permissionString)
-            return "redirect:/admin/control/support"
-        }
+    ): String = threadAction(id, "reply", auth) { user ->
         if (content.isNotBlank()) {
             val displayName = solver.ifBlank { user.userName }
             supportService.addAdminReply(id, content, user, displayName, internalOnly)
             val type = if (internalOnly) "internal comment" else "reply"
-            auditLog.edit(user, component.component, "Admin $type on support thread $id")
+            "Admin $type on support thread $id"
+        } else {
+            null
         }
-        return "redirect:/admin/control/support/view/$id"
     }
 
     @PostMapping("/claim/{id}")
-    fun claimThread(@PathVariable id: Int, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.validate(user).not()) {
-            auditLog.admin403(user, component.component, "POST /support/claim/$id", StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.permissionString)
-            return "redirect:/admin/control/support"
-        }
+    fun claimThread(@PathVariable id: Int, auth: Authentication): String = threadAction(id, "claim", auth) { user ->
         val adminEntity = userRepository.findByInternalId(user.internalId).orElse(null)
         val defaultName = adminEntity?.let { userService.resolveConfig(it.config).supportDefaultName } ?: ""
         supportService.claimThread(id, user, defaultName)
-        auditLog.edit(user, component.component, "Admin claimed support thread $id")
-        return "redirect:/admin/control/support/view/$id"
+        "Admin claimed support thread $id"
     }
 
     @PostMapping("/close/{id}")
-    fun closeThread(@PathVariable id: Int, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.validate(user).not()) {
-            auditLog.admin403(user, component.component, "POST /support/close/$id", StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.permissionString)
-            return "redirect:/admin/control/support"
-        }
+    fun closeThread(@PathVariable id: Int, auth: Authentication): String = threadAction(id, "close", auth) {
         supportService.closeThread(id)
-        auditLog.edit(user, component.component, "Admin closed support thread $id")
-        return "redirect:/admin/control/support/view/$id"
+        "Admin closed support thread $id"
     }
 
     @PostMapping("/reopen/{id}")
-    fun reopenThread(@PathVariable id: Int, auth: Authentication): String {
+    fun reopenThread(@PathVariable id: Int, auth: Authentication): String = threadAction(id, "reopen", auth) {
+        supportService.reopenThread(id)
+        "Admin reopened support thread $id"
+    }
+
+    /**
+     * The common part of the thread actions: without the answer permission the denial is audited and the user goes back
+     * to the thread list. Otherwise [action] runs; the audit text it returns is logged as an edit (`null` logs
+     * nothing), and the thread is shown again.
+     */
+    private inline fun threadAction(id: Int, endpoint: String, auth: Authentication, action: (CmschUser) -> String?): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.validate(user).not()) {
-            auditLog.admin403(user, component.component, "POST /support/reopen/$id", StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.permissionString)
+            auditLog.admin403(user, component.component, "POST /support/$endpoint/$id", StaffPermissions.PERMISSION_ANSWER_SUPPORT_THREADS.permissionString)
             return "redirect:/admin/control/support"
         }
-        supportService.reopenThread(id)
-        auditLog.edit(user, component.component, "Admin reopened support thread $id")
+        action(user)?.let { auditLog.edit(user, component.component, it) }
         return "redirect:/admin/control/support/view/$id"
     }
 }

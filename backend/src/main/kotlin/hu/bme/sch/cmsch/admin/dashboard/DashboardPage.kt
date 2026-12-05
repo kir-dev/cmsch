@@ -11,6 +11,7 @@ import hu.bme.sch.cmsch.service.PermissionValidator
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.MediaType
@@ -142,7 +143,7 @@ abstract class DashboardPage(
             .with(csvSchema)
             .writeValue(outputStream, rows)
 
-        response.setHeader("Content-Disposition", "attachment; filename=\"$fileName.csv\"")
+        response.setDownloadFileName("$fileName.csv")
         return outputStream.toByteArray()
     }
 

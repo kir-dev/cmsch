@@ -3,6 +3,7 @@ package hu.bme.sch.cmsch.util
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
+import jakarta.servlet.http.HttpServletResponse
 import org.springframework.ui.Model
 
 const val EDIT_PERMISSION_CHECK_AUDIT = "editPermissionCheck() validation"
@@ -32,3 +33,10 @@ fun permissionDenied(
     auditLog.admin403(user, component, endpoint, auditPermission)
     return "admin403"
 }
+
+/**
+ * Sets the Content-Disposition header that makes the browser save the response as [fileName]. The name is quoted,
+ * except with [quoted] = false, which two endpoints still use.
+ */
+fun HttpServletResponse.setDownloadFileName(fileName: String, quoted: Boolean = true) =
+    setHeader("Content-Disposition", if (quoted) "attachment; filename=\"$fileName\"" else "attachment; filename=$fileName")

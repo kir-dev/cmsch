@@ -19,6 +19,7 @@ import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
@@ -185,7 +186,7 @@ class MenuAdminController(
 
         csvMapper.writer(csvSchema).writeValue(outputStream, menuService.exportMenu())
 
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view.csv\"")
+        response.setDownloadFileName("$view.csv")
         return outputStream.toByteArray()
     }
 

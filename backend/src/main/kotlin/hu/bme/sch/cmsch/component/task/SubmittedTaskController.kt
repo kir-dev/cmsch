@@ -10,6 +10,7 @@ import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.MediaType
@@ -107,7 +108,7 @@ class SubmittedTaskController(
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
+        response.setDownloadFileName("$view-filtered-export.csv")
         when (startupPropertyConfig.taskOwnershipMode) {
             OwnershipType.GROUP -> return filterDescriptor.exportToCsv(fetchOverview(user).map {
                 SubmittedTaskFilteredView(

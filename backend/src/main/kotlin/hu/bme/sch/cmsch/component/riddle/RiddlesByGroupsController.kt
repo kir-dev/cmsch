@@ -10,6 +10,7 @@ import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.MediaType
@@ -136,7 +137,7 @@ class RiddlesByGroupsController(
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
+        response.setDownloadFileName("$view-filtered-export.csv")
         return filterDescriptor.exportToCsv(riddleMappingRepository.findAll()
             .filter { it.completed }
             .map {

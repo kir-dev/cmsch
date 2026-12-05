@@ -23,6 +23,7 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EDIT_TOKENS
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_TOKEN_SUBMISSIONS
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -222,7 +223,7 @@ class TokenAdminTokensByUsersOfGroupsController(
             .setMarginTop(20f))
 
         document.close()
-        response.addHeader("Content-Disposition", "attachment; filename=jelenleti-export-${group.name}.pdf")
+        response.setDownloadFileName("jelenleti-export-${group.name}.pdf", quoted = false)
         return ResponseEntity.ok(output.toByteArray())
     }
 

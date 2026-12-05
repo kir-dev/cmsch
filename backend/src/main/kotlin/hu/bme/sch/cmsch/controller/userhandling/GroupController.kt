@@ -12,6 +12,7 @@ import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
@@ -87,7 +88,7 @@ class GroupController(
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
+        response.setDownloadFileName("$view-filtered-export.csv")
         return filterDescriptor.exportToCsv(fetchOverview(user).map { GroupFilteredExportView(it.id, it.name) }).toByteArray()
     }
 

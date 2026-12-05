@@ -10,6 +10,7 @@ import hu.bme.sch.cmsch.extending.FormSubmissionListener
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.MediaType
@@ -133,7 +134,7 @@ class ResponsesController(
         val headers = "submitterGroupId,submitterGroupName,submitterUserId,submitterUserName,creationDate,accepted,rejected,$header"
 
         val result = CsvMapper().writeValueAsString(entries)
-        response.setHeader("Content-Disposition", "attachment; filename=\"form-${id}-responses.csv\"")
+        response.setDownloadFileName("form-${id}-responses.csv")
         return headers + "\n" + result
     }
 

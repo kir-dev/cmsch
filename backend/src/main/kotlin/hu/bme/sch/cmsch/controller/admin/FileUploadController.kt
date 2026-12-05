@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.controller.admin
 
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
+import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
@@ -38,23 +39,11 @@ class FileUploadController(
     }
 
     @GetMapping("")
-    fun view(model: Model, auth: Authentication, @RequestParam(defaultValue = "no") uploaded: String): String {
-        val user = auth.getUser()
-        adminMenuService.addPartsForMenu(user, model)
-        if (permissionControl.validate(user).not()) {
-            return permissionDenied(
-                model, user, adminMenuService, auditLog, "file-upload",
-                "GET /upload-file", permissionControl.permissionString
-            )
-        }
-
-        model.addAttribute("user", user)
-        model.addAttribute("uploaded", uploaded)
-        model.addAttribute("baseUrl", applicationComponent.adminSiteUrl)
-        model.addAttribute("permission", permissionControl.permissionString)
-
-        return "uploadFile"
-    }
+    fun view(model: Model, auth: Authentication, @RequestParam(defaultValue = "no") uploaded: String): String =
+        uploadPage(
+            model, auth.getUser(), uploaded, permissionControl, "file-upload", "GET /upload-file", "uploadFile",
+            adminMenuService, auditLog, applicationComponent
+        )
 
     @PostMapping("")
     fun uploadImage(
@@ -97,4 +86,33 @@ class FileUploadController(
         return "${newName.urlEncode()}.$extension"
     }
 
+}
+
+/**
+ * The GET of the file and the gallery upload pages: the upload form, or the 403 page (audited with [component] and
+ * [endpoint]) without [permission]. [uploaded] tells the page whether it was opened after an upload.
+ */
+internal fun uploadPage(
+    model: Model,
+    user: CmschUser,
+    uploaded: String,
+    permission: PermissionValidator,
+    component: String,
+    endpoint: String,
+    view: String,
+    adminMenuService: AdminMenuService,
+    auditLog: AuditLogService,
+    applicationComponent: ApplicationComponent,
+): String {
+    adminMenuService.addPartsForMenu(user, model)
+    if (permission.validate(user).not()) {
+        return permissionDenied(model, user, adminMenuService, auditLog, component, endpoint, permission.permissionString)
+    }
+
+    model.addAttribute("user", user)
+    model.addAttribute("uploaded", uploaded)
+    model.addAttribute("baseUrl", applicationComponent.adminSiteUrl)
+    model.addAttribute("permission", permission.permissionString)
+
+    return view
 }

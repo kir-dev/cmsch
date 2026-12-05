@@ -7,6 +7,7 @@ import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_LEADERBOARD
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
@@ -86,7 +87,7 @@ abstract class LeaderBoardAdminController<T : IdentifiableEntity>(
     fun saveAsCsv(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"$csvFileName\"")
+        response.setDownloadFileName(csvFileName)
         return descriptor.exportToCsv(board()).toByteArray()
     }
 

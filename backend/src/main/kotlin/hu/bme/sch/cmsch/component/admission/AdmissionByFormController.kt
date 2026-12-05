@@ -10,6 +10,7 @@ import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EXPORT_ADMISSION
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_VALIDATE_ADMISSION
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.MediaType
@@ -115,7 +116,7 @@ class AdmissionByFormController(
 
         val outputStream = admissionService.generateAdmissionExportForForm(id)
 
-        response.setHeader("Content-Disposition", "attachment; filename=\"form-export-${id}.csv\"")
+        response.setDownloadFileName("form-export-${id}.csv")
         return outputStream.toByteArray()
     }
 

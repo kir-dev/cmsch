@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.model.AuditLogByDayEntry
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.HttpStatus
@@ -107,7 +108,7 @@ class AuditLogController(
     fun exportAll(auth: Authentication, response: HttpServletResponse): String {
         val user = auth.getUser()
         showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"audit-log-full.txt\"")
+        response.setDownloadFileName("audit-log-full.txt")
         return auditLogService.getAllLogText()
     }
 
@@ -122,7 +123,7 @@ class AuditLogController(
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         }
 
-        response.addHeader("Content-Disposition", "attachment; filename=audit-log-${id}.txt")
+        response.setDownloadFileName("audit-log-${id}.txt", quoted = false)
         return ResponseEntity.ok(auditLogService.getLogTextForDay(id).toByteArray(StandardCharsets.UTF_8))
     }
 

@@ -44,47 +44,29 @@ class AdmissionApiController(
     private val log = LoggerFactory.getLogger(javaClass)
 
     @GetMapping("/")
-    fun admission(model: Model, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            return permissionDenied(
-                model, user, adminMenuService, auditLogService, admissionComponent.component,
-                "GET /admission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
-            )
-        }
-
-        model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/resolve")
-        return "admission"
-    }
+    fun admission(model: Model, auth: Authentication): String =
+        scannerPage(model, auth, "GET /admission", "/resolve")
 
     @GetMapping("/ticket")
-    fun ticketAdmission(model: Model, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            return permissionDenied(
-                model, user, adminMenuService, auditLogService, admissionComponent.component,
-                "GET /admission/ticket", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
-            )
-        }
-
-        model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/ticket-resolve")
-        return "admission"
-    }
+    fun ticketAdmission(model: Model, auth: Authentication): String =
+        scannerPage(model, auth, "GET /admission/ticket", "/ticket-resolve")
 
     @GetMapping("/form/{formId}")
-    fun admissionForm(model: Model, auth: Authentication, @PathVariable formId: Int): String {
+    fun admissionForm(model: Model, auth: Authentication, @PathVariable formId: Int): String =
+        scannerPage(model, auth, "GET /admission/form/${formId}", "/resolve/${formId}")
+
+    /** The scanner page; [resolveUrl] is the endpoint (under /admin/admission) that the page sends the scanned ids to. */
+    private fun scannerPage(model: Model, auth: Authentication, endpoint: String, resolveUrl: String): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
             return permissionDenied(
                 model, user, adminMenuService, auditLogService, admissionComponent.component,
-                "GET /admission/form/${formId}", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
+                endpoint, StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
             )
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/resolve/${formId}")
+        model.addAttribute("resolveUrl", resolveUrl)
         return "admission"
     }
 

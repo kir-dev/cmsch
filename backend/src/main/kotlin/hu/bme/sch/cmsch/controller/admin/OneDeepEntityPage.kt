@@ -14,6 +14,7 @@ import hu.bme.sch.cmsch.util.EDIT_PERMISSION_CHECK_AUDIT
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.transaction
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
@@ -712,7 +713,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         if (!exportEnabled || !showPermission.validate(user)) {
             throw IllegalStateException("Insufficient permissions")
         }
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-export.csv\"")
+        response.setDownloadFileName("$view-export.csv")
         val overview = transactionManager.transaction(readOnly = true) { fetchOverviewForExport(user) }
         return descriptor.exportToCsv(filterOverview(user, overview).toList()).toByteArray()
     }
