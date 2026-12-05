@@ -73,5 +73,5 @@ class TokenSubmissionsController(
     adminMenuIcon = "raw_on",
     adminMenuPriority = 6,
 
-    searchSettings = calculateSearchSettings<TokenPropertyEntity>(false)
+    searchSettings = calculateSearchSettings<TokenPropertyRawView>(false)
 )

@@ -1577,7 +1577,7 @@
   adminMenuIcon: "raw_on"
   adminMenuPriority: 6
   ignoreFromMenu: false
-  searchSettings: search(columns=[], fuzzy=false)
+  searchSettings: search(columns=[(ownerGroupId, Csoport id), (ownerGroupName, Csoport név), (ownerUserId, Felhasználó id), (ownerUserName, Felhasználó név), (score, Pont), (token, Token)], fuzzy=false)
   entitySourceMapping: [Void]
   controlActions:
     - control(Megtekintés | show/{id} | visibility | perm(TOKEN_CONTROL) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
