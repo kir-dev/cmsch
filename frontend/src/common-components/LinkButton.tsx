@@ -8,6 +8,18 @@ export type LinkProps = {
   newTab?: boolean
 }
 
+const SAFE_PROTOCOLS = ['http:', 'https:', 'mailto:', 'tel:']
+
+// The href may come from staff-edited data, so only allow navigating to safe schemes (no javascript: etc.)
+const toSafeExternalUrl = (href: string) => {
+  try {
+    const url = new URL(href, location.href)
+    return SAFE_PROTOCOLS.includes(url.protocol) ? url.href : undefined
+  } catch {
+    return undefined
+  }
+}
+
 export const LinkButton: FC<LinkProps & ButtonProps> = ({ external, href, children, newTab = true, ...props }) => {
   const navigate = useNavigate()
   return (
@@ -15,10 +27,12 @@ export const LinkButton: FC<LinkProps & ButtonProps> = ({ external, href, childr
       {...props}
       onClick={() => {
         if (external) {
+          const url = toSafeExternalUrl(href)
+          if (!url) return
           if (newTab) {
-            window.open(href)
+            window.open(url, '_blank', 'noopener,noreferrer')
           } else {
-            location.href = href
+            location.href = url
           }
         } else {
           navigate(href)

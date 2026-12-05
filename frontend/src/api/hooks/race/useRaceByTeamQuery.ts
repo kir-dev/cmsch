@@ -7,7 +7,7 @@ import axios from 'axios'
 
 export const useRaceByTeamQuery = (teamId: string) => {
   return useQuery<RaceView, Error>({
-    queryKey: [QueryKeys.RACE, teamId],
+    queryKey: [QueryKeys.RACE_BY_TEAM, teamId],
     queryFn: async () => {
       const response = await axios.get<RaceView>(joinPath(ApiPaths.RACE_BY_TEAM, teamId))
       return response.data

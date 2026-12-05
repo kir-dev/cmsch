@@ -13,10 +13,15 @@ interface WalletButtonProps {
 export function WalletButton({ userId, type, name }: WalletButtonProps) {
   const url = useMemo(() => {
     if (!PASS_SERVER_URL || !PASS_TEMPLATE) return
-    const urlFactory = new URL(joinPath(PASS_SERVER_URL, type, PASS_TEMPLATE))
-    urlFactory.searchParams.append('name', name)
-    urlFactory.searchParams.append('userId', userId)
-    return urlFactory.toString()
+    try {
+      const urlFactory = new URL(joinPath(PASS_SERVER_URL, type, PASS_TEMPLATE))
+      urlFactory.searchParams.append('name', name)
+      urlFactory.searchParams.append('userId', userId)
+      return urlFactory.toString()
+    } catch {
+      // Invalid PASS_SERVER_URL, don't crash the profile page
+      return undefined
+    }
   }, [name, userId, type])
 
   if (!url) return null

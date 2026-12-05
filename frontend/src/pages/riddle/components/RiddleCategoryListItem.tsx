@@ -7,7 +7,7 @@ interface RiddleCategoryListItemProps {
 }
 
 export function RiddleCategoryListItem({ category, onClick }: RiddleCategoryListItemProps) {
-  const percentage = (category.completed / category.total) * 100
+  const percentage = category.total === 0 ? 0 : (category.completed / category.total) * 100
 
   return (
     <div

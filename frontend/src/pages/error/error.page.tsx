@@ -13,17 +13,18 @@ type Props = {
 
 export const ErrorPage = ({ message: messageProp }: Props) => {
   const { clearMessage, message, type } = useServiceContext()
-  const [clonedMessage, setClonedMessage] = useState<string | undefined>('')
-  const [clonedMessageType, setClonedMessageType] = useState<MessageTypes>(MessageTypes.GENERAL)
+  // Cloning the error is needed to clear the error globally
+  // The message from prop can override the message
+  const [clonedMessage, setClonedMessage] = useState<string | undefined>(() => messageProp || message)
+  const [clonedMessageType, setClonedMessageType] = useState<MessageTypes>(() => type || MessageTypes.GENERAL)
   useEffect(() => {
-    // Cloning the error is needed to clear the error globally
-    // The message from prop can override the message
+    // Only a newly sent message is consumed, clearing it must not wipe the one already shown
+    if (message === undefined) return
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setClonedMessage(messageProp || message)
     setClonedMessageType(type || MessageTypes.GENERAL)
     // Clear the error from the context since the user has already been notified, and prepare for navigation
     clearMessage()
-    // No need for deps because the clearError would clear this error page too
   }, [clearMessage, message, messageProp, type])
   // If there is no error ATM, redirect to home page
   if (clonedMessage === undefined) return <Navigate to="/" />

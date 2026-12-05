@@ -41,7 +41,7 @@ export const useLeaderBoardQuery = (type: 'short' | 'detailed' | 'categorized' =
   }
 
   return useQuery<TempLeaderBoardView, Error, LeaderBoardView>({
-    queryKey: [QueryKeys.LEADERBOARD],
+    queryKey: [QueryKeys.LEADERBOARD, type],
     queryFn: fetchLeaderBoard
   })
 }

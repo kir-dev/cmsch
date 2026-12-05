@@ -40,7 +40,8 @@ export function MapContent({ showUserLocation, mapData, className, height = 400 
   }, [showUserLocation, getPosition])
 
   useEffect(() => {
-    if (showUserLocation && isGeolocationEnabled && !isGeolocationAvailable) {
+    // Not supported by the browser, or the user denied the permission
+    if (showUserLocation && (!isGeolocationAvailable || !isGeolocationEnabled)) {
       toast({ title: l('location-sensor-denied'), variant: 'destructive' })
     }
   }, [showUserLocation, isGeolocationAvailable, isGeolocationEnabled, toast])

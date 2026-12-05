@@ -4,7 +4,7 @@ import { ErrorBoundary } from '@/util/errorBoundary.tsx'
 import { l } from '@/util/language'
 import { AbsolutePaths } from '@/util/paths'
 import { type PropsWithChildren, useEffect } from 'react'
-import { Navigate } from 'react-router'
+import { Navigate, useLocation } from 'react-router'
 import { EnableNotifications } from '../EnableNotifications'
 import { Footer } from '../footer/Footer'
 import { Navbar } from '../navigation/Navbar'
@@ -16,6 +16,7 @@ export const CmschLayout = ({ children }: PropsWithChildren) => {
   const config = useConfigContext()
   const { sendMessage } = useServiceContext()
   const component = config?.components?.app
+  const location = useLocation()
 
   useEffect(() => {
     if (!component) sendMessage(l('component-unavailable'))
@@ -34,7 +35,8 @@ export const CmschLayout = ({ children }: PropsWithChildren) => {
           <ErrorBoundary>
             <Warning />
             <EnableNotifications />
-            <ErrorBoundary>{children}</ErrorBoundary>
+            {/* Keyed on the path, so a crash on one page doesn't stick to every other page */}
+            <ErrorBoundary key={location.pathname}>{children}</ErrorBoundary>
           </ErrorBoundary>
         </main>
         <Footer />

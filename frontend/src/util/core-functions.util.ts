@@ -53,7 +53,7 @@ export const stringifyTimeStamp = (timeStamp: number, options: Intl.DateTimeForm
 export const stringifyTimeRange = (fromTimeStamp: number, toTimeStamp: number) => {
   const from = new Date(fromTimeStamp)
   const to = new Date(toTimeStamp)
-  if (from.getDate() === to.getDate() && from.getMonth() === from.getMonth()) {
+  if (from.toDateString() === to.toDateString()) {
     return `${from.toLocaleString('hu-HU', GROUP_BY_DAY_OPTIONS)} ${from.toLocaleString(
       'hu-HU',
       HOUR_AND_MIN_OPTIONS
@@ -79,7 +79,12 @@ export function getColorShadesForColor(color: string) {
 }
 
 export function joinPath(...parts: (string | number | undefined)[]) {
-  return parts.filter((part) => part !== undefined && part !== null && part !== '').join('/')
+  // The first part is a constant prefix (may contain '/'), the rest are single path segments and are encoded,
+  // so values from the URL or a QR code can't add extra segments (e.g. '../../x')
+  return parts
+    .filter((part) => part !== undefined && part !== null && part !== '')
+    .map((part, index) => (index === 0 ? String(part) : encodeURIComponent(String(part))))
+    .join('/')
 }
 
 export function isCheckbox(type: FormFieldVariants) {

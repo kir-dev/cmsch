@@ -20,7 +20,6 @@ export interface Components {
   countdown?: Countdown
   debt?: Debt
   event?: Event
-  extraPage?: ExtraPage
   groupselection?: GroupSelection
   home?: Home
   gallery?: Gallery
@@ -328,8 +327,6 @@ export interface Debt {
 }
 
 export type UserHandling = object
-
-export type ExtraPage = object
 
 export interface Location {
   title: string

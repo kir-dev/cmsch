@@ -10,7 +10,9 @@ export const initAxios = () => {
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false
+      refetchOnWindowFocus: false,
+      // 4xx answers are deterministic, retrying them only delays the error page
+      retry: (failureCount, error) => failureCount < 3 && !(axios.isAxiosError(error) && error.response && error.response.status < 500)
     }
   }
 })
