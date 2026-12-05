@@ -144,7 +144,9 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
         val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) { filterOverview(user, fetchSublist(id)) }
         val rows = descriptor.getTableData(overview)
-        return renderOverview(model, user, columns, rows, controlActions, innerSearchSettings)
+        // Purge deletes every inner row, not just this sub-list, so it is only offered on the outer list
+        return renderOverview(model, user, columns, rows, controlActions, innerSearchSettings,
+            buttons = buttonActions.filter { it.target != "purge" })
     }
 
     open fun fetchOuterOverview(): Iterable<OUTER> {

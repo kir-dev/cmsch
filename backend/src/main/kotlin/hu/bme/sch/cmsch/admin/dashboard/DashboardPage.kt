@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.admin.dashboard
 
+import hu.bme.sch.cmsch.admin.neutralizeCsvFormula
 import tools.jackson.dataformat.csv.CsvMapper
 import tools.jackson.dataformat.csv.CsvSchema
 import hu.bme.sch.cmsch.component.ComponentBase
@@ -141,7 +142,7 @@ abstract class DashboardPage(
         val outputStream = ByteArrayOutputStream()
         CsvMapper().writerFor(List::class.java)
             .with(csvSchema)
-            .writeValue(outputStream, rows)
+            .writeValue(outputStream, rows.map { row -> row.map { if (it is String) neutralizeCsvFormula(it) else it } })
 
         response.setDownloadFileName("$fileName.csv")
         return outputStream.toByteArray()

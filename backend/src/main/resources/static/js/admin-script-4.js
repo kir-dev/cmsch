@@ -307,6 +307,32 @@ function markdownToolbar() {
     ];
 }
 
+const MARKDOWN_PREVIEW_TAGS = new Set(['a', 'b', 'blockquote', 'br', 'code', 'del', 'em', 'h1', 'h2', 'h3', 'h4', 'h5',
+    'h6', 'hr', 'i', 'img', 'input', 'li', 'ol', 'p', 'pre', 's', 'span', 'strong', 'sub', 'sup', 'table', 'tbody', 'td',
+    'th', 'thead', 'tr', 'ul']);
+const MARKDOWN_PREVIEW_ATTRIBUTES = new Set(['href', 'src', 'alt', 'title', 'class', 'start', 'align', 'type', 'checked',
+    'disabled']);
+
+// The preview is assigned with innerHTML, so the rendered markdown is reduced to an allow-list of tags and attributes
+function sanitizeMarkdownPreview(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.body.querySelectorAll('*').forEach(element => {
+        if (!MARKDOWN_PREVIEW_TAGS.has(element.tagName.toLowerCase())) {
+            element.remove();
+            return;
+        }
+        Array.from(element.attributes).forEach(attribute => {
+            const name = attribute.name.toLowerCase();
+            const value = attribute.value.trim();
+            const unsafeUrl = (name === 'href' || name === 'src') && /^[^/?#]*:/.test(value)
+                && !/^(https?|mailto):/i.test(value);
+            if (!MARKDOWN_PREVIEW_ATTRIBUTES.has(name) || unsafeUrl)
+                element.removeAttribute(attribute.name);
+        });
+    });
+    return doc.body.innerHTML;
+}
+
 function createMarkdownEditor(element, readOnly = false) {
     const editor = new EasyMDE({
         element: element,
@@ -314,6 +340,9 @@ function createMarkdownEditor(element, readOnly = false) {
         nativeSpellcheck: false,
         autoDownloadFontAwesome: false,
         toolbar: readOnly ? false : markdownToolbar(),
+        renderingConfig: {
+            sanitizerFunction: sanitizeMarkdownPreview,
+        },
     });
     if (readOnly) {
         editor.codemirror.options.readOnly = true;

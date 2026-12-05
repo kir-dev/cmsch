@@ -33,7 +33,7 @@ class EntrypointController(
         return if (auth == null) "hey!" else "hoo!"
     }
 
-    @RequestMapping(value = ["/oauth2/authorization", "/login"])
+    @RequestMapping(value = ["/oauth2/authorization"])
     fun authorize(model: Model, @RequestParam(defaultValue = "") error: String, response: HttpServletResponse): String {
         model.addAttribute("siteName", applicationComponent.siteName)
         model.addAttribute("error", error)

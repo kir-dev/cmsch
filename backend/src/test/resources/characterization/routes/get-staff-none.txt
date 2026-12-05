@@ -899,7 +899,7 @@ GET /admin/control/menu/import-csv -> 200 view=admin403 model=[context, menu, pe
 GET /admin/control/messaging -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_SEND type=text/html body=8f03c0b6f769
     audit: UNAUTH | messaging | Unauthorized request to GET /messaging, required permission: MESSAGING_SEND
 GET /admin/control/messaging/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
-GET /admin/control/my-debts -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Saját tartozásaim view=my-debts importEnabled=false exportEnabled=false type=text/html body=e454048b713c
+GET /admin/control/my-debts -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Saját tartozásaim view=my-debts importEnabled=false exportEnabled=false type=text/html body=bfdda1f9cd8d
 GET /admin/control/my-debts/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/create, required permission: NOBODY
 GET /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac

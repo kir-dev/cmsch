@@ -187,7 +187,7 @@ class TszImportDashboard(
 
         val tsz = platformTransactionManager.transaction(readOnly = true) {
             return@transaction csv.mapNotNull { csvLine ->
-                val selector = csvLine[selectorColumn]
+                val selector = csvLine[selectorColumn]?.trim()
                     ?: run {
                         importStatus.add(StatusTableRow(row = listOf("no selector", "-"), status = IconStatus.CROSS))
                         return@mapNotNull null
@@ -219,7 +219,7 @@ class TszImportDashboard(
 
                 val mappedString = "$name${if (nickname.isNotBlank()) (" ($nickname)") else ""} | $facebook | $phone"
 
-                if (groupRepository.findByName(selector.trim()).isEmpty) {
+                if (groupRepository.findByName(selector).isEmpty) {
                     missingUsers.add(selector)
                     importStatus.add(StatusTableRow(row = listOf(selector, "no group matched"), status = IconStatus.CROSS))
                     return@mapNotNull null

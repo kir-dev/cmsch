@@ -19,7 +19,8 @@ import org.springframework.boot.web.server.autoconfigure.ServerProperties
 import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
-import java.text.SimpleDateFormat
+import java.time.Instant
+import java.time.format.DateTimeFormatter
 import java.util.*
 
 @Controller
@@ -105,7 +106,7 @@ class InstanceInfoDashboard(
             listOf("Datasource url",                env.getProperty("spring.datasource.url", "n/a")),
             listOf("Api docs enabled",              env.getProperty("springdoc.api-docs.enabled", "n/a")),
             listOf("Swagger enabled",               env.getProperty("springdoc.swagger-ui.enabled", "n/a")),
-            listOf("Include stacktrace",            env.getProperty("server.error.include-stacktrace", "n/a")),
+            listOf("Include stacktrace",            env.getProperty("spring.web.error.include-stacktrace", "n/a")),
         ),
         false
     )
@@ -166,7 +167,7 @@ class InstanceInfoDashboard(
         )
     }
 
-    private val formatter = SimpleDateFormat("yyyy.MM.dd. HH:mm:ss")
+    private val formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd. HH:mm:ss").withZone(clock.timeZone)
 
     private fun getStatistics() = DashboardTableCard(
         4,
@@ -174,7 +175,7 @@ class InstanceInfoDashboard(
         "",
         listOf("Property", "Value"),
         listOf(
-            listOf("Time",          formatter.format(clock.getTimeInSeconds() * 1000)),
+            listOf("Time",          formatter.format(Instant.ofEpochSecond(clock.getTimeInSeconds()))),
             listOf("Used memory",   "${(Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) 
                                         / (1000 * 1000)} MB"),
             listOf("RPM",           userActivityFilter.map { it.rpm.toString() }.orElse("")),

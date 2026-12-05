@@ -397,6 +397,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         if (entity.isEmpty)
             return notFound(model, user)
 
+        // Rows hidden from the user's list must not be reachable by id either
+        if (filterOverview(user, listOf(entity.orElseThrow())).none())
+            return forbiddenByEditCheck(model, user, "GET /$view/show/$id")
+
         return renderDetails(model, user, entity.orElseThrow(), id, editMode = true, readOnly = true)
     }
 
@@ -431,6 +435,9 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
         if (entity.isEmpty)
             return notFound(model, user)
+
+        if (filterOverview(user, listOf(entity.orElseThrow())).none())
+            return forbiddenByEditCheck(model, user, "GET /$view/duplicate/$id")
 
         return renderDetails(model, user, entity.orElseThrow(), null, editMode = false, duplicateMode = true)
     }
@@ -644,7 +651,8 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         descriptor.getInputs().forEach {
             val (property, input) = it
 
-            if (input.ignore || input.minimumRole.value > user.role.value) return@forEach
+            // Disabled inputs are never posted, so the DTO only holds their default value
+            if (input.ignore || !input.enabled || input.minimumRole.value > user.role.value) return@forEach
             if (property !is KMutableProperty1<out Any, *>) {
                 log.error("Property {} cannot be mutated for entity update {}", property.name, entity.javaClass.name)
                 return@forEach
