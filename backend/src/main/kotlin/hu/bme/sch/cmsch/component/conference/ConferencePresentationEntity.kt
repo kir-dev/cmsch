@@ -45,7 +45,7 @@ data class ConferencePresentationEntity(
 
     @Column(nullable = false)
     @ColumnDefault("false")
-    @property:GenerateInput(type = InputType.SWITCH, order = 10, label = "Szünet-e?",
+    @property:GenerateInput(type = InputType.SWITCH, order = 11, label = "Szünet-e?",
         note = "Amennyiben előadások közötti szünetet szeretnél felvenni, kapcsold be")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
@@ -80,41 +80,41 @@ data class ConferencePresentationEntity(
     var language: LanguageType = LanguageType.HU,
 
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 128, order = 5, label = "Kezdet ideje")
+    @property:GenerateInput(maxLength = 128, order = 6, label = "Kezdet ideje")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var startTime: String = "",
 
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 128, order = 6, label = "Eddig tart")
+    @property:GenerateInput(maxLength = 128, order = 7, label = "Eddig tart")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var endTime: String = "",
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    @property:GenerateInput(order = 7, type = InputType.BLOCK_TEXT, label = "Leírás", enabled = true)
+    @property:GenerateInput(order = 8, type = InputType.BLOCK_TEXT, label = "Leírás", enabled = true)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var description: String = "",
 
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 255, order = 8, label = "Kérdések URL")
+    @property:GenerateInput(maxLength = 255, order = 9, label = "Kérdések URL")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var questionsUrl: String = "",
 
     @field:JsonIgnore
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 64, order = 4, label = "Előadó a seletora",
+    @property:GenerateInput(maxLength = 64, order = 5, label = "Előadó a selectora",
         note = "Annak az előadónak a selectora ami ehhez az előadáshoz van rendelve. " +
-                "Ha üres vagy nem létező cég van megadva, akkor null lesz.")
+                "Ha üres vagy nem létező (vagy nem látható) előadó van megadva, akkor null lesz.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var presenterSelector: String = "",
 
     @field:JsonIgnore
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 64, order = 9, label = "Selector",
+    @property:GenerateInput(maxLength = 64, order = 10, label = "Selector",
         note = "Ez a mező van arra használva, hogy meg tudd hivatkozni ezt az entitást. " +
                 "Egyedinek kell lennie, hogy működjön!")
     @property:GenerateOverview(columnName = "Selector", order = 1)
@@ -123,7 +123,7 @@ data class ConferencePresentationEntity(
 
     @field:JsonIgnore
     @Column(nullable = false)
-    @property:GenerateInput(type = InputType.SWITCH, order = 10, label = "Látható")
+    @property:GenerateInput(type = InputType.SWITCH, order = 12, label = "Látható")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var visible: Boolean = false,

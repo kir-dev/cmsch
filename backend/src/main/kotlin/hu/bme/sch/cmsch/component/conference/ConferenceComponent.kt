@@ -56,7 +56,7 @@ class ConferenceComponent(
 
     val mobileAppGroup by SettingGroup(fieldName = "Mobil App")
 
-    var mobileAppDescription by StringSettingRef("Regisztráció", fieldName = "mobileApp.description mező")
+    var mobileAppDescription by StringSettingRef("Töltsd le a mobilalkalmazást!", fieldName = "mobileApp.description mező")
 
     var mobileAppAndroidUrl by StringSettingRef("https://",
         type = SettingType.URL, fieldName = "mobileApp.androidUrl mező")
@@ -100,10 +100,10 @@ class ConferenceComponent(
 
     val featuredPresentationGroup by SettingGroup(fieldName = "Kiemelt előadás")
 
-    var featuredPresentationSectionTitle by StringSettingRef("Promóciós Videó",
+    var featuredPresentationSectionTitle by StringSettingRef("Kiemelt előadás",
         fieldName = "featuredPresentation.sectionTitle mező")
 
-    var featuredPresentationDescription by StringSettingRef("Promóciós Videó leírása ide jön",
+    var featuredPresentationDescription by StringSettingRef("Kiemelt előadás leírása ide jön",
         type = SettingType.LONG_TEXT, fieldName = "featuredPresentation.description mező")
 
     var featuredPresentationSelectors by StringSettingRef("", fieldName = "Kiemelt előadások selectorjai, vesszővel elválasztva")

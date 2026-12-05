@@ -29,17 +29,25 @@ class ConferenceService(
         val sponsors = conferenceCompanyRepository.findAllByVisibleTrue()
         val organisers = conferenceOrganizerRepository.findAllByVisibleTrue()
 
+        // Loaded once and joined in memory; blank selectors never match anything
+        val presentersBySelector = conferencePresenterRepository.findAllByVisibleTrue()
+            .filter { it.selector.isNotBlank() }
+            .associateBy { it.selector }
+        val companiesBySelector = conferenceCompanyRepository.findAll()
+            .filter { it.selector.isNotBlank() }
+            .associateBy { it.selector }
+
         val featuredPresentations = conferenceComponent.featuredPresentationSelectors.split(",")
             .map{ it.trim() }.filter { it.isNotBlank() }
             .mapNotNull { presentationSelector ->
                 conferencePresentationRepository
                 .findTop1BySelector(presentationSelector)
                 .firstOrNull()
-                ?.let { fetchPresentation(it) }
+                ?.let { fetchPresentation(it, presentersBySelector, companiesBySelector) }
             }
 
         val presentations = conferencePresentationRepository.findAllByVisibleTrue()
-        presentations.forEach { fetchPresentation(it) }
+        presentations.forEach { fetchPresentation(it, presentersBySelector, companiesBySelector) }
 
         return ConfEntities(
             previousConferences = previousConferences,
@@ -50,22 +58,14 @@ class ConferenceService(
         )
     }
 
-    fun fetchPresentation(presentation: ConferencePresentationEntity): ConferencePresentationEntity {
-        presentation.presenter = conferencePresenterRepository
-            .findTop1BySelector(presentation.presenterSelector)
-            .firstOrNull()
-
-        presentation.presenter?.let { fetchCompany(it) }
-
+    private fun fetchPresentation(
+        presentation: ConferencePresentationEntity,
+        presentersBySelector: Map<String, ConferencePresenterEntity>,
+        companiesBySelector: Map<String, ConferenceCompanyEntity>,
+    ): ConferencePresentationEntity {
+        presentation.presenter = presentersBySelector[presentation.presenterSelector]
+        presentation.presenter?.let { it.company = companiesBySelector[it.companySelector] }
         return presentation
-    }
-
-    fun fetchCompany(presenter: ConferencePresenterEntity): ConferencePresenterEntity {
-        presenter.company = conferenceCompanyRepository
-            .findTop1BySelector(presenter.companySelector)
-            .firstOrNull()
-
-        return presenter
     }
 
 }

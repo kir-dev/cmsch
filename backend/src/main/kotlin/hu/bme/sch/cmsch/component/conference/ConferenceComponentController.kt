@@ -30,16 +30,16 @@ A **Konferencia** adminmenüben öt lista és a beállítások oldala (**Konfere
 | --- | --- |
 | **Korábbi konferenciák** | **Név**, **Prioritás**, **Képek URL-jei** (vesszővel elválasztva) |
 | **Cégek** | **Név**, **Logó URL**, **URL**, **Kategória** (MAIN_SPONSOR / FEATURED_SPONSOR / SPONSOR / NO_ASSOCIATION), **Selector**, **Látható** |
-| **Előadók** | **Név**, **Beosztás**, **Fotó URL**, **Cégének a seletora**, **Selector**, **Látható** |
-| **Előadások** | **Cím**, **Slug**, **Kezdet ideje**, **Eddig tart**, **Terem** (IB028 / IB025 / OTHERS), **Nyelv** (HU / EN), **Leírás**, **Kérdések URL**, **Előadó a seletora**, **Selector**, **Látható**, **Szünet-e?** |
+| **Előadók** | **Név**, **Beosztás**, **Fotó URL**, **Cégének a selectora**, **Selector**, **Látható** |
+| **Előadások** | **Cím**, **Slug**, **Kezdet ideje**, **Eddig tart**, **Terem** (IB028 / IB025 / OTHERS), **Nyelv** (HU / EN), **Leírás**, **Kérdések URL**, **Előadó a selectora**, **Selector**, **Látható**, **Szünet-e?** |
 | **Rendezők** | **Név**, **Beosztás**, **Email cím**, **Profilkép url**, **Prioritás**, **Látható** |
 
 ## A listák a Selector mezőkkel kapcsolódnak össze
 
 Az összetartozó sorokat nem legördülő listával, hanem szöveges **Selector** mezőkkel kell összekötni:
 
-- **Előadók** → **Cégének a seletora** a **Cégek** egy sorának **Selector**ja.
-- **Előadások** → **Előadó a seletora** az **Előadók** egy **Selector**ja.
+- **Előadók** → **Cégének a selectora** a **Cégek** egy sorának **Selector**ja.
+- **Előadások** → **Előadó a selectora** az **Előadók** egy **Selector**ja.
 - A **Kiemelt előadások selectorjai, vesszővel elválasztva** beállítás az **Előadások** **Selector**jait sorolja fel.
 
 A **Selector** legyen egyedi, és pontosan egyezzen a rá hivatkozó mezővel: üres vagy elgépelt selectornál az adott előadó/cég helyén egyszerűen nem jelenik meg semmi, hibaüzenet nincs.
@@ -64,9 +64,9 @@ A **Selector** legyen egyedi, és pontosan egyezzen a rá hivatkozó mezővel: �
 ## Amire figyelni kell
 
 - A **Korábbi konferenciáknál** nincs **Látható** kapcsoló, minden sor megjelenik – egy régi konferencia csak törléssel tüntethető el.
-- A szekciók csak a **Látható** sorokat listázzák, kivéve a selectorral behivatkozottakat: a kiemelt előadás és az előadóhoz rendelt cég **Látható** nélkül is megjelenik.
+- A szekciók csak a **Látható** sorokat listázzák, kivéve a selectorral behivatkozottakat: a kiemelt előadás és az előadóhoz rendelt cég **Látható** nélkül is megjelenik. Előadó csak **Látható**ként kerül ki.
 - **Kezdet ideje** és **Eddig tart** szabad szöveges mező (nincs dátumválasztó és formátumellenőrzés), ezért írd egységes formátumban, pl. `2026-05-10 14:00:00`.
-- A **featuredPresentation.sectionTitle mező** és a **featuredPresentation.description mező** alapértéke a promó videó szövege; ha nem írod át, az jelenik meg a kiemelt szekcióban.
+- A **featuredPresentation.sectionTitle mező** és a **featuredPresentation.description mező** alapértéke csak helykitöltő szöveg; ha nem írod át, az jelenik meg a kiemelt szekcióban.
 - **Szünet-e?** bekapcsolva a sor szünetként kerül a programba, ilyenkor is a **Cím** jelenik meg.
 """
 )

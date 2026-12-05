@@ -22,6 +22,7 @@ interface ConferenceCompanyRepository : CrudRepository<ConferenceCompanyEntity, 
 @ConditionalOnBean(ConferenceComponent::class)
 interface ConferencePresenterRepository : CrudRepository<ConferencePresenterEntity, Int>, EntityPageDataSource<ConferencePresenterEntity, Int> {
     fun findTop1BySelector(presenterSelector: String): List<ConferencePresenterEntity>
+    fun findAllByVisibleTrue(): List<ConferencePresenterEntity>
 }
 
 @Repository

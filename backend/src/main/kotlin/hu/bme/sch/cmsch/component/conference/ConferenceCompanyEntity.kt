@@ -70,7 +70,7 @@ data class ConferenceCompanyEntity(
 
     @field:JsonIgnore
     @Column(nullable = false)
-    @property:GenerateInput(type = InputType.SWITCH, order = 5, label = "Látható")
+    @property:GenerateInput(type = InputType.SWITCH, order = 6, label = "Látható")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var visible: Boolean = false

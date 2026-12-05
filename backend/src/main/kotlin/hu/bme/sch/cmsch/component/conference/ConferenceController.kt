@@ -18,8 +18,8 @@ class ConferenceController(
 ) : OneDeepEntityPage<ConferenceEntity>(
     "conference-entity",
     ConferenceEntity::class, ::ConferenceEntity,
-    "Konferenciák", "Korábbi konferenciák",
-    "Korábbi konfenrenciák",
+    "Konferencia", "Korábbi konferenciák",
+    "Korábbi konferenciák",
 
     services,
     repo,

@@ -44,7 +44,7 @@ data class ConferencePresenterEntity(
 
     @field:JsonIgnore
     @Column(nullable = false)
-    @property:GenerateInput(maxLength = 64, order = 4, label = "Cégének a seletora",
+    @property:GenerateInput(maxLength = 64, order = 4, label = "Cégének a selectora",
         note = "Annak a cégnek a selectora ami ehhez az előadóhoz van rendelve. " +
                 "Ha üres vagy nem létező cég van megadva, akkor null lesz.")
     @property:GenerateOverview(visible = false)
