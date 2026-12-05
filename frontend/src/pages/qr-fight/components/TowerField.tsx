@@ -1,3 +1,4 @@
+import Markdown from '@/common-components/Markdown'
 import { Separator } from '@/components/ui/separator'
 import { useOpaqueBackground } from '@/util/core-functions.util'
 import type { Tower } from '@/util/views/qrFight.view'
@@ -12,7 +13,11 @@ export function TowerField({ tower }: TowerFieldProps) {
   return (
     <div className="flex-1 basis-40 p-5 rounded-md" style={{ backgroundColor: background }}>
       <div className="text-2xl font-bold">{tower.name}</div>
-      {tower.description && <div className="text-sm mt-1">{tower.description}</div>}
+      {tower.description && (
+        <div className="text-sm mt-1">
+          <Markdown text={tower.description} />
+        </div>
+      )}
       <div className="flex flex-col items-start mt-3 space-y-3">
         <div className="flex flex-col items-start space-y-0">
           <p className="text-xs text-muted-foreground uppercase">Aktuális foglaló</p>

@@ -79,7 +79,7 @@ class QrFightService(
         val towers = allTowers.filter { !it.totem }.map {
             TowerView(
                 it.displayName,
-                if (groupName == it.ownerGroupName) it.ownerMessage else it.publicMessage,
+                if (groupId != null && groupId != 0 && groupId == it.ownerGroupId) it.ownerMessage else it.publicMessage,
                 it.ownerGroupName,
                 it.holder,
                 it.holderFor
@@ -88,7 +88,7 @@ class QrFightService(
         val totems = allTowers.filter { it.totem }.map {
             TotemView(
                 it.displayName,
-                if (groupName == it.ownerGroupName) it.ownerMessage else it.publicMessage,
+                if (groupId != null && groupId != 0 && groupId == it.ownerGroupId) it.ownerMessage else it.publicMessage,
                 it.ownerGroupName,
             )
         }
@@ -317,7 +317,8 @@ class QrFightService(
             val history = towerEntity.history
                 .split("\n")
                 .filter { it.isNotBlank() } // Only non-empty lines
-                .map { objectMapper.readValue(it, TowerHistoryEntry::class.java) }
+                // Skip lines that aren't valid entries (e.g. old CSV-style rows), they must not break captures
+                .mapNotNull { runCatching { objectMapper.readValue(it, TowerHistoryEntry::class.java) }.getOrNull() }
                 .filter { it.timestamp > clock.getTimeInSeconds() - 24 * 3600 }
                 .filter { it.userId == user.id }
 
@@ -334,7 +335,7 @@ class QrFightService(
 
         towerEntity.ownerGroupId = groupId
         towerEntity.ownerGroupName = groupName
-        towerEntity.history += objectMapper.writeValueAsString(TowerHistoryEntry(userName = user.userName, userId = user.id, ownerGroup = groupName, ownerGroupId = groupId, timestamp = clock.getTimeInSeconds())) + "\n"
+        appendHistory(towerEntity, user.userName, user.id, groupName, groupId)
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' captured by group:{} (user:{})", token.title, groupName, user.userName)
         return TokenSubmittedView(
@@ -365,7 +366,7 @@ class QrFightService(
             return TokenSubmittedView(getLockedStatus(towerEntity), token.title, null, null)
         }
 
-        towerEntity.history += "${user.userName};${user.id};${groupName};${groupId};${clock.getTimeInSeconds()};\n"
+        appendHistory(towerEntity, user.userName, user.id, groupName, groupId)
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' logged by group:{} (user:{})", token.title, groupName, user.userName)
         return TokenSubmittedView(
@@ -403,7 +404,7 @@ class QrFightService(
 
         towerEntity.ownerGroupId = groupId
         towerEntity.ownerGroupName = groupName
-        towerEntity.history += "${user.userName};${user.id};${groupName};${groupId};${clock.getTimeInSeconds()};\n"
+        appendHistory(towerEntity, user.userName, user.id, groupName, groupId)
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' enslaved by group:{} (user:{})", token.title, groupName, user.userName)
         return TokenSubmittedView(
@@ -412,6 +413,13 @@ class QrFightService(
             token.displayDescription,
             token.displayIconUrl
         )
+    }
+
+    private fun appendHistory(towerEntity: QrTowerEntity, userName: String, userId: Int, groupName: String, groupId: Int) {
+        towerEntity.history += objectMapper.writeValueAsString(TowerHistoryEntry(
+            userName = userName, userId = userId, ownerGroup = groupName, ownerGroupId = groupId,
+            timestamp = clock.getTimeInSeconds()
+        )) + "\n"
     }
 
     private fun getLockedStatus(towerEntity: QrTowerEntity): TokenCollectorStatus =
@@ -468,7 +476,8 @@ class QrFightService(
                 return TokenSubmittedView(QR_FIGHT_LEVEL_LOCKED, token.title, null, null)
             }
             if (level.treasureHuntLevel && token.action.startsWith("treasure:")){
-                val treasuresRequired = token.action.removePrefix("treasure:").toInt()
+                val treasuresRequired = token.action.removePrefix("treasure:").trim().toIntOrNull()
+                    ?: 0.also { log.warn("Treasure hunt token '{}' has an invalid action: '{}'", token.title, token.action) }
                 val treasuresFound = repo.countAllByOwnerUser_IdAndToken_Type(user.id, token.type)
                 if (treasuresFound < treasuresRequired){
                     log.info("Treasure hunt token '{}' requires {} treasures but user '{}' has only found {}", token.title, treasuresRequired, user.fullName, treasuresFound)
@@ -517,14 +526,14 @@ class QrFightService(
             )
         }
 
-        if (towerEntity.totem && towerEntity.ownerGroupId != 0) {
+        if (towerEntity.totem && towerEntity.ownerUserId != 0) {
             log.info("Totem '{}' already enslaved so user:{} cannot capture it", token.title, user.userName)
             return TokenSubmittedView(getCapturedStatus(towerEntity), token.title, null, null)
         }
 
         towerEntity.ownerUserId = user.id
         towerEntity.ownerUserName = user.fullNameWithAlias
-        towerEntity.history += "${user.fullNameWithAlias};${user.id};n/a;0;${clock.getTimeInSeconds()};\n"
+        appendHistory(towerEntity, user.fullNameWithAlias, user.id, "n/a", 0)
 
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' captured by user:{}", token.title, user.fullName)
@@ -554,7 +563,7 @@ class QrFightService(
             return TokenSubmittedView(getLockedStatus(towerEntity), token.title, null, null)
         }
 
-        towerEntity.history += "${user.fullNameWithAlias};${user.id};n/a;0;${clock.getTimeInSeconds()};\n"
+        appendHistory(towerEntity, user.fullNameWithAlias, user.id, "n/a", 0)
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' logged by user:{}", token.title, user.fullName)
         return TokenSubmittedView(
@@ -590,7 +599,7 @@ class QrFightService(
 
         towerEntity.ownerUserId = user.id
         towerEntity.ownerUserName = user.fullNameWithAlias
-        towerEntity.history += "${user.fullNameWithAlias};${user.id};n/a;0;${clock.getTimeInSeconds()};\n"
+        appendHistory(towerEntity, user.fullNameWithAlias, user.id, "n/a", 0)
         qrTowerRepository.save(towerEntity)
         log.info("Tower '{}' enslaved by user:{}", token.title, user.fullName)
         return TokenSubmittedView(
@@ -634,10 +643,13 @@ class QrFightService(
                     val state = mutableMapOf<String, Int>()
                     if (tower.state.isNotBlank())
                         state.putAll(parseState(tower.state))
-                    state[tower.ownerUserId.toString()] = (state[tower.ownerUserId.toString()] ?: 0) + 10
+                    // Time while nobody owns the tower isn't credited to anyone
+                    if (tower.ownerUserId != 0)
+                        state[tower.ownerUserId.toString()] = (state[tower.ownerUserId.toString()] ?: 0) + 1
                     tower.state = serializeState(state)
-                    tower.holder = state.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value }?.key ?: "0"
-                    tower.holderFor = (state.filter { it.key.isNotBlank() }.maxOfOrNull { it.value } ?: 0) * TIMER_OCCURRENCE
+                    val holders = state.filter { it.key.isNotBlank() && it.key != "0" }
+                    tower.holder = holders.maxByOrNull { it.value }?.key ?: "0"
+                    tower.holderFor = (holders.maxOfOrNull { it.value } ?: 0) * TIMER_OCCURRENCE
                     tower
                 }.toMutableList()
                 qrTowerRepository.saveAll(updated)
@@ -648,7 +660,9 @@ class QrFightService(
                     val state = mutableMapOf<String, Int>()
                     if (tower.state.isNotBlank())
                         state.putAll(parseState(tower.state))
-                    state[tower.ownerGroupName] = (state[tower.ownerGroupName] ?: 0) + 1
+                    // Time while nobody owns the tower isn't credited to anyone
+                    if (tower.ownerGroupName.isNotBlank())
+                        state[tower.ownerGroupName] = (state[tower.ownerGroupName] ?: 0) + 1
                     tower.state = serializeState(state)
                     tower.holder = state.entries.filter { it.key.isNotBlank() }.maxByOrNull { it.value }?.key ?: ""
                     tower.holderFor = (state.filter { it.key.isNotBlank() }.maxOfOrNull { it.value } ?: 0) * TIMER_OCCURRENCE
@@ -684,7 +698,7 @@ class QrFightService(
             OwnershipType.USER -> QrFightTowerDto(
                 tower.displayName,
                 tower.ownerUserName,
-                userRepository.findById(tower.holder.toIntOrNull() ?: 0).map { it.fullNameWithAlias }.orElse(null),
+                userRepository.findById(tower.holder.toIntOrNull() ?: 0).map { it.fullNameWithAlias }.orElse(""),
                 tower.holderFor,
                 totem = tower.totem
             )
@@ -699,10 +713,22 @@ class QrFightService(
             .firstOrNull()
             ?: return
 
+        val (holderName, ownerName, holderIsOwner) = when (startupPropertyConfig.tokenOwnershipMode) {
+            OwnershipType.GROUP -> Triple(
+                tower.holder,
+                tower.ownerGroupName,
+                tower.holder.isNotBlank() && tower.holder == tower.ownerGroupName
+            )
+            OwnershipType.USER -> Triple(
+                userRepository.findById(tower.holder.toIntOrNull() ?: 0).map { it.fullNameWithAlias }.orElse(""),
+                tower.ownerUserName,
+                tower.ownerUserId != 0 && tower.holder == tower.ownerUserId.toString()
+            )
+        }
         indulaschIntegrationService.setTextOnWidget(
             IndulaschTextWidgetDto(
-                tower.holder,
-                if (tower.holder == tower.ownerGroupName) "Birtokló is" else "Birtokos: "+tower.ownerGroupName
+                holderName.ifBlank { NOBODY },
+                if (holderIsOwner) "Birtokló is" else "Birtokos: " + ownerName.ifBlank { NOBODY }
             )
         )
     }

@@ -74,34 +74,34 @@ data class QrTowerEntity(
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.NUMBER, order = 7, label = "Tulajdonos felhasználó ID-je", defaultValue = "0",
-        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.")
+    @property:GenerateInput(ignore = true, type = InputType.NUMBER, order = 7, label = "Tulajdonos felhasználó ID-je", defaultValue = "0",
+        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var ownerUserId: Int = 0,
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class, Preview::class, FullDetails::class ])
-    @property:GenerateInput(maxLength = 64, order = 8, label = "Tulajdonos felhasználó neve",
+    @property:GenerateInput(ignore = true, maxLength = 64, order = 8, label = "Tulajdonos felhasználó neve",
         note = "Ez csak megjegyzés, nem ez alapján számolódik. " +
-                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.")
+                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var ownerUserName: String = "",
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.NUMBER, order = 9, label = "Tulajdonos csoport ID-je", defaultValue = "0",
-        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.")
+    @property:GenerateInput(ignore = true, type = InputType.NUMBER, order = 9, label = "Tulajdonos csoport ID-je", defaultValue = "0",
+        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var ownerGroupId: Int = 0,
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class, Preview::class, FullDetails::class ])
-    @property:GenerateInput(maxLength = 64, order = 10, label = "Tulajdonos csoport neve",
+    @property:GenerateInput(ignore = true, maxLength = 64, order = 10, label = "Tulajdonos csoport neve",
         note = "Ez csak megjegyzés, nem ez alapján számolódik. " +
-                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.")
+                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var ownerGroupName: String = "",
@@ -129,31 +129,31 @@ data class QrTowerEntity(
 
     @Column(nullable = false, columnDefinition = "TEXT")
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.BLOCK_TEXT, order = 14, label = "Beolvasás log")
+    @property:GenerateInput(ignore = true, type = InputType.BLOCK_TEXT, order = 14, label = "Beolvasás log", note = "Ezt a rendszer tartja karban. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var history: String = "",
 
     @Column(nullable = false, columnDefinition = "TEXT")
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.BLOCK_TEXT, order = 15, label = "Birtoklás állása")
+    @property:GenerateInput(ignore = true, type = InputType.BLOCK_TEXT, order = 15, label = "Birtoklás állása", note = "Ezt a rendszer tartja karban. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var state: String = "",
 
     @Column(nullable = false, length = 64)
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.TEXT, order = 16, label = "Helytartó",
+    @property:GenerateInput(ignore = true, type = InputType.TEXT, order = 16, label = "Helytartó",
         note = "Ha a birtokos felhasználó az ID-je, ha csoport akkor a neve. " +
-                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.")
+                "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var holder: String = "",
 
     @Column(nullable = false)
     @field:JsonView(value = [ Edit::class ])
-    @property:GenerateInput(type = InputType.NUMBER, order = 17, label = "Helytartás ennyi időegysége (perc)",
-        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni.", defaultValue = "0")
+    @property:GenerateInput(ignore = true, type = InputType.NUMBER, order = 17, label = "Helytartás ennyi időegysége (perc)",
+        note = "Ezt a rendszer majd magának tartja karban, nem kell ide semmit se írni. Itt nem módosítható, a mentés nem írja felül.", defaultValue = "0")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var holderFor: Int = 0,
