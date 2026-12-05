@@ -335,7 +335,7 @@ GET /admin/control/component/messaging/docs -> 200 view=admin403 model=[context,
 GET /admin/control/component/messaging/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_SEND type=text/html body=7a4a74bd93e2
     audit: UNAUTH | messaging | Unauthorized request to GET messaging/settings, required permission: MESSAGING_SEND
 GET /admin/control/component/news/docs -> 200 view=docs model=[context, markdownContent, menu, showStats, title, userContext] title=Hírek Dokumentáció type=text/html body=578b8d54ad84
-GET /admin/control/component/news/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Hírek testreszabása permission=NEWS_CONTROL type=text/html body=e8c42791f118
+GET /admin/control/component/news/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Hírek testreszabása permission=NEWS_CONTROL type=text/html body=c09d1704a2ed
 GET /admin/control/component/popup/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=d4a74d0091a4
     audit: UNAUTH | popup | Unauthorized request to GET popup/docs, required permission: APP_CONTROL
 GET /admin/control/component/popup/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=d4a74d0091a4

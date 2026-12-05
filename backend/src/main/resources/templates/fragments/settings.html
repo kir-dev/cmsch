@@ -1,0 +1,16 @@
+<!doctype html>
+<!--/* Shared parts of the component settings page. The fragment bodies keep the indentation of componentSettings.html,
+       so the rendered page stays the same. */-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="hu">
+<body>
+
+<!--/* The label and the PUBLIC/PRIVATE flag above a setting's input. */-->
+<th:block th:fragment="settingHeader(input)"><label th:for="${input.property}"
+                                       th:text="${input.fieldName}">
+                                </label>
+                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
+                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
+                                </span></th:block>
+
+</body>
+</html>
