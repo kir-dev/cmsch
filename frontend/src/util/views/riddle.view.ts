@@ -31,7 +31,8 @@ export const RiddleSubmissionStatus = {
   CORRECT: 'CORRECT',
   WRONG: 'WRONG',
   CANNOT_SKIP: 'CANNOT_SKIP',
-  SUBMITTER_BANNED: 'SUBMITTER_BANNED'
+  SUBMITTER_BANNED: 'SUBMITTER_BANNED',
+  NOT_SOLVABLE: 'NOT_SOLVABLE'
 }
 export type RiddleSubmissionStatus = (typeof RiddleSubmissionStatus)[keyof typeof RiddleSubmissionStatus]
 

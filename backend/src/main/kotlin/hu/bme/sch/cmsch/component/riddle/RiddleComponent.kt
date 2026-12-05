@@ -48,10 +48,10 @@ class RiddleComponent(
 
     var userShadowBanList by StringSettingRef(fieldName = "Tiltott játékosok listája",
         type = SettingType.LONG_TEXT, serverSideOnly = true,
-        description = "A tiltott játékosok CMSCH ID-jai. Ezen játékosoktól a rendszer nem fogad el megoldásokat.")
+        description = "A tiltott játékosok PéK internal id-jai (a Felhasználók oldalon látható). Ezen játékosoktól a rendszer nem fogad el megoldásokat.")
 
     var groupShadowBanList by StringSettingRef(fieldName = "Tiltott csoportok listája", type = SettingType.LONG_TEXT,
-        serverSideOnly = true, description = "A tiltott csoportok nevei. Ezen csoportok tagjaitól a rendszer nem fogad el megoldásokat.")
+        serverSideOnly = true, description = "A tiltott csoportok numerikus ID-jai (a Csoportok oldal ID oszlopa). Ezen csoportok tagjaitól a rendszer nem fogad el megoldásokat.")
 
     /// -------------------------------------------------------------------------------------------------------------------
 
@@ -60,10 +60,10 @@ class RiddleComponent(
 
     var userBanList by StringSettingRef(serverSideOnly = true, fieldName = "Tiltott játékosok listája",
         type = SettingType.LONG_TEXT,
-        description = "A tiltott játékosok CMSCH ID-jai. Ezen játékosoktól a rendszer nem fogad el megoldásokat.")
+        description = "A tiltott játékosok PéK internal id-jai (a Felhasználók oldalon látható). Ezen játékosoktól a rendszer nem fogad el megoldásokat.")
 
     var groupBanList by StringSettingRef(fieldName = "Tiltott csoportok listája", type = SettingType.LONG_TEXT,
-        serverSideOnly = true, description = "A tiltott csoportok nevei. Ezen csoportok tagjaitól a rendszer nem fogad el megoldásokat.")
+        serverSideOnly = true, description = "A tiltott csoportok numerikus ID-jai (a Csoportok oldal ID oszlopa). Ezen csoportok tagjaitól a rendszer nem fogad el megoldásokat.")
 
     /// -------------------------------------------------------------------------------------------------------------------
 
@@ -75,6 +75,10 @@ class RiddleComponent(
     var hintScorePercent by NumberSettingRef(100,
         serverSideOnly = true, fieldName = "Hint pont érték (%)", strictConversion = false,
         description = "A hinttel megoldott riddle-ért járó pontszám a teljes pontszám százalékában")
+
+    var submissionRateLimit by NumberSettingRef(30, serverSideOnly = true,
+        fieldName = "Beküldési limit (válasz/perc)", strictConversion = false,
+        description = "Ennyi válasz küldhető be percenként felhasználónként (csapatos módban csapatonként), 0 = nincs korlát")
 
     var saveFailedAttempts by BooleanSettingRef(false, fieldName = "Hibás válaszok számának mentése",
         description = "Bekapcsolt állapotban a rendszer menti a hibás próbálkozásokat (jelentős erőforrás-többlettel járhat)")

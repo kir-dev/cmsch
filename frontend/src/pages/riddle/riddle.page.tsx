@@ -1,4 +1,5 @@
 import { useConfigContext } from '@/api/contexts/config/ConfigContext'
+import { QueryKeys } from '@/api/hooks/queryKeys'
 import { useRiddleDetailsQuery } from '@/api/hooks/riddle/useRiddleDeatilsQuery'
 import { useRiddleHintQuery } from '@/api/hooks/riddle/useRiddleHintQuery'
 import { useRiddleSkipMutation } from '@/api/hooks/riddle/useRiddleSkipMutation'
@@ -17,6 +18,8 @@ import { useToast } from '@/hooks/use-toast'
 import { l } from '@/util/language'
 import { AbsolutePaths } from '@/util/paths'
 import { RiddleSubmissionStatus } from '@/util/views/riddle.view'
+import { useQueryClient } from '@tanstack/react-query'
+import { AxiosError } from 'axios'
 import { Info } from 'lucide-react'
 import { type FormEvent, useRef, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
@@ -24,6 +27,7 @@ import { Navigate, useNavigate, useParams } from 'react-router'
 const RiddlePage = () => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const [isStopItOpen, setIsStopItOpen] = useState(false)
   const { toast, dismiss } = useToast()
   const toastIdRef = useRef<string | undefined>(undefined)
@@ -68,6 +72,16 @@ const RiddlePage = () => {
             })
             toastIdRef.current = id
           }
+          if (result.status === RiddleSubmissionStatus.NOT_SOLVABLE) {
+            queryClient.invalidateQueries({ queryKey: [QueryKeys.RIDDLE] })
+            navigate(AbsolutePaths.RIDDLE)
+            const { id } = toast({
+              title: 'Ez a riddle már nem oldható meg',
+              description: 'Valószínűleg már megoldottad (vagy a csapatod megoldotta).',
+              variant: 'destructive'
+            })
+            toastIdRef.current = id
+          }
           if (result.status === RiddleSubmissionStatus.CORRECT && result.nextRiddles.length) {
             navigate(`${AbsolutePaths.RIDDLE}/solve/${result.nextRiddles[0].id}`)
             if (solutionInput.current) solutionInput.current.value = ''
@@ -86,8 +100,10 @@ const RiddlePage = () => {
             toastIdRef.current = id
           }
         },
-        onError: () => {
+        onError: (error) => {
           if (toastIdRef.current) dismiss(toastIdRef.current)
+          // a 429 is already shown by the StopIt modal
+          if (error instanceof AxiosError && error.response?.status === 429) return
           const { id } = toast({ title: l('riddle-submission-failed'), variant: 'destructive' })
           toastIdRef.current = id
         }

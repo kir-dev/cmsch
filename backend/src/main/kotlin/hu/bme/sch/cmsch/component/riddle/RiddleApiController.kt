@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonView
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.dto.FullDetails
+import hu.bme.sch.cmsch.service.RateLimiterService
 import hu.bme.sch.cmsch.util.getUserOrNull
 import hu.bme.sch.cmsch.util.isAvailableForRole
 import org.slf4j.LoggerFactory
@@ -13,13 +14,16 @@ import org.springframework.http.ResponseEntity
 import org.springframework.security.core.Authentication
 import org.springframework.web.bind.annotation.*
 
+private const val MAX_SOLUTION_LENGTH = 256
+
 @RestController
 @RequestMapping("/api")
 @ConditionalOnBean(RiddleComponent::class)
 class RiddleApiController(
     private val riddleService: ConcurrentRiddleService,
     private val startupPropertyConfig: StartupPropertyConfig,
-    private val riddleComponent: RiddleComponent
+    private val riddleComponent: RiddleComponent,
+    private val rateLimiterService: RateLimiterService
 ) {
 
     private val log = LoggerFactory.getLogger(javaClass)
@@ -103,19 +107,22 @@ class RiddleApiController(
         if (!riddleComponent.minRole.isAvailableForRole(user.role))
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build()
 
-        log.info("User '{}' is submitting '{}' for riddle id:{}", user.userName, body.solution, riddleId)
-
-        if (body.solution == "")
+        if (body.solution == "" || body.solution.length > MAX_SOLUTION_LENGTH)
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build()
 
-        return when (startupPropertyConfig.riddleOwnershipMode) {
-            OwnershipType.USER -> riddleService.submitRiddleForUser(user, riddleId, body.solution)
-                ?.let { ResponseEntity.ok(it) }
-                ?: ResponseEntity.notFound().build()
-            OwnershipType.GROUP -> riddleService.submitRiddleForGroup(user, user.groupId, user.groupName, riddleId, body.solution)
-                ?.let { ResponseEntity.ok(it) }
-                ?: ResponseEntity.notFound().build()
+        val rateLimitKey = when (startupPropertyConfig.riddleOwnershipMode) {
+            OwnershipType.USER -> "riddle-submit-user:${user.id}"
+            OwnershipType.GROUP -> user.groupId?.let { "riddle-submit-group:$it" } ?: "riddle-submit-user:${user.id}"
         }
+        if (!rateLimiterService.isAllowed(rateLimitKey, riddleComponent.submissionRateLimit.toLong()))
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).build()
+
+        val result = when (startupPropertyConfig.riddleOwnershipMode) {
+            OwnershipType.USER -> riddleService.submitRiddleForUser(user, riddleId, body.solution)
+            OwnershipType.GROUP -> riddleService.submitRiddleForGroup(user, user.groupId, user.groupName, riddleId, body.solution)
+        }
+        log.info("User id:{} submitted for riddle id:{} with result {}", user.id, riddleId, result?.status ?: "NOT_FOUND")
+        return result?.let { ResponseEntity.ok(it) } ?: ResponseEntity.notFound().build()
     }
 
     @JsonView(FullDetails::class)

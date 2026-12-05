@@ -11,6 +11,8 @@ import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
 
+private val WHITESPACE = Regex("""[\s\p{Z}]""")
+
 @Service
 @ConditionalOnBean(RiddleComponent::class)
 class RiddleBusinessLogicService(
@@ -420,7 +422,7 @@ class RiddleBusinessLogicService(
     }
 
     private fun checkSolutionIsWrong(solution: String, riddle: RiddleEntity): Boolean {
-        var transformedSubmittedSolution = solution
+        var transformedSubmittedSolution = solution.trim()
         var transformedRiddleSolution = riddle.solution
 
         if (riddleComponent.ignoreAccent) {
@@ -433,22 +435,22 @@ class RiddleBusinessLogicService(
         }
         if (riddleComponent.ignoreWhitespace) {
             transformedSubmittedSolution = transformedSubmittedSolution
-                .replace(" ", "")
+                .replace(WHITESPACE, "")
                 .replace("-", "")
                 .replace("&", "")
                 .replace("+", "")
                 .replace(",", "")
             transformedRiddleSolution = transformedRiddleSolution
-                .replace(" ", "")
+                .replace(WHITESPACE, "")
                 .replace("-", "")
                 .replace("&", "")
                 .replace("+", "")
                 .replace(",", "")
         }
 
-        val solutionList = transformedRiddleSolution.split(";")
+        val solutionList = transformedRiddleSolution.split(";").map { it.trim() }.filter { it.isNotEmpty() }
 
-        return transformedSubmittedSolution !in solutionList
+        return transformedSubmittedSolution.isEmpty() || transformedSubmittedSolution !in solutionList
     }
 
     private fun replaceAccent(transformedSubmittedSolution: String) = transformedSubmittedSolution

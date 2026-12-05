@@ -29,9 +29,8 @@ export const useRiddleSubmitMutation = (onTooManyRequests: () => void) => {
       } catch (error) {
         if (error instanceof AxiosError && error.response && error.response.status === 429) {
           onTooManyRequests()
-        } else {
-          throw error
         }
+        throw error
       }
     }
   })

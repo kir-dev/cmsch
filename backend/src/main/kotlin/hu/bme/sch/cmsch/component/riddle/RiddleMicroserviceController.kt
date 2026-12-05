@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.boot.info.BuildProperties
 import org.springframework.core.env.Environment
 import org.springframework.web.bind.annotation.*
+import java.security.MessageDigest
 
 private const val INVALID_TOKEN = "invalid-token"
 private const val OK = "ok"
@@ -25,12 +26,23 @@ class RiddleMicroserviceController(
 
     private val log = LoggerFactory.getLogger(javaClass)
 
+    /** A blank management token disables the remote API; the comparison is constant-time. */
+    private fun tokenInvalid(token: String): Boolean {
+        val expected = startupPropertyConfig.managementToken
+        return expected.isBlank() || !MessageDigest.isEqual(token.toByteArray(), expected.toByteArray())
+    }
+
+    private val hiddenSettings = setOf(
+        riddleComponent::userBanList.name, riddleComponent::groupBanList.name,
+        riddleComponent::userShadowBanList.name, riddleComponent::groupShadowBanList.name,
+    )
+
     @PostMapping("/reload-riddle-and-category-cache")
     fun reloadRiddleAndCategoryCache(@RequestHeader token: String): String {
         if (!startupPropertyConfig.riddleMicroserviceEnabled) {
             return DISABLED
         }
-        if (token != startupPropertyConfig.managementToken) {
+        if (tokenInvalid(token)) {
             return INVALID_TOKEN
         }
         log.info("Calling remote command: reloadRiddleAndCategoryCache")
@@ -44,7 +56,7 @@ class RiddleMicroserviceController(
         if (!startupPropertyConfig.riddleMicroserviceEnabled) {
             return DISABLED
         }
-        if (token != startupPropertyConfig.managementToken) {
+        if (tokenInvalid(token)) {
             return INVALID_TOKEN
         }
         log.info("Calling remote command: reloadAll")
@@ -57,7 +69,7 @@ class RiddleMicroserviceController(
         if (!startupPropertyConfig.riddleMicroserviceEnabled) {
             return DISABLED
         }
-        if (token != startupPropertyConfig.managementToken) {
+        if (tokenInvalid(token)) {
             return INVALID_TOKEN
         }
         log.info("Calling remote command: saveAll")
@@ -70,7 +82,7 @@ class RiddleMicroserviceController(
         if (!startupPropertyConfig.riddleMicroserviceEnabled) {
             return DISABLED
         }
-        if (token != startupPropertyConfig.managementToken) {
+        if (tokenInvalid(token)) {
             return INVALID_TOKEN
         }
         log.info("Calling remote command: forceUnlockEverything")
@@ -83,11 +95,11 @@ class RiddleMicroserviceController(
         if (!startupPropertyConfig.riddleMicroserviceEnabled) {
             return DISABLED
         }
-        if (token != startupPropertyConfig.managementToken) {
+        if (tokenInvalid(token)) {
             return INVALID_TOKEN
         }
         log.info("Calling remote command: ping")
-        riddleComponent.allSettings.forEach {
+        riddleComponent.allSettings.filter { it.property !in hiddenSettings }.forEach {
             log.info("${it.component}.${it.property} = ${it.getValue()}")
         }
         log.info("cmsch.frontend.production-url = ${env.getProperty("cmsch.frontend.production-url")}")

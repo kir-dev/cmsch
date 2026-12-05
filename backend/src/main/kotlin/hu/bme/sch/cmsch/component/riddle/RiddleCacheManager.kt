@@ -3,6 +3,7 @@ package hu.bme.sch.cmsch.component.riddle
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.model.RoleType
 import jakarta.annotation.PostConstruct
+import jakarta.annotation.PreDestroy
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.resilience.annotation.Retryable
@@ -94,6 +95,17 @@ class RiddleCacheManager(
         groupLocks.forEach { (_, lock) -> lock.unlock() }
         userLocks.forEach { (_, lock) -> lock.unlock() }
         log.info("All locks released by 'forceUnlock'")
+    }
+
+    @PreDestroy
+    fun saveOnShutdown() {
+        if (lazyPersists.isEmpty())
+            return
+        try {
+            periodicSave()
+        } catch (e: Exception) {
+            log.error("Failed to save pending riddle mappings on shutdown", e)
+        }
     }
 
     @Scheduled(fixedRate = 5 * 60 * 1000)
