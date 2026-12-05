@@ -1,0 +1,180 @@
+== dashboard debug-dashboard (DebugDashboard)
+  title: "Debug Dashboard"
+  description: "Dolgok kipróbálására készített dashboard"
+  wide: false
+  showPermission: perm(<empty>)
+  adminMenuCategory: "ApplicationComponent.dev"
+  adminMenuIcon: "bug_report"
+  adminMenuPriority: 100
+  ignoreFromMenu: false
+== dashboard email-sender (EmailDebugSenderDashboard)
+  title: "Email küldés"
+  description: "Email küldés tesztelése"
+  wide: false
+  showPermission: perm(MESSAGING_SEND)
+  adminMenuCategory: null
+  adminMenuIcon: "send"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+== dashboard emergency (EmergencyDashboard)
+  title: "Műveletek"
+  description: "Műveletek arra az esetre ha valami nagyon elbaszódna."
+  wide: false
+  showPermission: perm(<empty>)
+  adminMenuCategory: "ApplicationComponent.dev"
+  adminMenuIcon: "emergency"
+  adminMenuPriority: 32
+  ignoreFromMenu: false
+== dashboard form-master-fill (FormMasterFillDashboard)
+  title: "Űrlap kitöltése"
+  description: "Ezzel a menüvel ki lehet tölteni bárki nevében árlapokat. Hasznos akkor, hogyha valamit úgy kell felvenni, hogy az ellenőrézsek ne fussanak le rajta."
+  wide: false
+  showPermission: perm(FORM_EDIT)
+  adminMenuCategory: ""
+  adminMenuIcon: "edit_note"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+== dashboard form-vote (VoteByFormDashboard)
+  title: "Szavazások eredménye"
+  description: ""
+  wide: false
+  showPermission: perm(FORM_RESULT_SHOW)
+  adminMenuCategory: null
+  adminMenuIcon: "check_box_outline_blank"
+  adminMenuPriority: 1
+  ignoreFromMenu: true
+== dashboard instance-info (InstanceInfoDashboard)
+  title: "Szerver adatok"
+  description: "Az alkalmazás adatai"
+  wide: false
+  showPermission: perm(SHOW_INSTANCE_INFO)
+  adminMenuCategory: "ApplicationComponent.dev"
+  adminMenuIcon: "info"
+  adminMenuPriority: 6
+  ignoreFromMenu: false
+== dashboard messaging (MessagingDebugSenderDashboard)
+  title: "Direkt üzenet"
+  description: "Direkt üzenet küldése egy proxyn keresztül Discord felhasználóknak"
+  wide: false
+  showPermission: perm(MESSAGING_SEND)
+  adminMenuCategory: null
+  adminMenuIcon: "send"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+== dashboard pushnotification-to-group (PushNotificationToGroupDashboard)
+  title: "Push értesítés csapatnak"
+  description: "Push Értesítés küldése csapatnak"
+  wide: false
+  showPermission: perm(NOTIFICATION_SEND)
+  adminMenuCategory: null
+  adminMenuIcon: "send"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+== dashboard pushnotification-to-role (PushNotificationToRoleDashboard)
+  title: "Push értesítés jogosultságkörnek"
+  description: "Push Értesítés küldése adott jogosultsággal rendelkezőknek"
+  wide: false
+  showPermission: perm(NOTIFICATION_SEND)
+  adminMenuCategory: null
+  adminMenuIcon: "send"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+== dashboard pushnotification-to-user (PushNotificationToUserDashboard)
+  title: "Push értesítés felhasználónak"
+  description: "Push Értesítés küldése felhasználónak"
+  wide: false
+  showPermission: perm(NOTIFICATION_SEND)
+  adminMenuCategory: null
+  adminMenuIcon: "send"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+== dashboard riddle-ms (RiddleMicroserviceDashboard)
+  title: "Riddle MS dashboard"
+  description: "Riddle microservice konfigurációs panel"
+  wide: false
+  showPermission: perm(RIDDLE_CONTROL)
+  adminMenuCategory: null
+  adminMenuIcon: "tune"
+  adminMenuPriority: 5
+  ignoreFromMenu: true
+== dashboard role-info (RoleControlDashboard)
+  title: "Jogosultságok"
+  description: "Kinek milyen jogosultságai vannak"
+  wide: false
+  showPermission: perm(<empty>)
+  adminMenuCategory: "ApplicationComponent.dev"
+  adminMenuIcon: "perm_scan_wifi"
+  adminMenuPriority: 7
+  ignoreFromMenu: false
+== dashboard script-execute (ScriptRunnerDashboard)
+  title: "Script futtatása"
+  description: ""
+  wide: false
+  showPermission: perm(SCRIPTS_EXECUTE)
+  adminMenuCategory: null
+  adminMenuIcon: "check_box_outline_blank"
+  adminMenuPriority: 1
+  ignoreFromMenu: true
+== dashboard sheets-setup-wizard (SheetsSetupWizard)
+  title: "Integráció készítése"
+  description: ""
+  wide: false
+  showPermission: perm(SHEETS_CREATE)
+  adminMenuCategory: null
+  adminMenuIcon: "add_circle"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+== dashboard superuser-maintenance (MaintenanceDashboard)
+  title: "Karbantartás"
+  description: "Itt tudod pl. redeployolni. Ha nem tudod mi ez és ide kerültél, hagyd el az oldalt és ne egyre vissza!"
+  wide: false
+  showPermission: perm(<empty>)
+  adminMenuCategory: "ApplicationComponent.dev"
+  adminMenuIcon: "power_settings_new"
+  adminMenuPriority: 10
+  ignoreFromMenu: false
+== dashboard support-stats (SupportStatsDashboard)
+  title: "Ügyfélszolgálat statisztikák"
+  description: "Lezárt megkeresések és fellelőseik statisztikák."
+  wide: false
+  showPermission: perm(SUPPORT_SHOW)
+  adminMenuCategory: null
+  adminMenuIcon: "bar_chart"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+== dashboard task-review (SubmittedTaskReviewDashboard)
+  title: "Személyes beadás értékelése"
+  description: "Személyes beadás értékelése"
+  wide: false
+  showPermission: perm(TASK_MANUAL_SUBMIT)
+  adminMenuCategory: null
+  adminMenuIcon: "task_alt"
+  adminMenuPriority: 7
+  ignoreFromMenu: false
+== dashboard token-bulk-generate (BulkTokenGeneratorDashboard)
+  title: "Token generálás"
+  description: "Egyben sok token generálása"
+  wide: false
+  showPermission: perm(TOKEN_CREATE)
+  adminMenuCategory: null
+  adminMenuIcon: "qr_code_2_add"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+== dashboard token-qr-export (QrExporterDashboard)
+  title: "QR export"
+  description: "Az tokenek QR kódjának exportálása egyben"
+  wide: false
+  showPermission: perm(TOKEN_SHOW)
+  adminMenuCategory: null
+  adminMenuIcon: "qr_code"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+== dashboard tsz-import (TszImportDashboard)
+  title: "TSZ import"
+  description: "TSZ-ek importálása csoportokba"
+  wide: false
+  showPermission: perm(APP_CONTROL)
+  adminMenuCategory: "ApplicationComponent.data"
+  adminMenuIcon: "upgrade"
+  adminMenuPriority: 10
+  ignoreFromMenu: false

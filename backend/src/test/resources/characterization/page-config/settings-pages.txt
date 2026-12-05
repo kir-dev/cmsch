@@ -1,0 +1,420 @@
+== settings accessKeys
+  permissionToShow: perm(EVENT_CONTROL)
+  componentCategoryName: "Hozzáférési kulcsok"
+  componentMenuName: "Hozzáférések testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "AccessKeyComponent"
+  docsTitle: "Hozzáférési kulcsok Dokumentáció"
+  documentationMarkdown: sha=85f95d1ddd3d len=2770
+== settings admission
+  permissionToShow: perm(ADMISSION_CONTROL)
+  componentCategoryName: "Beléptetés"
+  componentMenuName: "Jogosultságok"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "AdmissionComponent"
+  docsTitle: "Beléptetés Dokumentáció"
+  documentationMarkdown: sha=8c6f5a74894c len=3855
+== settings app
+  permissionToShow: perm(APP_CONTROL)
+  componentCategoryName: "Admin"
+  componentMenuName: "Oldal beállítások"
+  componentMenuIcon: "functions"
+  componentMenuPriority: 100
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.function"
+  docsTitle: "Admin Dokumentáció"
+  documentationMarkdown: null
+== settings bmejegy
+  permissionToShow: perm(BMEJEGY_CONTROL)
+  componentCategoryName: "BME JEGY"
+  componentMenuName: "Jegyek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "BmejegyComponent"
+  docsTitle: "BME JEGY Dokumentáció"
+  documentationMarkdown: sha=175ce41adc89 len=3028
+== settings bounty
+  permissionToShow: perm(BOUNTY_CONTROL)
+  componentCategoryName: "Fejvadászat"
+  componentMenuName: "Beállítások"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "BountyComponent"
+  docsTitle: "Fejvadászat Dokumentáció"
+  documentationMarkdown: sha=fb756f6ba74b len=4581
+== settings challenge
+  permissionToShow: perm(CHALLENGE_CONTROL)
+  componentCategoryName: "Beadások"
+  componentMenuName: "Beadások testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ChallengeComponent"
+  docsTitle: "Beadások Dokumentáció"
+  documentationMarkdown: sha=722933f48207 len=3282
+== settings communities
+  permissionToShow: perm(COMMUNITIES_CONTROL)
+  componentCategoryName: "Körök"
+  componentMenuName: "Beállítások"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "CommunitiesComponent"
+  docsTitle: "Körök Dokumentáció"
+  documentationMarkdown: sha=44a83aed2934 len=4304
+== settings conference
+  permissionToShow: perm(CONFERENCE_CONTROL)
+  componentCategoryName: "Konferencia"
+  componentMenuName: "Konferencia testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ConferenceComponent"
+  docsTitle: "Konferencia Dokumentáció"
+  documentationMarkdown: sha=c387feacba53 len=4012
+== settings countdown
+  permissionToShow: perm(COUNTDOWN_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Visszaszámlálás"
+  componentMenuIcon: "alarm"
+  componentMenuPriority: 20
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.function"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings debt
+  permissionToShow: perm(DEBT_CONTROL)
+  componentCategoryName: "Tartozások"
+  componentMenuName: "Tartozások testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "DebtComponent"
+  docsTitle: "Tartozások Dokumentáció"
+  documentationMarkdown: sha=b96e21754c6b len=3481
+== settings email
+  permissionToShow: perm(EMAILS_CONTROL)
+  componentCategoryName: "Emailek"
+  componentMenuName: "Emailek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "EmailComponent"
+  docsTitle: "Emailek Dokumentáció"
+  documentationMarkdown: null
+== settings errorlog
+  permissionToShow: perm(ERROR_LOG_CONTROL)
+  componentCategoryName: "Kliens hibaüzenetek"
+  componentMenuName: "Kliens hibaüzenetek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ErrorLogComponent"
+  docsTitle: "Kliens hibaüzenetek Dokumentáció"
+  documentationMarkdown: null
+== settings event
+  permissionToShow: perm(EVENT_CONTROL)
+  componentCategoryName: "Események"
+  componentMenuName: "Események testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "EventComponent"
+  docsTitle: "Események Dokumentáció"
+  documentationMarkdown: sha=128ebab1e2ae len=3824
+== settings footer
+  permissionToShow: perm(FOOTER_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Lábléc"
+  componentMenuIcon: "footprint"
+  componentMenuPriority: 100
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.style"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: sha=3a24e085ba6a len=2862
+== settings form
+  permissionToShow: perm(FORM_CONTROL)
+  componentCategoryName: "Űrlap"
+  componentMenuName: "Űrlapok testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "FormComponent"
+  docsTitle: "Űrlap Dokumentáció"
+  documentationMarkdown: sha=a1304e5c3d44 len=6940
+== settings gallery
+  permissionToShow: perm(GALLERY_CONTROL)
+  componentCategoryName: "Galéria"
+  componentMenuName: "Galéria testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "GalleryComponent"
+  docsTitle: "Galéria Dokumentáció"
+  documentationMarkdown: sha=fda9fa3084a1 len=2380
+== settings home
+  permissionToShow: perm(HOME_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Kezdőlap"
+  componentMenuIcon: "home"
+  componentMenuPriority: 5
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.content"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings impressum
+  permissionToShow: perm(IMPRESSUM_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Impresszum"
+  componentMenuIcon: "alternate_email"
+  componentMenuPriority: 21
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.content"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings kirpay
+  permissionToShow: perm(KIRPAY_CONTROL)
+  componentCategoryName: "Kir-Pay"
+  componentMenuName: "Kir-Pay testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "KirPayComponent"
+  docsTitle: "Kir-Pay Dokumentáció"
+  documentationMarkdown: null
+== settings leaderboard
+  permissionToShow: perm(LEADERBOARD_CONTROL)
+  componentCategoryName: "Toplista"
+  componentMenuName: "Toplista testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "LeaderBoardComponent"
+  docsTitle: "Toplista Dokumentáció"
+  documentationMarkdown: sha=6a977c7c9dde len=3620
+== settings location
+  permissionToShow: perm(LOCATION_CONTROL)
+  componentCategoryName: "Helymegosztás"
+  componentMenuName: "Helymegosztás"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "LocationComponent"
+  docsTitle: "Helymegosztás Dokumentáció"
+  documentationMarkdown: sha=4455fa8fd277 len=2848
+== settings login
+  permissionToShow: perm(PROFILE_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Auth beállítások"
+  componentMenuIcon: "login"
+  componentMenuPriority: 6
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.function"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings manifest
+  permissionToShow: perm(APP_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Manifest beállítások"
+  componentMenuIcon: "image"
+  componentMenuPriority: 28
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.style"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings messaging
+  permissionToShow: perm(MESSAGING_SEND)
+  componentCategoryName: "Értesítések"
+  componentMenuName: "Értesítések beállítása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "MessagingComponent"
+  docsTitle: "Értesítések Dokumentáció"
+  documentationMarkdown: null
+== settings news
+  permissionToShow: perm(NEWS_CONTROL)
+  componentCategoryName: "Hírek"
+  componentMenuName: "Hírek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "NewsComponent"
+  docsTitle: "Hírek Dokumentáció"
+  documentationMarkdown: sha=929e1340f6a4 len=3113
+== settings popup
+  permissionToShow: perm(APP_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Popup beállítások"
+  componentMenuIcon: "flash_on"
+  componentMenuPriority: 6
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.style"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings profile
+  permissionToShow: perm(PROFILE_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Profil beállítások"
+  componentMenuIcon: "account_circle"
+  componentMenuPriority: 6
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.function"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings proto
+  permissionToShow: perm(PROTO_CONTROL)
+  componentCategoryName: "Prototípusok"
+  componentMenuName: "Prototípusok"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ProtoComponent"
+  docsTitle: "Prototípusok Dokumentáció"
+  documentationMarkdown: sha=7d807a8964aa len=1842
+== settings pushnotification
+  permissionToShow: perm(NOTIFICATION_SEND)
+  componentCategoryName: "Push Értesítések"
+  componentMenuName: "Push Értesítések beállítása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "PushNotificationComponent"
+  docsTitle: "Push Értesítések Dokumentáció"
+  documentationMarkdown: null
+== settings qrFight
+  permissionToShow: perm(QR_FIGHT_CONTROL)
+  componentCategoryName: "QR Fight"
+  componentMenuName: "QR Fight beállítások"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "QrFightComponent"
+  docsTitle: "QR Fight Dokumentáció"
+  documentationMarkdown: sha=ca89806fedc9 len=5463
+== settings race
+  permissionToShow: perm(RACE_CONTROL)
+  componentCategoryName: "Verseny"
+  componentMenuName: "Verseny testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "RaceComponent"
+  docsTitle: "Verseny Dokumentáció"
+  documentationMarkdown: sha=3ccefecf7d76 len=3654
+== settings riddle
+  permissionToShow: perm(RIDDLE_CONTROL)
+  componentCategoryName: "Riddleök"
+  componentMenuName: "Riddleök testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "RiddleComponent"
+  docsTitle: "Riddleök Dokumentáció"
+  documentationMarkdown: sha=2900b1caaa25 len=4948
+== settings script
+  permissionToShow: perm(SCRIPT_CONTROL)
+  componentCategoryName: "Scriptek"
+  componentMenuName: "Scriptek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ScriptComponent"
+  docsTitle: "Script docs"
+  documentationMarkdown: sha=cb38ca63491b len=7567
+== settings service-account
+  permissionToShow: perm(NOBODY)
+  componentCategoryName: "Service Account"
+  componentMenuName: "Service Accountok testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "ServiceAccountComponent"
+  docsTitle: "Service Account Dokumentáció"
+  documentationMarkdown: null
+== settings sheets
+  permissionToShow: perm(SHEETS_CONTROL)
+  componentCategoryName: "Sheets (beta)"
+  componentMenuName: "Sheets testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "SheetsComponent"
+  docsTitle: "Sheets (beta) Dokumentáció"
+  documentationMarkdown: null
+== settings staticPage
+  permissionToShow: perm(STATICPAGES_CONTROL)
+  componentCategoryName: "Statikus Oldalak"
+  componentMenuName: "Oldalak testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "StaticPageComponent"
+  docsTitle: "Statikus Oldalak Dokumentáció"
+  documentationMarkdown: sha=083d1651dfa3 len=3189
+== settings style
+  permissionToShow: perm(APP_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Stílus beállítások"
+  componentMenuIcon: "style"
+  componentMenuPriority: 5
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.style"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: null
+== settings support
+  permissionToShow: perm(SUPPORT_CONTROL)
+  componentCategoryName: "Ügyfélszolgálat"
+  componentMenuName: "Ügyfélszolgálat testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "SupportComponent"
+  docsTitle: "Ügyfélszolgálat Dokumentáció"
+  documentationMarkdown: sha=a877365514bd len=5776
+== settings task
+  permissionToShow: perm(TASK_CONTROL)
+  componentCategoryName: "Feladatok"
+  componentMenuName: "Feladat beállítások"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "TaskComponent"
+  docsTitle: "Feladatok Dokumentáció"
+  documentationMarkdown: sha=e2d695353341 len=4418
+== settings team
+  permissionToShow: perm(TEAM_CONTROL)
+  componentCategoryName: "Csapatok"
+  componentMenuName: "Csapatok beállítások"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "TeamComponent"
+  docsTitle: "Csapatok Dokumentáció"
+  documentationMarkdown: sha=4797c7898a17 len=5499
+== settings token
+  permissionToShow: perm(TOKEN_CONTROL)
+  componentCategoryName: "Tokenek"
+  componentMenuName: "Tokenek testreszabása"
+  componentMenuIcon: "settings"
+  componentMenuPriority: 100
+  insertComponentCategory: true
+  componentCategory: "TokenComponent"
+  docsTitle: "Tokenek Dokumentáció"
+  documentationMarkdown: sha=8d00d404b333 len=4782
+== settings unit-scope
+  permissionToShow: perm(PROFILE_CONTROL)
+  componentCategoryName: ""
+  componentMenuName: "Jogviszony beállítások"
+  componentMenuIcon: "verified"
+  componentMenuPriority: 7
+  insertComponentCategory: false
+  componentCategory: "ApplicationComponent.data"
+  docsTitle: " Dokumentáció"
+  documentationMarkdown: sha=90783ffdff8f len=2650

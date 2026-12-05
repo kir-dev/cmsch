@@ -1,0 +1,2678 @@
+== entity-page access-key (AccessKeyController, OneDeep)
+  classType: AccessKeyEntity
+  titleSingular: "Hozzáférési kulcs"
+  titlePlural: "Hozzáférési kulcsok"
+  description: "Ezekkel a kulcsokkal lehet hozzáférést adni csoportokhoz (group) és szerepekhez (role)."
+  showPermission: perm(ACCESS_KEYS_SHOW)
+  createPermission: perm(ACCESS_KEYS_CREATE)
+  editPermission: perm(ACCESS_KEYS_EDIT)
+  deletePermission: perm(ACCESS_KEYS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "key"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(accessKey, Kulcs), (tag, Cimke), (usedByUserName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(ACCESS_KEYS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(ACCESS_KEYS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(ACCESS_KEYS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(ACCESS_KEYS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Hozzáférési kulcs | create | perm(ACCESS_KEYS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(ACCESS_KEYS_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(ACCESS_KEYS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/AccessKey | perm(ACCESS_KEYS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page admission-by-form (AdmissionByFormController, Simple)
+  classType: AdmissionFormEntry
+  titleSingular: "Űrlapos beléptetés"
+  titlePlural: "Űrlapos beléptetés"
+  description: "Felhasználó tulajdonú űrlapok alapján beengedés"
+  showPermission: perm(ADMISSION_VALIDATE)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "mobile_friendly"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Beengedés | scan/{id} | qr_code_scanner | perm(ADMISSION_VALIDATE) | order=100 | newPage=true | usage="Beengedő felület megnyitása" | basic=false)
+    - control(CSV Export | export/csv/{id} | save | perm(ADMISSION_EXPORT) | order=200 | newPage=true | usage="Mentés CSV-be" | basic=false)
+  buttonActions:
+== entity-page admission-entries (AdmissionController, OneDeep)
+  classType: AdmissionEntryEntity
+  titleSingular: "Belépés log"
+  titlePlural: "Belépés logok"
+  description: "Az összes rögzített beléptetés"
+  showPermission: perm(ADMISSION_SHOW)
+  createPermission: perm(ADMISSION_CREATE)
+  editPermission: perm(ADMISSION_EDIT)
+  deletePermission: perm(ADMISSION_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "fact_check"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(userName, Felhasználó)], fuzzy=true)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(ADMISSION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(ADMISSION_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(ADMISSION_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(ADMISSION_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Belépés log | create | perm(ADMISSION_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(ADMISSION_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(ADMISSION_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/AdmissionEntry | perm(ADMISSION_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page bmejegy-tickets (BmejegyController, OneDeep)
+  classType: BmejegyRecordEntity
+  titleSingular: "Jegy"
+  titlePlural: "Jegyek"
+  description: "Ebben a menüben a szinkronizált Bmejegy példányok láthatóak. Az értékek módosíthatóak, mert csak az új példányokat húzza be a szinkronizáló mindig."
+  showPermission: perm(BME_TICKET_SHOW)
+  createPermission: perm(BME_TICKET_CREATE)
+  editPermission: perm(BME_TICKET_EDIT)
+  deletePermission: perm(BME_TICKET_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "local_activity"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, Email), (fullName, Vásárló), (item, Termék), (qrCode, QR), (status, Státusz)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BME_TICKET_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(BME_TICKET_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(BME_TICKET_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(BME_TICKET_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Jegy | create | perm(BME_TICKET_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(BME_TICKET_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(BME_TICKET_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/BmejegyRecord | perm(BME_TICKET_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page bounty-kills (BountyKillController, OneDeep)
+  classType: BountyKillEntity
+  titleSingular: "Gyilkosság"
+  titlePlural: "Gyilkosságok"
+  description: "A Fejvadászat gyilkosságok listája"
+  showPermission: perm(BOUNTY_KILLS_SHOW)
+  createPermission: perm(BOUNTY_KILLS_CREATE)
+  editPermission: perm(BOUNTY_KILLS_EDIT)
+  deletePermission: perm(BOUNTY_KILLS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "my_location"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(killerGroupName, Gyilkos csapat), (killerUserName, Gyilkos), (points, Pont), (roundName, Kör), (victimUserName, Áldozat)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BOUNTY_KILLS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(BOUNTY_KILLS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(BOUNTY_KILLS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(BOUNTY_KILLS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Gyilkosság | create | perm(BOUNTY_KILLS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Export | resource | perm(BOUNTY_KILLS_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(BOUNTY_KILLS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/BountyKill | perm(BOUNTY_KILLS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page bounty-points (BountyTeamPointsController, OneDeep)
+  classType: BountyTeamPointsVirtualEntity
+  titleSingular: "Pontszám"
+  titlePlural: "Pontszámok"
+  description: "A Fejvadászat pontszámainak összesítése körönként és csapatonként"
+  showPermission: perm(BOUNTY_TEAMS_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "leaderboard"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csapat), (killPoints, Gyilkosság pontok), (kills, Gyilkosságok [db]), (roundName, Kör), (survivalPoints, Túlélési pontok), (total, Összpontszám)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BOUNTY_TEAMS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(BOUNTY_TEAMS_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+== entity-page bounty-registrations (BountyRegistrationController, OneDeep)
+  classType: BountyRegistrationEntity
+  titleSingular: "Regisztráció"
+  titlePlural: "Regisztrációk"
+  description: "A Fejvadászat regisztrációk listája (regisztrálni a QR olvasóval lehet)"
+  showPermission: perm(BOUNTY_REGISTRATIONS_SHOW)
+  createPermission: perm(BOUNTY_REGISTRATIONS_CREATE)
+  editPermission: perm(BOUNTY_REGISTRATIONS_EDIT)
+  deletePermission: perm(BOUNTY_REGISTRATIONS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "how_to_reg"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csapat), (roundName, Kör), (userName, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BOUNTY_REGISTRATIONS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(BOUNTY_REGISTRATIONS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(BOUNTY_REGISTRATIONS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(BOUNTY_REGISTRATIONS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Regisztráció | create | perm(BOUNTY_REGISTRATIONS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Export | resource | perm(BOUNTY_REGISTRATIONS_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(BOUNTY_REGISTRATIONS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/BountyRegistration | perm(BOUNTY_REGISTRATIONS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page bounty-rounds (BountyRoundController, OneDeep)
+  classType: BountyRoundEntity
+  titleSingular: "Kör"
+  titlePlural: "Körök"
+  description: "A Fejvadászat körök kezelése"
+  showPermission: perm(BOUNTY_ROUNDS_SHOW)
+  createPermission: perm(BOUNTY_ROUNDS_CREATE)
+  editPermission: perm(BOUNTY_ROUNDS_EDIT)
+  deletePermission: perm(BOUNTY_ROUNDS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "event"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(difficulty, Nehézség), (inactivityHours, Inaktivitási idő (óra)), (name, Név), (registrationLimit, Férőhely / csapat)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BOUNTY_ROUNDS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(BOUNTY_ROUNDS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(BOUNTY_ROUNDS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(BOUNTY_ROUNDS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Kör | create | perm(BOUNTY_ROUNDS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(BOUNTY_ROUNDS_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(BOUNTY_ROUNDS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/BountyRound | perm(BOUNTY_ROUNDS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page bounty-teams (BountyTeamController, OneDeep)
+  classType: BountyTeamEntity
+  titleSingular: "Csapat"
+  titlePlural: "Csapatok"
+  description: "A Fejvadászat csapatok listája"
+  showPermission: perm(BOUNTY_TEAMS_SHOW)
+  createPermission: perm(BOUNTY_TEAMS_CREATE)
+  editPermission: perm(BOUNTY_TEAMS_EDIT)
+  deletePermission: perm(BOUNTY_TEAMS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "groups"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csapat), (rank, Helyezés), (roundName, Kör), (survivalPoints, Túlélési pont), (targetGroupName, Ellenség), (weapon, Fegyver)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(BOUNTY_TEAMS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(BOUNTY_TEAMS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(BOUNTY_TEAMS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(BOUNTY_TEAMS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Csapat | create | perm(BOUNTY_TEAMS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Export | resource | perm(BOUNTY_TEAMS_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(BOUNTY_TEAMS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/BountyTeam | perm(BOUNTY_TEAMS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page challenge (ChallengeController, OneDeep)
+  classType: ChallengeSubmissionEntity
+  titleSingular: "Beadás"
+  titlePlural: "Beadások"
+  description: "Olyan feladatok aminek az adminisztrálása manuálisan megy. Például személyesen bemutatható feladatok vagy külső adatforrásból származó pontok. Pont korrekciónak is használható."
+  showPermission: perm(CHALLENGE_SHOW)
+  createPermission: perm(CHALLENGE_CREATE)
+  editPermission: perm(CHALLENGE_EDIT)
+  deletePermission: perm(CHALLENGE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "task_alt"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(category, Kategória), (groupName, Csoport), (score, Pont), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [GroupEntity, UserEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CHALLENGE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CHALLENGE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CHALLENGE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CHALLENGE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Beadás | create | perm(CHALLENGE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CHALLENGE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CHALLENGE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ChallengeSubmission | perm(CHALLENGE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page check-ratings (CheckRatingsController, Simple)
+  classType: CheckRatingVirtualEntity
+  titleSingular: "Pontok ellenőrzése"
+  titlePlural: "Pontok ellenőrzése"
+  description: "Itt azok a beadások láthatóak amik eltérnek a beadásra adható max ponttól vagy a 0 ponttól."
+  showPermission: perm(TASK_EDIT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "fact_check"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page community (CommunitiesController, OneDeep)
+  classType: CommunityEntity
+  titleSingular: "Kör"
+  titlePlural: "Körök"
+  description: "Körök kezelése"
+  showPermission: perm(COMMUNITIES_SHOW)
+  createPermission: perm(COMMUNITIES_CREATE)
+  editPermission: perm(COMMUNITIES_EDIT)
+  deletePermission: perm(COMMUNITIES_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "supervised_user_circle"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(COMMUNITIES_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+    - control(Válaszok megtekintése | tinder/show/{id} | label | perm(COMMUNITIES_SHOW) | order=250 | newPage=false | usage="Tinder válaszok megtekintése" | basic=false)
+    - control(Válaszok szerkesztése | tinder/edit/{id} | rate_review | perm(COMMUNITIES_EDIT) | order=260 | newPage=false | usage="Tinder válaszok szerkesztése" | basic=false)
+  buttonActions:
+    - button(Új Kör | create | perm(COMMUNITIES_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(COMMUNITIES_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Community | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page conference-company (ConferenceCompanyController, OneDeep)
+  classType: ConferenceCompanyEntity
+  titleSingular: "Cég"
+  titlePlural: "Cégek"
+  description: "Konferencia támogatói és egyéb partnerei"
+  showPermission: perm(CONFERENCE_SHOW)
+  createPermission: perm(CONFERENCE_CREATE)
+  editPermission: perm(CONFERENCE_EDIT)
+  deletePermission: perm(CONFERENCE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "apartment"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név), (selector, Selector)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CONFERENCE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CONFERENCE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Cég | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ConferenceCompany | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page conference-entity (ConferenceController, OneDeep)
+  classType: ConferenceEntity
+  titleSingular: "Konferenciák"
+  titlePlural: "Korábbi konferenciák"
+  description: "Korábbi konfenrenciák"
+  showPermission: perm(CONFERENCE_SHOW)
+  createPermission: perm(CONFERENCE_CREATE)
+  editPermission: perm(CONFERENCE_EDIT)
+  deletePermission: perm(CONFERENCE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "podium"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(title, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CONFERENCE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CONFERENCE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Konferenciák | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Conference | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page conference-organizer (ConferenceOrganizerController, OneDeep)
+  classType: ConferenceOrganizerEntity
+  titleSingular: "Rendező"
+  titlePlural: "Rendezők"
+  description: "Konferencia rendezői"
+  showPermission: perm(CONFERENCE_SHOW)
+  createPermission: perm(CONFERENCE_CREATE)
+  editPermission: perm(CONFERENCE_EDIT)
+  deletePermission: perm(CONFERENCE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "person"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CONFERENCE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CONFERENCE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Rendező | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ConferenceOrganizer | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page conference-presentation (ConferencePresentationController, OneDeep)
+  classType: ConferencePresentationEntity
+  titleSingular: "Előadás"
+  titlePlural: "Előadások"
+  description: "Konferencia előadásai"
+  showPermission: perm(CONFERENCE_SHOW)
+  createPermission: perm(CONFERENCE_CREATE)
+  editPermission: perm(CONFERENCE_EDIT)
+  deletePermission: perm(CONFERENCE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "school"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(selector, Selector), (slug, Slug), (title, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CONFERENCE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CONFERENCE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Előadás | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ConferencePresentation | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page conference-presenter (ConferencePresenterController, OneDeep)
+  classType: ConferencePresenterEntity
+  titleSingular: "Előadó"
+  titlePlural: "Előadók"
+  description: "Konferencia előadói"
+  showPermission: perm(CONFERENCE_SHOW)
+  createPermission: perm(CONFERENCE_CREATE)
+  editPermission: perm(CONFERENCE_EDIT)
+  deletePermission: perm(CONFERENCE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "mic"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név), (selector, Selector)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(CONFERENCE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(CONFERENCE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Előadó | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ConferencePresenter | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page debts (SoldProductController, OneDeep)
+  classType: SoldProductEntity
+  titleSingular: "Tranzakció"
+  titlePlural: "Tranzakciók"
+  description: "Az összes eladásból származó tranzakciók."
+  showPermission: perm(DEBT_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(DEBT_EDIT)
+  deletePermission: perm(DEBT_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "sync_alt"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(ownerName, Vevő), (price, Ár), (product, Termék), (responsibleName, Felelős neve)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(DEBT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(DEBT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(DEBT_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(DEBT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/SoldProduct | perm(DEBT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page debts-by-group (DebtAdminDebtsByGroupController, TwoDeep)
+  classType: SoldProductEntity
+  titleSingular: "Csoport Tartozása"
+  titlePlural: "Csoportok tartozásai"
+  description: "Tartozások csoportonként csoportosítva"
+  showPermission: perm(DEBT_EDIT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(DEBT_EDIT)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "account_balance"
+  adminMenuPriority: 11
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(DEBT_EDIT)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(DEBT_EDIT) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+  buttonActions:
+    - button(Típus adatok | entity/SoldProduct | perm(DEBT_EDIT) | order=400 | database | primary=false | newPage=false)
+== entity-page debts-by-users (DebtAdminDebtsByUsersController, TwoDeep)
+  classType: SoldProductEntity
+  titleSingular: "Tartozás"
+  titlePlural: "Felhasználó tartozásai"
+  description: "Tartozások felhasználónként csoportosítva"
+  showPermission: perm(DEBT_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(DEBT_EDIT)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "account_balance"
+  adminMenuPriority: 12
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(DEBT_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(DEBT_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(DEBT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+  buttonActions:
+    - button(Típus adatok | entity/SoldProduct | perm(DEBT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page debts-of-my-group (DebtsOfMyGroupAdminController, Simple)
+  classType: SoldProductEntity
+  titleSingular: "Tartozás"
+  titlePlural: "Csoportom tartozásai"
+  description: "Ha a tartozáshoz a pénzt odaadta neked a kolléga, akkor pipáld ki itt. Onnantól a te felelősséged lesz majd elszámolni a gazdaságisnak."
+  showPermission: perm(HAS_GROUP)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "fact_check"
+  adminMenuPriority: 7
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Fizetve | payed/{id} | check_circle_outline | perm(HAS_GROUP) | order=100 | newPage=false | usage="A tétel fizetve" | basic=false)
+  buttonActions:
+    - button(Típus adatok | entity/SoldProduct | perm(HAS_GROUP) | order=400 | database | primary=false | newPage=false)
+== entity-page email-templates (EmailController, OneDeep)
+  classType: EmailTemplateEntity
+  titleSingular: "Email sablon"
+  titlePlural: "Email sablonok"
+  description: "Email sablonok amiket az oldal különböző komponensei tudnak használni."
+  showPermission: perm(EVENT_SHOW)
+  createPermission: perm(EVENT_CREATE)
+  editPermission: perm(EVENT_EDIT)
+  deletePermission: perm(EVENT_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "mail"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(selector, Név), (subject, Tárgy)], fuzzy=true)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(EVENT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(EVENT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(EVENT_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(EVENT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Email sablon | create | perm(EVENT_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(EVENT_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(EVENT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/EmailTemplate | perm(EVENT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page errorlog (ErrorLogController, OneDeep)
+  classType: ErrorLogEntity
+  titleSingular: "Hibaüzenet"
+  titlePlural: "Hibaüzenetek"
+  description: "A jelentett hibaüzenetek megtekintése"
+  showPermission: perm(ERROR_LOG_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(ERROR_LOG_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "error"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(count, Ennyiszer jelentve), (href, href), (message, Hiba), (role, Jelentő jogköre), (source, Forrás)], fuzzy=true)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(ERROR_LOG_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(ERROR_LOG_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(ERROR_LOG_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(ERROR_LOG_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ErrorLogEntity | perm(ERROR_LOG_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page events (EventController, OneDeep)
+  classType: EventEntity
+  titleSingular: "Esemény"
+  titlePlural: "Események"
+  description: "A rendezvény összes (publikus) programjainak kezelése."
+  showPermission: perm(EVENT_SHOW)
+  createPermission: perm(EVENT_CREATE)
+  editPermission: perm(EVENT_EDIT)
+  deletePermission: perm(EVENT_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "event"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(place, Helyszín), (title, Cím)], fuzzy=true)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(EVENT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(EVENT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(EVENT_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(EVENT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Esemény | create | perm(EVENT_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(EVENT_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(EVENT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Event | perm(EVENT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page extra-menus (ExtraMenuController, OneDeep)
+  classType: ExtraMenuEntity
+  titleSingular: "Extra menü"
+  titlePlural: "Extra menük"
+  description: "Nem komponenshez vagy laphoz tartozó menü. Meg lehet adni külső és belső hivatkozásokat is."
+  showPermission: perm(APP_CONTROL)
+  createPermission: perm(APP_CONTROL)
+  editPermission: perm(APP_CONTROL)
+  deletePermission: perm(APP_CONTROL)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: "ApplicationComponent.content"
+  adminMenuIcon: "new_label"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név), (url, Url)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(APP_CONTROL) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(APP_CONTROL) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(APP_CONTROL) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(APP_CONTROL) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Extra menü | create | perm(APP_CONTROL) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(APP_CONTROL) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(APP_CONTROL) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ExtraMenu | perm(APP_CONTROL) | order=400 | database | primary=false | newPage=false)
+== entity-page form-votes (VoteListDashboard, Simple)
+  classType: FormVotesDto
+  titleSingular: "Szavazások"
+  titlePlural: "Szavazások"
+  description: "Űrlaponként csoportosítva az összes szavazás eredménye. Az eredmények azt mutatják, hogy felhasználó szavazott az egyes opcióra. Részletes kiértékeléshez töltsd le a válaszokat a kitöltések menüből!"
+  showPermission: perm(FORM_RESULT_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "thumbs_up_down"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Űrlap neve), (submissions, Kitöltések)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Szavazatok | votes/{id} | thumbs_up_down | perm(FORM_RESULT_SHOW) | order=10 | newPage=false | usage="Értékelés megnyitása" | basic=false)
+  buttonActions:
+== entity-page forms (FormController, OneDeep)
+  classType: FormEntity
+  titleSingular: "Űrlap"
+  titlePlural: "Űrlapok"
+  description: "Űrlapok az eseményre vagy annak részprogramjára való jelentkezéshez."
+  showPermission: perm(FORM_SHOW)
+  createPermission: perm(FORM_CREATE)
+  editPermission: perm(FORM_EDIT)
+  deletePermission: perm(FORM_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "view_list"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(FORM_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(FORM_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(FORM_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Kitöltés | fill/{id} | edit_note | perm(FORM_EDIT) | order=175 | newPage=false | usage="Manuális kitöltés" | basic=false)
+    - control(Sheets integráció | sheets/{id} | dataset_linked | perm(SHEETS_CREATE) | order=180 | newPage=false | usage="Összekapcsolás Google Sheetssel" | basic=false)
+    - control(Sheets frissítése | refresh/{id} | cloud_sync | perm(SHEETS_CREATE) | order=190 | newPage=false | usage="Összes csatolt Google Sheets frissítése" | basic=false)
+    - control(Törlés | delete/{id} | delete | perm(FORM_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Űrlap | create | perm(FORM_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(FORM_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(FORM_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Form | perm(FORM_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page freestyle-race (FreestyleRaceRecordController, OneDeep)
+  classType: FreestyleRaceRecordEntity
+  titleSingular: "Eredmény"
+  titlePlural: "Funky mérések"
+  description: "Időmérő eredmények nyers időeredményei. Ennél a kategóriánál minden beadás látszik."
+  showPermission: perm(RACE_SHOW)
+  createPermission: perm(RACE_CREATE)
+  editPermission: perm(RACE_EDIT)
+  deletePermission: perm(RACE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "time_auto"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(description, Beadás), (groupName, Csoport), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [GroupEntity, UserEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RACE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(RACE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(RACE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RACE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Eredmény | create | perm(RACE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(RACE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(RACE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/FreestyleRaceRecord | perm(RACE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page gallery (GalleryController, OneDeep)
+  classType: GalleryEntity
+  titleSingular: "Kép"
+  titlePlural: "Galéria"
+  description: "A rendezvény galériájának kezelése."
+  showPermission: perm(GALLERY_SHOW)
+  createPermission: perm(GALLERY_CREATE)
+  editPermission: perm(GALLERY_EDIT)
+  deletePermission: perm(GALLERY_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "collections"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(description, Leírás), (title, Cím)], fuzzy=true)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(GALLERY_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(GALLERY_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(GALLERY_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(GALLERY_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Kép | create | perm(GALLERY_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(GALLERY_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(GALLERY_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/GalleryEntity | perm(GALLERY_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page group-to-user (GroupToUserMappingController, OneDeep)
+  classType: GroupToUserMappingEntity
+  titleSingular: "Csoport Tagság"
+  titlePlural: "Csoport tagságok"
+  description: "Felhasználók neptun kód alapján csoportba és szakra rendelése. A hozzárendelés minden bejelentkezésnél megtörténik ha van egyezés és még nincs beállítva."
+  showPermission: perm(GROUP_MAPPING_SHOW)
+  createPermission: perm(GROUP_MAPPING_CREATE)
+  editPermission: perm(GROUP_MAPPING_EDIT)
+  deletePermission: perm(GROUP_MAPPING_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: "ApplicationComponent.data"
+  adminMenuIcon: "people"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, E-mail cím), (fullName, Név), (groupName, Csoport), (major, Szak), (neptun, Neptun kód)], fuzzy=false)
+  entitySourceMapping: [GroupEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(GROUP_MAPPING_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(GROUP_MAPPING_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(GROUP_MAPPING_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(GROUP_MAPPING_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Csoport Tagság | create | perm(GROUP_MAPPING_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(GROUP_MAPPING_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(GROUP_MAPPING_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/GroupToUser | perm(GROUP_MAPPING_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page group-toplist (LeaderBoardGroupController, Simple)
+  classType: LeaderBoardAsGroupEntryDto
+  titleSingular: "Csoport toplista"
+  titlePlural: "Csoport toplista"
+  description: "Csoportok helyezése a pontversenyben. A pontok 10 percenként számítódnak újra. Manuális újrageneráláshoz van egy gomb a lap alján."
+  showPermission: perm(LEADERBOARD_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "leaderboard"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+    - button(Újraszámol | refresh | perm(LEADERBOARD_CONTROL) | order=500 | refresh | primary=true | newPage=false)
+    - button(Mentés | save/csv | perm(LEADERBOARD_SHOW) | order=600 | save | primary=false | newPage=false)
+== entity-page groups (GroupController, OneDeep)
+  classType: GroupEntity
+  titleSingular: "Csoport"
+  titlePlural: "Csoportok"
+  description: "Az összes csoport kezelése. A csoportba való hozzárendelés a felhasználók menüből érhető el!"
+  showPermission: perm(GROUP_SHOW)
+  createPermission: perm(GROUP_CREATE)
+  editPermission: perm(GROUP_EDIT)
+  deletePermission: perm(<empty>)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "groups"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Csoport)], fuzzy=false)
+  entitySourceMapping: [UserEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(GROUP_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(GROUP_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(GROUP_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(<empty>) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Csoport | create | perm(GROUP_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(GROUP_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Id-Név export | filtered-export/csv | perm(GROUP_SHOW) | order=300 | export_notes | primary=false | newPage=true)
+    - button(Összes törlése | purge | perm(<empty>) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Group | perm(GROUP_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page guild-to-user (GuildToUserMappingController, OneDeep)
+  classType: GuildToUserMappingEntity
+  titleSingular: "Gárda Tagság"
+  titlePlural: "Gárda tagságok"
+  description: "Felhasználók neptun kód alapján gárdába rendelése. A hozzárendelés minden bejelentkezésnél megtörténik ha van egyezés és még nincs beállítva."
+  showPermission: perm(GUILD_MAPPING_SHOW)
+  createPermission: perm(GUILD_MAPPING_CREATE)
+  editPermission: perm(GUILD_MAPPING_EDIT)
+  deletePermission: perm(GUILD_MAPPING_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: "ApplicationComponent.data"
+  adminMenuIcon: "badge"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(guild, Gárda), (neptun, Neptun kód)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(GUILD_MAPPING_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(GUILD_MAPPING_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(GUILD_MAPPING_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(GUILD_MAPPING_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Gárda Tagság | create | perm(GUILD_MAPPING_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(GUILD_MAPPING_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(GUILD_MAPPING_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/GuildToUser | perm(GUILD_MAPPING_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page join-requests (TeamController, OneDeep)
+  classType: TeamJoinRequestEntity
+  titleSingular: "Kérelem"
+  titlePlural: "Kérelmek"
+  description: "A csoport csatlakozási kérelmek"
+  showPermission: perm(TEAM_JOIN_SHOW)
+  createPermission: perm(TEAM_JOIN_CREATE)
+  editPermission: perm(TEAM_JOIN_EDIT)
+  deletePermission: perm(TEAM_JOIN_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "group_add"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csapat), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TEAM_JOIN_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TEAM_JOIN_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(TEAM_JOIN_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TEAM_JOIN_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Kérelem | create | perm(TEAM_JOIN_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(TEAM_JOIN_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TEAM_JOIN_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/TeamJoinRequest | perm(TEAM_JOIN_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page locations (RawLocationController, OneDeep)
+  classType: LocationEntity
+  titleSingular: "Pozíció"
+  titlePlural: "Pozíciók"
+  description: "A helymeghatározás adatai nyersen"
+  showPermission: perm(LOCATION_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(LOCATION_EDIT)
+  deletePermission: perm(LOCATION_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "place"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(accuracy, Pontosság), (broadcast, Publikus), (groupName, Csoport), (latitude, Latitude), (longitude, Longitude), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(LOCATION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(LOCATION_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(LOCATION_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Frissítés | refresh | perm(LOCATION_SHOW) | order=150 | refresh | primary=false | newPage=false)
+    - button(Export | resource | perm(LOCATION_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(LOCATION_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Location | perm(LOCATION_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page members-of-my-group (MembersOfMyGroupController, Simple)
+  classType: GroupMemberVirtualEntity
+  titleSingular: "Csoportom tagjai"
+  titlePlural: "Csoportom tagjai"
+  description: "A csoportodban lévő emberek. Ameddig valaki nem jelentkezik be, addig itt nem látszik, hogy rendező-e."
+  showPermission: perm(HAS_GROUP)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "group"
+  adminMenuPriority: 6
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page my-debts (DebtsOfUserController, Simple)
+  classType: SoldProductEntity
+  titleSingular: "Saját tartozásaim"
+  titlePlural: "Saját tartozásaim"
+  description: "Ezekkel a tételekkel a reszortgazdaságisnak kell elszámolnod! A pontos módról emailben értesülhetsz."
+  showPermission: perm(ANYONE)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "account_balance_wallet"
+  adminMenuPriority: 6
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+    - button(Típus adatok | entity/SoldProduct | perm(ANYONE) | order=400 | database | primary=false | newPage=false)
+== entity-page news (NewsController, OneDeep)
+  classType: NewsEntity
+  titleSingular: "Hír"
+  titlePlural: "Hírek"
+  description: "A oldalon megjelenő hírek kezelése."
+  showPermission: perm(NEWS_SHOW)
+  createPermission: perm(NEWS_CREATE)
+  editPermission: perm(NEWS_EDIT)
+  deletePermission: perm(NEWS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "newspaper"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(title, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(NEWS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(NEWS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(NEWS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(NEWS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Hír | create | perm(NEWS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(NEWS_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(NEWS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/News | perm(NEWS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page organization (OrganizationController, OneDeep)
+  classType: OrganizationEntity
+  titleSingular: "Reszort"
+  titlePlural: "Reszortok"
+  description: "Reszortok kezelése"
+  showPermission: perm(COMMUNITIES_SHOW)
+  createPermission: perm(COMMUNITIES_CREATE)
+  editPermission: perm(COMMUNITIES_EDIT)
+  deletePermission: perm(COMMUNITIES_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "category"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(COMMUNITIES_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Reszort | create | perm(COMMUNITIES_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(COMMUNITIES_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Organization | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page permission-groups (PermissionGroupController, OneDeep)
+  classType: PermissionGroupEntity
+  titleSingular: "Jogkör"
+  titlePlural: "Jogkörök"
+  description: "Jogosultságok csoportosítva, hogy könnyedén felhasználókhoz rendelhető legyen. A felhasználó által használható jogosultságok listája az összes egyéni jogosultságainak és a jögköreiban szereplők halmaza."
+  showPermission: perm(PERMISSION_GROUP_SHOW)
+  createPermission: perm(PERMISSION_GROUP_CREATE)
+  editPermission: perm(PERMISSION_GROUP_EDIT)
+  deletePermission: perm(PERMISSION_GROUP_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "shield_person"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(displayName, Név), (key, Kulcs)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(PERMISSION_GROUP_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(PERMISSION_GROUP_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(PERMISSION_GROUP_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Felhasználók | users/{id} | rule | perm(USER_SHOW) | order=160 | newPage=false | usage="Jogkörbe tartozó felhasználók" | basic=false)
+    - control(Törlés | delete/{id} | delete | perm(PERMISSION_GROUP_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Jogkör | create | perm(PERMISSION_GROUP_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(PERMISSION_GROUP_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(PERMISSION_GROUP_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/PermissionGroup | perm(PERMISSION_GROUP_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page permission-groups-assign (PermissionGroupAssignPage, Simple)
+  classType: PermissionGroupsAssignDto
+  titleSingular: "Elérhető felhasználók"
+  titlePlural: "Elérhető felhasználók"
+  description: "Válassz, hogy melyik felhasználó kapja meg a(z) XY jogkört"
+  showPermission: perm(USER_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "account_box"
+  adminMenuPriority: 5
+  ignoreFromMenu: true
+  searchSettings: search(columns=[(email, Email), (group, Csoport), (name, Teljes név), (neptun, Neptun)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page permission-groups-for-users (PermissionGroupUserListPage, Simple)
+  classType: PermissionGroupsForUsersDto
+  titleSingular: "Jogkör felhasználói"
+  titlePlural: "Jogkör felhasználói"
+  description: "A kiválasztott jogkörhöz tartozó felhasználók"
+  showPermission: perm(PERMISSION_GROUP_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "account_box"
+  adminMenuPriority: 4
+  ignoreFromMenu: true
+  searchSettings: search(columns=[(email, Email), (group, Csoport), (name, Teljes név), (neptun, Neptun), (role, Szerep)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page products (ProductController, OneDeep)
+  classType: ProductEntity
+  titleSingular: "Termék"
+  titlePlural: "Termékek"
+  description: "Az összes vásárolható termék kezelése. Az eladáshoz külön felület tartozik!"
+  showPermission: perm(DEBT_PRODUCT_SHOW)
+  createPermission: perm(DEBT_PRODUCT_CREATE)
+  editPermission: perm(DEBT_PRODUCT_EDIT)
+  deletePermission: perm(DEBT_PRODUCT_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "inventory_2"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név), (price, Ár)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(DEBT_PRODUCT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(DEBT_PRODUCT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(DEBT_PRODUCT_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(DEBT_PRODUCT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Termék | create | perm(DEBT_PRODUCT_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(DEBT_PRODUCT_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(DEBT_PRODUCT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Product | perm(DEBT_PRODUCT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page proto (ProtoController, OneDeep)
+  classType: ProtoEntity
+  titleSingular: "Válasz"
+  titlePlural: "Válaszok"
+  description: "Bizonyos lekérésre milyen választ adjon az oldal. Az API a /api/proto/** alatt érhető el."
+  showPermission: perm(PROTO_SHOW)
+  createPermission: perm(PROTO_CREATE)
+  editPermission: perm(PROTO_EDIT)
+  deletePermission: perm(PROTO_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "http"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(path, Útvonal)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(PROTO_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(PROTO_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(PROTO_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(PROTO_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Válasz | create | perm(PROTO_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(PROTO_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(PROTO_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Proto | perm(PROTO_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page qr-levels (QrLevelController, OneDeep)
+  classType: QrLevelEntity
+  titleSingular: "Szint"
+  titlePlural: "Szintek"
+  description: "QR Fight szintek hozzáadása és szerkesztése"
+  showPermission: perm(QR_FIGHT_SHOW)
+  createPermission: perm(QR_FIGHT_CREATE)
+  editPermission: perm(QR_FIGHT_EDIT)
+  deletePermission: perm(QR_FIGHT_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "apartment"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(category, Kategória), (displayName, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(QR_FIGHT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(QR_FIGHT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(QR_FIGHT_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(QR_FIGHT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Szint | create | perm(QR_FIGHT_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(QR_FIGHT_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(QR_FIGHT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/QRFightLevel | perm(QR_FIGHT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page qr-towers (QrTowerController, OneDeep)
+  classType: QrTowerEntity
+  titleSingular: "Torony"
+  titlePlural: "Tornyok"
+  description: "QR Fight toronyok hozzáadása és szerkesztése"
+  showPermission: perm(QR_FIGHT_SHOW)
+  createPermission: perm(QR_FIGHT_CREATE)
+  editPermission: perm(QR_FIGHT_EDIT)
+  deletePermission: perm(QR_FIGHT_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "cell_tower"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(category, Kategória), (displayName, Név), (selector, Selector)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(QR_FIGHT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(QR_FIGHT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(QR_FIGHT_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(QR_FIGHT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Torony | create | perm(QR_FIGHT_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(QR_FIGHT_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(QR_FIGHT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/QRFightTower | perm(QR_FIGHT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page race (RaceRecordController, OneDeep)
+  classType: RaceRecordEntity
+  titleSingular: "Eredmény"
+  titlePlural: "Mérések"
+  description: "Időmérő eredmények nyers időeredményei"
+  showPermission: perm(RACE_SHOW)
+  createPermission: perm(RACE_CREATE)
+  editPermission: perm(RACE_EDIT)
+  deletePermission: perm(RACE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "timer"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(category, Kategória), (groupName, Csoport), (label, Címke), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [GroupEntity, RaceCategoryEntity, UserEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RACE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(RACE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(RACE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RACE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Eredmény | create | perm(RACE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(RACE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(RACE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/RaceRecord | perm(RACE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page race-categories (RaceCategoryController, OneDeep)
+  classType: RaceCategoryEntity
+  titleSingular: "Kategória"
+  titlePlural: "Mérés kategóriák"
+  description: "Időmérés extra kategóriái"
+  showPermission: perm(RACE_CATEGORY_SHOW)
+  createPermission: perm(RACE_CATEGORY_CREATE)
+  editPermission: perm(RACE_CATEGORY_EDIT)
+  deletePermission: perm(RACE_CATEGORY_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "category"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név), (slug, Slug)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RACE_CATEGORY_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(RACE_CATEGORY_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(RACE_CATEGORY_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RACE_CATEGORY_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Kategória | create | perm(RACE_CATEGORY_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(RACE_CATEGORY_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(RACE_CATEGORY_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/RaceCategory | perm(RACE_CATEGORY_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page race-category-stat (RaceCategoryStatController, TwoDeep)
+  classType: RaceEntryDto
+  titleSingular: "Eredmény"
+  titlePlural: "Extra mérések"
+  description: "Időmérő eredmények nyers időeredményei"
+  showPermission: perm(RACE_CATEGORY_EDIT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "leaderboard"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(RACE_CATEGORY_EDIT)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Json Export | view/{id}/save/csv | save | perm(RACE_CATEGORY_EDIT) | order=10 | newPage=true | usage="Exportálás JSON fájlba" | basic=false)
+    - control(Megnyitás | view/{id} | double_arrow | perm(RACE_CATEGORY_EDIT) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RACE_CATEGORY_EDIT) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+  buttonActions:
+== entity-page race-leaderboard (RaceLeaderBoardController, OneDeep)
+  classType: RaceEntryDto
+  titleSingular: "Mérés toplista"
+  titlePlural: "Mérés toplista"
+  description: "Toplista a mérési eredmények alapján"
+  showPermission: perm(RACE_EDIT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "leaderboard"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, Email), (groupName, Csoport), (label, Címke), (labelColor, Címke színe), (name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RACE_EDIT) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(RACE_EDIT) | order=200 | upload_file | primary=false | newPage=false)
+== entity-page rate-tasks (TaskAdminRateController, TwoDeep)
+  classType: SubmittedTaskEntity
+  titleSingular: "Értékelés"
+  titlePlural: "Értékelések"
+  description: "A beadott feladatok értékelése"
+  showPermission: perm(TASK_RATE)
+  createPermission: perm(NOBODY)
+  editPermission: perm(TASK_RATE)
+  deletePermission: perm(TASK_RATE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "thumbs_up_down"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(TASK_RATE)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Értékel | rate/{id} | thumbs_up_down | perm(TASK_RATE) | order=200 | newPage=false | usage="Feladat kategória értékelése" | basic=false)
+    - control(Megnyitás | view/{id} | double_arrow | perm(TASK_RATE) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TASK_RATE) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TASK_RATE) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TASK_RATE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(TASK_RATE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/SubmittedTask | perm(TASK_RATE) | order=400 | database | primary=false | newPage=false)
+== entity-page raw-token-properties (TokenSubmissionsController, OneDeep)
+  classType: TokenPropertyRawView
+  titleSingular: "Nyers beolvasás"
+  titlePlural: "Nyers beolvasások"
+  description: "Nyers token beolvasások"
+  showPermission: perm(TOKEN_CONTROL)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(TOKEN_CONTROL)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "raw_on"
+  adminMenuPriority: 6
+  ignoreFromMenu: false
+  searchSettings: search(columns=[], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TOKEN_CONTROL) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TOKEN_CONTROL) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(TOKEN_CONTROL) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TOKEN_CONTROL) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page riddle-categories (RiddleCategoryController, OneDeep)
+  classType: RiddleCategoryEntity
+  titleSingular: "Riddle Kategória"
+  titlePlural: "Riddle Kategóriák"
+  description: "Képrejtvény kategóriák kezelése."
+  showPermission: perm(RIDDLE_CATEGORY_SHOW)
+  createPermission: perm(RIDDLE_CATEGORY_CREATE)
+  editPermission: perm(RIDDLE_CATEGORY_EDIT)
+  deletePermission: perm(RIDDLE_CATEGORY_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "category"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(categoryId, Kategória), (title, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RIDDLE_CATEGORY_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(RIDDLE_CATEGORY_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(RIDDLE_CATEGORY_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RIDDLE_CATEGORY_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Riddle Kategória | create | perm(RIDDLE_CATEGORY_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(RIDDLE_CATEGORY_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(RIDDLE_CATEGORY_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/RiddleCategory | perm(RIDDLE_CATEGORY_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page riddles (RiddleController, OneDeep)
+  classType: RiddleEntity
+  titleSingular: "Riddle"
+  titlePlural: "Riddleök"
+  description: "Képrejtvények kezelése."
+  showPermission: perm(RIDDLE_SHOW)
+  createPermission: perm(RIDDLE_CREATE)
+  editPermission: perm(RIDDLE_EDIT)
+  deletePermission: perm(RIDDLE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "task"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(categoryId, Kategória), (order, Sorrend), (score, Pont), (title, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RIDDLE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(RIDDLE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(RIDDLE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RIDDLE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Riddle | create | perm(RIDDLE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(RIDDLE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(RIDDLE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Riddle | perm(RIDDLE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page riddles-by-groups (RiddlesByGroupsController, TwoDeep)
+  classType: RiddleMappingVirtualEntity
+  titleSingular: "Riddle beadás csoportonként"
+  titlePlural: "Riddle csoportonként"
+  description: "Beadott riddleök csoportonként csoportosítva"
+  showPermission: perm(RIDDLE_SUBMISSIONS_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(RIDDLE_SUBMISSIONS_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "checklist_rtl"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(RIDDLE_SUBMISSIONS_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(RIDDLE_SUBMISSIONS_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RIDDLE_SUBMISSIONS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RIDDLE_SUBMISSIONS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Riddle statisztika export | filtered-export/csv | perm(GROUP_EDIT) | order=300 | export_notes | primary=false | newPage=true)
+    - button(Összes törlése | purge | perm(RIDDLE_SUBMISSIONS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page riddles-by-users (RiddlesByUsersController, TwoDeep)
+  classType: RiddleMappingVirtualEntity
+  titleSingular: "Riddle beadás felhasználónként"
+  titlePlural: "Riddle felhasználónként"
+  description: "Beadott riddleök felhasználónként csoportosítva"
+  showPermission: perm(RIDDLE_SUBMISSIONS_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(RIDDLE_SUBMISSIONS_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "checklist_rtl"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(RIDDLE_SUBMISSIONS_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(RIDDLE_SUBMISSIONS_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(RIDDLE_SUBMISSIONS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(RIDDLE_SUBMISSIONS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(RIDDLE_SUBMISSIONS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page role-to-user (RoleToUserMappingController, OneDeep)
+  classType: RoleToUserMappingEntity
+  titleSingular: "Jogkör hozzárendelés"
+  titlePlural: "Jogkör hozzárendelések"
+  description: "Felhasználók neptun kód vagy email cím alapján jogkörhöz rendelése. A hozzárendelés minden bejelentkezésnél megtörténik ha van egyezés és a felhasználónak még nincs BASIC-nél magasabb jogköre."
+  showPermission: perm(ROLE_MAPPING_SHOW)
+  createPermission: perm(ROLE_MAPPING_CREATE)
+  editPermission: perm(ROLE_MAPPING_EDIT)
+  deletePermission: perm(ROLE_MAPPING_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: "ApplicationComponent.data"
+  adminMenuIcon: "admin_panel_settings"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, E-mail cím), (fullName, Név), (neptun, Neptun kód), (role, Jogkör)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(ROLE_MAPPING_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(ROLE_MAPPING_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(ROLE_MAPPING_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(ROLE_MAPPING_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Jogkör hozzárendelés | create | perm(ROLE_MAPPING_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(ROLE_MAPPING_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(ROLE_MAPPING_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/RoleToUser | perm(ROLE_MAPPING_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page script-results (ScriptResultController, OneDeep)
+  classType: ScriptResultEntity
+  titleSingular: "Script log"
+  titlePlural: "Script logok"
+  description: "Report vagy script eredménye, publikált artifactokkal"
+  showPermission: perm(SCRIPTS_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(<empty>)
+  deletePermission: perm(<empty>)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "history"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(scriptId, Script ID), (userName, Futtató neve)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Szerkesztés | edit/{id} | edit | perm(<empty>) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Logs | logs/{id} | menu | perm(SCRIPTS_SHOW) | order=110 | newPage=false | usage="Script futás megtekintése" | basic=false)
+    - control(Törlés | delete/{id} | delete | perm(<empty>) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(SCRIPTS_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(<empty>) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/ScriptResult | perm(SCRIPTS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page scripts (ScriptController, OneDeep)
+  classType: ScriptEntity
+  titleSingular: "Script"
+  titlePlural: "Scriptek"
+  description: "Report generáló vagy adatbázist módosító Kotlin nyelven írt scriptek. Az összes tábla elérhető vele az adatbázisból."
+  showPermission: perm(SCRIPTS_SHOW)
+  createPermission: perm(SCRIPTS_CREATE)
+  editPermission: perm(SCRIPTS_EDIT)
+  deletePermission: perm(SCRIPTS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "code_blocks"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(SCRIPTS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(SCRIPTS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Execute | execute/{id} | play_arrow | perm(SCRIPTS_EXECUTE) | order=110 | newPage=false | usage="Script futtatása" | basic=false)
+    - control(Results | results/{id} | history | perm(SCRIPTS_SHOW) | order=120 | newPage=false | usage="Script logok" | basic=false)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(SCRIPTS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(SCRIPTS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Script | create | perm(SCRIPTS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(SCRIPTS_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(SCRIPTS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Script | perm(SCRIPTS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page sell-food (SellFoodController, Simple)
+  classType: ProductEntity
+  titleSingular: "Étel árusítás"
+  titlePlural: "Étel árusítás"
+  description: "Válassz terméket az eladáshoz"
+  showPermission: perm(DEBT_SELL_FOOD)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "restaurant"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Árusít | sell/{id} | sell | perm(DEBT_SELL_FOOD) | order=100 | newPage=false | usage="Árusító oldal megnyitása" | basic=false)
+  buttonActions:
+    - button(Típus adatok | entity/Product | perm(DEBT_SELL_FOOD) | order=400 | database | primary=false | newPage=false)
+== entity-page sell-merch (SellMerchController, Simple)
+  classType: ProductEntity
+  titleSingular: "Merch árusítás"
+  titlePlural: "Merch árusítás"
+  description: "Válassz terméket az eladáshoz"
+  showPermission: perm(DEBT_SELL_MERCH)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "sell"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Árusít | sell/{id} | sell | perm(DEBT_SELL_MERCH) | order=100 | newPage=false | usage="Árusító oldal megnyitása" | basic=false)
+  buttonActions:
+    - button(Típus adatok | entity/Product | perm(DEBT_SELL_MERCH) | order=400 | database | primary=false | newPage=false)
+== entity-page sell-products (SellProductsController, Simple)
+  classType: ProductEntity
+  titleSingular: "Termék árusítás"
+  titlePlural: "Termék árusítás"
+  description: "Válassz terméket az eladáshoz"
+  showPermission: perm(DEBT_SELL_ANY_PRODUCT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "point_of_sale"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Árusít | sell/{id} | sell | perm(DEBT_SELL_ANY_PRODUCT) | order=100 | newPage=false | usage="Árusító oldal megnyitása" | basic=false)
+  buttonActions:
+    - button(Típus adatok | entity/Product | perm(DEBT_SELL_ANY_PRODUCT) | order=400 | database | primary=false | newPage=false)
+== entity-page service-account (ServiceAccountKeyController, OneDeep)
+  classType: ServiceAccountKeyEntity
+  titleSingular: "API kulcs"
+  titlePlural: "API kulcsok"
+  description: "Automatizált hozzáféréshez API kulcsok"
+  showPermission: perm(<empty>)
+  createPermission: perm(<empty>)
+  editPermission: perm(<empty>)
+  deletePermission: perm(<empty>)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "lock"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(userId, Felhasználó azonosító)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(<empty>) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(<empty>) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(<empty>) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(<empty>) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új API kulcs | create | perm(<empty>) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(<empty>) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(<empty>) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Service Account Keys | perm(<empty>) | order=400 | database | primary=false | newPage=false)
+== entity-page sheets (SheetsController, OneDeep)
+  classType: SheetsEntity
+  titleSingular: "Integráció"
+  titlePlural: "Integrációk"
+  description: "Itt tudod kezelni az aktív Google Sheets integrációkat. Létrehozáshoz használd a varázslót a kiválasztott komponensben!"
+  showPermission: perm(SHEETS_SHOW)
+  createPermission: perm(SHEETS_CREATE)
+  editPermission: perm(SHEETS_EDIT)
+  deletePermission: perm(SHEETS_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "integration_instructions"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(SHEETS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(SHEETS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(SHEETS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(SHEETS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Integráció | create | perm(SHEETS_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(SHEETS_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(SHEETS_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Sheets | perm(SHEETS_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page signup-responses (ResponsesController, TwoDeep)
+  classType: ResponseEntity
+  titleSingular: "Kitöltés"
+  titlePlural: "Kitöltések"
+  description: "Kitöltések formonként csoportosítva"
+  showPermission: perm(FORM_RESULT_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(FORM_RESULT_EDIT)
+  deletePermission: perm(FORM_RESULT_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "inbox"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(FORM_RESULT_SHOW)
+  viewEnabled: true
+  innerSearchSettings: search(columns=[(email, Beküldő emailje), (submitterGroupName, ), (submitterUserName, Beküldő)], fuzzy=false)
+  outerControlActions:
+    - control(Json Export | export/json/{id} | data_object | perm(FORM_RESULT_SHOW) | order=10 | newPage=true | usage="Exportálás JSON fájlba" | basic=false)
+    - control(CSV Export | export/csv/{id} | save | perm(FORM_RESULT_SHOW) | order=20 | newPage=true | usage="Exportálás CSV fájlba" | basic=false)
+    - control(Megnyitás | view/{id} | double_arrow | perm(FORM_RESULT_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(FORM_RESULT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(FORM_RESULT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(FORM_RESULT_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(FORM_RESULT_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Response | perm(FORM_RESULT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page stamps (TokenPublicTokensStatsController, Simple)
+  classType: TokenStatVirtualEntity
+  titleSingular: "Pecsét statisztika"
+  titlePlural: "Pecsét statisztika"
+  description: "Melyik kör pecsétje hány nem kiállító által került leolvasásra. Csak azok a körök látszódnak akiknek már legalább egy beolvasása volt."
+  showPermission: perm(ANYONE)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "approval"
+  adminMenuPriority: 11
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page static-pages (StaticPageController, OneDeep)
+  classType: StaticPageEntity
+  titleSingular: "Statikus Oldal"
+  titlePlural: "Statikus oldalak"
+  description: "A statikus oldalak segítségével bármilyen tartalom megjeleníthető az oldalon, ami nem igényel szerver semmilyen logikát vagy automatizmust a szerver felől. Az oldalak tartalmazhatnak képeket, szövegeket és táblázatokat is, ezáltal kiválóan alkalmas gyakori kérdések, kapcsolat menü vagy például program összefoglaló lap megvalósítására."
+  showPermission: perm(STATIC_PAGE_SHOW)
+  createPermission: perm(STATIC_PAGE_CREATE)
+  editPermission: perm(STATIC_PAGE_EDIT)
+  deletePermission: perm(STATIC_PAGE_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "article"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(title, Cím)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(STATIC_PAGE_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(STATIC_PAGE_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(STATIC_PAGE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(STATIC_PAGE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Statikus Oldal | create | perm(STATIC_PAGE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(STATIC_PAGE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(STATIC_PAGE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/StaticPage | perm(STATIC_PAGE_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page submitted-tasks (SubmittedTaskController, OneDeep)
+  classType: SubmittedTaskEntity
+  titleSingular: "Nyers beadás"
+  titlePlural: "Nyers beadások"
+  description: "Nyers feladat beadások"
+  showPermission: perm(TASK_CONTROL)
+  createPermission: perm(NOBODY)
+  editPermission: perm(TASK_CONTROL)
+  deletePermission: perm(TASK_CONTROL)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "raw_on"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csoport), (score, Pont), (taskTitle, Feladat), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TASK_CONTROL) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TASK_CONTROL) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TASK_CONTROL) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Export | resource | perm(TASK_CONTROL) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Id-Név export | filtered-export/csv | perm(GROUP_EDIT) | order=300 | export_notes | primary=false | newPage=true)
+    - button(Összes törlése | purge | perm(TASK_CONTROL) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/SubmittedTask | perm(TASK_CONTROL) | order=400 | database | primary=false | newPage=false)
+== entity-page support (SupportAdminController, OneDeep)
+  classType: SupportThreadEntity
+  titleSingular: "Megkeresés"
+  titlePlural: "Ügyfélszolgálat"
+  description: "A beérkező ügyfélszolgálati kérések kezelése."
+  showPermission: perm(SUPPORT_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(SUPPORT_ANSWER)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "support_agent"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(solver, Felelős), (title, Tárgy), (userEmail, Email), (userName, Felhasználó), (waitingDisplay, Várakozás)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekint / Válaszol | view/{id} | forum | perm(SUPPORT_SHOW) | order=100 | newPage=false | usage="Szál megtekintése és megválaszolása" | basic=false)
+  buttonActions:
+    - button(Export | resource | perm(SUPPORT_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Típus adatok | entity/SupportThread | perm(SUPPORT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page support-schedule (SupportScheduleAdminController, OneDeep)
+  classType: SupportScheduleEntity
+  titleSingular: "Beosztás"
+  titlePlural: "Ügyfélszolgálat beosztás"
+  description: "Ügyfélszolgálatos beosztás kezelése - ki mikor érhető el a megkeresések megválaszolásához."
+  showPermission: perm(SUPPORT_SHOW)
+  createPermission: perm(SUPPORT_SCHEDULE)
+  editPermission: perm(SUPPORT_SCHEDULE)
+  deletePermission: perm(SUPPORT_SCHEDULE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "schedule"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(supportUserId, Azonosító), (supportUserName, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(SUPPORT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(SUPPORT_SCHEDULE) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(SUPPORT_SCHEDULE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(SUPPORT_SCHEDULE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Beosztás | create | perm(SUPPORT_SCHEDULE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(SUPPORT_SCHEDULE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(SUPPORT_SCHEDULE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/SupportSchedule | perm(SUPPORT_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page task (TaskController, OneDeep)
+  classType: TaskEntity
+  titleSingular: "Feladat"
+  titlePlural: "Feladatok"
+  description: "Feladatok kezelése. A feladatok javítására használd a "Feladatok értékelése" menüt!"
+  showPermission: perm(TASK_SHOW)
+  createPermission: perm(TASK_CREATE)
+  editPermission: perm(TASK_EDIT)
+  deletePermission: perm(TASK_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "task"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(categoryId, Kategória), (maxScore, Max pont), (title, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TASK_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TASK_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(TASK_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TASK_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Feladat | create | perm(TASK_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(TASK_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TASK_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Task | perm(TASK_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page task-categories (TaskCategoryController, OneDeep)
+  classType: TaskCategoryEntity
+  titleSingular: "Feladat Kategória"
+  titlePlural: "Feladat kategóriák"
+  description: "Feladatok kategóriájának kezelése. A feladatok javítására használd a "Feladatok értékelése" menüt!"
+  showPermission: perm(TASK_CATEGORY_SHOW)
+  createPermission: perm(TASK_CATEGORY_CREATE)
+  editPermission: perm(TASK_CATEGORY_EDIT)
+  deletePermission: perm(TASK_CATEGORY_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "category"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(categoryId, ID), (name, Név)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TASK_CATEGORY_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TASK_CATEGORY_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(TASK_CATEGORY_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TASK_CATEGORY_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Feladat Kategória | create | perm(TASK_CATEGORY_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(TASK_CATEGORY_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TASK_CATEGORY_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/TaskCategory | perm(TASK_CATEGORY_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page team-introductions (TeamIntroductionReviewController, OneDeep)
+  classType: TeamIntroductionEntity
+  titleSingular: "Bemutatkozás"
+  titlePlural: "Bemutatkozások"
+  description: "Csapatok bemutatkozásainak ellenőrzése"
+  showPermission: perm(TEAM_INTRODUCTION_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(TEAM_INTRODUCTION_EDIT)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "rate_review"
+  adminMenuPriority: 2
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(groupName, Csapat), (introduction, Bemutatkozás), (rejectionReason, Elutasítás oka)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TEAM_INTRODUCTION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TEAM_INTRODUCTION_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+  buttonActions:
+    - button(Típus adatok | entity/TeamIntroduction | perm(TEAM_INTRODUCTION_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page team-label (TeamLabelController, TwoDeep)
+  classType: TeamLabelEntity
+  titleSingular: "Címke"
+  titlePlural: "Címkék"
+  description: "Csapatok Címkéi"
+  showPermission: perm(GROUP_EDIT)
+  createPermission: perm(GROUP_EDIT)
+  editPermission: perm(GROUP_EDIT)
+  deletePermission: perm(GROUP_EDIT)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "new_label"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [GroupEntity]
+  viewPermission: perm(GROUP_EDIT)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(GROUP_EDIT) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(GROUP_EDIT) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(GROUP_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(GROUP_EDIT) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(GROUP_EDIT) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Címke | create | perm(GROUP_EDIT) | order=100 | add_box | primary=true | newPage=false)
+    - button(Összes törlése | purge | perm(GROUP_EDIT) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page tickets (TicketController, OneDeep)
+  classType: TicketEntity
+  titleSingular: "Jegy"
+  titlePlural: "Jegyek"
+  description: "Jegyek résztvevők és rendezők számára"
+  showPermission: perm(TICKET_SHOW)
+  createPermission: perm(TICKET_CREATE)
+  editPermission: perm(TICKET_EDIT)
+  deletePermission: perm(TICKET_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "local_activity"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, Email), (owner, Tulajdonos), (qrCode, QR)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TICKET_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TICKET_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(TICKET_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TICKET_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Jegy | create | perm(TICKET_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(TICKET_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TICKET_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/TicketEntry | perm(TICKET_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page tinder-answer (TinderAnswerController, OneDeep)
+  classType: TinderAnswerEntity
+  titleSingular: "Tinder válasz"
+  titlePlural: "Tinder válaszok"
+  description: "Tinder válaszok kezelése"
+  showPermission: perm(COMMUNITIES_SHOW)
+  createPermission: perm(COMMUNITIES_CREATE)
+  editPermission: perm(COMMUNITIES_EDIT)
+  deletePermission: perm(COMMUNITIES_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "inbox"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(answers, Válaszok), (communityName, Csoport), (userName, Felhasználó)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(COMMUNITIES_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Tinder válasz | create | perm(COMMUNITIES_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Answer | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page tinder-interactions (TinderInteractionController, TwoDeep)
+  classType: TinderInteractionEntity
+  titleSingular: "Interakció"
+  titlePlural: "Interakciók"
+  description: "Userek interakciói közösségekként csoportosítva"
+  showPermission: perm(COMMUNITIES_SHOW)
+  createPermission: perm(COMMUNITIES_CREATE)
+  editPermission: perm(COMMUNITIES_EDIT)
+  deletePermission: perm(COMMUNITIES_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "sync_alt"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(COMMUNITIES_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(COMMUNITIES_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/TinderInteraction | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page tinder-question (TinderQuestionController, OneDeep)
+  classType: TinderQuestionEntity
+  titleSingular: "Tinder kérdés"
+  titlePlural: "Tinder kérdések"
+  description: "Tinder kérdések kezelése"
+  showPermission: perm(COMMUNITIES_SHOW)
+  createPermission: perm(COMMUNITIES_CREATE)
+  editPermission: perm(COMMUNITIES_EDIT)
+  deletePermission: perm(COMMUNITIES_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "mic"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(question, Kérdés)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(COMMUNITIES_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Tinder kérdés | create | perm(COMMUNITIES_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(COMMUNITIES_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Question | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page token-properties-of-groups (TokenAdminTokensByUsersOfGroupsController, Simple)
+  classType: TokenCollectorGroupVirtualEntity
+  titleSingular: "Jelenléti export"
+  titlePlural: "Jelenléti export"
+  description: "Beolvasott tokenek csoportonként csoportosítva."
+  showPermission: perm(TOKEN_EDIT)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "file_download"
+  adminMenuPriority: 10
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Mentés | pdf/{id} | save | perm(TOKEN_SUBMISSION_SHOW) | order=100 | newPage=false | usage="Mentés PDF fájlba" | basic=false)
+  buttonActions:
+== entity-page token-properties-team (TokenAdminTokensByTeamController, OneDeep)
+  classType: UserGroupTokenCount
+  titleSingular: "Csoportos tokenek"
+  titlePlural: "Csoportos tokenek"
+  description: "Felhasználói tokenek csoportonként"
+  showPermission: perm(TOKEN_SUBMISSION_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "local_activity"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TOKEN_SUBMISSION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+  buttonActions:
+== entity-page token-properties-type (TokenAdminTokensByTypeController, TwoDeep)
+  classType: TokenPropertyVirtualEntity
+  titleSingular: "Token statisztika"
+  titlePlural: "Token statisztika"
+  description: "Ki szerezte be melyik tokent"
+  showPermission: perm(TOKEN_SUBMISSION_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(TOKEN_SUBMISSION_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "analytics"
+  adminMenuPriority: 7
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(TOKEN_SUBMISSION_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(TOKEN_SUBMISSION_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TOKEN_SUBMISSION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TOKEN_SUBMISSION_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(TOKEN_SUBMISSION_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page token-properties-user (TokenAdminTokensByUsersController, TwoDeep)
+  classType: TokenVirtualEntity
+  titleSingular: "Felhasználói tokenek"
+  titlePlural: "Felhasználói tokenek"
+  description: "Beolvasott tokenek felhasználónként csoportosítva"
+  showPermission: perm(TOKEN_SUBMISSION_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(TOKEN_SUBMISSION_DELETE)
+  showEnabled: true
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "local_activity"
+  adminMenuPriority: 3
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  viewPermission: perm(TOKEN_SUBMISSION_SHOW)
+  viewEnabled: true
+  innerSearchSettings: null
+  outerControlActions:
+    - control(Megnyitás | view/{id} | double_arrow | perm(TOKEN_SUBMISSION_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TOKEN_SUBMISSION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TOKEN_SUBMISSION_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Összes törlése | purge | perm(TOKEN_SUBMISSION_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+== entity-page tokens (TokenController, OneDeep)
+  classType: TokenEntity
+  titleSingular: "Token"
+  titlePlural: "Tokenek"
+  description: "Qr kódok kezelése."
+  showPermission: perm(TOKEN_SHOW)
+  createPermission: perm(TOKEN_CREATE)
+  editPermission: perm(TOKEN_EDIT)
+  deletePermission: perm(TOKEN_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "token"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(rarity, Rarity), (score, Pont), (title, Név), (type, Kategória)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(TOKEN_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(TOKEN_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(TOKEN_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(TOKEN_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Token | create | perm(TOKEN_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Generálás | generate | perm(TOKEN_CREATE) | order=110 | qr_code_2_add | primary=false | newPage=false)
+    - button(QR export | qrExport | perm(TOKEN_SHOW) | order=120 | qr_code | primary=false | newPage=false)
+    - button(Import / Export | resource | perm(TOKEN_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(TOKEN_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Token | perm(TOKEN_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page track-group (TrackOneGroupController, Simple)
+  classType: TrackGroupVirtualEntity
+  titleSingular: "Csoport követése"
+  titlePlural: "Csoport követése"
+  description: "Csoport követése a térképen"
+  showPermission: perm(LOCATION_TRACK_ONE_GROUP)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "my_location"
+  adminMenuPriority: 4
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Térkép | tracking/{id} | map | perm(LOCATION_TRACK_ONE_GROUP) | order=10 | newPage=true | usage="Térkép megnyitása" | basic=false)
+  buttonActions:
+== entity-page track-sold (SoldProductStatsController, Simple)
+  classType: ProductGroupVirtualEntity
+  titleSingular: "Eladott termékek"
+  titlePlural: "Eladott termékek"
+  description: "Az eladott termékek mennyiségei típusra rendezve"
+  showPermission: perm(DEBT_SHOW_SOLD_STATS)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "receipt_long"
+  adminMenuPriority: 5
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+== entity-page user-toplist (LeaderBoardUserController, Simple)
+  classType: LeaderBoardAsUserEntryDto
+  titleSingular: "Felhasználói toplista"
+  titlePlural: "Felhasználói toplista"
+  description: "Felhasználó helyezése a pontversenyben. A pontok 10 percenként számítódnak újra. Manuális újrageneráláshoz van egy gomb a lap alján."
+  showPermission: perm(LEADERBOARD_SHOW)
+  createPermission: perm(NOBODY)
+  editPermission: perm(NOBODY)
+  deletePermission: perm(NOBODY)
+  showEnabled: false
+  createEnabled: false
+  editEnabled: false
+  deleteEnabled: false
+  importEnabled: false
+  exportEnabled: false
+  duplicateEnabled: false
+  adminMenuCategory: null
+  adminMenuIcon: "leaderboard"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: null
+  entitySourceMapping: [Void]
+  controlActions:
+  buttonActions:
+    - button(Újraszámol | refresh | perm(LEADERBOARD_CONTROL) | order=500 | refresh | primary=true | newPage=false)
+    - button(Mentés | save/csv | perm(LEADERBOARD_SHOW) | order=600 | save | primary=false | newPage=false)
+== entity-page users (UserController, OneDeep)
+  classType: UserEntity
+  titleSingular: "Felhasználó"
+  titlePlural: "Felhasználók"
+  description: "Az összes felhasználó (résztvevők és rendezők egyaránt) kezelése."
+  showPermission: perm(USER_SHOW)
+  createPermission: perm(<empty>)
+  editPermission: perm(USER_EDIT)
+  deletePermission: perm(<empty>)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: false
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "person"
+  adminMenuPriority: 1
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(email, Email), (fullName, Név), (groupName, Csoport), (neptun, Neptun), (secondaryEmail, Másodlagos email)], fuzzy=false)
+  entitySourceMapping: [GroupEntity]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(USER_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(USER_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(<empty>) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(<empty>) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Felhasználó | create | perm(<empty>) | order=100 | add_box | primary=true | newPage=false)
+    - button(Export | resource | perm(USER_SHOW) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(<empty>) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/User | perm(USER_SHOW) | order=400 | database | primary=false | newPage=false)
+== entity-page waypoints (WaypointController, OneDeep)
+  classType: WaypointEntity
+  titleSingular: "Jelző"
+  titlePlural: "Jelzők"
+  description: "Fix pontok a térképen"
+  showPermission: perm(LOCATION_SHOW)
+  createPermission: perm(LOCATION_CREATE)
+  editPermission: perm(LOCATION_EDIT)
+  deletePermission: perm(LOCATION_DELETE)
+  showEnabled: true
+  createEnabled: true
+  editEnabled: true
+  deleteEnabled: true
+  importEnabled: true
+  exportEnabled: true
+  duplicateEnabled: true
+  adminMenuCategory: null
+  adminMenuIcon: "push_pin"
+  adminMenuPriority: 6
+  ignoreFromMenu: false
+  searchSettings: search(columns=[(accuracy, Pontosság), (displayName, Longitude), (latitude, Latitude), (longitude, Longitude)], fuzzy=false)
+  entitySourceMapping: [Void]
+  controlActions:
+    - control(Megtekintés | show/{id} | visibility | perm(LOCATION_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Szerkesztés | edit/{id} | edit | perm(LOCATION_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
+    - control(Másolat készítése | duplicate/{id} | content_copy | perm(LOCATION_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
+    - control(Törlés | delete/{id} | delete | perm(LOCATION_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
+  buttonActions:
+    - button(Új Jelző | create | perm(LOCATION_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Import / Export | resource | perm(LOCATION_CREATE) | order=200 | upload_file | primary=false | newPage=false)
+    - button(Összes törlése | purge | perm(LOCATION_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
+    - button(Típus adatok | entity/Location | perm(LOCATION_SHOW) | order=400 | database | primary=false | newPage=false)
