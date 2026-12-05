@@ -170,7 +170,7 @@ class TaskAdminRateController(
     ): String {
         val user = auth.getUser()
         if (editPermission.validate(user).not()) {
-            return forbidden(model, user, "POST /$view/grade", editPermission)
+            return forbidden(model, user, "POST /$view/grade/$id", editPermission)
         }
 
         val entity = transactionManager.transaction(readOnly = true) { submittedRepository.findById(id) }

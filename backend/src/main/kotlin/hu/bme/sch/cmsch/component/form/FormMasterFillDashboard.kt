@@ -88,7 +88,7 @@ class FormMasterFillDashboard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view", showPermission)
+            return forbidden(model, user, "GET /$view/form/$formId", showPermission)
         }
 
         model.addAttribute("title", title)

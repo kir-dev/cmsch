@@ -112,7 +112,7 @@ class PermissionGroupUserListPage(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view", showPermission)
+            return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
         val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).orElseThrow() }

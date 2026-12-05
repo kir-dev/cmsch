@@ -661,12 +661,12 @@ GET /admin/control/form-master-fill -> 200 view=admin403 model=[context, menu, p
     audit: UNAUTH | form | Unauthorized request to GET /form-master-fill, required permission: FORM_EDIT
 GET /admin/control/form-master-fill/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/form-master-fill/form/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_EDIT type=text/html body=82b7816bae41
-    audit: UNAUTH | form | Unauthorized request to GET /form-master-fill, required permission: FORM_EDIT
+    audit: UNAUTH | form | Unauthorized request to GET /form-master-fill/form/1, required permission: FORM_EDIT
 GET /admin/control/form-vote -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_RESULT_SHOW type=text/html body=600603deda11
     audit: UNAUTH | form | Unauthorized request to GET /form-vote, required permission: FORM_RESULT_SHOW
 GET /admin/control/form-vote/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/form-vote/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_RESULT_SHOW type=text/html body=600603deda11
-    audit: UNAUTH | form | Unauthorized request to GET /form-vote, required permission: FORM_RESULT_SHOW
+    audit: UNAUTH | form | Unauthorized request to GET /form-vote/1, required permission: FORM_RESULT_SHOW
 GET /admin/control/form-votes -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_RESULT_SHOW type=text/html body=600603deda11
     audit: UNAUTH | form | Unauthorized request to GET /form-votes, required permission: FORM_RESULT_SHOW
 GET /admin/control/form-votes/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
@@ -956,7 +956,7 @@ GET /admin/control/permission-groups-assign/resource -> 200 view=admin403 model=
 GET /admin/control/permission-groups-assign/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_SHOW type=text/html body=2c047aa0b9f1
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/show/1, required permission: USER_SHOW
 GET /admin/control/permission-groups-assign/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_SHOW type=text/html body=2c047aa0b9f1
-    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign, required permission: USER_SHOW
+    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/1, required permission: USER_SHOW
 GET /admin/control/permission-groups-assign/1/back -> 302 redirect=/admin/control/permission-groups-for-users/1 model=[]
 GET /admin/control/permission-groups-assign/{permissionGroupId}/add/{userId} -> SKIPPED (state-changing GET)
 GET /admin/control/permission-groups-for-users -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_SHOW type=text/html body=f5c9c56c3994
@@ -979,7 +979,7 @@ GET /admin/control/permission-groups-for-users/resource -> 200 view=admin403 mod
 GET /admin/control/permission-groups-for-users/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_SHOW type=text/html body=f5c9c56c3994
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/show/1, required permission: PERMISSION_GROUP_SHOW
 GET /admin/control/permission-groups-for-users/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_SHOW type=text/html body=f5c9c56c3994
-    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users, required permission: PERMISSION_GROUP_SHOW
+    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/1, required permission: PERMISSION_GROUP_SHOW
 GET /admin/control/permission-groups-for-users/1/assign-permissions -> 302 redirect=/admin/control/permission-groups-assign/1 model=[]
 GET /admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId} -> SKIPPED (state-changing GET)
 GET /admin/control/permission-groups/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_CREATE type=text/html body=53317e3a01e3
@@ -1299,11 +1299,11 @@ GET /admin/control/script-execute -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | script | Unauthorized request to GET /script-execute, required permission: SCRIPTS_EXECUTE
 GET /admin/control/script-execute/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/script-execute/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_EXECUTE type=text/html body=610ddff7dec7
-    audit: UNAUTH | script | Unauthorized request to GET /script-execute, required permission: SCRIPTS_EXECUTE
+    audit: UNAUTH | script | Unauthorized request to GET /script-execute/1, required permission: SCRIPTS_EXECUTE
 GET /admin/control/script-logs/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
-    audit: UNAUTH | script | Unauthorized request to GET /script-logs, required permission: SCRIPTS_SHOW
+    audit: UNAUTH | script | Unauthorized request to GET /script-logs/1, required permission: SCRIPTS_SHOW
 GET /admin/control/script-logs/1/artifact/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
-    audit: UNAUTH | script | Unauthorized request to GET /script-logs, required permission: SCRIPTS_SHOW
+    audit: UNAUTH | script | Unauthorized request to GET /script-logs/1/artifact/1, required permission: SCRIPTS_SHOW
 GET /admin/control/script-results -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
     audit: UNAUTH | script | Unauthorized request to GET /script-results, required permission: SCRIPTS_SHOW
 GET /admin/control/script-results/back -> 302 redirect=/admin/control/scripts model=[]
@@ -1325,7 +1325,7 @@ GET /admin/control/script-results/resource -> 200 view=admin403 model=[context, 
 GET /admin/control/script-results/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
     audit: UNAUTH | script | Unauthorized request to GET /script-results/show/1, required permission: SCRIPTS_SHOW
 GET /admin/control/script-results/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
-    audit: UNAUTH | script | Unauthorized request to GET /script-results, required permission: SCRIPTS_SHOW
+    audit: UNAUTH | script | Unauthorized request to GET /script-results/1, required permission: SCRIPTS_SHOW
 GET /admin/control/scripts -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_SHOW type=text/html body=a53ce12f0198
     audit: UNAUTH | script | Unauthorized request to GET /scripts, required permission: SCRIPTS_SHOW
 GET /admin/control/scripts/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_CREATE type=text/html body=b43a01665ed5
@@ -1431,7 +1431,7 @@ GET /admin/control/sheets-setup-wizard -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | sheets | Unauthorized request to GET /sheets-setup-wizard, required permission: SHEETS_CREATE
 GET /admin/control/sheets-setup-wizard/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/sheets-setup-wizard/form/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SHEETS_CREATE type=text/html body=0e974ed93898
-    audit: UNAUTH | sheets | Unauthorized request to GET /sheets-setup-wizard, required permission: SHEETS_CREATE
+    audit: UNAUTH | sheets | Unauthorized request to GET /sheets-setup-wizard/form/1, required permission: SHEETS_CREATE
 GET /admin/control/sheets/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SHEETS_CREATE type=text/html body=0e974ed93898
     audit: UNAUTH | sheets | Unauthorized request to GET /sheets/create, required permission: SHEETS_CREATE
 GET /admin/control/sheets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SHEETS_DELETE type=text/html body=e3ca71e69c0d

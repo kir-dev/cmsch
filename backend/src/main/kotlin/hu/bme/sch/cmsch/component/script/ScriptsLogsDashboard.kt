@@ -48,7 +48,7 @@ class ScriptsLogsDashboard(
         if (showPermission.validate(user).not()) {
             return permissionDenied(
                 model, user, adminMenuService, auditLog, component.component,
-                "GET /$view", showPermission.permissionString
+                "GET /$view/$scriptResultId", showPermission.permissionString
             )
         }
 
@@ -72,7 +72,7 @@ class ScriptsLogsDashboard(
         val user = auth?.getUser()
             ?: error("Unauthorized")
         if (showPermission.validate(user).not()) {
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
+            auditLog.admin403(user, component.component, "GET /api/$view/$scriptResultId", showPermission.permissionString)
             error("Unauthorized")
         }
 
@@ -95,7 +95,7 @@ class ScriptsLogsDashboard(
         if (showPermission.validate(user).not()) {
             return permissionDenied(
                 model, user, adminMenuService, auditLog, component.component,
-                "GET /$view", showPermission.permissionString
+                "GET /$view/$scriptResultId/artifact/$artifactId", showPermission.permissionString
             )
         }
 

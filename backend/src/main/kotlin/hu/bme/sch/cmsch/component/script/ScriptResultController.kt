@@ -87,7 +87,7 @@ class ScriptResultController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view", showPermission)
+            return forbidden(model, user, "GET /$view/$scriptId", showPermission)
         }
 
         model.addAttribute("title", titlePlural)
