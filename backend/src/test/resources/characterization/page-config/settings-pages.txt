@@ -136,7 +136,7 @@
   componentMenuPriority: 100
   insertComponentCategory: false
   componentCategory: "ApplicationComponent.style"
-  docsTitle: " Dokumentáció"
+  docsTitle: "Lábléc Dokumentáció"
   documentationMarkdown: sha=3a24e085ba6a len=2862
 == settings form
   permissionToShow: perm(FORM_CONTROL)
@@ -416,5 +416,5 @@
   componentMenuPriority: 7
   insertComponentCategory: false
   componentCategory: "ApplicationComponent.data"
-  docsTitle: " Dokumentáció"
+  docsTitle: "Jogviszony Dokumentáció"
   documentationMarkdown: sha=90783ffdff8f len=2650

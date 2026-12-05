@@ -40,6 +40,7 @@ class UnitScopeComponentController(
     insertComponentCategory = false,
     componentCategory = ApplicationComponent.DATA_SOURCE_CATEGORY,
     componentMenuPriority = 7,
+    documentationMenuName = "Jogviszony Dokumentáció",
     documentationMarkdown = """
 A **Jogviszony beállítások** oldalon az AuthSCH-tól kapott BME jogviszony adatok alapján a belépés pillanatában automatikusan ROLE-t adhatsz és csoportba sorolhatod a felhasználókat. A szabályok kizárólag AuthSCH-s belépésnél futnak le, Google / Keycloak / emailes belépésnél nem.
 

@@ -20,6 +20,7 @@ class FooterComponentController(
     componentMenuIcon = "footprint",
     insertComponentCategory = false,
     componentCategory = ApplicationComponent.STYLING_CATEGORY,
+    documentationMenuName = "Lábléc Dokumentáció",
     documentationMarkdown = """
 A **Lábléc** a felhasználói oldalak alján minden oldalon megjelenő sáv. A beállításai a **Stílus** kategória **Lábléc** menüpontjában találhatók, a színei (**Footer színe**, **Footer alsó sáv színe**, **A footerre alkalmazott filter**) viszont a **Stílus beállítások** menüpontban állíthatók, világos és sötét témához külön.
 
