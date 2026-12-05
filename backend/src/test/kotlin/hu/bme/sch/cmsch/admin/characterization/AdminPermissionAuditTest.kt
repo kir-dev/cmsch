@@ -502,6 +502,23 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- A4: form sheets refresh
+
+    @Test
+    fun formSheetsRefreshRequiresCreateSheets() {
+        val denied = perform(staffLimited, get("/admin/control/forms/refresh/1"))
+
+        checkAll(
+            { assertDenied(denied, "SHEETS_CREATE") },
+            {
+                assertAudit(
+                    denied,
+                    "UNAUTH | form | ${actor(staffLimited)} | Unauthorized request to GET /forms/refresh/1, required permission: SHEETS_CREATE",
+                )
+            },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */

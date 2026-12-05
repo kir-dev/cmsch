@@ -8,12 +8,15 @@ import hu.bme.sch.cmsch.controller.admin.ControlAction
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
+import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import hu.bme.sch.cmsch.util.urlEncode
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.core.env.Environment
+import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
 import org.springframework.transaction.PlatformTransactionManager
+import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -85,7 +88,16 @@ class FormController(
     }
 
     @GetMapping("/refresh/{id}")
-    fun refresh(@PathVariable id: Int): String {
+    fun refresh(@PathVariable id: Int, model: Model, auth: Authentication): String {
+        val user = auth.getUser()
+        val permission = StaffPermissions.PERMISSION_CREATE_SHEETS
+        if (permission.validate(user).not()) {
+            adminMenuService.addPartsForMenu(user, model)
+            model.addAttribute("permission", permission.permissionString)
+            model.addAttribute("user", user)
+            auditLog.admin403(user, component.component, "GET /$view/refresh/$id", permission.permissionString)
+            return "admin403"
+        }
         return sheetsUpdaterService.orElseThrow().updateAllSheetsByForm(id)
     }
 
