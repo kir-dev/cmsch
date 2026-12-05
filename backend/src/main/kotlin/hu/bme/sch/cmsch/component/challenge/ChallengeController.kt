@@ -81,7 +81,7 @@ class ChallengeController(
     }
 
     private fun processGroupSubmission(entity: ChallengeSubmissionEntity): Boolean {
-        if (entity.groupName.isNotBlank()) {
+        if (entity.groupName.isNotBlank() && entity.groupName != "-") {
             val groupEntity = transactionManager.transaction(readOnly = true) { groups.findByName(entity.groupName) }
             if (groupEntity.isPresent) {
                 entity.groupId = groupEntity.orElseThrow().id
