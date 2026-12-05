@@ -364,7 +364,7 @@
                                  th:id="|_${input.property}|">
                                 <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
-                                <select th:id="|input.property|" th:name="${input.property}">
+                                <select th:id="${input.property}" th:name="${input.property}">
                                     <option th:each="opt : ${input?.options}"
                                             th:value="${opt}"
                                             th:text="${opt}"
