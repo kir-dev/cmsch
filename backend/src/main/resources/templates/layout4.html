@@ -283,4 +283,19 @@
                 </div>
             </div>
 
+<!--/* The admin page skeleton: search modal, menus and the page wrappers around the page's `.content` element.
+       Use it inside <body> as <th:block th:replace="~{layout4 :: page(~{::content})}"> with the content element
+       marked th:ref="content"; scripts before or after the skeleton stay in the page around the th:block. */-->
+<th:block th:fragment="page(content)"><div th:replace="~{layout4 :: mobile(null)}"></div>
+<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
+
+<div class="group">
+    <div class="app">
+        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
+        </div>
+
+        <div th:replace="${content}"></div>
+    </div>
+</div></th:block>
+
 </body>
