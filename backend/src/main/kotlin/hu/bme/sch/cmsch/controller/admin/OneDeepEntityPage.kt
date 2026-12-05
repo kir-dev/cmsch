@@ -340,7 +340,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view/edit/$id", editPermission, auditPermission = showPermission)
+            return forbidden(model, user, "GET /$view/edit/$id", editPermission)
         }
 
         if (!editEnabled)

@@ -248,8 +248,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
             { assertDenied(create, "NEWS_CREATE") },
             { assertAudit(create, "UNAUTH | news | $user | Unauthorized request to POST /news/create, required permission: NEWS_CREATE") },
             { assertDenied(editPage, "NEWS_EDIT") },
-            // B1: GET /edit checks the edit permission but logs the show permission
-            { assertAudit(editPage, "UNAUTH | news | $user | Unauthorized request to GET /news/edit/$id, required permission: NEWS_SHOW") },
+            { assertAudit(editPage, "UNAUTH | news | $user | Unauthorized request to GET /news/edit/$id, required permission: NEWS_EDIT") },
             { assertDenied(edit, "NEWS_EDIT") },
             { assertAudit(edit, "UNAUTH | news | $user | Unauthorized request to POST /news/edit/$id, required permission: NEWS_EDIT") },
             { assertDenied(duplicate, "NEWS_CREATE") },

@@ -21,7 +21,7 @@ GET /admin/control/admission-by-form/delete/1 -> 200 view=admin403 model=[contex
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/delete/1, required permission: NOBODY
 GET /admin/control/admission-by-form/duplicate/1 -> 302 redirect=/admin/control/admission-by-form/ model=[]
 GET /admin/control/admission-by-form/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/edit/1, required permission: ADMISSION_VALIDATE
+    audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/edit/1, required permission: NOBODY
 GET /admin/control/admission-by-form/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/admission-by-form/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/admission-by-form/export/csv/1 -> 200 type=application/octet-stream body=58709652c727 disposition=attachment; filename="form-export-1.csv"
@@ -73,7 +73,7 @@ GET /admin/control/bounty-points/delete/1 -> 200 view=admin403 model=[context, m
     audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/delete/1, required permission: NOBODY
 GET /admin/control/bounty-points/duplicate/1 -> 302 redirect=/admin/control/bounty-points/ model=[]
 GET /admin/control/bounty-points/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/edit/1, required permission: BOUNTY_TEAMS_SHOW
+    audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/edit/1, required permission: NOBODY
 GET /admin/control/bounty-points/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/bounty-points/export/csv -> EXCEPTION CsvWriteException: Schema specified that header line is to be written; but contains no column names
 GET /admin/control/bounty-points/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -127,7 +127,7 @@ GET /admin/control/check-ratings/delete/1 -> 200 view=admin403 model=[context, m
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/delete/1, required permission: NOBODY
 GET /admin/control/check-ratings/duplicate/1 -> 302 redirect=/admin/control/check-ratings/ model=[]
 GET /admin/control/check-ratings/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | task | Unauthorized request to GET /check-ratings/edit/1, required permission: TASK_EDIT
+    audit: UNAUTH | task | Unauthorized request to GET /check-ratings/edit/1, required permission: NOBODY
 GET /admin/control/check-ratings/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/check-ratings/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/check-ratings/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -325,7 +325,7 @@ GET /admin/control/debts-of-my-group/delete/1 -> 200 view=admin403 model=[contex
 GET /admin/control/debts-of-my-group/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /debts-of-my-group/duplicate/1, required permission: NOBODY
 GET /admin/control/debts-of-my-group/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /debts-of-my-group/edit/1, required permission: HAS_GROUP
+    audit: UNAUTH | debt | Unauthorized request to GET /debts-of-my-group/edit/1, required permission: NOBODY
 GET /admin/control/debts-of-my-group/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
 GET /admin/control/debts-of-my-group/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/debts-of-my-group/payed/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=HAS_GROUP type=text/html body=366c5db009d3
@@ -370,7 +370,7 @@ GET /admin/control/errorlog/create -> 200 view=admin403 model=[context, menu, pe
 GET /admin/control/errorlog/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Hibaüzenet view=errorlog error=Object with this id was not found in the database id=1 type=text/html body=<volatile>
 GET /admin/control/errorlog/duplicate/1 -> 302 redirect=/admin/control/errorlog/ model=[]
 GET /admin/control/errorlog/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=<volatile>
-    audit: UNAUTH | errorlog | Unauthorized request to GET /errorlog/edit/1, required permission: ERROR_LOG_SHOW
+    audit: UNAUTH | errorlog | Unauthorized request to GET /errorlog/edit/1, required permission: NOBODY
 GET /admin/control/errorlog/entity/ErrorLogEntity -> 302 redirect=/admin/control/entity/ErrorLogEntity model=[]
 GET /admin/control/errorlog/export/csv -> 200 type=application/octet-stream body=<volatile> disposition=attachment; filename="errorlog-export.csv"
 GET /admin/control/errorlog/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Hibaüzenetek view=errorlog type=text/html body=<volatile>
@@ -414,7 +414,7 @@ GET /admin/control/form-votes/delete/1 -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/delete/1, required permission: NOBODY
 GET /admin/control/form-votes/duplicate/1 -> 302 redirect=/admin/control/form-votes/ model=[]
 GET /admin/control/form-votes/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | form | Unauthorized request to GET /form-votes/edit/1, required permission: FORM_RESULT_SHOW
+    audit: UNAUTH | form | Unauthorized request to GET /form-votes/edit/1, required permission: NOBODY
 GET /admin/control/form-votes/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/form-votes/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/form-votes/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -474,7 +474,7 @@ GET /admin/control/group-toplist/delete/1 -> 200 view=admin403 model=[context, m
     audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/delete/1, required permission: NOBODY
 GET /admin/control/group-toplist/duplicate/1 -> 302 redirect=/admin/control/group-toplist/ model=[]
 GET /admin/control/group-toplist/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/edit/1, required permission: LEADERBOARD_SHOW
+    audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/edit/1, required permission: NOBODY
 GET /admin/control/group-toplist/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/group-toplist/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/group-toplist/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -539,7 +539,7 @@ GET /admin/control/members-of-my-group/delete/1 -> 200 view=admin403 model=[cont
 GET /admin/control/members-of-my-group/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /members-of-my-group/duplicate/1, required permission: NOBODY
 GET /admin/control/members-of-my-group/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | userHandling | Unauthorized request to GET /members-of-my-group/edit/1, required permission: HAS_GROUP
+    audit: UNAUTH | userHandling | Unauthorized request to GET /members-of-my-group/edit/1, required permission: NOBODY
 GET /admin/control/members-of-my-group/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/members-of-my-group/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/members-of-my-group/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -561,7 +561,7 @@ GET /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, 
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/delete/1, required permission: NOBODY
 GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts/ model=[]
 GET /admin/control/my-debts/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /my-debts/edit/1, required permission: ANYONE
+    audit: UNAUTH | debt | Unauthorized request to GET /my-debts/edit/1, required permission: NOBODY
 GET /admin/control/my-debts/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
 GET /admin/control/my-debts/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/my-debts/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -597,7 +597,7 @@ GET /admin/control/permission-groups-assign/delete/1 -> 200 view=admin403 model=
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/delete/1, required permission: NOBODY
 GET /admin/control/permission-groups-assign/duplicate/1 -> 302 redirect=/admin/control/permission-groups-assign/ model=[]
 GET /admin/control/permission-groups-assign/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/edit/1, required permission: USER_SHOW
+    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/edit/1, required permission: NOBODY
 GET /admin/control/permission-groups-assign/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/permission-groups-assign/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/permission-groups-assign/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -616,7 +616,7 @@ GET /admin/control/permission-groups-for-users/delete/1 -> 200 view=admin403 mod
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/delete/1, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/duplicate/1 -> 302 redirect=/admin/control/permission-groups-for-users/ model=[]
 GET /admin/control/permission-groups-for-users/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/edit/1, required permission: PERMISSION_GROUP_SHOW
+    audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/edit/1, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/permission-groups-for-users/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/permission-groups-for-users/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -701,7 +701,7 @@ GET /admin/control/race-category-stat/delete/1 -> 200 view=admin403 model=[conte
     audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/delete/1, required permission: NOBODY
 GET /admin/control/race-category-stat/duplicate/1 -> 302 redirect=/admin/control/race-category-stat/ model=[]
 GET /admin/control/race-category-stat/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/edit/1, required permission: RACE_CATEGORY_EDIT
+    audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/edit/1, required permission: NOBODY
 GET /admin/control/race-category-stat/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/race-category-stat/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/race-category-stat/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -718,7 +718,7 @@ GET /admin/control/race-leaderboard/delete/1 -> 200 view=admin403 model=[context
     audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/delete/1, required permission: NOBODY
 GET /admin/control/race-leaderboard/duplicate/1 -> 302 redirect=/admin/control/race-leaderboard/ model=[]
 GET /admin/control/race-leaderboard/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/edit/1, required permission: RACE_EDIT
+    audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/edit/1, required permission: NOBODY
 GET /admin/control/race-leaderboard/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/race-leaderboard/export/csv -> 200 type=application/octet-stream body=43b817403c2e disposition=attachment; filename="race-leaderboard-export.csv"
 GET /admin/control/race-leaderboard/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -755,7 +755,7 @@ GET /admin/control/raw-token-properties/create -> 200 view=admin403 model=[conte
 GET /admin/control/raw-token-properties/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Nyers beolvasás view=raw-token-properties id=1 type=text/html body=52d90533c07c
 GET /admin/control/raw-token-properties/duplicate/1 -> 302 redirect=/admin/control/raw-token-properties/ model=[]
 GET /admin/control/raw-token-properties/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /raw-token-properties/edit/1, required permission: TOKEN_CONTROL
+    audit: UNAUTH | token | Unauthorized request to GET /raw-token-properties/edit/1, required permission: NOBODY
 GET /admin/control/raw-token-properties/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/raw-token-properties/export/csv -> 200 type=application/octet-stream body=30dc928a6edf disposition=attachment; filename="raw-token-properties-export.csv"
 GET /admin/control/raw-token-properties/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Nyers beolvasások view=raw-token-properties type=text/html body=c347a50491f1
@@ -780,7 +780,7 @@ GET /admin/control/riddles-by-groups/create -> 200 view=admin403 model=[context,
 GET /admin/control/riddles-by-groups/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Riddle beadás csoportonként view=riddles-by-groups error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
 GET /admin/control/riddles-by-groups/duplicate/1 -> 302 redirect=/admin/control/riddles-by-groups/ model=[]
 GET /admin/control/riddles-by-groups/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-groups/edit/1, required permission: RIDDLE_SUBMISSIONS_SHOW
+    audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-groups/edit/1, required permission: NOBODY
 GET /admin/control/riddles-by-groups/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/riddles-by-groups/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/riddles-by-groups/filtered-export/csv -> 200 type=application/octet-stream body=b1244c60523d disposition=attachment; filename="riddles-by-groups-filtered-export.csv"
@@ -795,7 +795,7 @@ GET /admin/control/riddles-by-users/create -> 200 view=admin403 model=[context, 
 GET /admin/control/riddles-by-users/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
 GET /admin/control/riddles-by-users/duplicate/1 -> 302 redirect=/admin/control/riddles-by-users/ model=[]
 GET /admin/control/riddles-by-users/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-users/edit/1, required permission: RIDDLE_SUBMISSIONS_SHOW
+    audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-users/edit/1, required permission: NOBODY
 GET /admin/control/riddles-by-users/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/riddles-by-users/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/riddles-by-users/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Riddle felhasználónként view=riddles-by-users type=text/html body=ec3002d44016
@@ -862,7 +862,7 @@ GET /admin/control/sell-food/delete/1 -> 200 view=admin403 model=[context, menu,
     audit: UNAUTH | debt | Unauthorized request to GET /sell-food/delete/1, required permission: NOBODY
 GET /admin/control/sell-food/duplicate/1 -> 302 redirect=/admin/control/sell-food/ model=[]
 GET /admin/control/sell-food/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /sell-food/edit/1, required permission: DEBT_SELL_FOOD
+    audit: UNAUTH | debt | Unauthorized request to GET /sell-food/edit/1, required permission: NOBODY
 GET /admin/control/sell-food/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
 GET /admin/control/sell-food/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/sell-food/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -878,7 +878,7 @@ GET /admin/control/sell-merch/delete/1 -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/delete/1, required permission: NOBODY
 GET /admin/control/sell-merch/duplicate/1 -> 302 redirect=/admin/control/sell-merch/ model=[]
 GET /admin/control/sell-merch/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/edit/1, required permission: DEBT_SELL_MERCH
+    audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/edit/1, required permission: NOBODY
 GET /admin/control/sell-merch/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
 GET /admin/control/sell-merch/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/sell-merch/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -894,7 +894,7 @@ GET /admin/control/sell-products/delete/1 -> 200 view=admin403 model=[context, m
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/delete/1, required permission: NOBODY
 GET /admin/control/sell-products/duplicate/1 -> 302 redirect=/admin/control/sell-products/ model=[]
 GET /admin/control/sell-products/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /sell-products/edit/1, required permission: DEBT_SELL_ANY_PRODUCT
+    audit: UNAUTH | debt | Unauthorized request to GET /sell-products/edit/1, required permission: NOBODY
 GET /admin/control/sell-products/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
 GET /admin/control/sell-products/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/sell-products/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -952,7 +952,7 @@ GET /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, pe
     audit: UNAUTH | token | Unauthorized request to GET /stamps/delete/1, required permission: NOBODY
 GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps/ model=[]
 GET /admin/control/stamps/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /stamps/edit/1, required permission: ANYONE
+    audit: UNAUTH | token | Unauthorized request to GET /stamps/edit/1, required permission: NOBODY
 GET /admin/control/stamps/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/stamps/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/stamps/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1110,7 +1110,7 @@ GET /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 mode
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/delete/1, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/duplicate/1 -> 302 redirect=/admin/control/token-properties-of-groups/ model=[]
 GET /admin/control/token-properties-of-groups/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/edit/1, required permission: TOKEN_EDIT
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/token-properties-of-groups/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/token-properties-of-groups/pdf/1 -> 200 type=application/octet-stream body=adfde397c100 disposition=attachment; filename=jelenleti-export-V10.pdf
@@ -1126,7 +1126,7 @@ GET /admin/control/token-properties-team/delete/-1 -> 200 view=admin403 model=[c
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/delete/-1, required permission: NOBODY
 GET /admin/control/token-properties-team/duplicate/-1 -> 302 redirect=/admin/control/token-properties-team/ model=[]
 GET /admin/control/token-properties-team/edit/-1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/edit/-1, required permission: TOKEN_SUBMISSION_SHOW
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/edit/-1, required permission: NOBODY
 GET /admin/control/token-properties-team/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/token-properties-team/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/token-properties-team/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1140,7 +1140,7 @@ GET /admin/control/token-properties-type/create -> 200 view=admin403 model=[cont
 GET /admin/control/token-properties-type/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
 GET /admin/control/token-properties-type/duplicate/1 -> 302 redirect=/admin/control/token-properties-type/ model=[]
 GET /admin/control/token-properties-type/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-type/edit/1, required permission: TOKEN_SUBMISSION_SHOW
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-type/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-type/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/token-properties-type/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/token-properties-type/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Token statisztika view=token-properties-type type=text/html body=b825adbd6fa8
@@ -1154,7 +1154,7 @@ GET /admin/control/token-properties-user/create -> 200 view=admin403 model=[cont
 GET /admin/control/token-properties-user/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
 GET /admin/control/token-properties-user/duplicate/1 -> 302 redirect=/admin/control/token-properties-user/ model=[]
 GET /admin/control/token-properties-user/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-user/edit/1, required permission: TOKEN_SUBMISSION_SHOW
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-user/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-user/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/token-properties-user/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/token-properties-user/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Felhasználói tokenek view=token-properties-user type=text/html body=d62fb2649784
@@ -1183,7 +1183,7 @@ GET /admin/control/track-group/delete/1 -> 200 view=admin403 model=[context, men
     audit: UNAUTH | location | Unauthorized request to GET /track-group/delete/1, required permission: NOBODY
 GET /admin/control/track-group/duplicate/1 -> 302 redirect=/admin/control/track-group/ model=[]
 GET /admin/control/track-group/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | location | Unauthorized request to GET /track-group/edit/1, required permission: LOCATION_TRACK_ONE_GROUP
+    audit: UNAUTH | location | Unauthorized request to GET /track-group/edit/1, required permission: NOBODY
 GET /admin/control/track-group/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/track-group/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/track-group/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1199,7 +1199,7 @@ GET /admin/control/track-sold/delete/1 -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/delete/1, required permission: NOBODY
 GET /admin/control/track-sold/duplicate/1 -> 302 redirect=/admin/control/track-sold/ model=[]
 GET /admin/control/track-sold/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | debt | Unauthorized request to GET /track-sold/edit/1, required permission: DEBT_SHOW_SOLD_STATS
+    audit: UNAUTH | debt | Unauthorized request to GET /track-sold/edit/1, required permission: NOBODY
 GET /admin/control/track-sold/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/track-sold/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/track-sold/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1219,7 +1219,7 @@ GET /admin/control/user-toplist/delete/1 -> 200 view=admin403 model=[context, me
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/delete/1, required permission: NOBODY
 GET /admin/control/user-toplist/duplicate/1 -> 302 redirect=/admin/control/user-toplist/ model=[]
 GET /admin/control/user-toplist/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
-    audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/edit/1, required permission: LEADERBOARD_SHOW
+    audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/edit/1, required permission: NOBODY
 GET /admin/control/user-toplist/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/user-toplist/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/user-toplist/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
