@@ -161,6 +161,7 @@ const FinalizedRoundResults = ({ round, component }: { round: BountyRoundView; c
         </p>
       )}
       {round.winnerGroupName && <p>Győztes: {round.winnerGroupName}</p>}
+      {!team && !round.winnerGroupName && <p>A kör sorsolás nélkül lezárult, mert nem jelentkezett elég csapat.</p>}
     </div>
   )
 }

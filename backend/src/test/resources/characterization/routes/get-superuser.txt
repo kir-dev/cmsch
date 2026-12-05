@@ -88,7 +88,7 @@ GET /admin/control/bounty-registrations/delete/1 -> 200 view=admin404 model=[con
 GET /admin/control/bounty-registrations/duplicate/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
 GET /admin/control/bounty-registrations/edit/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
 GET /admin/control/bounty-registrations/entity/BountyRegistration -> 302 redirect=/admin/control/entity/BountyRegistration model=[]
-GET /admin/control/bounty-registrations/export/csv -> 200 type=application/octet-stream body=8ad13a21d2d6 disposition=attachment; filename="bounty-registrations-export.csv"
+GET /admin/control/bounty-registrations/export/csv -> 200 type=application/octet-stream body=f4379826d073 disposition=attachment; filename="bounty-registrations-export.csv"
 GET /admin/control/bounty-registrations/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Regisztrációk view=bounty-registrations type=text/html body=7036c8d6ce34
 GET /admin/control/bounty-registrations/resource -> 200 view=resource model=[context, exportEnabled, importEnabled, menu, showStats, title, user, userContext, view] title=Regisztrációk view=bounty-registrations importEnabled=false exportEnabled=true type=text/html body=1876a139fea5
 GET /admin/control/bounty-registrations/show/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32

@@ -12,9 +12,9 @@ import org.springframework.resilience.annotation.Retryable
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Isolation
 import org.springframework.transaction.annotation.Transactional
+import java.security.SecureRandom
 import java.sql.SQLException
 import kotlin.jvm.optionals.getOrNull
-import kotlin.random.Random
 import kotlin.uuid.Uuid
 
 const val BOUNTY_QR_PREFIX = "bounty:"
@@ -33,6 +33,7 @@ class BountyService(
 ) {
 
     private val log = LoggerFactory.getLogger(javaClass)
+    private val secureRandom = SecureRandom()
 
 
     @Transactional(readOnly = true)
@@ -98,7 +99,7 @@ class BountyService(
         val user = userService.searchByCmschId(cmschId).orElse(null) ?: return null
         val group = user.group ?: return null
         val now = clock.getTimeInSeconds()
-        val round = findOpenRegistrationRound(now) ?: return null
+        val round = findOpenRegistrationRound(now, user.id) ?: return null
         val isNewTeam = !bountyRegistrationRepository.existsByRoundIdAndGroupId(round.id, group.id)
         return RegistrationCandidate(user, group, round, isNewTeam)
     }
@@ -111,9 +112,15 @@ class BountyService(
         else (round.registrationLimit - bountyRegistrationRepository.countByRoundIdAndGroupId(round.id, groupId))
             .coerceAtLeast(0)
 
-    private fun findOpenRegistrationRound(now: Long): BountyRoundEntity? = bountyRoundRepository.findAllByOrderByGameStartAsc()
-        .filter { clock.inRange(it.registrationStart, it.registrationEnd, now) && !it.finalized }
-        .minByOrNull { it.registrationStart }
+    private fun findOpenRegistrationRound(now: Long, userId: Int? = null): BountyRoundEntity? {
+        val openRounds = bountyRoundRepository.findAllByOrderByGameStartAsc()
+            .filter { clock.inRange(it.registrationStart, it.registrationEnd, now) && !it.finalized }
+            .sortedBy { it.registrationStart }
+        if (userId == null) return openRounds.firstOrNull()
+        // With overlapping registration windows, prefer the first open round the user isn't registered in yet
+        return openRounds.firstOrNull { bountyRegistrationRepository.findByRoundIdAndUserId(it.id, userId) == null }
+            ?: openRounds.firstOrNull()
+    }
 
     @Transactional(readOnly = true)
     fun getRegistrationCapacity(): BountyRegistrationCapacity? {
@@ -149,7 +156,9 @@ class BountyService(
     @Transactional(readOnly = true)
     fun getState(user: CmschUser?): BountyView {
         val now = clock.getTimeInSeconds()
+        // Rounds with unset dates (0) are still being prepared by the organizers, don't publish them
         val rounds = bountyRoundRepository.findAllByOrderByGameStartAsc()
+            .filter { it.registrationEnd > 0 && it.gameEnd > 0 }
         val entity = user?.internalId?.let { userService.findByInternalId(it).getOrNull() }
         return BountyView(
             rounds = rounds.map { mapRound(it, user, now) },
@@ -255,14 +264,14 @@ class BountyService(
             return BountyKillResponse(false, "A csapatod kiesett ebben a körben")
 
         if (killer.deadline <= now) {
-            expireRegistration(round, killer, now)
+            expireRegistration(round, killer)
             return BountyKillResponse(false, "Lejárt az aktív időd, így kiestél a körből")
         }
 
         if (!victim.alive)
             return BountyKillResponse(false, "A célpont már kiesett")
         if (victim.deadline <= now) {
-            expireRegistration(round, victim, now)
+            expireRegistration(round, victim)
             return BountyKillResponse(false, "A célpontod már kiesett")
         }
         if (victim.groupId != killerTeam.targetGroupId)
@@ -294,15 +303,17 @@ class BountyService(
         return BountyKillResponse(true, handleTeamElimination(round, victim.groupId, now) ?: "")
     }
 
-    private fun expireRegistration(round: BountyRoundEntity, registration: BountyRegistrationEntity, now: Long) {
+    private fun expireRegistration(round: BountyRoundEntity, registration: BountyRegistrationEntity) {
         if (!registration.alive || round.finalized)
             return
+        // The player actually dropped out at their deadline, not at the (possibly much later) time we noticed it
+        val eliminatedAt = registration.deadline
         registration.alive = false
-        registration.eliminatedAt = now
+        registration.eliminatedAt = eliminatedAt
         registration.eliminatedByInactivity = true
         bountyRegistrationRepository.save(registration)
         log.info("User '{}' expired due to inactivity in bounty round '{}'", registration.userName, round.name)
-        handleTeamElimination(round, registration.groupId, now)
+        handleTeamElimination(round, registration.groupId, eliminatedAt)
     }
 
     private fun handleTeamElimination(round: BountyRoundEntity, groupId: Int, now: Long): String? {
@@ -399,13 +410,18 @@ class BountyService(
 
         rounds.filter { it.initialized && !it.finalized && now >= it.gameStart }
             .forEach { round ->
+                // Players whose deadline is at or after the end of the game were alive when it ended
                 val expired = bountyRegistrationRepository.findAllByRoundIdAndAliveTrue(round.id)
-                    .filter { it.deadline in 1..now }
+                    .filter { it.deadline > 0 && it.deadline <= now && it.deadline < round.gameEnd }
                     .sortedBy { it.deadline }
-                expired.forEach { expireRegistration(round, it, now) }
+                expired.forEach { expireRegistration(round, it) }
             }
 
         rounds.filter { it.initialized && !it.finalized && now >= it.gameEnd }
+            .forEach { finalizeRound(it.id) }
+
+        // Rounds that never got two teams can't be drawn anymore once the game is over: close them without ranks
+        rounds.filter { !it.initialized && !it.finalized && now >= it.gameEnd }
             .forEach { finalizeRound(it.id) }
     }
 
@@ -421,8 +437,8 @@ class BountyService(
         round.initialized = true
         bountyRoundRepository.save(round)
 
-        val order = registrationsByGroup.keys.shuffled(Random(round.id.toLong()))
-        val weapons = distributeWeaponsFor(round.difficulty, order.size, round.id.toLong())
+        val order = registrationsByGroup.keys.shuffled(secureRandom)
+        val weapons = distributeWeaponsFor(round.difficulty, order.size)
         val teams = order.mapIndexed { index, groupId ->
             val targetGroupId = order[(index + 1) % order.size]
             BountyTeamEntity(
@@ -443,11 +459,11 @@ class BountyService(
         log.info("Bounty round '{}' initialized with {} teams", round.name, teams.size)
     }
 
-    private fun distributeWeaponsFor(difficulty: BountyDifficulty, count: Int, seed: Long): List<String> {
+    private fun distributeWeaponsFor(difficulty: BountyDifficulty, count: Int): List<String> {
         val distinctPool = weaponPool(difficulty).map { it.trim() }.filter { it.isNotBlank() }.distinct()
         if (distinctPool.isEmpty()) return List(count) { "Ismeretlen fegyver" }
 
-        val shuffled = distinctPool.shuffled(Random(seed))
+        val shuffled = distinctPool.shuffled(secureRandom)
         return List(count) { shuffled[it % shuffled.size] }
     }
 

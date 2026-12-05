@@ -8,6 +8,7 @@ import hu.bme.sch.cmsch.dto.FullDetails
 import hu.bme.sch.cmsch.dto.Preview
 import hu.bme.sch.cmsch.model.Duplicatable
 import hu.bme.sch.cmsch.model.ManagedEntity
+import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.StaffPermissions
 import jakarta.persistence.*
 import org.hibernate.Hibernate
@@ -77,10 +78,9 @@ data class BountyRegistrationEntity(
 
     @Column(nullable = false, unique = true)
     @field:JsonView(value = [Edit::class, Preview::class, FullDetails::class])
-    @property:GenerateInput(maxLength = 32, order = 7, label = "Titkos kód",
+    @property:GenerateInput(maxLength = 32, order = 7, label = "Titkos kód", minimumRole = RoleType.ADMIN,
         note = "Ezt a rendszer tartja karban, ne módosítsd! Ezzel a kóddal lehet megölni a játékost.")
     @property:GenerateOverview(visible = false)
-    @property:ImportFormat
     var code: String = "",
 
     @Column(nullable = false)

@@ -64,7 +64,10 @@ class BountyAdminController(
         val user = auth.getUser()
         StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         log.info("Registering bounty participant: {}", resolve.cmschId)
-        return bountyService.registerByCmschId(resolve.cmschId)
+        val result = bountyService.registerByCmschId(resolve.cmschId)
+        if (result.ok)
+            auditLogService.create(user, bountyComponent.component, "register ${resolve.cmschId} -> ${result.roundName}")
+        return result
     }
 
     @ResponseBody
