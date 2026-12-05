@@ -331,20 +331,39 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return forbidden(model, user, "GET /$view", showPermission)
         }
 
+        val columns = descriptor.getColumns()
+        val overview = transactionManager.transaction(readOnly = true) { fetchOverview(user) }
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(model, user, columns, rows, controlActions, searchSettings)
+    }
+
+    /**
+     * Renders overview4 from already fetched [columns] and [rows]. The search settings attribute is left out when
+     * [withSearchSettings] is false (TwoDeep outer list).
+     */
+    internal fun renderOverview(
+        model: Model,
+        user: CmschUser,
+        columns: Any,
+        rows: Any,
+        actions: List<ControlAction>,
+        searchSettings: SearchSettings?,
+        withSearchSettings: Boolean = true,
+    ): String {
         model.addAttribute("title", titlePlural)
         model.addAttribute("titleSingular", titleSingular)
         model.addAttribute("description", description)
         model.addAttribute("view", view)
 
-        model.addAttribute("columnData", descriptor.getColumns())
-        val overview = transactionManager.transaction(readOnly = true) { fetchOverview(user) }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
+        model.addAttribute("columnData", columns)
+        model.addAttribute("tableData", rows)
 
         model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
+        model.addAttribute("controlActions", actions.filter { it.permission.validate(user) })
+        model.addAttribute("allControlActions", actions)
         model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
+        if (withSearchSettings)
+            model.addAttribute("searchSettings", searchSettings)
 
         attachPermissionInfo(model)
 
