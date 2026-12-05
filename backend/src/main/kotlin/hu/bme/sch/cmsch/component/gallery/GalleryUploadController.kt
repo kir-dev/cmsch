@@ -34,6 +34,10 @@ class GalleryUploadController(
 ) {
     private val log = LoggerFactory.getLogger(javaClass)
 
+    companion object {
+        private val ALLOWED_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp")
+    }
+
     private val permissionControl = StaffPermissions.PERMISSION_CREATE_GALLERY
 
     @PostConstruct
@@ -89,11 +93,16 @@ class GalleryUploadController(
 
             val randomId = Uuid.generateV7().toString()
             val cleanName = name.replace(" ", "_").replace(Regex("[^A-Za-z0-9_]+"), "").uppercase()
-            val extension = file.originalFilename?.substringAfterLast(".") ?: "jpg"
+            val originalName = file.originalFilename ?: ""
+            val extension = if (originalName.contains(".")) originalName.substringAfterLast(".").lowercase() else ""
+            if (extension !in ALLOWED_EXTENSIONS) {
+                log.warn("Gallery upload rejected, file '{}' is not an allowed image type", originalName)
+                continue
+            }
             val baseName = if (cleanName.isBlank()) randomId else "${cleanName}_$randomId"
 
             val fileName = "${baseName}.$extension"
-            val thumbName = "${baseName}_thumb.$extension"
+            val thumbName = "${baseName}_thumb.jpg"
 
             storageService.saveNamedObject("gallery", fileName, file).ifPresent { url ->
                 val thumbUrl = generateThumbnail(file)?.let { thumbData ->
