@@ -9,11 +9,13 @@ import hu.bme.sch.cmsch.component.login.CmschUserPrincipal
 import hu.bme.sch.cmsch.component.news.NewsComponent
 import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.component.news.NewsRepository
+import hu.bme.sch.cmsch.component.riddle.RiddleComponent
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.setting.MutableSetting
+import com.sun.net.httpserver.HttpServer
 import org.junit.jupiter.api.Assertions.assertAll
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -31,6 +33,7 @@ import org.springframework.test.web.servlet.request.AbstractMockHttpServletReque
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
+import java.net.InetSocketAddress
 
 /**
  * V4: pins the permission checks and the exact audit log rows of the admin actions the refactor touches
@@ -56,6 +59,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var groupRepository: GroupRepository
+
+    @Autowired
+    lateinit var riddleComponent: RiddleComponent
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -642,6 +648,148 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- custom details render (R14)
+
+    @Test
+    fun rateTasksGradeMissingIdFailsToRender() {
+        val page = perform(superuser, get("/admin/control/rate-tasks/grade/999999"))
+
+        checkAll(
+            // The details template cannot render without data: a bad id gives a 500 instead of admin404
+            { assertThrew(page, "NullPointerException: Cannot invoke \"Object.getClass()\" because \"obj\" is null") },
+            { assertAudit(page) },
+        )
+    }
+
+    // ---------------------------------------------------------------- riddle microservice dashboard actions
+
+    @Test
+    fun riddleMicroserviceActions() {
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/remote-api/riddle/") { exchange ->
+            val body = "${exchange.requestURI.path.substringAfterLast('/')}&ok".toByteArray()
+            exchange.sendResponseHeaders(200, body.size.toLong())
+            exchange.responseBody.use { it.write(body) }
+        }
+        server.start()
+        val previousUrl = riddleComponent.microserviceNodeBaseUrl
+        try {
+            riddleComponent.microserviceNodeBaseUrl = "http://127.0.0.1:${server.address.port}"
+            val actions = listOf(
+                "reload-riddle-and-category-cache" to 3,
+                "reload-all" to 4,
+                "save-all" to 5,
+                "force-unlock-everything" to 6,
+                "ping" to 7,
+            )
+            val checks = actions.flatMap { (action, card) ->
+                val allowed = perform(superuser, post("$RIDDLE_MS/$action"))
+                val denied = perform(staffLimited, post("$RIDDLE_MS/$action"))
+                listOf(
+                    // C7: the response is not URL-encoded and there is no #card anchor
+                    { assertRedirect(allowed, "$RIDDLE_MS?card=$card&message=$action&ok") },
+                    {
+                        assertAudit(
+                            allowed,
+                            "FINE | riddle | ${actor(superuser)} | Remote command sent to:$action response:$action&ok",
+                        )
+                    },
+                    { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
+                    { assertAudit(denied) },
+                )
+            }
+            checkAll(*checks.toTypedArray())
+        } finally {
+            riddleComponent.microserviceNodeBaseUrl = previousUrl
+            server.stop(0)
+        }
+    }
+
+    // ---------------------------------------------------------------- push notification dashboards
+
+    @Test
+    fun pushNotificationSends() {
+        val group = groupRepository.findAll().minBy { it.id }
+        val toGroup = perform(
+            superuser,
+            post("$PUSH-group/send-to-group").param("groupId", "${group.id}: x").param("title", "T&1").param("body", "B")
+                .param("image", "").param("url", "u")
+        )
+        val toRole = perform(
+            superuser,
+            post("$PUSH-role/send-to-role").param("role", "${RoleType.STAFF.value}: STAFF").param("title", "T")
+                .param("body", "B#2").param("image", "i").param("url", "")
+        )
+        val toUser = perform(
+            superuser,
+            post("$PUSH-user/send-to-user").param("userId", "1: x").param("title", "T").param("body", "B")
+                .param("image", "i").param("url", "u")
+        )
+        val toAll = perform(
+            superuser,
+            post("$PUSH-user/send-to-all-users").param("allTitle", "AT").param("allBody", "AB")
+                .param("allImage", "").param("allUrl", "au")
+        )
+        val denied = perform(staffLimited, post("$PUSH-group/send-to-group").param("groupId", "1").param("title", "T").param("body", "B"))
+
+        checkAll(
+            {
+                assertRedirectIgnoringCsrf(
+                    toGroup,
+                    "$PUSH-group?" +
+                        "image=&groupId=${group.id}%3A+x&title=T%261&body=B&message=%C3%89rtes%C3%ADt%C3%A9s+elk%C3%BCldve+0+eszk%C3%B6zre&url=u&card=2#2",
+                )
+            },
+            {
+                assertAudit(
+                    toGroup,
+                    "FINE | pushnotification | ${actor(superuser)} | sent a push notification to group: ${group.id} title: T&1, body: B, image:  url: u",
+                )
+            },
+            {
+                assertRedirectIgnoringCsrf(
+                    toRole,
+                    "$PUSH-role?" +
+                        "image=i&role=${RoleType.STAFF.value}%3A+STAFF&title=T&body=B%232&message=%C3%89rtes%C3%ADt%C3%A9s+elk%C3%BCldve+0+eszk%C3%B6zre&url=&card=2#2",
+                )
+            },
+            {
+                assertAudit(
+                    toRole,
+                    "FINE | pushnotification | ${actor(superuser)} | sent a push notification to role: ${RoleType.STAFF.displayName} title: T, body: B#2, image: i url: ",
+                )
+            },
+            {
+                assertRedirectIgnoringCsrf(
+                    toUser,
+                    "$PUSH-user?" +
+                        "image=i&title=T&body=B&message=%C3%89rtes%C3%ADt%C3%A9s+elk%C3%BCldve+0+eszk%C3%B6zre&userId=1%3A+x&url=u&card=2#2",
+                )
+            },
+            {
+                assertAudit(
+                    toUser,
+                    "FINE | pushnotification | ${actor(superuser)} | sent a push notification to user: title: T, body: B, image: i url:u to user: 1",
+                )
+            },
+            {
+                assertRedirectIgnoringCsrf(
+                    toAll,
+                    "$PUSH-user?" +
+                        "allUrl=au&allTitle=AT&allBody=AB&allImage=&message=%C3%89rtes%C3%ADt%C3%A9s+elk%C3%BCldve+0+eszk%C3%B6zre&card=3#3",
+                )
+            },
+            {
+                assertAudit(
+                    toAll,
+                    "FINE | pushnotification | ${actor(superuser)} | sent a push notification to all users: title: AT, body: AB, image:  url:au",
+                )
+            },
+            { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
+            { assertAudit(denied) },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
@@ -728,6 +876,14 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         assertFalse(outcome.leakedTransaction, "leaked transaction")
     }
 
+    /** Like [assertRedirect], with the volatile `_csrf` parameter that MockMvc posts removed from the URL. */
+    fun assertRedirectIgnoringCsrf(outcome: Outcome, url: String) {
+        assertNull(outcome.error, "exception")
+        assertEquals(302, outcome.result!!.response.status, "status")
+        assertEquals(url, outcome.result.response.redirectedUrl?.replace(Regex("_csrf=[^&#]*&?"), ""), "redirect")
+        assertFalse(outcome.leakedTransaction, "leaked transaction")
+    }
+
     fun assertThrew(outcome: Outcome, error: String) {
         assertEquals(error, outcome.error?.let { "${it.javaClass.simpleName}: ${it.message}" })
         assertFalse(outcome.leakedTransaction, "leaked transaction")
@@ -741,6 +897,8 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         const val NEWS = "/admin/control/news"
         const val SELL = "/admin/sell"
         const val DEBTS = "/admin/control/debts-of-my-group"
+        const val RIDDLE_MS = "/admin/control/riddle-ms"
+        const val PUSH = "/admin/control/pushnotification-to"
         const val SETTINGS = "/admin/control/component/news/settings"
         const val EXPORT_HEADER = "briefContent,content,highlighted,minRole,timestamp,title,url,visible"
     }
