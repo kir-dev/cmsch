@@ -54,11 +54,18 @@ class LeaderBoardApiController(
         if (!leaderBoardComponent.minRole.isAvailableForRole(user?.role ?: RoleType.GUEST))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
 
+        if (!leaderBoardComponent.leaderboardEnabled)
+            return ResponseEntity.ok(DetailedLeaderBoardView())
+
         return ResponseEntity.ok(DetailedLeaderBoardView(
             user?.id,
-            leaderBoardService.getBoardDetailsForUsers(),
+            if (leaderBoardComponent.showUserBoard)
+                hideScores(limitDetails(leaderBoardService.getBoardDetailsForUsers(), leaderBoardComponent.maxUserEntryToShow))
+            else null,
             user?.groupId,
-            leaderBoardService.getBoardDetailsForGroups()
+            if (leaderBoardComponent.showGroupBoard)
+                hideScores(limitDetails(leaderBoardService.getBoardDetailsForGroups(), leaderBoardComponent.maxGroupEntryToShow))
+            else null
         ))
     }
 
@@ -72,12 +79,35 @@ class LeaderBoardApiController(
         if (!leaderBoardComponent.minRole.isAvailableForRole(user?.role ?: RoleType.GUEST))
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build()
 
+        // The per-category board is nothing but scores, so it is hidden along with them
+        if (!leaderBoardComponent.leaderboardEnabled || !leaderBoardComponent.showScores)
+            return ResponseEntity.ok(DetailedCategoryLeaderBoardView())
+
         return ResponseEntity.ok(DetailedCategoryLeaderBoardView(
             user?.id,
-            leaderBoardService.getBoardDetailsByCategoryForUsers(),
+            if (leaderBoardComponent.showUserBoard)
+                leaderBoardService.getBoardDetailsByCategoryForUsers { limitDetails(it, leaderBoardComponent.maxUserEntryToShow) }
+            else null,
             user?.groupId,
-            leaderBoardService.getBoardDetailsByCategoryForGroups()
+            if (leaderBoardComponent.showGroupBoard)
+                leaderBoardService.getBoardDetailsByCategoryForGroups { limitDetails(it, leaderBoardComponent.maxGroupEntryToShow) }
+            else null
         ))
+    }
+
+    private fun limitDetails(
+        board: List<LeaderBoardService.TopListDetails>,
+        maxEntries: Long
+    ): List<LeaderBoardService.TopListDetails> {
+        val limit = maxEntries.toInt().let { if (it < 0) Int.MAX_VALUE else it }
+        val minScore = leaderBoardComponent.minScoreToShow.toInt()
+        return board.take(limit).filter { it.total >= minScore }
+    }
+
+    private fun hideScores(board: List<LeaderBoardService.TopListDetails>): List<LeaderBoardService.TopListDetails> {
+        if (leaderBoardComponent.showScores)
+            return board
+        return board.map { LeaderBoardService.TopListDetails(it.id, it.name) }
     }
 
     private fun fetchUserScore(user: CmschUser): Int? {

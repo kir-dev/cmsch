@@ -53,7 +53,7 @@ Mindkét oldal alján **Újraszámol** (azonnali újraszámolás, a befagyasztá
 
 ## Automatizmus és buktatók
 
-- A gyorsítótár induláskor, majd 10 óránként számolódik újra, de csak ha a **Toplista befagyasztott** ki van kapcsolva. A beállítások mentése önmagában nem indít újraszámolást.
+- A gyorsítótár induláskor, majd 10 percenként számolódik újra, de csak ha a **Toplista befagyasztott** ki van kapcsolva. A beállítások mentése önmagában nem indít újraszámolást.
 - A csoportos toplistán csak azok a csoportok szerepelnek, amelyeknél a **Csoportok** adminon a **Játszik a csoport a versenyben?** be van kapcsolva.
 - Egy forrás csak abban a nézetben ad pontot, amilyen elszámolásra telepítéskor be van állítva (felhasználói vagy csoportos), a másik listán üresen marad.
 - A ritkaság szerinti bontás csak akkor jelenik meg, ha a Tokenek komponens **Menü neve** pontosan "QR kódok".

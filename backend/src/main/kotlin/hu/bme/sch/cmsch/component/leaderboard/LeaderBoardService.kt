@@ -68,7 +68,12 @@ open class LeaderBoardService(
 
     @PostConstruct
     fun init() {
-        recalculate()
+        // A failing recalculation must not prevent the application from starting
+        try {
+            recalculate()
+        } catch (e: Exception) {
+            log.error("Failed to calculate the leaderboard on startup", e)
+        }
     }
 
     fun getBoardForGroups(): List<LeaderBoardAsGroupEntryDto> {
@@ -95,9 +100,11 @@ open class LeaderBoardService(
         return listOf()
     }
 
-    fun getBoardDetailsByCategoryForGroups(): List<TopListByCategoryDetails> {
+    fun getBoardDetailsByCategoryForGroups(
+        filter: (List<TopListDetails>) -> List<TopListDetails> = { it }
+    ): List<TopListByCategoryDetails> {
         if (leaderBoardComponent.leaderboardDetailsByCategoryEnabled)
-            return transpose(cachedDetailsForGroups)
+            return transpose(filter(cachedDetailsForGroups))
         return listOf()
     }
 
@@ -109,9 +116,11 @@ open class LeaderBoardService(
             .sortedBy { it.name }
     }
 
-    fun getBoardDetailsByCategoryForUsers(): List<TopListByCategoryDetails> {
+    fun getBoardDetailsByCategoryForUsers(
+        filter: (List<TopListDetails>) -> List<TopListDetails> = { it }
+    ): List<TopListByCategoryDetails> {
         if (leaderBoardComponent.leaderboardDetailsByCategoryEnabled)
-            return transpose(cachedDetailsForUsers)
+            return transpose(filter(cachedDetailsForUsers))
         return listOf()
     }
 
@@ -137,7 +146,7 @@ open class LeaderBoardService(
 
     @Retryable(value = [ SQLException::class ], maxRetries = 5, delay = 500L, multiplier = 1.5)
     @Transactional(readOnly = true, isolation = Isolation.SERIALIZABLE)
-    @Scheduled(fixedRate = 1000L * 60 * 60 * 10)
+    @Scheduled(fixedRate = 1000L * 60 * 10)
     open fun recalculate() {
         if (leaderBoardComponent.leaderboardFrozen) {
             log.info("Recalculating is disabled now")
@@ -151,6 +160,11 @@ open class LeaderBoardService(
     @Transactional(readOnly = true, isolation = Isolation.SERIALIZABLE)
     open fun forceRecalculateForGroups() {
         val userIdToGroup by lazy{ users.findAll().associate { it.id to it.group } }
+        val groupsById by lazy { groups.findAll().associateBy { it.id } }
+        // Rows store the group name at submission time, which goes stale when a group is renamed: prefer the id
+        fun resolveGroup(groupId: Int?, groupName: String): GroupEntity? =
+            groupId?.let { groupsById[it] } ?: groups.findByName(groupName).orElse(null)
+
         val hintPercentage: Float = riddleComponent.map { it.hintScorePercent }.orElse(0) / 100f
         val details = mutableMapOf<Int, TopListDetails>()
         log.info("Recalculating group top list cache; hint:{}", hintPercentage)
@@ -159,12 +173,12 @@ open class LeaderBoardService(
         val tasks = when (startupPropertyConfig.taskOwnershipMode) {
             OwnershipType.GROUP -> {
                 taskSubmissions.map { it.findAll() }.orElse(mutableListOf())
-                    .groupBy { CombinedKey(it.groupId ?: 0, it.groupName) }
-                    .filter { groups.findByName(it.key.name).map { m -> m.races }.orElse(false) }
+                    .groupBy { resolveGroup(it.groupId, it.groupName) }
+                    .filter { it.key?.races ?: false }
                     .map {
                         LeaderBoardAsGroupEntryDto(
-                            it.key.id,
-                            it.key.name,
+                            it.key!!.id,
+                            it.key!!.name,
                             taskScore = (it.value.sumOf { s -> s.score } * tasksPercent).toInt())
                     }
             }
@@ -195,7 +209,7 @@ open class LeaderBoardService(
         val riddles = when (startupPropertyConfig.riddleOwnershipMode) {
             OwnershipType.GROUP -> {
                 riddleSubmissions.map { it.findAll() }.orElse(mutableListOf())
-                    .groupBy { groups.findById(it.ownerGroupId).orElseThrow() }
+                    .groupBy { groups.findById(it.ownerGroupId).orElse(null) }
                     .filter { it.key?.races ?: false }
                     .map { riddleGroup ->
                         LeaderBoardAsGroupEntryDto(
@@ -239,19 +253,19 @@ open class LeaderBoardService(
         val challenges = when (startupPropertyConfig.challengeOwnershipMode) {
             OwnershipType.GROUP -> {
                 challengeSubmissions.map { it.findAll() }.orElse(mutableListOf())
-                    .groupBy { CombinedKey(it.groupId ?: 0, it.groupName) }
-                    .filter { groups.findByName(it.key.name).map { m -> m.races }.orElse(false) }
+                    .groupBy { resolveGroup(it.groupId, it.groupName) }
+                    .filter { it.key?.races ?: false }
                     .map { entity ->
                         entity.value.forEach { challenge ->
-                            details.computeIfAbsent(entity.key.id) {
-                                key -> TopListDetails(key, entity.value[0].groupName)
+                            details.computeIfAbsent(entity.key!!.id) {
+                                key -> TopListDetails(key, entity.key!!.name)
                             }.items.compute(challenge.category) {
                                 _, value -> (value ?: 0) + (challenge.score * challengesPercent).toInt()
                             }
                         }
                         LeaderBoardAsGroupEntryDto(
-                            entity.key.id,
-                            entity.key.name,
+                            entity.key!!.id,
+                            entity.key!!.name,
                             challengeScore = entity.value.sumOf { s -> (s.score * challengesPercent).toInt() })
                     }
             }
@@ -350,10 +364,10 @@ open class LeaderBoardService(
             .flatMap { it }
             .groupBy { CombinedKey(it.id, it.name) }
             .map { entries ->
-                val taskScore = entries.value.maxOf { it.taskScore }
-                val riddleScore = entries.value.maxOf { it.riddleScore }
-                val challengeScore = entries.value.maxOf { it.challengeScore }
-                val tokenScore = entries.value.maxOf { it.tokenScore }
+                val taskScore = entries.value.sumOf { it.taskScore }
+                val riddleScore = entries.value.sumOf { it.riddleScore }
+                val challengeScore = entries.value.sumOf { it.challengeScore }
+                val tokenScore = entries.value.sumOf { it.tokenScore }
                 LeaderBoardAsGroupEntryDto(entries.key.id,
                     entries.key.name,
                     taskScore = taskScore,
@@ -395,7 +409,8 @@ open class LeaderBoardService(
         }
         val tasksTitle = taskComponent.map { it.menuDisplayName }.orElse("")
         tasks.forEach {
-            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }.items[tasksTitle] = it.taskScore
+            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }
+                .items.compute(tasksTitle) { _, value -> (value ?: 0) + it.taskScore }
         }
 
         val riddlesPercent = leaderBoardComponent.riddlesPercent / 100.0f
@@ -404,7 +419,8 @@ open class LeaderBoardService(
             OwnershipType.GROUP -> listOf()
             OwnershipType.USER -> {
                 riddleSubmissions.map { it.findAll() }.orElse(mutableListOf())
-                    .groupBy { users.findById(it.ownerUserId).orElseThrow() }
+                    .groupBy { users.findById(it.ownerUserId).orElse(null) }
+                    .filterKeys { it != null }
                     .map { riddleGroup ->
                         LeaderBoardAsUserEntryDto(riddleGroup.key?.id ?: 0,
                             riddleGroup.key?.fullName ?: "n/a",
@@ -420,7 +436,8 @@ open class LeaderBoardService(
         }
         val riddleTitle = riddleComponent.map { it.menuDisplayName }.orElse("")
         riddles.forEach {
-            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }.items[riddleTitle] = it.riddleScore
+            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }
+                .items.compute(riddleTitle) { _, value -> (value ?: 0) + it.riddleScore }
         }
 
         val challengesPercent = leaderBoardComponent.challengesPercent / 100.0f
@@ -428,6 +445,7 @@ open class LeaderBoardService(
             OwnershipType.GROUP -> listOf()
             OwnershipType.USER -> {
                 challengeSubmissions.map { it.findAll() }.orElse(mutableListOf())
+                    .filter { it.userId != null } // entries saved without a user don't belong on the user board
                     .groupBy { it.userId }
                     .map { entity ->
                         entity.value.forEach { challenge ->
@@ -436,7 +454,9 @@ open class LeaderBoardService(
                                     key,
                                     entity.value[0].userName
                                 )
-                            }.items[challenge.category] = (challenge.score * challengesPercent).toInt()
+                            }.items.compute(challenge.category) {
+                                _, value -> (value ?: 0) + (challenge.score * challengesPercent).toInt()
+                            }
                         }
                         LeaderBoardAsUserEntryDto(
                             entity.key ?: 0,
@@ -458,7 +478,7 @@ open class LeaderBoardService(
                         LeaderBoardAsUserEntryDto(
                             entity.key,
                             entity.value[0].ownerUser?.fullName ?: "n/a",
-                            entity.value[0].ownerGroup?.name ?: "n/a",
+                            entity.value[0].ownerUser?.groupName ?: entity.value[0].ownerGroup?.name ?: "n/a",
                             tokenScore = (entity.value.sumOf { s -> s.token?.score ?: 0 } * tokenPercent).toInt()
                         )
                     }
@@ -466,17 +486,18 @@ open class LeaderBoardService(
         }
         val tokenTitle = tokenComponent.map { it.menuDisplayName }.orElse("")
         tokens.forEach {
-            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }.items[tokenTitle] = it.tokenScore
+            details.computeIfAbsent(it.id) { key -> TopListDetails(key, it.name) }
+                .items.compute(tokenTitle) { _, value -> (value ?: 0) + it.tokenScore }
         }
 
         cachedTopListForUsers = sequenceOf(tasks, riddles, challenges, tokens)
             .flatMap { it }
             .groupBy { it.id }
             .map { entries ->
-                val taskScore = entries.value.maxOf { it.taskScore }
-                val riddleScore = entries.value.maxOf { it.riddleScore }
-                val challengeScore = entries.value.maxOf { it.challengeScore }
-                val tokenScore = entries.value.maxOf { it.tokenScore }
+                val taskScore = entries.value.sumOf { it.taskScore }
+                val riddleScore = entries.value.sumOf { it.riddleScore }
+                val challengeScore = entries.value.sumOf { it.challengeScore }
+                val tokenScore = entries.value.sumOf { it.tokenScore }
                 LeaderBoardAsUserEntryDto(entries.key, entries.value.firstOrNull()?.name ?: "n/a",
                     entries.value.firstOrNull()?.groupName ?: "n/a",
                     taskScore = taskScore,

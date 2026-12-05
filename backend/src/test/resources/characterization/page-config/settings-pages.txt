@@ -197,7 +197,7 @@
   insertComponentCategory: true
   componentCategory: "LeaderBoardComponent"
   docsTitle: "Toplista Dokumentáció"
-  documentationMarkdown: sha=6a977c7c9dde len=3620
+  documentationMarkdown: sha=d40d05b37238 len=3622
 == settings location
   permissionToShow: perm(LOCATION_CONTROL)
   componentCategoryName: "Helymegosztás"
