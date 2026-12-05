@@ -10,6 +10,9 @@ import hu.bme.sch.cmsch.component.news.NewsComponent
 import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.component.news.NewsRepository
 import hu.bme.sch.cmsch.component.riddle.RiddleComponent
+import hu.bme.sch.cmsch.component.support.SupportThreadEntity
+import hu.bme.sch.cmsch.component.support.SupportThreadRepository
+import hu.bme.sch.cmsch.component.support.SupportThreadStatus
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.service.ControlPermissions
@@ -62,6 +65,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var riddleComponent: RiddleComponent
+
+    @Autowired
+    lateinit var supportThreadRepository: SupportThreadRepository
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -824,6 +830,60 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         checkAll(*checks.toTypedArray())
     }
 
+    // ---------------------------------------------------------------- support thread actions (R27)
+
+    @Test
+    fun supportThreadActions() {
+        val id = supportThreadRepository.save(
+            SupportThreadEntity(uuid = "v4-support-thread", title = "V4 support", uuidSecret = "v4-secret")
+        ).id
+        val view = "$SUPPORT/view/$id"
+
+        val claimed = perform(superuser, post("$SUPPORT/claim/$id"))
+        val solverAfterClaim = supportThreadRepository.findById(id).orElseThrow().solver
+        val commented = perform(superuser, post("$SUPPORT/reply/$id").param("content", "V4 comment").param("internalOnly", "true"))
+        val replied = perform(superuser, post("$SUPPORT/reply/$id").param("content", "V4 reply").param("solver", "V4 solver"))
+        val afterReply = supportThreadRepository.findById(id).orElseThrow()
+        val blankReply = perform(superuser, post("$SUPPORT/reply/$id").param("content", " "))
+        val closed = perform(superuser, post("$SUPPORT/close/$id"))
+        val statusAfterClose = supportThreadRepository.findById(id).orElseThrow().status
+        val reopened = perform(superuser, post("$SUPPORT/reopen/$id"))
+        val statusAfterReopen = supportThreadRepository.findById(id).orElseThrow().status
+        val denied = listOf("claim", "close", "reopen").map { it to perform(staffNone, post("$SUPPORT/$it/$id")) } +
+            ("reply" to perform(staffNone, post("$SUPPORT/reply/$id").param("content", "V4 denied")))
+
+        checkAll(
+            { assertRedirect(claimed, view) },
+            { assertAudit(claimed, "EDIT | support | ${actor(superuser)} | Admin claimed support thread $id") },
+            { assertEquals(superuser.userName, solverAfterClaim, "solver after claim") },
+            { assertRedirect(commented, view) },
+            { assertAudit(commented, "EDIT | support | ${actor(superuser)} | Admin internal comment on support thread $id") },
+            { assertRedirect(replied, view) },
+            { assertAudit(replied, "EDIT | support | ${actor(superuser)} | Admin reply on support thread $id") },
+            { assertEquals("V4 solver", afterReply.solver, "solver after reply") },
+            { assertEquals(SupportThreadStatus.WAITING_FOR_CUSTOMER, afterReply.status, "status after reply") },
+            { assertRedirect(blankReply, view) },
+            { assertAudit(blankReply) },
+            { assertRedirect(closed, view) },
+            { assertAudit(closed, "EDIT | support | ${actor(superuser)} | Admin closed support thread $id") },
+            { assertEquals(SupportThreadStatus.DONE, statusAfterClose, "status after close") },
+            { assertRedirect(reopened, view) },
+            { assertAudit(reopened, "EDIT | support | ${actor(superuser)} | Admin reopened support thread $id") },
+            { assertEquals(SupportThreadStatus.WAITING_FOR_ADMIN, statusAfterReopen, "status after reopen") },
+            *denied.flatMap { (action, outcome) ->
+                listOf(
+                    { assertRedirect(outcome, SUPPORT) },
+                    {
+                        assertAudit(
+                            outcome,
+                            "UNAUTH | support | ${actor(staffNone)} | Unauthorized request to POST /support/$action/$id, required permission: SUPPORT_ANSWER",
+                        )
+                    },
+                )
+            }.toTypedArray(),
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
@@ -935,6 +995,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         const val PUSH = "/admin/control/pushnotification-to"
         const val TOPLIST = "/admin/control"
         const val SETTINGS = "/admin/control/component/news/settings"
+        const val SUPPORT = "/admin/control/support"
         const val EXPORT_HEADER = "briefContent,content,highlighted,minRole,timestamp,title,url,visible"
     }
 }
