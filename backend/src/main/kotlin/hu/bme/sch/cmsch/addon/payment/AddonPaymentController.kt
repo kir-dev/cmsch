@@ -1,10 +1,11 @@
 package hu.bme.sch.cmsch.addon.payment
 
-import com.fasterxml.jackson.annotation.JsonView
+import hu.bme.sch.cmsch.component.app.ApplicationComponent
+import hu.bme.sch.cmsch.component.debt.DebtComponent
 import hu.bme.sch.cmsch.component.debt.DebtDto
 import hu.bme.sch.cmsch.component.debt.SoldProductRepository
-import hu.bme.sch.cmsch.dto.FullDetails
 import hu.bme.sch.cmsch.util.getUser
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -13,16 +14,18 @@ import org.springframework.web.bind.annotation.GetMapping
 
 @Controller
 @ConditionalOnBooleanProperty(value = ["hu.bme.sch.cmsch.addon.load.payment"])
+@ConditionalOnBean(DebtComponent::class)
 class AddonPaymentController(
     private val debtsRepository: SoldProductRepository,
+    private val applicationComponent: ApplicationComponent,
 ) {
 
-    @JsonView(FullDetails::class)
     @GetMapping("/pay")
     fun profile(auth: Authentication, model: Model): String {
         val user = auth.getUser()
 
         model.addAttribute("user", user)
+        model.addAttribute("siteName", applicationComponent.siteName)
         val debts = debtsRepository.findAllByOwnerId(user.id).map {
             DebtDto(
                 it.product,

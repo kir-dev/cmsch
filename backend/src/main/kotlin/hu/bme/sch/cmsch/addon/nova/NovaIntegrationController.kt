@@ -1,15 +1,19 @@
 package hu.bme.sch.cmsch.addon.nova
 
+import hu.bme.sch.cmsch.component.form.FormComponent
 import org.slf4j.LoggerFactory
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
+import java.security.MessageDigest
 
 @RestController
 @RequestMapping("/api/nova")
 @ConditionalOnBooleanProperty(value = ["hu.bme.sch.cmsch.ext.nova"])
+@ConditionalOnBean(FormComponent::class)
 class NovaIntegrationController(
     @param:Value("\${hu.bme.sch.cmsch.token.nova-in:}") private val validTokenIn: String,
     private val service: NovaIntegrationService
@@ -26,7 +30,7 @@ class NovaIntegrationController(
             log.info("[NOVA/VALID-USERS] No token presents")
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         }
-        if (token != validTokenIn) {
+        if (!isTokenValid(token)) {
             log.info("[NOVA/VALID-USERS] Invalid token")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid token")
         }
@@ -48,33 +52,30 @@ class NovaIntegrationController(
             log.info("[NOVA/VALID-USERS] No token presents")
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         }
-        if (token != validTokenIn) {
+        if (!isTokenValid(token)) {
             log.info("[NOVA/VALID-USERS] Invalid token")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid token")
         }
 
         log.info("[NOVA/VALID-USERS] Setting status {} of {} to '{}'", mode, email, value)
 
-        return when (mode) {
-            "payment" -> {
-                service.setPaymentStatus(email, value.equals("ok", ignoreCase = true), body)
-                ResponseEntity.ok("ok")
-            }
-            "avatar" -> {
-                service.setAvatarStatus(email, value.equals("ok", ignoreCase = true), body)
-                ResponseEntity.ok("ok")
-            }
-            "cv" -> {
-                service.setCvStatus(email, value.equals("ok", ignoreCase = true), body)
-                ResponseEntity.ok("ok")
-            }
-            "details" -> {
-                service.setDetailsStatus(email, value.equals("ok", ignoreCase = true), body)
-                ResponseEntity.ok("ok")
-            }
-            else -> ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid mode! Use: payment, avatar, cv, details")
+        val status = value.equals("ok", ignoreCase = true)
+        val updated = when (mode) {
+            "payment" -> service.setPaymentStatus(email, status, body)
+            "avatar" -> service.setAvatarStatus(email, status, body)
+            "cv" -> service.setCvStatus(email, status, body)
+            "details" -> service.setDetailsStatus(email, status, body)
+            else -> return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid mode! Use: payment, avatar, cv, details")
         }
+        if (updated == 0) {
+            log.info("[NOVA/VALID-USERS] Nothing to update for mode {}", mode)
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Nothing matched")
+        }
+        return ResponseEntity.ok("ok")
     }
+
+    private fun isTokenValid(token: String): Boolean =
+        validTokenIn.isNotBlank() && MessageDigest.isEqual(token.toByteArray(), validTokenIn.toByteArray())
 
     @GetMapping("/users")
     fun fetchSubmissions(
@@ -84,7 +85,7 @@ class NovaIntegrationController(
             log.info("[NOVA/VALID-USERS] No token presents")
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         }
-        if (token != validTokenIn) {
+        if (!isTokenValid(token)) {
             log.info("[NOVA/VALID-USERS] Invalid token")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid token")
         }
