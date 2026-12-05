@@ -2072,7 +2072,7 @@
     - control(Törlés | delete/{id} | delete | perm(TASK_CONTROL) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
   buttonActions:
     - button(Export | resource | perm(TASK_CONTROL) | order=200 | upload_file | primary=false | newPage=false)
-    - button(Id-Név export | filtered-export/csv | perm(GROUP_EDIT) | order=300 | export_notes | primary=false | newPage=true)
+    - button(Szűrt export | filtered-export/csv | perm(TASK_CONTROL) | order=300 | export_notes | primary=false | newPage=true)
     - button(Összes törlése | purge | perm(TASK_CONTROL) | order=300 | delete_forever | primary=false | newPage=false)
     - button(Típus adatok | entity/SubmittedTask | perm(TASK_CONTROL) | order=400 | database | primary=false | newPage=false)
 == entity-page support (SupportAdminController, OneDeep)

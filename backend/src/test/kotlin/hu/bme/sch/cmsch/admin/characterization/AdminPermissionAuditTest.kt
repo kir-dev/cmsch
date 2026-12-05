@@ -11,6 +11,7 @@ import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.component.news.NewsRepository
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.GroupRepository
+import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.setting.MutableSetting
 import org.junit.jupiter.api.Assertions.assertAll
@@ -577,6 +578,31 @@ class AdminPermissionAuditTest : AdminTestSupport() {
                 )
             },
             { assertTrue(soldProductRepository.findById(own.id).orElseThrow().payed, "own group's debt paid") },
+        )
+    }
+
+    // ---------------------------------------------------------------- A6: submitted tasks filtered export
+
+    @Test
+    fun submittedTasksFilteredExportRequiresControlTasks() {
+        val taskController = persona("task-control", RoleType.STAFF, listOf(ControlPermissions.PERMISSION_CONTROL_TASKS.permissionString))
+        val groupEditor = persona("group-edit", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_EDIT_GROUPS.permissionString))
+
+        val allowed = perform(taskController, get("/admin/control/submitted-tasks/filtered-export/csv"))
+        val denied = perform(groupEditor, get("/admin/control/submitted-tasks/filtered-export/csv"))
+
+        checkAll(
+            { assertNull(allowed.error, "exception") },
+            { assertEquals(200, allowed.result?.response?.status, "status") },
+            {
+                assertEquals(
+                    "attachment; filename=\"submitted-tasks-filtered-export.csv\"",
+                    allowed.result?.response?.getHeader("Content-Disposition"),
+                )
+            },
+            { assertAudit(allowed) },
+            { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
+            { assertAudit(denied) },
         )
     }
 
