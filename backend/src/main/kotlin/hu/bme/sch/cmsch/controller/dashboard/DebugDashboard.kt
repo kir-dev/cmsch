@@ -74,14 +74,21 @@ class DebugDashboard(
         }
 
         for (headerName in httpServletRequest.headerNames) {
-            val value = if (headerName.lowercase() in MASKED_HEADERS) "***" else httpServletRequest.getHeader(headerName)
+            val value = if (isSensitiveHeader(headerName)) "***" else httpServletRequest.getHeader(headerName)
             log.debug("{} to {}", headerName, value)
         }
         return ResponseEntity.ok("ok")
     }
 
     companion object {
-        private val MASKED_HEADERS = setOf("cookie", "authorization")
+        private val MASKED_HEADERS = setOf("cookie", "set-cookie")
+        private val MASKED_HEADER_PARTS = listOf("token", "key", "secret", "auth")
+
+        /** Credentials such as cookies, `authorization`, `x-cmsch-service-account-key` or CSRF tokens are not logged. */
+        internal fun isSensitiveHeader(headerName: String): Boolean {
+            val name = headerName.lowercase()
+            return name in MASKED_HEADERS || MASKED_HEADER_PARTS.any { it in name }
+        }
     }
 
 }
