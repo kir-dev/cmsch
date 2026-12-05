@@ -77,11 +77,24 @@ class AuditLogService(
     }
 
     @Transactional(readOnly = true)
-    fun getLogTextForDay(dayTimestamp: Long): String =
-        auditLogRepository.findAllLogsOnDay(dayTimestamp).joinToString("\r\n") { formatLogEntry(it) }
+    fun getLogTextForDay(dayTimestamp: Long): String {
+        val dayStart = localDayStart(dayTimestamp)
+        val nextDayStart = Instant.ofEpochSecond(dayStart).atZone(clock.timeZone).toLocalDate()
+            .plusDays(1).atStartOfDay(clock.timeZone).toEpochSecond()
+        return auditLogRepository.findAllLogsBetween(dayStart, nextDayStart)
+            .joinToString("\r\n") { formatLogEntry(it) }
+    }
 
+    /** Days are cut at local midnight in the configured time zone, not at UTC midnight. */
     @Transactional(readOnly = true)
-    fun listDaysWithLogs(): List<AuditLogByDayEntry> = auditLogRepository.findAllDaysWithLogs()
+    fun listDaysWithLogs(): List<AuditLogByDayEntry> = auditLogRepository.findAllQuarterHoursWithLogs()
+        .groupBy { localDayStart(it.id) }
+        .map { (day, buckets) -> AuditLogByDayEntry(day, buckets.sumOf { it.size }) }
+        .sortedBy { it.id }
+
+    private fun localDayStart(timestamp: Long): Long =
+        Instant.ofEpochSecond(timestamp).atZone(clock.timeZone).toLocalDate()
+            .atStartOfDay(clock.timeZone).toEpochSecond()
 
     @Transactional(readOnly = true)
     fun getAllLogText(): String =
@@ -90,7 +103,20 @@ class AuditLogService(
     private fun formatLogEntry(entry: AuditLogEntity): String {
         val timestamp = Instant.ofEpochSecond(entry.timestamp)
         val timeText = timeFormatter.format(ZonedDateTime.ofInstant(timestamp, clock.timeZone))
-        return "$timeText - [${entry.level}][${entry.component}] ${entry.actor}: ${entry.content}"
+        return "$timeText - [${escapeControlChars(entry.level)}][${escapeControlChars(entry.component)}] " +
+                "${escapeControlChars(entry.actor)}: ${escapeControlChars(entry.content)}"
+    }
+
+    /** One entry must stay one line: user-supplied newlines would otherwise forge extra entries. */
+    private fun escapeControlChars(text: String): String = buildString {
+        for (char in text) {
+            when {
+                char == '\r' -> append("\\r")
+                char == '\n' -> append("\\n")
+                char.isISOControl() && char != '\t' -> append("\\u%04x".format(char.code))
+                else -> append(char)
+            }
+        }
     }
 
     private fun write(level: String, component: String, actor: String, content: String) {

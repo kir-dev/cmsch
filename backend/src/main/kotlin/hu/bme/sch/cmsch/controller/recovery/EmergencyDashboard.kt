@@ -111,6 +111,8 @@ class EmergencyDashboard(
         val measure = measuresByClassName[className]
             ?: return dashboardPage(view = EMERGENCY_MEASURE_VIEW, card = index, message = "Művelet nem található")
 
+        val params = allRequestParams.filterKeys { it != "_csrf" }
+        auditLog.edit(user, EMERGENCY_MEASURE_VIEW, "activate '${measure.displayName}' with $params")
         try {
             return measure.executeMeasure(user, index, allRequestParams)
         } catch (e: Exception) {

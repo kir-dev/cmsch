@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.UserRepository
+import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.stereotype.Service
 import org.springframework.transaction.PlatformTransactionManager
@@ -16,7 +17,8 @@ private const val PERMISSIONS_AS_WELL = "permissionsAsWell"
 @Service
 class RevokeAdminEmergencyMeasure(
     private val platformTransactionManager: PlatformTransactionManager,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val auditLog: AuditLogService
 ) : EmergencyMeasure {
 
     override val displayName: String = "Adminok elvétele"
@@ -41,6 +43,7 @@ class RevokeAdminEmergencyMeasure(
         ) {
             return@transaction if (clearPermissions) {
                 val users = userRepository.findAllByRoleOrRoleOrPermissionsNot(RoleType.SUPERUSER, RoleType.ADMIN, "")
+                auditPreviousRoles(auditLog, user, displayName, users)
                 users.forEach {
                     it.role = RoleType.STAFF
                     it.permissions = ""
@@ -50,6 +53,7 @@ class RevokeAdminEmergencyMeasure(
 
             } else {
                 val users = userRepository.findAllByRoleOrRole(RoleType.SUPERUSER, RoleType.ADMIN)
+                auditPreviousRoles(auditLog, user, displayName, users)
                 users.forEach {
                     it.role = RoleType.STAFF
                 }
