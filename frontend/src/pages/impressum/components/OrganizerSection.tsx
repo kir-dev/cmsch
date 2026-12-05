@@ -9,7 +9,7 @@ type Props = {
 }
 
 export const OrganizerSection = ({ organizers, message, title }: Props) => {
-  if (!message) return null
+  if (!message && organizers.length === 0) return null
 
   return (
     <div className="mt-10">
@@ -21,7 +21,7 @@ export const OrganizerSection = ({ organizers, message, title }: Props) => {
           ))}
         </div>
       )}
-      <Markdown text={message} />
+      {message && <Markdown text={message} />}
     </div>
   )
 }
