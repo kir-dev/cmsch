@@ -160,7 +160,6 @@ class SecurityConfig(
 
             it.requestMatchers(
                 "/admin/**",
-                "/${StorageService.OBJECT_SERVE_PATH}/**",
             ).hasAnyRole(
                 RoleType.STAFF.name,
                 RoleType.ADMIN.name,
@@ -213,7 +212,6 @@ class SecurityConfig(
                 "/admin/sell/**",
                 "/admin/admission/**",
                 "/admin/bounty-registration/**",
-                "/${StorageService.OBJECT_SERVE_PATH}/**",
             )
         }.cors(Customizer.withDefaults())
         return http.build()

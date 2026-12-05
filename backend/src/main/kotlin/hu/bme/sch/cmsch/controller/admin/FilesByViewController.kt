@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlDecode
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletRequest
+import org.springframework.http.HttpStatus
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.servlet.HandlerMapping
+import org.springframework.web.server.ResponseStatusException
 
 
 @Controller
@@ -110,14 +112,17 @@ class FilesByViewController(
     @GetMapping("/cdn/**")
     fun redirectCdn(request: HttpServletRequest): String {
         val requestPath = request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE).toString()
-        val objectPath = requestPath.split("/admin/control/files/cdn/")[1].urlDecode()
-        return "redirect:" + storageService.getObjectUrl(objectPath).orElseThrow()
+        val objectPath = requestPath.substringAfter("/admin/control/files/cdn/", "").urlDecode()
+        if (objectPath.isEmpty()) throw ResponseStatusException(HttpStatus.NOT_FOUND)
+        return "redirect:" + storageService.getObjectUrl(objectPath)
+            .orElseThrow { ResponseStatusException(HttpStatus.NOT_FOUND) }
     }
 
     @GetMapping("/delete/**")
     fun deleteConfirm(model: Model, auth: Authentication, request: HttpServletRequest): String {
         val requestPath = request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE).toString()
-        val objectPath = requestPath.split("/admin/control/files/delete/")[1]
+        val objectPath = requestPath.substringAfter("/admin/control/files/delete/", "")
+        if (objectPath.isEmpty()) throw ResponseStatusException(HttpStatus.NOT_FOUND)
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (deletePermission.validate(user).not()) {
@@ -139,7 +144,8 @@ class FilesByViewController(
     @PostMapping("/delete/**")
     fun delete(request: HttpServletRequest, model: Model, auth: Authentication): String {
         val requestPath = request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE).toString()
-        val objectPath = requestPath.split("/admin/control/files/delete/")[1]
+        val objectPath = requestPath.substringAfter("/admin/control/files/delete/", "")
+        if (objectPath.isEmpty()) throw ResponseStatusException(HttpStatus.NOT_FOUND)
         val user = auth.getUser()
         if (deletePermission.validate(user).not()) {
             return permissionDenied(

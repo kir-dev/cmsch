@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.multipart.MultipartFile
+import java.text.Normalizer
 import kotlin.uuid.Uuid
 
 @Controller
@@ -68,23 +69,41 @@ class FileUploadController(
         val newNames = mutableListOf<String>()
         for ((file, name) in files.zip(names)) {
             val newName = renameFile(keepNames, file.originalFilename ?: "", name)
-            storageService.saveNamedObject("public", newName, file).ifPresent { newNames.add(it) }
+            storageService.saveNamedObject("public", newName, file).ifPresent {
+                auditLog.create(user, "file-upload", "public/$newName")
+                newNames.add(it)
+            }
         }
         val links = newNames.joinToString(",") { it.urlEncode() }
         return "redirect:/admin/control/upload-file?uploaded=${links}"
     }
 
     private fun renameFile(keepNames: Boolean?, originalFilename: String, name: String): String {
-        val newName = if (keepNames == true && name.isNotBlank())
-            name
-        else
-            name.replace(" ", "_")
+        val extension = originalFilename.substringAfterLast(".")
+        val keptName = toSafeFileName(name)
+        if (keepNames != true || keptName.isBlank()) {
+            val newName = name.replace(" ", "_")
                 .replace(Regex("[^A-Za-z0-9_]+"), "")
                 .uppercase() + "_${Uuid.generateV7()}"
+            return "$newName.$extension"
+        }
 
-        val extension = originalFilename.substringAfterLast(".")
-        return "${newName.urlEncode()}.$extension"
+        // Never overwrite an existing object with a kept name, suffix it instead
+        var candidate = "$keptName.$extension"
+        var counter = 1
+        while (storageService.exists("public", candidate)) {
+            candidate = "${keptName}-${counter++}.$extension"
+        }
+        return candidate
     }
+
+    /** Transliterates accented letters and keeps only characters that need no URL encoding. */
+    private fun toSafeFileName(name: String): String =
+        Normalizer.normalize(name.trim(), Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+            .replace(Regex("\\s+"), "_")
+            .replace(Regex("[^A-Za-z0-9._-]+"), "")
+            .trim('.')
 
 }
 

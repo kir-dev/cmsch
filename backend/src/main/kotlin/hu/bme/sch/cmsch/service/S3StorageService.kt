@@ -3,6 +3,7 @@ package hu.bme.sch.cmsch.service
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression
+import org.springframework.http.MediaTypeFactory
 import org.springframework.stereotype.Service
 import org.springframework.web.multipart.MultipartFile
 import org.springframework.web.util.UriComponentsBuilder
@@ -49,11 +50,10 @@ class S3StorageService(
 
     override fun listObjects(): List<Pair<String, Long>> {
         try {
-            val request = ListObjectsRequest.builder()
+            val request = ListObjectsV2Request.builder()
                 .bucket(startupPropertyConfig.s3Bucket)
                 .build()
-            val list = s3.listObjects(request)
-            return list.contents().map { it.key() to it.size() }
+            return s3.listObjectsV2Paginator(request).contents().map { it.key() to it.size() }
         } catch (error: Throwable) {
             log.error("Error listing S3 bucket", error)
         }
@@ -101,7 +101,9 @@ class S3StorageService(
         if (file.isEmpty || file.contentType == null)
             return Optional.empty()
 
-        return saveNamedObject(path, name, file.contentType ?: defaultContentType, file.bytes)
+        // The client-supplied content type is not trusted: S3 serves it back, so derive it from the file name instead
+        val contentType = MediaTypeFactory.getMediaType(name).map { it.toString() }.orElse(defaultContentType)
+        return saveNamedObject(path, name, contentType, file.bytes)
     }
 
     override fun saveNamedObject(

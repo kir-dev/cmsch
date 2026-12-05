@@ -22,7 +22,8 @@ class StorageRedirectController(private val storageService: StorageService) {
     @GetMapping("/**")
     fun redirectToObject(request: HttpServletRequest): ResponseEntity<Any> {
         val requestPath = request.getAttribute(HandlerMapping.PATH_WITHIN_HANDLER_MAPPING_ATTRIBUTE).toString()
-        val objectPath = requestPath.split("/${StorageService.OBJECT_SERVE_PATH}/", limit = 2)[1]
+        val objectPath = requestPath.substringAfter("/${StorageService.OBJECT_SERVE_PATH}/", "")
+        if (objectPath.isEmpty()) return ResponseEntity.notFound().build()
 
         return storageService.getObjectUrl(objectPath).map {
             val headers = HttpHeaders()
