@@ -1239,8 +1239,8 @@ GET /admin/control/track-sold/purge -> 200 view=admin403 model=[context, menu, p
 GET /admin/control/track-sold/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=88ebe7c3e63e
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/resource, required permission: NOBODY
 GET /admin/control/track-sold/show/1 -> 302 redirect=/admin/control/track-sold model=[]
-GET /admin/control/tracking -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=ac364fc9199f
-GET /admin/control/tracking/1 -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=e120940cad8d
+GET /admin/control/tracking -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=7784f74ba7da
+GET /admin/control/tracking/1 -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=b06ac7a2e362
 GET /admin/control/tsz-import -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=TSZ import view=tsz-import card=-1 message= wide=false type=text/html body=6ff2960db3e1
 GET /admin/control/tsz-import/export/1 -> 200
 GET /admin/control/upload-file -> 200 view=uploadFile model=[baseUrl, context, menu, permission, showStats, uploaded, user, userContext] permission=FILE_UPLOAD type=text/html body=a4576663af7d

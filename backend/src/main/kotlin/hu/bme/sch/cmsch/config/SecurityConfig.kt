@@ -140,8 +140,6 @@ class SecurityConfig(
                 "/control/refresh",
                 "/oauth2/authorization",
                 "/c/**",
-                "/ol.js",
-                "/ol.css",
                 "/tracker.css",
                 "/scanner.css",
                 "/redirect/beacon",
