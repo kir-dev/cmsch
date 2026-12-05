@@ -1939,4 +1939,5 @@ GET /admin/control/waypoints/resource -> 200 view=admin403 model=[context, menu,
     audit: UNAUTH | location | Unauthorized request to GET /waypoints/resource, required permission: LOCATION_CREATE
 GET /admin/control/waypoints/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_SHOW type=text/html body=8a9233fdf5b6
     audit: UNAUTH | location | Unauthorized request to GET /waypoints/show/1, required permission: LOCATION_SHOW
-GET /admin/sell/1 -> 200 view=scanner model=[itemId, itemName, itemPrice, prefix] type=text/html body=de21fea0e570
+GET /admin/sell/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SELL_MERCH type=text/html body=e5c564837359
+    audit: UNAUTH | debt | Unauthorized request to GET /sell/1, required permission: DEBT_SELL_MERCH

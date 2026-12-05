@@ -1,5 +1,8 @@
 package hu.bme.sch.cmsch.admin.characterization
 
+import hu.bme.sch.cmsch.component.debt.ProductEntity
+import hu.bme.sch.cmsch.component.debt.ProductRepository
+import hu.bme.sch.cmsch.component.debt.ProductType
 import hu.bme.sch.cmsch.component.login.CmschUserPrincipal
 import hu.bme.sch.cmsch.component.news.NewsComponent
 import hu.bme.sch.cmsch.component.news.NewsEntity
@@ -15,6 +18,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.function.Executable
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.http.MediaType
 import org.springframework.mock.web.MockMultipartFile
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf
 import org.springframework.test.annotation.DirtiesContext
@@ -39,6 +43,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var newsComponent: NewsComponent
+
+    @Autowired
+    lateinit var productRepository: ProductRepository
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -413,6 +420,63 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- A1: debt scanner endpoints
+
+    @Test
+    fun sellScannerChecksProductTypePermission() {
+        val seller = persona("sell-food", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_SELL_FOOD.permissionString))
+        val food = productRepository.save(ProductEntity(name = "V4 food", price = 100, type = ProductType.FOOD, available = true))
+        val merch = productRepository.save(ProductEntity(name = "V4 merch", price = 200, type = ProductType.MERCH, available = true))
+
+        val foodPage = perform(seller, get("$SELL/${food.id}"))
+        val merchPage = perform(seller, get("$SELL/${merch.id}"))
+        val deniedPage = perform(staffNone, get("$SELL/${food.id}"))
+        val resolved = perform(seller, json(post("$SELL/resolve"), """{"cmschId":"cmsch1"}"""))
+        val deniedResolve = perform(staffNone, json(post("$SELL/resolve"), """{"cmschId":"cmsch1"}"""))
+        val sold = perform(seller, json(post("$SELL/buy-neptun"), """{"productId":${food.id},"neptun":"hitman"}"""))
+        val deniedSale = perform(seller, json(post("$SELL/buy-neptun"), """{"productId":${merch.id},"neptun":"hitman"}"""))
+        val deniedCmschIdSale = perform(staffNone, json(post("$SELL/buy-cmschid"), """{"productId":${food.id},"cmschId":"cmsch1"}"""))
+
+        checkAll(
+            { assertView(foodPage, "scanner") },
+            { assertAudit(foodPage) },
+            { assertDenied(merchPage, "DEBT_SELL_MERCH") },
+            {
+                assertAudit(
+                    merchPage,
+                    "UNAUTH | debt | ${actor(seller)} | Unauthorized request to GET /sell/${merch.id}, required permission: DEBT_SELL_MERCH",
+                )
+            },
+            { assertDenied(deniedPage, "DEBT_SELL_FOOD") },
+            { assertEquals("Random Npc 1", resolved.result?.response?.contentAsString) },
+            { assertAudit(resolved) },
+            { assertEquals(403, deniedResolve.result?.response?.status) },
+            {
+                assertAudit(
+                    deniedResolve,
+                    "UNAUTH | debt | ${actor(staffNone)} | Unauthorized request to POST /sell/resolve, required permission: " +
+                        "DEBT_SELL_ANY_PRODUCT or DEBT_SELL_FOOD or DEBT_SELL_MERCH",
+                )
+            },
+            { assertEquals("\"SOLD\"", sold.result?.response?.contentAsString) },
+            { assertAudit(sold, "CREATE | debt | ${actor(seller)} | sold product ${food.id} to neptun: HITMAN") },
+            { assertEquals("\"INVALID_PERMISSIONS\"", deniedSale.result?.response?.contentAsString) },
+            {
+                assertAudit(
+                    deniedSale,
+                    "UNAUTH | debt | ${actor(seller)} | Unauthorized request to POST /sell/buy-neptun, required permission: DEBT_SELL_MERCH",
+                )
+            },
+            { assertEquals("\"INVALID_PERMISSIONS\"", deniedCmschIdSale.result?.response?.contentAsString) },
+            {
+                assertAudit(
+                    deniedCmschIdSale,
+                    "UNAUTH | debt | ${actor(staffNone)} | Unauthorized request to POST /sell/buy-cmschid, required permission: DEBT_SELL_FOOD",
+                )
+            },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
@@ -436,6 +500,9 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         }
         return Outcome(result, error, audit, leaked)
     }
+
+    fun json(request: AbstractMockHttpServletRequestBuilder<*>, body: String): AbstractMockHttpServletRequestBuilder<*> =
+        request.contentType(MediaType.APPLICATION_JSON).content(body)
 
     fun actor(persona: CmschUserPrincipal) = "${persona.internalId}@${persona.userName}"
 
@@ -507,6 +574,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     companion object {
         const val NEWS = "/admin/control/news"
+        const val SELL = "/admin/sell"
         const val SETTINGS = "/admin/control/component/news/settings"
         const val EXPORT_HEADER = "briefContent,content,highlighted,minRole,timestamp,title,url,visible"
     }
