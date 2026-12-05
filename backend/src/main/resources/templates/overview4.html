@@ -89,7 +89,7 @@
         </div>
 </th:block>
 
-<script th:src="@{/js/tabulator.min.js}"></script>
+<script src="../static/vendor/tabulator-6.7.1/tabulator.min.js" th:src="@{/vendor/tabulator-6.7.1/tabulator.min.js}"></script>
 <script th:inline="javascript">
     function timestampFormatter(cell, formatterParams, onRendered) {
         const value = cell.getValue();

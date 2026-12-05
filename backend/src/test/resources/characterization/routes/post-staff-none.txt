@@ -6,78 +6,78 @@ POST /admin/api/settings/favorite -> 400
 POST /admin/bounty-registration/register -> 400
 POST /admin/bounty-registration/resolve -> 400
 POST /admin/control/access-key/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/access-key/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/access-key/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ACCESS_KEYS_DELETE type=text/html body=1381d9f6d0fc
+POST /admin/control/access-key/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ACCESS_KEYS_DELETE type=text/html body=228612372713
     audit: UNAUTH | accessKeys | Unauthorized request to POST /access-key/delete/1, required permission: ACCESS_KEYS_DELETE
 POST /admin/control/access-key/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/access-key/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/access-key/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/access-key/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/admission-by-form/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/admission-by-form/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/admission-by-form/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/admission-by-form/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | admission | Unauthorized request to POST /admission-by-form/delete/1, required permission: NOBODY
 POST /admin/control/admission-by-form/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/admission-by-form/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/admission-by-form/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/admission-by-form/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/admission-entries/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/admission-entries/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/admission-entries/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ADMISSION_DELETE type=text/html body=0539cb4b35ad
+POST /admin/control/admission-entries/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ADMISSION_DELETE type=text/html body=f3ee4c763347
     audit: UNAUTH | admission | Unauthorized request to POST /admission-entries/delete/1, required permission: ADMISSION_DELETE
 POST /admin/control/admission-entries/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/admission-entries/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/admission-entries/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/admission-entries/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bmejegy-tickets/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bmejegy-tickets/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/bmejegy-tickets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BME_TICKET_DELETE type=text/html body=186acb5192cb
+POST /admin/control/bmejegy-tickets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BME_TICKET_DELETE type=text/html body=b7bfffbd2552
     audit: UNAUTH | bmejegy | Unauthorized request to POST /bmejegy-tickets/delete/1, required permission: BME_TICKET_DELETE
 POST /admin/control/bmejegy-tickets/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bmejegy-tickets/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/bmejegy-tickets/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bmejegy-tickets/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-kills/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-kills/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/bounty-kills/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_KILLS_DELETE type=text/html body=82ac181756d2
+POST /admin/control/bounty-kills/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_KILLS_DELETE type=text/html body=ea7780fc9282
     audit: UNAUTH | bounty | Unauthorized request to POST /bounty-kills/delete/1, required permission: BOUNTY_KILLS_DELETE
 POST /admin/control/bounty-kills/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-kills/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/bounty-kills/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-kills/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-points/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-points/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/bounty-points/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/bounty-points/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | bounty | Unauthorized request to POST /bounty-points/delete/1, required permission: NOBODY
 POST /admin/control/bounty-points/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-points/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/bounty-points/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-points/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-registrations/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-registrations/create;client=127.0.0.1;session=<n>;user=characterizatio
-POST /admin/control/bounty-registrations/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_REGISTRATIONS_DELETE type=text/html body=14c0f6a66371
+POST /admin/control/bounty-registrations/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_REGISTRATIONS_DELETE type=text/html body=e9484155c5b4
     audit: UNAUTH | bounty | Unauthorized request to POST /bounty-registrations/delete/1, required permission: BOUNTY_REGISTRATIONS_DELETE
 POST /admin/control/bounty-registrations/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-registrations/edit/1;client=127.0.0.1;session=<n>;user=characterizatio
 POST /admin/control/bounty-registrations/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-registrations/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-rounds/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-rounds/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/bounty-rounds/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_ROUNDS_DELETE type=text/html body=341d5649b00d
+POST /admin/control/bounty-rounds/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_ROUNDS_DELETE type=text/html body=0059cd9c26f1
     audit: UNAUTH | bounty | Unauthorized request to POST /bounty-rounds/delete/1, required permission: BOUNTY_ROUNDS_DELETE
 POST /admin/control/bounty-rounds/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-rounds/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/bounty-rounds/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-rounds/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-teams/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-teams/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/bounty-teams/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_TEAMS_DELETE type=text/html body=0719751a978b
+POST /admin/control/bounty-teams/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=BOUNTY_TEAMS_DELETE type=text/html body=074d5f8e3a7f
     audit: UNAUTH | bounty | Unauthorized request to POST /bounty-teams/delete/1, required permission: BOUNTY_TEAMS_DELETE
 POST /admin/control/bounty-teams/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/bounty-teams/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/bounty-teams/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/bounty-teams/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/challenge/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/challenge/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/challenge/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CHALLENGE_DELETE type=text/html body=3c1fc31bfc34
+POST /admin/control/challenge/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CHALLENGE_DELETE type=text/html body=5b1017fec4b9
     audit: UNAUTH | challenge | Unauthorized request to POST /challenge/delete/1, required permission: CHALLENGE_DELETE
 POST /admin/control/challenge/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/challenge/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/challenge/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/challenge/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/check-ratings/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/check-ratings/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/check-ratings/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/check-ratings/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | task | Unauthorized request to POST /check-ratings/delete/1, required permission: NOBODY
 POST /admin/control/check-ratings/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/check-ratings/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/check-ratings/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/check-ratings/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/community/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/community/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/community/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=aa6b0da7cbe4
+POST /admin/control/community/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=128f4eb5da52
     audit: UNAUTH | communities | Unauthorized request to POST /community/delete/1, required permission: COMMUNITIES_DELETE
 POST /admin/control/community/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/community/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/community/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/community/purge -> EXCEPTION IllegalStateException: Insufficient permissions
-POST /admin/control/community/tinder/edit/1/ -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_EDIT type=text/html body=1b08e2782da2
+POST /admin/control/community/tinder/edit/1/ -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_EDIT type=text/html body=555036f9f45a
     audit: UNAUTH | communities | Unauthorized request to POST /community/tinder/edit/1, required permission: COMMUNITIES_EDIT
 POST /admin/control/component/accessKeys/settings -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/component/accessKeys/settings;client=127.0.0.1;session=<n>;user=characterizat
 POST /admin/control/component/admission/settings -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/component/admission/settings;client=127.0.0.1;session=<n>;user=characterizati
@@ -122,64 +122,64 @@ POST /admin/control/component/team/settings -> EXCEPTION IllegalStateException: 
 POST /admin/control/component/token/settings -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/component/token/settings;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/component/unit-scope/settings -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/component/unit-scope/settings;client=127.0.0.1;session=<n>;user=characterizat
 POST /admin/control/conference-company/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-company/create;client=127.0.0.1;session=<n>;user=characterization-
-POST /admin/control/conference-company/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=1d4119358970
+POST /admin/control/conference-company/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=9949d385ea69
     audit: UNAUTH | conference | Unauthorized request to POST /conference-company/delete/1, required permission: CONFERENCE_DELETE
 POST /admin/control/conference-company/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-company/edit/1;client=127.0.0.1;session=<n>;user=characterization-
 POST /admin/control/conference-company/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-company/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-entity/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-entity/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/conference-entity/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=1d4119358970
+POST /admin/control/conference-entity/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=9949d385ea69
     audit: UNAUTH | conference | Unauthorized request to POST /conference-entity/delete/1, required permission: CONFERENCE_DELETE
 POST /admin/control/conference-entity/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-entity/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/conference-entity/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-entity/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-organizer/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-organizer/create;client=127.0.0.1;session=<n>;user=characterizatio
-POST /admin/control/conference-organizer/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=1d4119358970
+POST /admin/control/conference-organizer/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=9949d385ea69
     audit: UNAUTH | conference | Unauthorized request to POST /conference-organizer/delete/1, required permission: CONFERENCE_DELETE
 POST /admin/control/conference-organizer/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-organizer/edit/1;client=127.0.0.1;session=<n>;user=characterizatio
 POST /admin/control/conference-organizer/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-organizer/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-presentation/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-presentation/create;client=127.0.0.1;session=<n>;user=characteriza
-POST /admin/control/conference-presentation/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=1d4119358970
+POST /admin/control/conference-presentation/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=9949d385ea69
     audit: UNAUTH | conference | Unauthorized request to POST /conference-presentation/delete/1, required permission: CONFERENCE_DELETE
 POST /admin/control/conference-presentation/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-presentation/edit/1;client=127.0.0.1;session=<n>;user=characteriza
 POST /admin/control/conference-presentation/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-presentation/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-presenter/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-presenter/create;client=127.0.0.1;session=<n>;user=characterizatio
-POST /admin/control/conference-presenter/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=1d4119358970
+POST /admin/control/conference-presenter/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=CONFERENCE_DELETE type=text/html body=9949d385ea69
     audit: UNAUTH | conference | Unauthorized request to POST /conference-presenter/delete/1, required permission: CONFERENCE_DELETE
 POST /admin/control/conference-presenter/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/conference-presenter/edit/1;client=127.0.0.1;session=<n>;user=characterizatio
 POST /admin/control/conference-presenter/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/conference-presenter/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts-by-group/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-by-group/create;client=127.0.0.1;session=<n>;user=characterization-staf
-POST /admin/control/debts-by-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/debts-by-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /debts-by-group/delete/1, required permission: NOBODY
 POST /admin/control/debts-by-group/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-by-group/edit/1;client=127.0.0.1;session=<n>;user=characterization-staf
 POST /admin/control/debts-by-group/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts-by-group/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts-by-users/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-by-users/create;client=127.0.0.1;session=<n>;user=characterization-staf
-POST /admin/control/debts-by-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/debts-by-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /debts-by-users/delete/1, required permission: NOBODY
 POST /admin/control/debts-by-users/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-by-users/edit/1;client=127.0.0.1;session=<n>;user=characterization-staf
 POST /admin/control/debts-by-users/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts-by-users/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts-of-my-group/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-of-my-group/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/debts-of-my-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/debts-of-my-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /debts-of-my-group/delete/1, required permission: NOBODY
 POST /admin/control/debts-of-my-group/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts-of-my-group/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/debts-of-my-group/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
-POST /admin/control/debts-of-my-group/payed/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=HAS_GROUP type=text/html body=4e27d2fa646a
+POST /admin/control/debts-of-my-group/payed/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=HAS_GROUP type=text/html body=ef97dbd78d9e
     audit: UNAUTH | debt | Unauthorized request to POST /debts-of-my-group/payed/1, required permission: HAS_GROUP
 POST /admin/control/debts-of-my-group/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_DELETE type=text/html body=8784bbf36361
+POST /admin/control/debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_DELETE type=text/html body=9a6ae44287c5
     audit: UNAUTH | debt | Unauthorized request to POST /debts/delete/1, required permission: DEBT_DELETE
 POST /admin/control/debts/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/debts/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/debts/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/debts/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/email-sender/send -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/email-templates/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/email-templates/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/email-templates/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=e841a3f83484
+POST /admin/control/email-templates/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=d11b71e89774
     audit: UNAUTH | email | Unauthorized request to POST /email-templates/delete/1, required permission: EVENT_DELETE
 POST /admin/control/email-templates/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/email-templates/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/email-templates/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -192,13 +192,13 @@ POST /admin/control/errorlog/edit/1 -> EXCEPTION IllegalStateException: Current 
 POST /admin/control/errorlog/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/errorlog/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/events/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/events/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/events/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=e841a3f83484
+POST /admin/control/events/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=d11b71e89774
     audit: UNAUTH | event | Unauthorized request to POST /events/delete/1, required permission: EVENT_DELETE
 POST /admin/control/events/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/events/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/events/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/events/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/extra-menus/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/extra-menus/create;client=127.0.0.1;session=<n>;user=characterization-staff-n
-POST /admin/control/extra-menus/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=85164917396b
+POST /admin/control/extra-menus/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=2d1f01cbccc7
     audit: UNAUTH | app | Unauthorized request to POST /extra-menus/delete/1, required permission: APP_CONTROL
 POST /admin/control/extra-menus/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/extra-menus/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-n
 POST /admin/control/extra-menus/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -206,50 +206,50 @@ POST /admin/control/extra-menus/purge -> EXCEPTION IllegalStateException: Insuff
 POST /admin/control/files/delete/** -> SKIPPED (wildcard path)
 POST /admin/control/form-master-fill/form/1/send -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/form-votes/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/form-votes/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/form-votes/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/form-votes/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | form | Unauthorized request to POST /form-votes/delete/1, required permission: NOBODY
 POST /admin/control/form-votes/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/form-votes/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/form-votes/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/form-votes/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/forms/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/forms/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/forms/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_DELETE type=text/html body=a6f7b5162637
+POST /admin/control/forms/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_DELETE type=text/html body=94b0f0e5a3dd
     audit: UNAUTH | form | Unauthorized request to POST /forms/delete/1, required permission: FORM_DELETE
 POST /admin/control/forms/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/forms/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/forms/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/forms/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/freestyle-race/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/freestyle-race/create;client=127.0.0.1;session=<n>;user=characterization-staf
-POST /admin/control/freestyle-race/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_DELETE type=text/html body=2b3c0ea57b1d
+POST /admin/control/freestyle-race/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_DELETE type=text/html body=678137767f23
     audit: UNAUTH | race | Unauthorized request to POST /freestyle-race/delete/1, required permission: RACE_DELETE
 POST /admin/control/freestyle-race/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/freestyle-race/edit/1;client=127.0.0.1;session=<n>;user=characterization-staf
 POST /admin/control/freestyle-race/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/freestyle-race/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/gallery-upload -> 400
 POST /admin/control/gallery/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/gallery/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/gallery/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GALLERY_DELETE type=text/html body=0e6782cbee55
+POST /admin/control/gallery/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GALLERY_DELETE type=text/html body=31ba3ab83bfd
     audit: UNAUTH | gallery | Unauthorized request to POST /gallery/delete/1, required permission: GALLERY_DELETE
 POST /admin/control/gallery/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/gallery/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/gallery/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/gallery/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/group-to-user/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/group-to-user/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/group-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GROUP_MAPPING_DELETE type=text/html body=b3cf021c1915
+POST /admin/control/group-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GROUP_MAPPING_DELETE type=text/html body=2cbd38db7932
     audit: UNAUTH | userHandling | Unauthorized request to POST /group-to-user/delete/1, required permission: GROUP_MAPPING_DELETE
 POST /admin/control/group-to-user/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/group-to-user/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/group-to-user/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/group-to-user/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/group-toplist/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/group-toplist/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/group-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/group-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | leaderboard | Unauthorized request to POST /group-toplist/delete/1, required permission: NOBODY
 POST /admin/control/group-toplist/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/group-toplist/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/group-toplist/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/group-toplist/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/groups/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/groups/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=42676767c484
+POST /admin/control/groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=4b8c14883758
     audit: UNAUTH | userHandling | Unauthorized request to POST /groups/delete/1, required permission: 
 POST /admin/control/groups/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/groups/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/groups/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/groups/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/guild-to-user/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/guild-to-user/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/guild-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GUILD_MAPPING_DELETE type=text/html body=da3a1a1cede0
+POST /admin/control/guild-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GUILD_MAPPING_DELETE type=text/html body=2b28c05ca580
     audit: UNAUTH | userHandling | Unauthorized request to POST /guild-to-user/delete/1, required permission: GUILD_MAPPING_DELETE
 POST /admin/control/guild-to-user/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/guild-to-user/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/guild-to-user/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -257,75 +257,75 @@ POST /admin/control/guild-to-user/purge -> EXCEPTION IllegalStateException: Insu
 POST /admin/control/import/file -> EXCEPTION MultipartException: Current request is not a multipart request
 POST /admin/control/import/string -> 400
 POST /admin/control/join-requests/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/join-requests/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/join-requests/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TEAM_JOIN_DELETE type=text/html body=53bcf1e4074f
+POST /admin/control/join-requests/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TEAM_JOIN_DELETE type=text/html body=f8caa29928b0
     audit: UNAUTH | team | Unauthorized request to POST /join-requests/delete/1, required permission: TEAM_JOIN_DELETE
 POST /admin/control/join-requests/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/join-requests/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/join-requests/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/join-requests/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/locations/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/locations/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/locations/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_DELETE type=text/html body=04f3ea03ee9a
+POST /admin/control/locations/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_DELETE type=text/html body=9205dd25b213
     audit: UNAUTH | location | Unauthorized request to POST /locations/delete/1, required permission: LOCATION_DELETE
 POST /admin/control/locations/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/locations/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/locations/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/locations/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/members-of-my-group/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/members-of-my-group/create;client=127.0.0.1;session=<n>;user=characterization
-POST /admin/control/members-of-my-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/members-of-my-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | userHandling | Unauthorized request to POST /members-of-my-group/delete/1, required permission: NOBODY
 POST /admin/control/members-of-my-group/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/members-of-my-group/edit/1;client=127.0.0.1;session=<n>;user=characterization
 POST /admin/control/members-of-my-group/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/members-of-my-group/purge -> EXCEPTION IllegalStateException: Insufficient permissions
-POST /admin/control/menu/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=85164917396b
+POST /admin/control/menu/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=2d1f01cbccc7
     audit: UNAUTH | menu | Unauthorized request to POST /menu/edit/1, required permission: APP_CONTROL
 POST /admin/control/menu/import-csv -> EXCEPTION MultipartException: Current request is not a multipart request
 POST /admin/control/messaging/send -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/my-debts/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/my-debts/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /my-debts/delete/1, required permission: NOBODY
 POST /admin/control/my-debts/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/my-debts/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/my-debts/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/my-debts/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/news/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/news/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/news/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NEWS_DELETE type=text/html body=b7d5cf150fcd
+POST /admin/control/news/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NEWS_DELETE type=text/html body=773e275fcbd1
     audit: UNAUTH | news | Unauthorized request to POST /news/delete/1, required permission: NEWS_DELETE
 POST /admin/control/news/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/news/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/news/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/news/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/organization/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/organization/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/organization/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=aa6b0da7cbe4
+POST /admin/control/organization/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=128f4eb5da52
     audit: UNAUTH | communities | Unauthorized request to POST /organization/delete/1, required permission: COMMUNITIES_DELETE
 POST /admin/control/organization/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/organization/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/organization/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/organization/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups-assign/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-assign/create;client=127.0.0.1;session=<n>;user=characteriz
-POST /admin/control/permission-groups-assign/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/permission-groups-assign/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-assign/delete/1, required permission: NOBODY
 POST /admin/control/permission-groups-assign/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-assign/edit/1;client=127.0.0.1;session=<n>;user=characteriz
 POST /admin/control/permission-groups-assign/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups-assign/purge -> EXCEPTION IllegalStateException: Insufficient permissions
-POST /admin/control/permission-groups-assign/1/add/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=b3540c790824
+POST /admin/control/permission-groups-assign/1/add/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=2a1a3051764e
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-assign/1/add/1, required permission: USER_EDIT
 POST /admin/control/permission-groups-for-users/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-for-users/create;client=127.0.0.1;session=<n>;user=characte
-POST /admin/control/permission-groups-for-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/permission-groups-for-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-for-users/delete/1, required permission: NOBODY
 POST /admin/control/permission-groups-for-users/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups-for-users/edit/1;client=127.0.0.1;session=<n>;user=characte
 POST /admin/control/permission-groups-for-users/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups-for-users/purge -> EXCEPTION IllegalStateException: Insufficient permissions
-POST /admin/control/permission-groups-for-users/1/remove/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=b3540c790824
+POST /admin/control/permission-groups-for-users/1/remove/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=USER_EDIT type=text/html body=2a1a3051764e
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups-for-users/1/remove/1, required permission: USER_EDIT
 POST /admin/control/permission-groups/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/permission-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_DELETE type=text/html body=6e66e35d4715
+POST /admin/control/permission-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PERMISSION_GROUP_DELETE type=text/html body=cb6f4892c241
     audit: UNAUTH | userHandling | Unauthorized request to POST /permission-groups/delete/1, required permission: PERMISSION_GROUP_DELETE
 POST /admin/control/permission-groups/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/permission-groups/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/permission-groups/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/permission-groups/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/products/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/products/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/products/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_PRODUCT_DELETE type=text/html body=772b0e3b1fdf
+POST /admin/control/products/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_PRODUCT_DELETE type=text/html body=f450b883b142
     audit: UNAUTH | debt | Unauthorized request to POST /products/delete/1, required permission: DEBT_PRODUCT_DELETE
 POST /admin/control/products/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/products/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/products/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/products/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/proto/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/proto/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/proto/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PROTO_DELETE type=text/html body=c373d6ce8d76
+POST /admin/control/proto/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PROTO_DELETE type=text/html body=e941bb310c6a
     audit: UNAUTH | proto | Unauthorized request to POST /proto/delete/1, required permission: PROTO_DELETE
 POST /admin/control/proto/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/proto/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/proto/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -335,56 +335,56 @@ POST /admin/control/pushnotification-to-role/send-to-role -> EXCEPTION IllegalSt
 POST /admin/control/pushnotification-to-user/send-to-all-users -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/pushnotification-to-user/send-to-user -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/qr-levels/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/qr-levels/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/qr-levels/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=QR_FIGHT_DELETE type=text/html body=a03b3472df16
+POST /admin/control/qr-levels/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=QR_FIGHT_DELETE type=text/html body=9987131fcf89
     audit: UNAUTH | qrFight | Unauthorized request to POST /qr-levels/delete/1, required permission: QR_FIGHT_DELETE
 POST /admin/control/qr-levels/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/qr-levels/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/qr-levels/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/qr-levels/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/qr-towers/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/qr-towers/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/qr-towers/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=QR_FIGHT_DELETE type=text/html body=a03b3472df16
+POST /admin/control/qr-towers/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=QR_FIGHT_DELETE type=text/html body=9987131fcf89
     audit: UNAUTH | qrFight | Unauthorized request to POST /qr-towers/delete/1, required permission: QR_FIGHT_DELETE
 POST /admin/control/qr-towers/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/qr-towers/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/qr-towers/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/qr-towers/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-categories/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-categories/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/race-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_CATEGORY_DELETE type=text/html body=444bf97cf6dc
+POST /admin/control/race-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_CATEGORY_DELETE type=text/html body=25a70b7399d7
     audit: UNAUTH | race | Unauthorized request to POST /race-categories/delete/1, required permission: RACE_CATEGORY_DELETE
 POST /admin/control/race-categories/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-categories/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/race-categories/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-categories/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-category-stat/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-category-stat/create;client=127.0.0.1;session=<n>;user=characterization-
-POST /admin/control/race-category-stat/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/race-category-stat/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | race | Unauthorized request to POST /race-category-stat/delete/1, required permission: NOBODY
 POST /admin/control/race-category-stat/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-category-stat/edit/1;client=127.0.0.1;session=<n>;user=characterization-
 POST /admin/control/race-category-stat/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-category-stat/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-leaderboard/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-leaderboard/create;client=127.0.0.1;session=<n>;user=characterization-st
-POST /admin/control/race-leaderboard/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/race-leaderboard/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | race | Unauthorized request to POST /race-leaderboard/delete/1, required permission: NOBODY
 POST /admin/control/race-leaderboard/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race-leaderboard/edit/1;client=127.0.0.1;session=<n>;user=characterization-st
 POST /admin/control/race-leaderboard/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race-leaderboard/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/race/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_DELETE type=text/html body=2b3c0ea57b1d
+POST /admin/control/race/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RACE_DELETE type=text/html body=678137767f23
     audit: UNAUTH | race | Unauthorized request to POST /race/delete/1, required permission: RACE_DELETE
 POST /admin/control/race/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/race/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/race/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/race/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/rate-tasks/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/rate-tasks/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/rate-tasks/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_RATE type=text/html body=65698af45b68
+POST /admin/control/rate-tasks/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_RATE type=text/html body=02a56f44211a
     audit: UNAUTH | task | Unauthorized request to POST /rate-tasks/delete/1, required permission: TASK_RATE
 POST /admin/control/rate-tasks/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/rate-tasks/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/rate-tasks/grade/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/rate-tasks/grade/1;client=127.0.0.1;session=<n>;user=characterization-staff-n
 POST /admin/control/rate-tasks/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/rate-tasks/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/raw-token-properties/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/raw-token-properties/create;client=127.0.0.1;session=<n>;user=characterizatio
-POST /admin/control/raw-token-properties/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CONTROL type=text/html body=c0e8f2a417be
+POST /admin/control/raw-token-properties/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CONTROL type=text/html body=0d1123738b13
     audit: UNAUTH | token | Unauthorized request to POST /raw-token-properties/delete/1, required permission: TOKEN_CONTROL
 POST /admin/control/raw-token-properties/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/raw-token-properties/edit/1;client=127.0.0.1;session=<n>;user=characterizatio
 POST /admin/control/raw-token-properties/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/raw-token-properties/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddle-categories/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddle-categories/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/riddle-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_CATEGORY_DELETE type=text/html body=cfdb84cc10c5
+POST /admin/control/riddle-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_CATEGORY_DELETE type=text/html body=aab7a5147c1c
     audit: UNAUTH | riddle | Unauthorized request to POST /riddle-categories/delete/1, required permission: RIDDLE_CATEGORY_DELETE
 POST /admin/control/riddle-categories/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddle-categories/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/riddle-categories/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -395,100 +395,100 @@ POST /admin/control/riddle-ms/reload-all -> EXCEPTION IllegalStateException: Ins
 POST /admin/control/riddle-ms/reload-riddle-and-category-cache -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddle-ms/save-all -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles-by-groups/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles-by-groups/create;client=127.0.0.1;session=<n>;user=characterization-s
-POST /admin/control/riddles-by-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_SUBMISSIONS_DELETE type=text/html body=bb868b9bec90
+POST /admin/control/riddles-by-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_SUBMISSIONS_DELETE type=text/html body=290bfca5a037
     audit: UNAUTH | riddle | Unauthorized request to POST /riddles-by-groups/delete/1, required permission: RIDDLE_SUBMISSIONS_DELETE
 POST /admin/control/riddles-by-groups/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles-by-groups/edit/1;client=127.0.0.1;session=<n>;user=characterization-s
 POST /admin/control/riddles-by-groups/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles-by-groups/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles-by-users/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles-by-users/create;client=127.0.0.1;session=<n>;user=characterization-st
-POST /admin/control/riddles-by-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_SUBMISSIONS_DELETE type=text/html body=bb868b9bec90
+POST /admin/control/riddles-by-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_SUBMISSIONS_DELETE type=text/html body=290bfca5a037
     audit: UNAUTH | riddle | Unauthorized request to POST /riddles-by-users/delete/1, required permission: RIDDLE_SUBMISSIONS_DELETE
 POST /admin/control/riddles-by-users/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles-by-users/edit/1;client=127.0.0.1;session=<n>;user=characterization-st
 POST /admin/control/riddles-by-users/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles-by-users/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/riddles/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_DELETE type=text/html body=4aeeff303d8c
+POST /admin/control/riddles/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_DELETE type=text/html body=afd88d029148
     audit: UNAUTH | riddle | Unauthorized request to POST /riddles/delete/1, required permission: RIDDLE_DELETE
 POST /admin/control/riddles/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/riddles/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/riddles/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/riddles/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/role-to-user/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/role-to-user/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/role-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ROLE_MAPPING_DELETE type=text/html body=ad68d73dec10
+POST /admin/control/role-to-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=ROLE_MAPPING_DELETE type=text/html body=9912cb89fbd0
     audit: UNAUTH | userHandling | Unauthorized request to POST /role-to-user/delete/1, required permission: ROLE_MAPPING_DELETE
 POST /admin/control/role-to-user/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/role-to-user/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/role-to-user/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/role-to-user/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/script-execute/1/execute -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/script-results/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/script-results/create;client=127.0.0.1;session=<n>;user=characterization-staf
-POST /admin/control/script-results/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=42676767c484
+POST /admin/control/script-results/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=4b8c14883758
     audit: UNAUTH | script | Unauthorized request to POST /script-results/delete/1, required permission: 
 POST /admin/control/script-results/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/script-results/edit/1;client=127.0.0.1;session=<n>;user=characterization-staf
 POST /admin/control/script-results/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/script-results/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/scripts/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/scripts/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/scripts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_DELETE type=text/html body=090e35f2d383
+POST /admin/control/scripts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SCRIPTS_DELETE type=text/html body=81567cfac22c
     audit: UNAUTH | script | Unauthorized request to POST /scripts/delete/1, required permission: SCRIPTS_DELETE
 POST /admin/control/scripts/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/scripts/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/scripts/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/scripts/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-food/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-food/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/sell-food/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/sell-food/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /sell-food/delete/1, required permission: NOBODY
 POST /admin/control/sell-food/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-food/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/sell-food/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-food/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-merch/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-merch/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/sell-merch/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/sell-merch/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /sell-merch/delete/1, required permission: NOBODY
 POST /admin/control/sell-merch/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-merch/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/sell-merch/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-merch/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-products/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-products/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/sell-products/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/sell-products/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /sell-products/delete/1, required permission: NOBODY
 POST /admin/control/sell-products/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sell-products/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/sell-products/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sell-products/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/service-account/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/service-account/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/service-account/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=42676767c484
+POST /admin/control/service-account/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=4b8c14883758
     audit: UNAUTH | service-account | Unauthorized request to POST /service-account/delete/1, required permission: 
 POST /admin/control/service-account/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/service-account/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/service-account/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/service-account/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sheets-setup-wizard/form/1 -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sheets/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sheets/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/sheets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SHEETS_DELETE type=text/html body=a7cc212bda79
+POST /admin/control/sheets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SHEETS_DELETE type=text/html body=4b03c1cbbd8d
     audit: UNAUTH | sheets | Unauthorized request to POST /sheets/delete/1, required permission: SHEETS_DELETE
 POST /admin/control/sheets/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/sheets/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/sheets/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/sheets/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/signup-responses/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/signup-responses/create;client=127.0.0.1;session=<n>;user=characterization-st
-POST /admin/control/signup-responses/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_RESULT_DELETE type=text/html body=ac5681ccb82b
+POST /admin/control/signup-responses/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=FORM_RESULT_DELETE type=text/html body=a892f04b7b53
     audit: UNAUTH | form | Unauthorized request to POST /signup-responses/delete/1, required permission: FORM_RESULT_DELETE
 POST /admin/control/signup-responses/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/signup-responses/edit/1;client=127.0.0.1;session=<n>;user=characterization-st
 POST /admin/control/signup-responses/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/signup-responses/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/stamps/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/stamps/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | token | Unauthorized request to POST /stamps/delete/1, required permission: NOBODY
 POST /admin/control/stamps/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/stamps/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/stamps/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/stamps/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/static-pages/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/static-pages/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/static-pages/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_DELETE type=text/html body=2b36dc8f3716
+POST /admin/control/static-pages/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_DELETE type=text/html body=c0e0cfff128d
     audit: UNAUTH | staticPage | Unauthorized request to POST /static-pages/delete/1, required permission: STATIC_PAGE_DELETE
 POST /admin/control/static-pages/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/static-pages/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/static-pages/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/static-pages/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/submitted-tasks/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/submitted-tasks/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/submitted-tasks/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CONTROL type=text/html body=cb7877ac8141
+POST /admin/control/submitted-tasks/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CONTROL type=text/html body=a92a3a2e3250
     audit: UNAUTH | task | Unauthorized request to POST /submitted-tasks/delete/1, required permission: TASK_CONTROL
 POST /admin/control/submitted-tasks/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/submitted-tasks/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/submitted-tasks/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/submitted-tasks/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/superuser-maintenance/shutdown -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/support-schedule/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/support-schedule/create;client=127.0.0.1;session=<n>;user=characterization-st
-POST /admin/control/support-schedule/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SUPPORT_SCHEDULE type=text/html body=0d85fbb011be
+POST /admin/control/support-schedule/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=SUPPORT_SCHEDULE type=text/html body=e1970a405f0b
     audit: UNAUTH | support | Unauthorized request to POST /support-schedule/delete/1, required permission: SUPPORT_SCHEDULE
 POST /admin/control/support-schedule/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/support-schedule/edit/1;client=127.0.0.1;session=<n>;user=characterization-st
 POST /admin/control/support-schedule/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -498,7 +498,7 @@ POST /admin/control/support/claim/1 -> 302 redirect=/admin/control/support model
 POST /admin/control/support/close/1 -> 302 redirect=/admin/control/support model=[]
     audit: UNAUTH | support | Unauthorized request to POST /support/close/1, required permission: SUPPORT_ANSWER
 POST /admin/control/support/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/support/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/support/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/support/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | support | Unauthorized request to POST /support/delete/1, required permission: NOBODY
 POST /admin/control/support/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/support/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/support/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -508,94 +508,94 @@ POST /admin/control/support/reopen/1 -> 302 redirect=/admin/control/support mode
 POST /admin/control/support/reply/1 -> 400
 POST /admin/control/support/settings/default-name -> 302 redirect=/admin/control/settings model=[]
 POST /admin/control/task-categories/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/task-categories/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/task-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CATEGORY_DELETE type=text/html body=4b8c5b6b734b
+POST /admin/control/task-categories/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CATEGORY_DELETE type=text/html body=7e5b9f60f878
     audit: UNAUTH | task | Unauthorized request to POST /task-categories/delete/1, required permission: TASK_CATEGORY_DELETE
 POST /admin/control/task-categories/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/task-categories/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/task-categories/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/task-categories/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/task-review/submit-review -> 400
 POST /admin/control/task/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/task/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/task/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_DELETE type=text/html body=50a56984a4eb
+POST /admin/control/task/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_DELETE type=text/html body=252b5b405102
     audit: UNAUTH | task | Unauthorized request to POST /task/delete/1, required permission: TASK_DELETE
 POST /admin/control/task/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/task/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/task/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/task/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/team-introductions/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/team-introductions/create;client=127.0.0.1;session=<n>;user=characterization-
-POST /admin/control/team-introductions/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/team-introductions/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | team | Unauthorized request to POST /team-introductions/delete/1, required permission: NOBODY
 POST /admin/control/team-introductions/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/team-introductions/edit/1;client=127.0.0.1;session=<n>;user=characterization-
 POST /admin/control/team-introductions/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/team-introductions/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/team-label/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/team-label/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/team-label/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GROUP_EDIT type=text/html body=3c55c28d0009
+POST /admin/control/team-label/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=GROUP_EDIT type=text/html body=13d2130d4da3
     audit: UNAUTH | team | Unauthorized request to POST /team-label/delete/1, required permission: GROUP_EDIT
 POST /admin/control/team-label/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/team-label/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/team-label/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/team-label/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tickets/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tickets/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/tickets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TICKET_DELETE type=text/html body=e44788bf3038
+POST /admin/control/tickets/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TICKET_DELETE type=text/html body=3b8da8504f09
     audit: UNAUTH | admission | Unauthorized request to POST /tickets/delete/1, required permission: TICKET_DELETE
 POST /admin/control/tickets/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tickets/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/tickets/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tickets/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-answer/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-answer/create;client=127.0.0.1;session=<n>;user=characterization-staff
-POST /admin/control/tinder-answer/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=aa6b0da7cbe4
+POST /admin/control/tinder-answer/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=128f4eb5da52
     audit: UNAUTH | communities | Unauthorized request to POST /tinder-answer/delete/1, required permission: COMMUNITIES_DELETE
 POST /admin/control/tinder-answer/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-answer/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff
 POST /admin/control/tinder-answer/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-answer/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-interactions/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-interactions/create;client=127.0.0.1;session=<n>;user=characterization
-POST /admin/control/tinder-interactions/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=aa6b0da7cbe4
+POST /admin/control/tinder-interactions/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=128f4eb5da52
     audit: UNAUTH | communities | Unauthorized request to POST /tinder-interactions/delete/1, required permission: COMMUNITIES_DELETE
 POST /admin/control/tinder-interactions/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-interactions/edit/1;client=127.0.0.1;session=<n>;user=characterization
 POST /admin/control/tinder-interactions/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-interactions/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-question/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-question/create;client=127.0.0.1;session=<n>;user=characterization-sta
-POST /admin/control/tinder-question/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=aa6b0da7cbe4
+POST /admin/control/tinder-question/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=COMMUNITIES_DELETE type=text/html body=128f4eb5da52
     audit: UNAUTH | communities | Unauthorized request to POST /tinder-question/delete/1, required permission: COMMUNITIES_DELETE
 POST /admin/control/tinder-question/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tinder-question/edit/1;client=127.0.0.1;session=<n>;user=characterization-sta
 POST /admin/control/tinder-question/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tinder-question/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-bulk-generate/insert -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-of-groups/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-of-groups/create;client=127.0.0.1;session=<n>;user=character
-POST /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | token | Unauthorized request to POST /token-properties-of-groups/delete/1, required permission: NOBODY
 POST /admin/control/token-properties-of-groups/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-of-groups/edit/1;client=127.0.0.1;session=<n>;user=character
 POST /admin/control/token-properties-of-groups/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-of-groups/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-team/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-team/create;client=127.0.0.1;session=<n>;user=characterizati
-POST /admin/control/token-properties-team/delete/-1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/token-properties-team/delete/-1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | token | Unauthorized request to POST /token-properties-team/delete/-1, required permission: NOBODY
 POST /admin/control/token-properties-team/edit/-1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-team/edit/-1;client=127.0.0.1;session=<n>;user=characterizat
 POST /admin/control/token-properties-team/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-team/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-type/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-type/create;client=127.0.0.1;session=<n>;user=characterizati
-POST /admin/control/token-properties-type/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_DELETE type=text/html body=fb75a695cde8
+POST /admin/control/token-properties-type/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_DELETE type=text/html body=aa8699d43d86
     audit: UNAUTH | token | Unauthorized request to POST /token-properties-type/delete/1, required permission: TOKEN_SUBMISSION_DELETE
 POST /admin/control/token-properties-type/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-type/edit/1;client=127.0.0.1;session=<n>;user=characterizati
 POST /admin/control/token-properties-type/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-type/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-user/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-user/create;client=127.0.0.1;session=<n>;user=characterizati
-POST /admin/control/token-properties-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_DELETE type=text/html body=fb75a695cde8
+POST /admin/control/token-properties-user/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_DELETE type=text/html body=aa8699d43d86
     audit: UNAUTH | token | Unauthorized request to POST /token-properties-user/delete/1, required permission: TOKEN_SUBMISSION_DELETE
 POST /admin/control/token-properties-user/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/token-properties-user/edit/1;client=127.0.0.1;session=<n>;user=characterizati
 POST /admin/control/token-properties-user/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-properties-user/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/token-qr-export/download -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tokens/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tokens/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/tokens/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_DELETE type=text/html body=cc75cc4f025f
+POST /admin/control/tokens/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_DELETE type=text/html body=538b05b2e8cd
     audit: UNAUTH | token | Unauthorized request to POST /tokens/delete/1, required permission: TOKEN_DELETE
 POST /admin/control/tokens/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/tokens/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/tokens/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/tokens/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/track-group/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/track-group/create;client=127.0.0.1;session=<n>;user=characterization-staff-n
-POST /admin/control/track-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/track-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | location | Unauthorized request to POST /track-group/delete/1, required permission: NOBODY
 POST /admin/control/track-group/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/track-group/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-n
 POST /admin/control/track-group/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/track-group/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/track-sold/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/track-sold/create;client=127.0.0.1;session=<n>;user=characterization-staff-no
-POST /admin/control/track-sold/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/track-sold/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | debt | Unauthorized request to POST /track-sold/delete/1, required permission: NOBODY
 POST /admin/control/track-sold/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/track-sold/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-no
 POST /admin/control/track-sold/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -603,19 +603,19 @@ POST /admin/control/track-sold/purge -> EXCEPTION IllegalStateException: Insuffi
 POST /admin/control/tsz-import/import -> EXCEPTION MultipartException: Current request is not a multipart request
 POST /admin/control/upload-file -> 400
 POST /admin/control/user-toplist/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/user-toplist/create;client=127.0.0.1;session=<n>;user=characterization-staff-
-POST /admin/control/user-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=5702dc5926c2
+POST /admin/control/user-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | leaderboard | Unauthorized request to POST /user-toplist/delete/1, required permission: NOBODY
 POST /admin/control/user-toplist/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/user-toplist/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-
 POST /admin/control/user-toplist/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/user-toplist/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/users/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/users/create;client=127.0.0.1;session=<n>;user=characterization-staff-none
-POST /admin/control/users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=42676767c484
+POST /admin/control/users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=4b8c14883758
     audit: UNAUTH | userHandling | Unauthorized request to POST /users/delete/1, required permission: 
 POST /admin/control/users/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/users/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-none
 POST /admin/control/users/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/users/purge -> EXCEPTION IllegalStateException: Insufficient permissions
 POST /admin/control/waypoints/create -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/waypoints/create;client=127.0.0.1;session=<n>;user=characterization-staff-non
-POST /admin/control/waypoints/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_DELETE type=text/html body=04f3ea03ee9a
+POST /admin/control/waypoints/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_DELETE type=text/html body=9205dd25b213
     audit: UNAUTH | location | Unauthorized request to POST /waypoints/delete/1, required permission: LOCATION_DELETE
 POST /admin/control/waypoints/edit/1 -> EXCEPTION IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartRequest]: ServletWebRequest: uri=/admin/control/waypoints/edit/1;client=127.0.0.1;session=<n>;user=characterization-staff-non
 POST /admin/control/waypoints/import/csv -> EXCEPTION IllegalStateException: Insufficient permissions
