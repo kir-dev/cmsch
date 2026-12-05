@@ -1,10 +1,7 @@
 package hu.bme.sch.cmsch.component.app
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -13,13 +10,10 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/manifest")
 @ConditionalOnBean(ManifestComponent::class)
 class ManifestComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: ManifestComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
+    services,
     ManifestComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_APP,
@@ -28,7 +22,4 @@ class ManifestComponentController(
     insertComponentCategory = false,
     componentCategory = ApplicationComponent.STYLING_CATEGORY,
     componentMenuPriority = 28,
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
 )

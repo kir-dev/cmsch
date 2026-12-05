@@ -1,6 +1,6 @@
 package hu.bme.sch.cmsch.component
 
-import hu.bme.sch.cmsch.component.app.MenuService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.setting.MutableSetting
@@ -18,7 +18,7 @@ import org.springframework.web.multipart.MultipartRequest
 import kotlin.jvm.optionals.getOrNull
 
 abstract class ComponentApiBase(
-    val adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     private val componentClass: Class<*>,
     val component: ComponentBase,
     private val permissionToShow: PermissionValidator,
@@ -28,12 +28,14 @@ abstract class ComponentApiBase(
     private val componentMenuPriority: Int = 100,
     private val insertComponentCategory: Boolean = true,
     private val componentCategory: String = componentClass.simpleName,
-    private val menuService: MenuService,
-    private val auditLogService: AuditLogService,
-    private val storageService: StorageService,
     private val documentationMarkdown: String? = null,
     documentationMenuName: String? = null
 ) {
+
+    val adminMenuService = services.adminMenuService
+    private val menuService = services.menuService
+    private val auditLogService = services.auditLogService
+    private val storageService = services.storageService
 
     private val log = LoggerFactory.getLogger(javaClass)
     private val docsTitle = documentationMenuName ?: "$componentCategoryName Dokumentáció"
