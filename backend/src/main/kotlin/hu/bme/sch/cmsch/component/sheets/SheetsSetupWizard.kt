@@ -181,6 +181,9 @@ class SheetsSetupWizard(
         if (formRepository.isEmpty) {
             return dashboardPage(SHEETS_WIZARD, card, "Form komponens nincs betöltve!")
         }
+        if (StaffPermissions.PERMISSION_SHOW_FORM_RESULTS.validate(user).not()) {
+            return dashboardPage(SHEETS_WIZARD, card, "Az integrációhoz az űrlap beadásainak megtekintése jog is kell!")
+        }
 
         val status = formValidateRequest(token, url, name, formId)
 

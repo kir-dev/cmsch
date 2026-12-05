@@ -36,7 +36,6 @@ data class SheetsEntity(
     @Column(nullable = false)
     @property:GenerateInput(order = 2, label = "Token", note = "Ezt fogja használni synchez", maxLength = 255)
     @property:GenerateOverview(visible = false)
-    @property:ImportFormat
     var token: String = "",
 
     @field:JsonView(value = [ Edit::class ])

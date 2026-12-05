@@ -4,7 +4,9 @@ import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
+import hu.bme.sch.cmsch.util.getUser
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
+import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
 
@@ -33,8 +35,17 @@ class SheetsController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
+    // The details page would show the integration token to users who may only list integrations
+    showEnabled   = false,
 
     adminMenuIcon = "integration_instructions",
 
     searchSettings = calculateSearchSettings<SheetsEntity>(false)
-)
+) {
+
+    // An integration pushes every response of its form, so it needs the form results permission too
+    override fun onEntityPreSave(entity: SheetsEntity, auth: Authentication): Boolean {
+        return entity.formTrigger == 0 || StaffPermissions.PERMISSION_SHOW_FORM_RESULTS.validate(auth.getUser())
+    }
+
+}

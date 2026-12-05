@@ -77,6 +77,11 @@ class FormController(
         if (permission.validate(user).not()) {
             return forbidden(model, user, "GET /$view/refresh/$id", permission)
         }
+        // The refresh pushes every response of the form to the sheet
+        val resultsPermission = StaffPermissions.PERMISSION_SHOW_FORM_RESULTS
+        if (resultsPermission.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/refresh/$id", resultsPermission)
+        }
         return sheetsUpdaterService.orElseThrow().updateAllSheetsByForm(id)
     }
 

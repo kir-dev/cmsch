@@ -1929,7 +1929,7 @@
   createPermission: perm(SHEETS_CREATE)
   editPermission: perm(SHEETS_EDIT)
   deletePermission: perm(SHEETS_DELETE)
-  showEnabled: true
+  showEnabled: false
   createEnabled: true
   editEnabled: true
   deleteEnabled: true
@@ -1943,7 +1943,6 @@
   searchSettings: search(columns=[(name, Név)], fuzzy=false)
   entitySourceMapping: [Void]
   controlActions:
-    - control(Megtekintés | show/{id} | visibility | perm(SHEETS_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
     - control(Szerkesztés | edit/{id} | edit | perm(SHEETS_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
     - control(Másolat készítése | duplicate/{id} | content_copy | perm(SHEETS_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
     - control(Törlés | delete/{id} | delete | perm(SHEETS_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)

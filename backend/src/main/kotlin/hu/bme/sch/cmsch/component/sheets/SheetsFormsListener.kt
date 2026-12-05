@@ -62,7 +62,7 @@ class SheetsFormsListener(
 
         val columnLabels = formStruct.map { it.fieldName }
         val values = objReader.readValue<Map<String, Any>>(response.submission)
-        val row = columnLabels.map { values[it]?.toString() ?: "" }
+        val row = columnLabels.map { escapeSheetCell(values[it]?.toString() ?: "") }
 
         sheets.forEach { sheet ->
             log.info("Updating sheet '{}' by form response id: {}", sheet.name, response.id)

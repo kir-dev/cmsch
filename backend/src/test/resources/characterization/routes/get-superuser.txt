@@ -938,7 +938,7 @@ GET /admin/control/settings -> 200 view=settings model=[adminPermissions, contex
 GET /admin/control/settings/relog -> SKIPPED (changes the session user)
 GET /admin/control/share-location -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=HAS_GROUP type=text/html body=e829ad37062a
     audit: UNAUTH | location | Unauthorized request to GET /share-location, required permission: HAS_GROUP
-GET /admin/control/sheets -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Integrációk view=sheets importEnabled=true exportEnabled=true type=text/html body=09d8a58c6d5e
+GET /admin/control/sheets -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Integrációk view=sheets importEnabled=true exportEnabled=true type=text/html body=d8bec09404b0
 GET /admin/control/sheets-setup-wizard -> EXCEPTION TemplateProcessingException: Instantiation of new objects and access to static classes or parameters is forbidden in this context (template: "component/dashboard/dashboard-docs-card" - line 13, col 39)
 GET /admin/control/sheets-setup-wizard/export/1 -> 200
 GET /admin/control/sheets-setup-wizard/form/1 -> EXCEPTION TemplateProcessingException: Instantiation of new objects and access to static classes or parameters is forbidden in this context (template: "component/dashboard/dashboard-docs-card" - line 13, col 39)
@@ -947,10 +947,10 @@ GET /admin/control/sheets/delete/1 -> 200 view=admin404 model=[context, error, i
 GET /admin/control/sheets/duplicate/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
 GET /admin/control/sheets/edit/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
 GET /admin/control/sheets/entity/Sheets -> 302 redirect=/admin/control/entity/Sheets model=[]
-GET /admin/control/sheets/export/csv -> 200 type=application/octet-stream body=987ada70bc10 disposition=attachment; filename="sheets-export.csv"
+GET /admin/control/sheets/export/csv -> 200 type=application/octet-stream body=b84f54ade409 disposition=attachment; filename="sheets-export.csv"
 GET /admin/control/sheets/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Integrációk view=sheets type=text/html body=04bc7d5cc45a
 GET /admin/control/sheets/resource -> 200 view=resource model=[context, exportEnabled, importEnabled, menu, showStats, title, user, userContext, view] title=Integrációk view=sheets importEnabled=true exportEnabled=true type=text/html body=b96df23958bf
-GET /admin/control/sheets/show/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
+GET /admin/control/sheets/show/1 -> 302 redirect=/admin/control/sheets model=[]
 GET /admin/control/signup-responses -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionDelete, permissionEdit, permissionShow, showStats, tableData, title, titleSingular, user, userContext, view] title=Kitöltések view=signup-responses importEnabled=false exportEnabled=false type=text/html body=4a82534dc92e
 GET /admin/control/signup-responses/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=0e2c0dd7ea92
     audit: UNAUTH | form | Unauthorized request to GET /signup-responses/create, required permission: NOBODY

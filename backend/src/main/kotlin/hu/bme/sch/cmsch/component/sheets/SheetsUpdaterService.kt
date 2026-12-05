@@ -96,7 +96,7 @@ class SheetsUpdaterService(
                     ?: SheetsUpdateStatus.CONNECTION_ERROR
             }
         } catch (e: Exception) {
-            log.error("Failed to insert line based on form: ${sheet.formTrigger} sheet: ${sheet.id} row: $row ${e.message}", e)
+            log.error("Failed to insert line {} based on form: {} sheet: {} {}", line, sheet.formTrigger, sheet.id, e.message, e)
             return SheetsUpdateStatus.CONNECTION_ERROR
         }
     }
@@ -171,7 +171,7 @@ class SheetsUpdaterService(
                     ?: SheetsUpdateStatus.CONNECTION_ERROR
             }
         } catch (e: Exception) {
-            log.error("Failed to insert line based on form: ${sheet.formTrigger} sheet: ${sheet.id} row: $rows ${e.message}", e)
+            log.error("Failed to update {} lines from {} based on form: {} sheet: {} {}", rows.size, startLine, sheet.formTrigger, sheet.id, e.message, e)
             return SheetsUpdateStatus.CONNECTION_ERROR
         }
     }
@@ -216,8 +216,12 @@ class SheetsUpdaterService(
         val columnLabels = formStruct.map { it.fieldName }
         transactionManager.transaction(readOnly = true) {
             responseRepository.findAllByFormId(formId).map { response ->
+                if (response.line !in 1..MAX_SHEET_LINE) {
+                    log.warn("Skipping response {} of form {} in sheet refresh: line {} is out of range", response.id, formId, response.line)
+                    return@map
+                }
                 val values = objectReader.readValue<Map<String, Any>>(response.submission)
-                val row = columnLabels.map { values[it]?.toString() ?: "" }
+                val row = columnLabels.map { escapeSheetCell(values[it]?.toString() ?: "") }
                 content[response.line] = row
             }
         }
@@ -229,7 +233,7 @@ class SheetsUpdaterService(
         }
 
         sheets.forEach { sheet ->
-            log.info("Refreshing sheet '{}' with content: {}", sheet.name, lines)
+            log.info("Refreshing sheet '{}' with {} lines", sheet.name, lines.size)
             refreshWholeDocument(lines, sheet)
         }
 
@@ -266,3 +270,12 @@ data class SheetsUpdateRequest(
 data class SheetsUpdateResponse(
     val status: SheetsUpdateStatus
 )
+
+/** Rows past this are not sent on refresh: a mistyped "Sorszám" would otherwise allocate a huge list */
+const val MAX_SHEET_LINE = 100_000
+
+private val sheetFormulaPrefixes = charArrayOf('=', '+', '-', '@', '\t', '\r')
+
+/** Sheets evaluates values starting with these characters as formulas; the leading `'` makes them plain text */
+fun escapeSheetCell(value: String): String =
+    if (value.isNotEmpty() && value[0] in sheetFormulaPrefixes) "'$value" else value
