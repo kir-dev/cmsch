@@ -16,7 +16,7 @@
                class="datetime-picker"
                th:name="${property.name}"
                th:id="|input${index}|"
-               th:value="${(!editMode) ? generateInput.defaultValue : property.get(data)}"
+               th:value="${(!editMode && !duplicateMode) ? generateInput.defaultValue : property.get(data)}"
                th:disabled="${!generateInput.enabled || readOnly}"
                th:unless="${entityMode}"
                required
