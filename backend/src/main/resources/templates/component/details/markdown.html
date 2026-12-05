@@ -26,19 +26,7 @@
         <script th:inline="javascript"
                 th:unless="${entityMode}">
             var index = /*[[${index}]]*/ 0;
-            if (/*[[${!generateInput.enabled || readOnly}]]*/ true) {
-                let simpleMde = new SimpleMDE({
-                    element: document.getElementById(`input${index}`),
-                    spellChecker: false,
-                    toolbar: false
-                });
-                simpleMde.codemirror.options.readOnly = true;
-            } else {
-                new SimpleMDE({
-                    element: document.getElementById(`input${index}`),
-                    spellChecker: false
-                });
-            }
+            createMarkdownEditor(document.getElementById(`input${index}`), /*[[${!generateInput.enabled || readOnly}]]*/ true);
         </script>
     </div>
 

@@ -339,10 +339,7 @@
                                 </textarea>
                                 <span class="note" th:text="${input.description}"></span>
                                 <script th:inline="javascript">
-                                    new SimpleMDE({
-                                        element: document.getElementById(/*[[${input.property}]]*/ ''),
-                                        spellChecker: false
-                                    });
+                                    createMarkdownEditor(document.getElementById(/*[[${input.property}]]*/ ''));
                                 </script>
                             </div>
 
