@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
+import kotlin.jvm.optionals.getOrNull
 
 @Controller
 @RequestMapping("/admin/control/debts-of-my-group")
@@ -82,17 +83,25 @@ class DebtsOfMyGroupAdminController(
             return "admin403"
         }
 
+        val entity = productService.findTransactionById(id).getOrNull()
+        if (entity == null) {
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
+        }
+        if (entity.responsibleGroupId != user.groupId) {
+            model.addAttribute("permission", payPermission.permissionString)
+            model.addAttribute("user", user)
+            auditLog.admin403(user, component.component, "GET /$view/payed/$id (debt of another group)",
+                payPermission.permissionString)
+            return "admin403"
+        }
+
         model.addAttribute("title", "Tartozás")
         model.addAttribute("view", view)
         model.addAttribute("id", id)
         model.addAttribute("user", user)
-
-        val entity = productService.findTransactionById(id)
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-        } else {
-            model.addAttribute("item", entity.orElseThrow().toString())
-        }
+        model.addAttribute("item", entity.toString())
         return "payed"
     }
 
@@ -108,7 +117,27 @@ class DebtsOfMyGroupAdminController(
             return "admin403"
         }
 
-        productService.setTransactionPayed(id, user)
+        val entity = productService.findTransactionById(id).getOrNull()
+        if (entity == null) {
+            adminMenuService.addPartsForMenu(user, model)
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
+        }
+        if (entity.responsibleGroupId != user.groupId) {
+            adminMenuService.addPartsForMenu(user, model)
+            model.addAttribute("permission", payPermission.permissionString)
+            model.addAttribute("user", user)
+            auditLog.admin403(user, component.component, "POST /$view/payed/$id (debt of another group)",
+                payPermission.permissionString)
+            return "admin403"
+        }
+
+        if (!entity.payed) {
+            productService.setTransactionPayed(id, user)
+            auditLog.edit(user, component.component, "debt $id marked as paid " +
+                    "('${entity.product}'(${entity.price} JMF) of '${entity.ownerName}'(${entity.ownerId}))")
+        }
         return "redirect:/admin/control/debts-of-my-group"
     }
 

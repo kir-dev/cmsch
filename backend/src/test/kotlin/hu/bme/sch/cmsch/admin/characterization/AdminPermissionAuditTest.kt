@@ -3,11 +3,14 @@ package hu.bme.sch.cmsch.admin.characterization
 import hu.bme.sch.cmsch.component.debt.ProductEntity
 import hu.bme.sch.cmsch.component.debt.ProductRepository
 import hu.bme.sch.cmsch.component.debt.ProductType
+import hu.bme.sch.cmsch.component.debt.SoldProductEntity
+import hu.bme.sch.cmsch.component.debt.SoldProductRepository
 import hu.bme.sch.cmsch.component.login.CmschUserPrincipal
 import hu.bme.sch.cmsch.component.news.NewsComponent
 import hu.bme.sch.cmsch.component.news.NewsEntity
 import hu.bme.sch.cmsch.component.news.NewsRepository
 import hu.bme.sch.cmsch.model.RoleType
+import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.setting.MutableSetting
 import org.junit.jupiter.api.Assertions.assertAll
@@ -46,6 +49,12 @@ class AdminPermissionAuditTest : AdminTestSupport() {
 
     @Autowired
     lateinit var productRepository: ProductRepository
+
+    @Autowired
+    lateinit var soldProductRepository: SoldProductRepository
+
+    @Autowired
+    lateinit var groupRepository: GroupRepository
 
     // ---------------------------------------------------------------- news entity page: superuser
 
@@ -519,6 +528,58 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- A5: debts of my group
+
+    @Test
+    fun debtsOfMyGroupOnlyAllowsOwnGroup() {
+        val groups = groupRepository.findAll().sortedBy { it.id }
+        val ownGroup = groups[0].id
+        val otherGroup = groups[1].id
+        val member = persona("debt-group", RoleType.STAFF).copy(groupId = ownGroup, groupName = groups[0].name)
+        val own = soldProductRepository.save(
+            SoldProductEntity(product = "V4 own", price = 10, ownerId = 1, ownerName = "owner", responsibleGroupId = ownGroup)
+        )
+        val other = soldProductRepository.save(
+            SoldProductEntity(product = "V4 other", price = 20, ownerId = 1, ownerName = "owner", responsibleGroupId = otherGroup)
+        )
+
+        val ownPage = perform(member, get("$DEBTS/payed/${own.id}"))
+        val otherPage = perform(member, get("$DEBTS/payed/${other.id}"))
+        val missingPage = perform(member, get("$DEBTS/payed/999999"))
+        val otherPayed = perform(member, post("$DEBTS/payed/${other.id}"))
+        val ownPayed = perform(member, post("$DEBTS/payed/${own.id}"))
+
+        checkAll(
+            { assertView(ownPage, "payed") },
+            { assertAudit(ownPage) },
+            { assertDenied(otherPage, "HAS_GROUP") },
+            {
+                assertAudit(
+                    otherPage,
+                    "UNAUTH | debt | ${actor(member)} | Unauthorized request to GET /debts-of-my-group/payed/${other.id} (debt of another group), required permission: HAS_GROUP",
+                )
+            },
+            { assertView(missingPage, "admin404") },
+            { assertAudit(missingPage) },
+            { assertDenied(otherPayed, "HAS_GROUP") },
+            {
+                assertAudit(
+                    otherPayed,
+                    "UNAUTH | debt | ${actor(member)} | Unauthorized request to POST /debts-of-my-group/payed/${other.id} (debt of another group), required permission: HAS_GROUP",
+                )
+            },
+            { assertFalse(soldProductRepository.findById(other.id).orElseThrow().payed, "other group's debt paid") },
+            { assertRedirect(ownPayed, DEBTS) },
+            {
+                assertAudit(
+                    ownPayed,
+                    "EDIT | debt | ${actor(member)} | debt ${own.id} marked as paid ('V4 own'(10 JMF) of 'owner'(1))",
+                )
+            },
+            { assertTrue(soldProductRepository.findById(own.id).orElseThrow().payed, "own group's debt paid") },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
@@ -617,6 +678,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
     companion object {
         const val NEWS = "/admin/control/news"
         const val SELL = "/admin/sell"
+        const val DEBTS = "/admin/control/debts-of-my-group"
         const val SETTINGS = "/admin/control/component/news/settings"
         const val EXPORT_HEADER = "briefContent,content,highlighted,minRole,timestamp,title,url,visible"
     }
