@@ -108,12 +108,7 @@ class PermissionGroupAssignPage(
 
         val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).orElseThrow() }
 
-        model.addAttribute("title", "Elérhető felhasználók")
-        model.addAttribute("titleSingular", "Elérhető felhasználók")
-        model.addAttribute("description", "Válassz, hogy melyik felhasználó kapja meg a(z) ${permissionGroup.displayName} jogkört")
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) {
             userRepository.findAll()
                 .filter { permissionGroup.key.isNotEmpty() && !it.permissionGroups.split(",").contains(permissionGroup.key) }
@@ -127,17 +122,14 @@ class PermissionGroupAssignPage(
                     )
                 }
         }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActionsForView)
-        model.addAttribute("buttonActions", buttonActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
-
-        attachPermissionInfo(model)
-
-        return "overview4"
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(
+            model, user, columns, rows, controlActionsForView, searchSettings,
+            title = "Elérhető felhasználók",
+            titleSingular = "Elérhető felhasználók",
+            description = "Válassz, hogy melyik felhasználó kapja meg a(z) ${permissionGroup.displayName} jogkört",
+            buttons = buttonActionsForView,
+        )
     }
 
     @GetMapping("/{permissionGroupId}/add/{userId}")

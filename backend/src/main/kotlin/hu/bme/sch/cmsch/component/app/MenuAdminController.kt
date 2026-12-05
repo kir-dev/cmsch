@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.renderOverviewPage
 import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.AdminMenuEntry
@@ -111,20 +112,12 @@ class MenuAdminController(
             )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", overviewDescriptor.getColumns())
-        model.addAttribute("tableData", overviewDescriptor.getTableData(fetchOverview()))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-        model.addAttribute("buttonActions", buttonActions)
-
-        return "overview4"
+        // The button actions are not filtered by permission here
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            overviewDescriptor.getColumns(), overviewDescriptor.getTableData(fetchOverview()),
+            controlActions, buttonActions
+        )
     }
 
     private fun fetchOverview(): List<MenuSetupByRoleVirtualEntity> {

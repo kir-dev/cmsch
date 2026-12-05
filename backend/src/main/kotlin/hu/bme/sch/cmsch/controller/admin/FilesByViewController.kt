@@ -73,15 +73,8 @@ class FilesByViewController(
             )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", submittedDescriptor.getColumns())
-        model.addAttribute("tableData", submittedDescriptor.getTableData(listFilesInView()))
-
-        model.addAttribute("user", user)
+        val columns = submittedDescriptor.getColumns()
+        val rows = submittedDescriptor.getTableData(listFilesInView())
         val controlActionForCategory = listOf(
             ControlAction(
                 "Megnyitás",
@@ -104,11 +97,10 @@ class FilesByViewController(
                 basic = true
             )
         )
-        model.addAttribute("controlActions", controlActionForCategory.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActionForCategory)
-        model.addAttribute("buttonActions", listOf<ButtonAction>())
-
-        return "overview4"
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            columns, rows, controlActionForCategory, listOf()
+        )
     }
 
     private fun listFilesInView(): List<FileVirtualEntity> {

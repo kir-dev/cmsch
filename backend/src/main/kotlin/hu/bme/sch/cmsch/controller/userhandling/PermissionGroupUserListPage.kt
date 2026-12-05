@@ -119,12 +119,7 @@ class PermissionGroupUserListPage(
 
         val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).orElseThrow() }
 
-        model.addAttribute("title", "${permissionGroup.displayName} jogkör felhasználói")
-        model.addAttribute("titleSingular", "${permissionGroup.displayName} jogkör felhasználói")
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) {
             userRepository.findAllByPermissionGroupsNot("")
                 .filter { permissionGroup.key.isNotEmpty() && it.permissionGroups.split(",").contains(permissionGroup.key) }
@@ -138,17 +133,13 @@ class PermissionGroupUserListPage(
                     )
                 }
         }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActionsForView)
-        model.addAttribute("buttonActions", buttonActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
-
-        attachPermissionInfo(model)
-
-        return "overview4"
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(
+            model, user, columns, rows, controlActionsForView, searchSettings,
+            title = "${permissionGroup.displayName} jogkör felhasználói",
+            titleSingular = "${permissionGroup.displayName} jogkör felhasználói",
+            buttons = buttonActionsForView,
+        )
     }
 
     @GetMapping("/{permissionGroupId}/remove/{userId}")

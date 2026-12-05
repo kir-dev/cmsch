@@ -277,19 +277,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         duplicateMode: Boolean = false,
         readOnly: Boolean = false,
     ): String {
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", editMode)
-        model.addAttribute("duplicateMode", duplicateMode)
-        model.addAttribute("view", view)
-        if (id != null)
-            model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("data", data)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", readOnly)
-        model.addAttribute("entityMode", false)
-
+        renderDetailsPage(
+            model, user, view, titleSingular, id, descriptor.getInputs(), entitySourceMapping, data,
+            editMode, duplicateMode, readOnly
+        )
         onDetailsView(user, model)
         return "details"
     }
@@ -316,7 +307,8 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
 
     /**
      * Renders overview4 from already fetched [columns] and [rows]. The search settings attribute is left out when
-     * [withSearchSettings] is false (TwoDeep outer list).
+     * [withSearchSettings] is false (TwoDeep outer list), the permission attributes when [withPermissionInfo] is false.
+     * [buttons] are filtered by the user's permissions.
      */
     internal fun renderOverview(
         model: Model,
@@ -326,23 +318,21 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         actions: List<ControlAction>,
         searchSettings: SearchSettings?,
         withSearchSettings: Boolean = true,
+        title: String = titlePlural,
+        titleSingular: String = this.titleSingular,
+        description: String = this.description,
+        buttons: List<ButtonAction> = buttonActions,
+        withPermissionInfo: Boolean = true,
     ): String {
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", columns)
-        model.addAttribute("tableData", rows)
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", actions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", actions)
-        model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
+        renderOverviewPage(
+            model, user, view, title, titleSingular, description, columns, rows,
+            actions, buttons.filter { it.permission.validate(user) }
+        )
         if (withSearchSettings)
             model.addAttribute("searchSettings", searchSettings)
 
-        attachPermissionInfo(model)
+        if (withPermissionInfo)
+            attachPermissionInfo(model)
 
         return "overview4"
     }

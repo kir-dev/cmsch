@@ -4,6 +4,7 @@ import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.renderOverviewPage
 import hu.bme.sch.cmsch.model.AuditLogByDayEntry
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
@@ -75,23 +76,13 @@ class AuditLogController(
             )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
         model.addAttribute("exportEnabled", true)
-
-        model.addAttribute("columnData", descriptor.getColumns())
-        model.addAttribute("tableData", descriptor.getTableData(auditLogService.listDaysWithLogs()))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-
         val exportAction = ButtonAction("Export", "export", showPermission, 200, "upload_file", false)
-        model.addAttribute("buttonActions", listOf<ButtonAction>(exportAction))
-
-        return "overview4"
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            descriptor.getColumns(), descriptor.getTableData(auditLogService.listDaysWithLogs()),
+            controlActions, listOf(exportAction)
+        )
     }
 
     @GetMapping("/view/{id}")

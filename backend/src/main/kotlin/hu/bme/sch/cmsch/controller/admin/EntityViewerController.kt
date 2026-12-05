@@ -61,20 +61,11 @@ class EntityViewerController(
             )
         }
 
-        val actualEntity = classes[config.name]
-        model.addAttribute("data", actualEntity)
-        model.addAttribute("title", config.name)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", config.view.split("/").last())
-        model.addAttribute("id", 0)
-        model.addAttribute("inputs", descriptors[config.name]?.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", true)
-
-        return "details"
+        return renderDetailsPage(
+            model, user, config.view.split("/").last(), config.name, 0,
+            descriptors[config.name]?.getInputs(), entitySourceMapping, classes[config.name],
+            editMode = true, entityMode = true
+        )
     }
 
 }

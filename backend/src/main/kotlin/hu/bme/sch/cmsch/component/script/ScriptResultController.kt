@@ -90,24 +90,13 @@ class ScriptResultController(
             return forbidden(model, user, "GET /$view/$scriptId", showPermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) { fetchOverview(user).filter { it.scriptId == scriptId } }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-        model.addAttribute("buttonActions", buttonActionsForFilteredView.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
-
-        attachPermissionInfo(model)
-
-        return "overview4"
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(
+            model, user, columns, rows, controlActions, searchSettings,
+            buttons = buttonActionsForFilteredView,
+        )
     }
 
 }
