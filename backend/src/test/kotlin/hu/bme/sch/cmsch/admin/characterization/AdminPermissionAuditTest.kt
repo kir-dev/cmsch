@@ -686,8 +686,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
                 val allowed = perform(superuser, post("$RIDDLE_MS/$action"))
                 val denied = perform(staffLimited, post("$RIDDLE_MS/$action"))
                 listOf(
-                    // C7: the response is not URL-encoded and there is no #card anchor
-                    { assertRedirect(allowed, "$RIDDLE_MS?card=$card&message=$action&ok") },
+                    { assertRedirect(allowed, "$RIDDLE_MS?card=$card&message=$action%26ok#$card") },
                     {
                         assertAudit(
                             allowed,

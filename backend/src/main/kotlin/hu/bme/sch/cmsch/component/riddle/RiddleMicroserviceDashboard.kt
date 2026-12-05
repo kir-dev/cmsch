@@ -94,7 +94,7 @@ class RiddleMicroserviceDashboard(
         val action = msActions.first { it.path == request.requestURI.substringAfterLast('/') }
         val status = sendRequest(action.path, user)
 
-        return "redirect:/admin/control/riddle-ms?card=${action.card}&message=$status"
+        return dashboardPage(view, action.card, status)
     }
 
     private fun sendRequest(path: String, user: CmschUser?): String {
