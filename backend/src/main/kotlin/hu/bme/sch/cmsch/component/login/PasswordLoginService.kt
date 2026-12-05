@@ -92,7 +92,7 @@ class PasswordLoginService(
     private val captchaClient = webClientBuilder.baseUrl("https://www.google.com/recaptcha/api").build()
 
     fun login(request: LoginRequest, ip: String): LoginResponse {
-        if (!loginComponent.passwordEnabled) {
+        if (!isAnyPasswordLoginEnabled()) {
             return LoginResponse(LoginStatus.DISABLED)
         }
 
@@ -210,7 +210,7 @@ class PasswordLoginService(
 
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     fun forgotPassword(request: ForgotPasswordRequest, ip: String): LoginResponse {
-        if (!loginComponent.forgotPasswordEnabled) {
+        if (!loginComponent.forgotPasswordEnabled || !isAnyPasswordLoginEnabled()) {
             return LoginResponse(LoginStatus.DISABLED)
         }
 
@@ -233,7 +233,7 @@ class PasswordLoginService(
 
     @Transactional(readOnly = false, isolation = Isolation.SERIALIZABLE)
     fun resetPassword(request: ResetPasswordRequest): LoginResponse {
-        if (!loginComponent.forgotPasswordEnabled) {
+        if (!loginComponent.forgotPasswordEnabled || !isAnyPasswordLoginEnabled()) {
             return LoginResponse(LoginStatus.DISABLED)
         }
 
@@ -256,6 +256,10 @@ class PasswordLoginService(
 
         return LoginResponse(LoginStatus.OK)
     }
+
+    // The organizer page (/login-org) can offer password login while the public login page doesn't
+    private fun isAnyPasswordLoginEnabled() = loginComponent.passwordEnabled
+            || (loginComponent.organizerLoginEnabled && loginComponent.organizerPasswordEnabled)
 
     private fun verifyCaptcha(token: String): Boolean {
         val formData = LinkedMultiValueMap<String, String>()

@@ -13,7 +13,7 @@ const val AUTHSCH = "authsch"
 const val KEYCLOAK = "keycloak"
 
 class CustomAuthorizationRequestResolver(
-    repo: ClientRegistrationRepository,
+    private val repo: ClientRegistrationRepository,
     authorizationRequestBaseUri: String,
     private val loginComponent: LoginComponent,
 ) : OAuth2AuthorizationRequestResolver {
@@ -54,6 +54,9 @@ class CustomAuthorizationRequestResolver(
         return req
     }
 
+    private fun authschIssuer(): String =
+        (repo.findByRegistrationId(AUTHSCH)?.providerDetails?.issuerUri ?: "https://auth.sch.bme.hu").trimEnd('/')
+
     private fun customizeAuthorizationRequest(request: OAuth2AuthorizationRequest, clientRegistrationId: String): OAuth2AuthorizationRequest? {
         val authschScopes = loginComponent.getAuthschScopes()
         return when(clientRegistrationId) {
@@ -64,7 +67,7 @@ class CustomAuthorizationRequestResolver(
                         .scopes(authschScopes)
                         .build()
                     OAuth2AuthorizationRequest.from(request)
-                        .authorizationUri("https://auth.sch.bme.hu/Shibboleth.sso/Login")
+                        .authorizationUri("${authschIssuer()}/Shibboleth.sso/Login")
                         .parameters {
                             it["target"] = target.authorizationRequestUri
                         }

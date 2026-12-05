@@ -13,6 +13,7 @@ interface LoginFormProps {
   isLoading: boolean
   isPolling: boolean
   forgotPasswordEnabled: boolean
+  registerEnabled: boolean
 }
 
 export const LoginForm = ({
@@ -25,7 +26,8 @@ export const LoginForm = ({
   onForgotPassword,
   isLoading,
   isPolling,
-  forgotPasswordEnabled
+  forgotPasswordEnabled,
+  registerEnabled
 }: LoginFormProps) => {
   return (
     <div>
@@ -43,9 +45,11 @@ export const LoginForm = ({
         </Button>
       </form>
       <div className="flex flex-col items-center space-y-2 mt-4">
-        <Button variant="link" onClick={onToggleRegister} disabled={isPolling}>
-          Nincs még fiókom, regisztrálok
-        </Button>
+        {registerEnabled && (
+          <Button variant="link" onClick={onToggleRegister} disabled={isPolling}>
+            Nincs még fiókom, regisztrálok
+          </Button>
+        )}
         {forgotPasswordEnabled && (
           <Button variant="link" size="sm" onClick={onForgotPassword} disabled={isPolling}>
             Elfelejtettem a jelszavam

@@ -122,8 +122,8 @@ class UnitScopeComponent(
 
     /// -------------------------------------------------------------------------------------------------------------------
 
-    val vbkGroup by SettingGroup(fieldName = "VBK-s felhasználók",
-        description = "Érvényesülési sorrend: 6. Csak akkor működik, ha a BME_UNIT_SCOPE aktiválva van és authsch a provider")
+    val vbkGroup by SettingGroup(fieldName = "VBK-s felhasználók (nem támogatott)",
+        description = "Jelenleg hatástalan: az AuthSCH nem küld VBK-s jogviszonyt. Érvényesülési sorrend: 6.")
 
     var vbkGrantRoleAttendee by BooleanSettingRef(false, serverSideOnly = true, fieldName = ATTENDEE_NAME,
         description = "Ha ez be van kapcsolva, akkor a bejelentkezésnél a VBK-sok ATTENDEE jogot kapnak (ha a ROLE < STAFF)")
@@ -138,8 +138,8 @@ class UnitScopeComponent(
 
     /// -------------------------------------------------------------------------------------------------------------------
 
-    val vbkNewbieGroup by SettingGroup(fieldName = "VBK-s elsőéves felhasználók",
-        description = "Érvényesülési sorrend: 7. Csak akkor működik, ha a BME_UNIT_SCOPE aktiválva van és authsch a provider")
+    val vbkNewbieGroup by SettingGroup(fieldName = "VBK-s elsőéves felhasználók (nem támogatott)",
+        description = "Jelenleg hatástalan: az AuthSCH nem küld VBK-s jogviszonyt. Érvényesülési sorrend: 7.")
 
     var vbkNewbieGrantRoleAttendee by BooleanSettingRef(false, serverSideOnly = true, fieldName = ATTENDEE_NAME,
         description = "Ha ez be van kapcsolva, akkor a bejelentkezésnél az elsőéves VBK-sok ATTENDEE jogot kapnak (ha a ROLE < STAFF)")

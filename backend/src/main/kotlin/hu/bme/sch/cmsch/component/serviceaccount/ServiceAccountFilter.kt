@@ -32,12 +32,12 @@ class ServiceAccountFilter(
         val now = clock.getTimeInSeconds()
         val user = serviceAccountKeyRepository.findUserByValidServiceAccountKey(secretToken, now)
         if (user == null) {
-            log.error("User used in service account doesn't exist: {}", secretToken)
+            log.error("User used in service account doesn't exist: key ...{}", secretToken.takeLast(4))
             return
         }
 
         if (!user.isServiceAccount) {
-            log.error("User used in service account key [{}] is not a service account: {}", secretToken, user)
+            log.error("User used in service account key [...{}] is not a service account: {}", secretToken.takeLast(4), user)
             return
         }
         SecurityContextHolder.getContext().authentication = getAuthenticationFromServiceAccount(user)

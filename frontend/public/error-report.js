@@ -14,7 +14,8 @@ function reportError(message, stack, source) {
     stack: stack,
     source: source || 'window',
     userAgent: navigator.userAgent,
-    href: window.location.href
+    // Without the query string and hash: they can hold secrets (e.g. the password reset token)
+    href: window.location.origin + window.location.pathname
   }
 
   const apiBase = window.config.API_BASE_URL || 'http://localhost:8080'

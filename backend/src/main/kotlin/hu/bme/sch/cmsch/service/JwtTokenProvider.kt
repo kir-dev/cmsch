@@ -14,8 +14,9 @@ import jakarta.servlet.http.HttpServletRequest
 import org.slf4j.LoggerFactory
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.Authentication
+import org.springframework.core.env.Environment
 import org.springframework.security.core.authority.SimpleGrantedAuthority
-import org.springframework.security.oauth2.jwt.JwtException
+import io.jsonwebtoken.JwtException
 import org.springframework.stereotype.Service
 import java.util.*
 
@@ -27,14 +28,26 @@ const val JWT_CLAIM_GROUP_ID = "groupId"
 const val JWT_CLAIM_GROUP_NAME = "groupName"
 
 private const val EXPIRED_OR_INVALID_TOKEN = "Expired or invalid JWT token"
+// The development default from application.properties; it is public, so deployments must not use it
+private const val DEFAULT_SECRET_KEY = "change_this_in_production__this_si_some_padding"
+private val DEPLOYMENT_PROFILES = setOf("prod", "staging", "docker", "env")
 
 @Service
 class JwtTokenProvider(
     private val startupPropertyConfig: StartupPropertyConfig,
     private val userService: UserService,
+    environment: Environment,
 ) {
 
     private val log = LoggerFactory.getLogger(javaClass)
+
+    init {
+        val deploymentProfiles = environment.activeProfiles.filter { it in DEPLOYMENT_PROFILES }
+        check(startupPropertyConfig.secretKey != DEFAULT_SECRET_KEY || deploymentProfiles.isEmpty()) {
+            "The default JWT secret must not be used with the $deploymentProfiles profile(s): " +
+                    "set hu.bme.sch.cmsch.startup.secret-key (JWT_SECRET)"
+        }
+    }
     private val secretKey = Keys.hmacShaKeyFor(startupPropertyConfig.secretKey.toByteArray())
     private val parser = Jwts.parser().verifyWith(secretKey).build()
 
@@ -128,8 +141,6 @@ class JwtTokenProvider(
         } catch (e: JwtException) {
             throw InvalidJwtAuthenticationException(EXPIRED_OR_INVALID_TOKEN)
         } catch (e: IllegalArgumentException) {
-            throw InvalidJwtAuthenticationException(EXPIRED_OR_INVALID_TOKEN)
-        } catch (e: io.jsonwebtoken.security.SignatureException) {
             throw InvalidJwtAuthenticationException(EXPIRED_OR_INVALID_TOKEN)
         }
     }

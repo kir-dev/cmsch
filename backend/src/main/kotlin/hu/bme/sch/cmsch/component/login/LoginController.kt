@@ -193,6 +193,9 @@ class LoginController(
     }
 
     private fun setSecurityContext(auth: Authentication, request: HttpServletRequest) {
+        // Prevent session fixation: a session that existed before the login must not carry the new identity
+        if (request.getSession(false) != null)
+            request.changeSessionId()
         val securityContext = SecurityContextHolder.getContext()
         securityContext.authentication = auth
         request.getSession(true).setAttribute(

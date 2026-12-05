@@ -15,7 +15,7 @@ class LocationApiController(
     private val profileComponent: Optional<ProfileComponent>
 ) {
 
-    @CrossOrigin(originPatterns = ["*"])
+    @CrossOrigin(originPatterns = ["*"], allowCredentials = "false")
     @PostMapping("/location")
     fun pushLocation(@RequestBody payload: LocationDto): LocationResponse {
         return locationService.pushLocation(payload)

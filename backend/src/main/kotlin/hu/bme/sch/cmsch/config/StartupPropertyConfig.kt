@@ -59,6 +59,7 @@ data class StartupPropertyConfig @ConstructorBinding constructor(
     @PostConstruct
     fun onInit() {
         log.info("StartupPropertyConfig settings: {}", this.toString())
+        log.info("Sysadmins (SUPERUSER on AuthSCH login): {}", sysadmins.ifBlank { "none" })
     }
 
 }

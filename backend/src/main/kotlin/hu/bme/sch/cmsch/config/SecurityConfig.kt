@@ -111,22 +111,16 @@ class SecurityConfig(
                 "/error",
                 "/403",
                 "/404",
-                "/control/loggedin",
                 "/control/login",
                 "/control/post-login",
                 "/style4.css",
                 "/flatpickr_custom.css",
                 "/tabulator_custom.css",
-                "/control/test-user",
                 "/images/**",
                 "/js/**",
                 "/vendor/**",
                 "/docs-icons/**",
-                "/files/**",
-                "/admin/logout",
-                "/countdown",
                 "/control/logout",
-                "/control/test",
                 "/control/open-site",
                 "/api/**",
                 "/remote-api/**",
@@ -136,7 +130,6 @@ class SecurityConfig(
                 "/v3/api-docs/**",
                 "/${StorageService.OBJECT_SERVE_PATH}/**",
                 "/manifest/manifest.json",
-                "/control/refresh",
                 "/oauth2/authorization",
                 "/c/**",
                 "/tracker.css",
@@ -148,7 +141,8 @@ class SecurityConfig(
             ).permitAll()
 
             it.requestMatchers(
-                "/control/open-site",
+                "/export-tasks",
+                "/pay",
             ).hasAnyRole(
                 RoleType.BASIC.name,
                 RoleType.STAFF.name,
@@ -166,6 +160,9 @@ class SecurityConfig(
                 RoleType.ADMIN.name,
                 RoleType.SUPERUSER.name
             )
+
+            // Anything not listed above is denied
+            it.anyRequest().denyAll()
         }
         http.formLogin { it.disable() }
         http.exceptionHandling { it.accessDeniedPage("/403") }

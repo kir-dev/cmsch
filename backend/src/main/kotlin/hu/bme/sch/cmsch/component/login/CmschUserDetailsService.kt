@@ -16,6 +16,20 @@ class CmschUserDetails(
     private val loginComponent: LoginComponent
 ) : UserDetails, CmschUser by userEntity {
 
+    // The delegated UserEntity setter of permissionsAsList throws, so copy the fields it is computed from instead
+    override fun refresh(cmschUser: CmschUser) {
+        val fresh = cmschUser as? UserEntity
+        if (fresh == null) {
+            userEntity.role = cmschUser.role
+            return
+        }
+        userEntity.role = fresh.role
+        userEntity.permissions = fresh.permissions
+        userEntity.permissionGroups = fresh.permissionGroups
+        userEntity.groupName = fresh.groupName
+        userEntity.group = fresh.group
+    }
+
     override fun getAuthorities(): Collection<GrantedAuthority> {
         return listOf(SimpleGrantedAuthority("ROLE_${userEntity.role.name}"))
     }
@@ -31,7 +45,9 @@ class CmschUserDetails(
     override fun isCredentialsNonExpired(): Boolean = true
 
     override fun isEnabled(): Boolean {
-        return if (loginComponent.emailConfirmationEnabled && userEntity.provider == "password" && loginComponent.passwordEnabled) {
+        return if (loginComponent.emailConfirmationEnabled && userEntity.provider == "password"
+            && (loginComponent.passwordEnabled
+                || (loginComponent.organizerLoginEnabled && loginComponent.organizerPasswordEnabled))) {
             userEntity.emailConfirmed
         } else {
             true

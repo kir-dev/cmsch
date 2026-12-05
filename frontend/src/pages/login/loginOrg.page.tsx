@@ -24,7 +24,7 @@ const LoginOrgPage = () => {
       <div className="flex flex-col items-center space-y-10 mb-10">
         <div className="mt-4" />
 
-        {component.organizerPasswordEnabled && <UsernamePasswordLogin />}
+        {component.organizerPasswordEnabled && <UsernamePasswordLogin registerEnabled={false} />}
 
         {hasAnySso && (
           <div className="flex flex-col items-center space-y-4 w-full max-w-md">

@@ -13,7 +13,7 @@ import { PollingAlert } from './components/PollingAlert'
 import { RegisterForm } from './components/RegisterForm'
 import { getMessageFromStatus } from './utils/loginUtils'
 
-export const UsernamePasswordLogin = () => {
+export const UsernamePasswordLogin = ({ registerEnabled = true }: { registerEnabled?: boolean }) => {
   const { toast } = useToast()
   const [searchParams] = useSearchParams()
   const recaptchaRef = useRef<ReCAPTCHA>(null)
@@ -159,6 +159,7 @@ export const UsernamePasswordLogin = () => {
         isLoading={isLoading}
         isPolling={isPolling}
         forgotPasswordEnabled={component.forgotPasswordEnabled}
+        registerEnabled={registerEnabled}
       />
     )
   }

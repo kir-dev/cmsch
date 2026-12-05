@@ -1,3 +1,4 @@
+import type { LoginStatus } from '@/api/hooks/auth/useAuthActions'
 import { useResetPasswordMutation } from '@/api/hooks/auth/useResetPasswordMutation'
 import { CmschPage } from '@/common-components/layout/CmschPage'
 import { Button } from '@/components/ui/button'
@@ -7,6 +8,7 @@ import { Label } from '@/components/ui/label'
 import { useToast } from '@/hooks/use-toast'
 import { useState } from 'react'
 import { Navigate, useSearchParams } from 'react-router'
+import { getMessageFromStatus } from './utils/loginUtils'
 
 const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams()
@@ -33,6 +35,10 @@ const ResetPasswordPage = () => {
       toast({ title: 'Hiba', description: 'A jelszavak nem egyeznek', variant: 'destructive' })
       return
     }
+    if (password.length < 8) {
+      toast({ title: 'Hiba', description: getMessageFromStatus('WEAK_PASSWORD'), variant: 'destructive' })
+      return
+    }
 
     resetPasswordMutation.mutate(
       { token, newPassword: password },
@@ -42,7 +48,7 @@ const ResetPasswordPage = () => {
             toast({ title: 'Sikeres jelszó visszaállítás', description: 'Most már bejelentkezhetsz az új jelszavaddal' })
             setIsDone(true)
           } else {
-            toast({ title: 'Hiba', description: data.message, variant: 'destructive' })
+            toast({ title: 'Hiba', description: getMessageFromStatus(data.status as LoginStatus), variant: 'destructive' })
           }
         },
         onError: (error) => {

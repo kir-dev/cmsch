@@ -58,6 +58,8 @@ class LoginService(
                     user = existingByEmail.get()
                     log.info("Logging in with existing user ${user.fullName} (found by email) as authsch user, internalId updated from ${user.internalId} to ${profile.internalId}")
                     user.internalId = profile.internalId
+                    if (hasUnprovenPassword(user))
+                        dropUnprovenPassword(user, AUTHSCH)
                 } else {
                     user = UserEntity(
                         0,
@@ -102,7 +104,9 @@ class LoginService(
                     if (profile.email.isNotBlank()) users.findByEmailIgnoreCase(profile.email) else Optional.empty()
                 if (existingByEmail.isPresent) {
                     user = existingByEmail.get()
-                    if (loginComponent.restrictCrossProviderMerge && user.provider != GOOGLE) {
+                    if (profile.emailVerified && hasUnprovenPassword(user)) {
+                        dropUnprovenPassword(user, GOOGLE)
+                    } else if (loginComponent.restrictCrossProviderMerge && user.provider != GOOGLE) {
                         log.warn("Rejecting google login for ${profile.email}: existing account belongs to provider '${user.provider}'")
                         throw LoginRejectedException("Ehhez az email címhez másik bejelentkezési mód tartozik.")
                     }
@@ -126,7 +130,7 @@ class LoginService(
                     log.info("Logging in with new user ${user.fullName} internalId: ${user.internalId} as google user profile picture: ${profile.picture}")
                 }
             }
-            transactionManager.transaction(readOnly = true) { updateFieldsForGoogle(user) }
+            transactionManager.transaction(readOnly = true) { updateFieldsForGoogle(user, profile.email) }
             transactionManager.transaction(readOnly = false) { users.save(user) }
             adminMenuService.invalidateUser(user.internalId)
             return user
@@ -135,16 +139,16 @@ class LoginService(
         }
     }
 
-    private fun updateFieldsForGoogle(user: UserEntity) {
+    private fun updateFieldsForGoogle(user: UserEntity, profileEmail: String) {
         // Generate CMSch id if not present
         if (user.cmschId.isBlank()) {
             profileService.generateProfileIdForUser(user)
         }
 
         // Grant admin by email
-        if (loginComponent.googleAdminAddresses.split(Regex(", *")).contains(user.email)) {
+        if (isListedAddress(loginComponent.googleAdminAddresses, profileEmail)) {
             log.info("Granting ADMIN for ${user.fullName}")
-            user.role = RoleType.ADMIN
+            raiseRole(user, RoleType.ADMIN)
             user.detailsImported = true
         }
 
@@ -187,7 +191,7 @@ class LoginService(
         val authschAdminAddresses = loginComponent.authschAdminAddresses.split(Regex(", *")).filter { it.isNotBlank() }
         if (profile.email != null && authschAdminAddresses.any { it.equals(profile.email, ignoreCase = true) }) {
             log.info("Granting ADMIN for ${user.fullName}")
-            user.role = RoleType.ADMIN
+            raiseRole(user, RoleType.ADMIN)
             user.detailsImported = true
         }
 
@@ -348,10 +352,10 @@ class LoginService(
         grantRolePrivileged: Boolean,
         grantGroupName: String
     ) {
-        if (grantRoleAttendee && user.role < RoleType.STAFF)
-            user.role = RoleType.ATTENDEE
-        if (grantRolePrivileged && user.role < RoleType.STAFF)
-            user.role = RoleType.PRIVILEGED
+        if (grantRoleAttendee)
+            raiseRole(user, RoleType.ATTENDEE)
+        if (grantRolePrivileged)
+            raiseRole(user, RoleType.PRIVILEGED)
         if (grantGroupName.isNotBlank() && user.group?.leaveable != false) {
             groups.findByName(grantGroupName).ifPresent {
                 user.groupName = it.name
@@ -444,7 +448,9 @@ class LoginService(
                     if (!profile.email.isBlank()) users.findByEmailIgnoreCase(profile.email) else Optional.empty()
                 if (existingByEmail.isPresent) {
                     user = existingByEmail.get()
-                    if (loginComponent.restrictCrossProviderMerge && user.provider != KEYCLOAK) {
+                    if (profile.emailVerified && hasUnprovenPassword(user)) {
+                        dropUnprovenPassword(user, KEYCLOAK)
+                    } else if (loginComponent.restrictCrossProviderMerge && user.provider != KEYCLOAK) {
                         log.warn("Rejecting keycloak login for ${profile.email}: existing account belongs to provider '${user.provider}'")
                         throw LoginRejectedException("Ehhez az email címhez másik bejelentkezési mód tartozik.")
                     }
@@ -484,22 +490,22 @@ class LoginService(
         }
 
         // Grant admin by email
-        if (loginComponent.keycloakAdminAddresses.split(Regex(", *")).contains(user.email)) {
+        if (isListedAddress(loginComponent.keycloakAdminAddresses, profile.email)) {
             log.info("Granting ADMIN for ${user.fullName}")
-            user.role = RoleType.ADMIN
+            raiseRole(user, RoleType.ADMIN)
             user.detailsImported = true
         }
 
         // Grant roles by keycloak role names
         if (profile.groups.contains(loginComponent.keycloakStaffRole)) {
             log.info("Granting STAFF for ${user.fullName}")
-            user.role = RoleType.STAFF
+            raiseRole(user, RoleType.STAFF)
             user.detailsImported = true
         }
 
         if (profile.groups.contains(loginComponent.keycloakAdminRole)) {
             log.info("Granting ADMIN for ${user.fullName}")
-            user.role = RoleType.ADMIN
+            raiseRole(user, RoleType.ADMIN)
             user.detailsImported = true
         }
 
@@ -524,6 +530,32 @@ class LoginService(
         // If fallback is still not found, set the group name to empty string
         if (user.groupName != user.group?.name)
             user.groupName = user.group?.name ?: ""
+    }
+
+    private fun raiseRole(user: UserEntity, role: RoleType) {
+        if (user.role < role)
+            user.role = role
+    }
+
+    private fun isListedAddress(addresses: String, email: String?): Boolean {
+        if (email.isNullOrBlank()) return false
+        return addresses.split(Regex(", *")).any { it.isNotBlank() && it.equals(email, ignoreCase = true) }
+    }
+
+    /**
+     * A password account whose owner never proved the address (unconfirmed, or confirmation was off).
+     * An SSO login with the same address takes it over, and the password must not keep working.
+     */
+    private fun hasUnprovenPassword(user: UserEntity) =
+        user.password != null && (!user.emailConfirmed || !loginComponent.emailConfirmationEnabled)
+
+    private fun dropUnprovenPassword(user: UserEntity, provider: String) {
+        log.info("Dropping unconfirmed password of user ${user.fullName}, taken over by $provider login")
+        user.password = null
+        user.confirmationToken = null
+        user.passwordResetToken = null
+        user.passwordResetTokenExpiration = null
+        user.provider = provider
     }
 
 }
