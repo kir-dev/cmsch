@@ -22,9 +22,15 @@ export class ErrorBoundary extends React.Component<PropsWithChildren, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error(errorInfo)
+    // Log with the unwrapped console.error, so the crash is reported only once, together with its component stack
+    type WrappedConsoleError = typeof console.error & { __cmschOriginal?: typeof console.error }
+    const consoleError = (console.error as WrappedConsoleError).__cmschOriginal ?? console.error
+    consoleError(error, errorInfo.componentStack)
 
-    window.processAndReportError?.(error)
+    window.processAndReportError?.({
+      message: error?.message,
+      stack: `${error?.stack ?? ''}\n${errorInfo.componentStack ?? ''}`
+    })
   }
 
   render() {

@@ -17,7 +17,10 @@ import { ErrorBoundary } from './util/errorBoundary'
 
 initAxios()
 
-const root = createRoot(document.getElementById('root')!)
+const root = createRoot(document.getElementById('root')!, {
+  // The ErrorBoundary logs and reports caught errors itself, React's default console.error would report them again
+  onCaughtError: () => {}
+})
 
 root.render(
   <React.StrictMode>
