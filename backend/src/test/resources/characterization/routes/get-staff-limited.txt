@@ -39,6 +39,7 @@ GET /admin/control/admission-by-form/edit/1 -> 200 view=admin403 model=[context,
 GET /admin/control/admission-by-form/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
 GET /admin/control/admission-by-form/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/admission-by-form/export/csv/1 -> EXCEPTION IllegalStateException: Insufficient permissions
+    audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/export/csv/1, required permission: ADMISSION_EXPORT
 GET /admin/control/admission-by-form/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/purge, required permission: NOBODY
 GET /admin/control/admission-by-form/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
@@ -330,10 +331,10 @@ GET /admin/control/component/manifest/docs -> 200 view=admin403 model=[context, 
     audit: UNAUTH | manifest | Unauthorized request to GET manifest/docs, required permission: APP_CONTROL
 GET /admin/control/component/manifest/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=51a03ad01804
     audit: UNAUTH | manifest | Unauthorized request to GET manifest/settings, required permission: APP_CONTROL
-GET /admin/control/component/messaging/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_SEND type=text/html body=e47b1a45eab0
-    audit: UNAUTH | messaging | Unauthorized request to GET messaging/docs, required permission: MESSAGING_SEND
-GET /admin/control/component/messaging/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_SEND type=text/html body=e47b1a45eab0
-    audit: UNAUTH | messaging | Unauthorized request to GET messaging/settings, required permission: MESSAGING_SEND
+GET /admin/control/component/messaging/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_CONTROL type=text/html body=a06efe7ad58d
+    audit: UNAUTH | messaging | Unauthorized request to GET messaging/docs, required permission: MESSAGING_CONTROL
+GET /admin/control/component/messaging/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=MESSAGING_CONTROL type=text/html body=a06efe7ad58d
+    audit: UNAUTH | messaging | Unauthorized request to GET messaging/settings, required permission: MESSAGING_CONTROL
 GET /admin/control/component/news/docs -> 200 view=docs model=[context, markdownContent, menu, showStats, title, userContext] title=Hírek Dokumentáció type=text/html body=31b9e5f400e1
 GET /admin/control/component/news/settings -> 200 view=componentSettings model=[component, context, menu, permission, settings, showStats, title, user, userContext] title=Hírek testreszabása permission=NEWS_CONTROL type=text/html body=64863226c9ce
 GET /admin/control/component/popup/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=APP_CONTROL type=text/html body=51a03ad01804
@@ -348,10 +349,10 @@ GET /admin/control/component/proto/docs -> 200 view=admin403 model=[context, men
     audit: UNAUTH | proto | Unauthorized request to GET proto/docs, required permission: PROTO_CONTROL
 GET /admin/control/component/proto/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=PROTO_CONTROL type=text/html body=1672fbcc5035
     audit: UNAUTH | proto | Unauthorized request to GET proto/settings, required permission: PROTO_CONTROL
-GET /admin/control/component/pushnotification/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOTIFICATION_SEND type=text/html body=eaaabb514bd9
-    audit: UNAUTH | pushnotification | Unauthorized request to GET pushnotification/docs, required permission: NOTIFICATION_SEND
-GET /admin/control/component/pushnotification/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOTIFICATION_SEND type=text/html body=eaaabb514bd9
-    audit: UNAUTH | pushnotification | Unauthorized request to GET pushnotification/settings, required permission: NOTIFICATION_SEND
+GET /admin/control/component/pushnotification/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOTIFICATION_CONTROL type=text/html body=9e68443ce35f
+    audit: UNAUTH | pushnotification | Unauthorized request to GET pushnotification/docs, required permission: NOTIFICATION_CONTROL
+GET /admin/control/component/pushnotification/settings -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOTIFICATION_CONTROL type=text/html body=9e68443ce35f
+    audit: UNAUTH | pushnotification | Unauthorized request to GET pushnotification/settings, required permission: NOTIFICATION_CONTROL
 GET /admin/control/component/qrFight/docs -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=QR_FIGHT_CONTROL type=text/html body=1d66ba9936c7
     audit: UNAUTH | qrFight | Unauthorized request to GET qrFight/docs, required permission: QR_FIGHT_CONTROL
 GET /admin/control/component/qrFight/execute-towers -> SKIPPED (state-changing GET)

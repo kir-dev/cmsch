@@ -37,7 +37,7 @@
   insertComponentCategory: true
   componentCategory: "BmejegyComponent"
   docsTitle: "BME JEGY Dokumentáció"
-  documentationMarkdown: sha=175ce41adc89 len=3028
+  documentationMarkdown: sha=6553e1c4a9ec len=2937
 == settings bounty
   permissionToShow: perm(BOUNTY_CONTROL)
   componentCategoryName: "Fejvadászat"
@@ -229,7 +229,7 @@
   docsTitle: " Dokumentáció"
   documentationMarkdown: null
 == settings messaging
-  permissionToShow: perm(MESSAGING_SEND)
+  permissionToShow: perm(MESSAGING_CONTROL)
   componentCategoryName: "Értesítések"
   componentMenuName: "Értesítések beállítása"
   componentMenuIcon: "settings"
@@ -279,7 +279,7 @@
   docsTitle: "Prototípusok Dokumentáció"
   documentationMarkdown: sha=7d807a8964aa len=1842
 == settings pushnotification
-  permissionToShow: perm(NOTIFICATION_SEND)
+  permissionToShow: perm(NOTIFICATION_CONTROL)
   componentCategoryName: "Push Értesítések"
   componentMenuName: "Push Értesítések beállítása"
   componentMenuIcon: "settings"
