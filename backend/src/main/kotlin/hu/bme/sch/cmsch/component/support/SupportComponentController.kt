@@ -15,7 +15,6 @@ class SupportComponentController(
     component: SupportComponent,
 ) : ComponentApiBase(
     services,
-    SupportComponent::class.java,
     component,
     PERMISSION_CONTROL_SUPPORT,
     "Ügyfélszolgálat",

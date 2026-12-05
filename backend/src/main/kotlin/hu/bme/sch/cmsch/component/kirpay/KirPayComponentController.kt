@@ -15,7 +15,6 @@ class KirPayComponentController(
   component: KirPayComponent,
 ) : ComponentApiBase(
   services,
-  KirPayComponent::class.java,
   component,
   ControlPermissions.PERMISSION_CONTROL_KIRPAY,
   "Kir-Pay",

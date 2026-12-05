@@ -15,7 +15,6 @@ class CommunitiesComponentController(
     component: CommunitiesComponent,
 ) : ComponentApiBase(
     services,
-    CommunitiesComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_COMMUNITIES,
     componentCategoryName = "Körök",

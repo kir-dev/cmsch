@@ -15,7 +15,6 @@ class FormComponentController(
     component: FormComponent,
 ) : ComponentApiBase(
     services,
-    FormComponent::class.java,
     component,
     PERMISSION_CONTROL_FORM,
     "Űrlap",

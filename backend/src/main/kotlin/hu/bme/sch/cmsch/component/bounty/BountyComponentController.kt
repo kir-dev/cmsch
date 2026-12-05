@@ -15,7 +15,6 @@ class BountyComponentController(
     component: BountyComponent,
 ) : ComponentApiBase(
     services,
-    BountyComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_BOUNTY,
     componentCategoryName = "Fejvadászat",

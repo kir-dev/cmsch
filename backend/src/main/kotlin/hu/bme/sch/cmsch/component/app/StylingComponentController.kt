@@ -14,7 +14,6 @@ class StylingComponentController(
     component: StylingComponent,
 ) : ComponentApiBase(
     services,
-    StylingComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_APP,
     componentMenuName = "Stílus beállítások",

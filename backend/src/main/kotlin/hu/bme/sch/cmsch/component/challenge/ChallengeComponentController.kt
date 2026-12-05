@@ -15,7 +15,6 @@ class ChallengeComponentController(
     component: ChallengeComponent,
 ) : ComponentApiBase(
     services,
-    ChallengeComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_CHALLENGE,
     "Beadások",

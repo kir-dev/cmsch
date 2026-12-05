@@ -15,7 +15,6 @@ class StaticPageComponentController(
     component: StaticPageComponent,
 ) : ComponentApiBase(
     services,
-    StaticPageComponent::class.java,
     component,
     PERMISSION_CONTROL_STATIC_PAGES,
     "Statikus Oldalak",

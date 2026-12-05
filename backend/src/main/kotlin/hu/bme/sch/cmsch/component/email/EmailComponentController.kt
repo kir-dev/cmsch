@@ -15,7 +15,6 @@ class EmailComponentController(
     component: EmailComponent,
 ) : ComponentApiBase(
     services,
-    EmailComponent::class.java,
     component,
     PERMISSION_CONTROL_EMAILS,
     "Emailek",

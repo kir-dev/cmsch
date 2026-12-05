@@ -15,7 +15,6 @@ class TaskComponentController(
     component: TaskComponent,
 ) : ComponentApiBase(
     services,
-    TaskComponent::class.java,
     component,
     PERMISSION_CONTROL_TASKS,
     "Feladatok",

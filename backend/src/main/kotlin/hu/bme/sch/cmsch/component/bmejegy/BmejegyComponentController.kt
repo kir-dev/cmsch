@@ -20,7 +20,6 @@ class BmejegyComponentController(
     private val legacyBmejegyTimer: Optional<LegacyBmejegyTimer>,
 ) : ComponentApiBase(
     services,
-    BmejegyComponent::class.java,
     component,
         ControlPermissions.PERMISSION_CONTROL_BMEJEGY,
         "BME JEGY",

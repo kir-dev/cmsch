@@ -16,7 +16,6 @@ class CountdownComponentController(
     component: CountdownComponent,
 ) : ComponentApiBase(
     services,
-    CountdownComponent::class.java,
     component,
     PERMISSION_CONTROL_COUNTDOWN,
     componentMenuName = "Visszaszámlálás",

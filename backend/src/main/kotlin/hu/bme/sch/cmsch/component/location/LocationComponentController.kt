@@ -15,7 +15,6 @@ class LocationComponentController(
     component: LocationComponent,
 ) : ComponentApiBase(
     services,
-    LocationComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_LOCATION,
     componentCategoryName = "Helymegosztás",

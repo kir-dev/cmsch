@@ -19,7 +19,6 @@ import kotlin.jvm.optionals.getOrNull
 
 abstract class ComponentApiBase(
     services: ComponentApiServices,
-    private val componentClass: Class<*>,
     val component: ComponentBase,
     private val permissionToShow: PermissionValidator,
     private val componentCategoryName: String = "",
@@ -27,7 +26,7 @@ abstract class ComponentApiBase(
     private val componentMenuIcon: String = "settings",
     private val componentMenuPriority: Int = 100,
     private val insertComponentCategory: Boolean = true,
-    private val componentCategory: String = componentClass.simpleName,
+    private val componentCategory: String = component.javaClass.simpleName,
     private val documentationMarkdown: String? = null,
     documentationMenuName: String? = null
 ) {

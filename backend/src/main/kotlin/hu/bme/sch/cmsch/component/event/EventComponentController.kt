@@ -17,7 +17,6 @@ class EventComponentController(
     appComponent: ApplicationComponent
 ) : ComponentApiBase(
     services,
-    EventComponent::class.java,
     component,
     PERMISSION_CONTROL_EVENTS,
     "Események",

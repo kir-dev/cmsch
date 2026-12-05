@@ -15,7 +15,6 @@ class TokenComponentController(
     component: TokenComponent,
 ) : ComponentApiBase(
     services,
-    TokenComponent::class.java,
     component,
     PERMISSION_CONTROL_TOKEN,
     "Tokenek",

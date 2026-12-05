@@ -15,7 +15,6 @@ class TeamComponentController(
     component: TeamComponent,
 ) : ComponentApiBase(
     services,
-    TeamComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_TEAM,
     "Csapatok",

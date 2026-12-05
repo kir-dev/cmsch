@@ -15,7 +15,6 @@ class ScriptComponentController(
     component: ScriptComponent,
 ) : ComponentApiBase(
     services,
-    ScriptComponent::class.java,
     component,
     PERMISSION_CONTROL_SCRIPT,
     "Scriptek",

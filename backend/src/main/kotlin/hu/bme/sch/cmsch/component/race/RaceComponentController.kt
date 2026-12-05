@@ -15,7 +15,6 @@ class RaceComponentController(
     component: RaceComponent,
 ) : ComponentApiBase(
     services,
-    RaceComponent::class.java,
     component,
     PERMISSION_CONTROL_RACE,
     "Verseny",

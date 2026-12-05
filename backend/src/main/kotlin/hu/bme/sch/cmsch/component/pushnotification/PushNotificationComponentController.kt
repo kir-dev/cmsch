@@ -15,7 +15,6 @@ class PushNotificationComponentController(
     component: PushNotificationComponent,
 ) : ComponentApiBase(
     services,
-    PushNotificationComponent::class.java,
     component,
     ControlPermissions.PERMISSION_SEND_NOTIFICATIONS,
     "Push Értesítések",

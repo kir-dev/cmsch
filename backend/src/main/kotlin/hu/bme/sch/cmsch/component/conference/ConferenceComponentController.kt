@@ -15,7 +15,6 @@ class ConferenceComponentController(
     component: ConferenceComponent,
 ) : ComponentApiBase(
     services,
-    ConferenceComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_CONFERENCE,
     "Konferencia",

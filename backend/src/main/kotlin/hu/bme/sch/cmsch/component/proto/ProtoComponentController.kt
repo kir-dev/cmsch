@@ -15,7 +15,6 @@ class ProtoComponentController(
     component: ProtoComponent,
 ) : ComponentApiBase(
     services,
-    ProtoComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_PROTO,
     "Prototípusok",

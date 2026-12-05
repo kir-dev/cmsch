@@ -15,7 +15,6 @@ class ErrorLogComponentController(
     component: ErrorLogComponent,
 ) : ComponentApiBase(
     services,
-    ErrorLogComponent::class.java,
     component,
     PERMISSION_CONTROL_ERROR_LOG,
     "Kliens hibaüzenetek",

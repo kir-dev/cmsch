@@ -14,7 +14,6 @@ class FooterComponentController(
     component: FooterComponent,
 ) : ComponentApiBase(
     services,
-    FooterComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_FOOTER,
     componentMenuName = "Lábléc",

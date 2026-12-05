@@ -15,7 +15,6 @@ class MessagingComponentController(
     component: MessagingComponent,
 ) : ComponentApiBase(
     services,
-    MessagingComponent::class.java,
     component,
     ControlPermissions.PERMISSION_SEND_MESSAGE,
     "Értesítések",

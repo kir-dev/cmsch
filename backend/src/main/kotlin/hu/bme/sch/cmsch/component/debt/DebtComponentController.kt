@@ -15,7 +15,6 @@ class DebtComponentController(
     component: DebtComponent,
 ) : ComponentApiBase(
     services,
-    DebtComponent::class.java,
     component,
     PERMISSION_CONTROL_DEBTS,
     "Tartozások",

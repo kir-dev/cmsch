@@ -14,7 +14,6 @@ class ManifestComponentController(
     component: ManifestComponent,
 ) : ComponentApiBase(
     services,
-    ManifestComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_APP,
     componentMenuName = "Manifest beállítások",

@@ -16,7 +16,6 @@ class ImpressumComponentController(
     component: ImpressumComponent,
 ) : ComponentApiBase(
     services,
-    ImpressumComponent::class.java,
     component,
     PERMISSION_CONTROL_IMPRESSUM,
     componentMenuName = "Impresszum",

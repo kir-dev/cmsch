@@ -17,7 +17,6 @@ class NewsComponentController(
     appComponent: ApplicationComponent
 ) : ComponentApiBase(
     services,
-    NewsComponent::class.java,
     component,
     PERMISSION_CONTROL_NEWS,
     "Hírek",

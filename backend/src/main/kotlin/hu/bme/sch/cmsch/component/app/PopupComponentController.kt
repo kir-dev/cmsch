@@ -13,7 +13,6 @@ class PopupComponentController(
     component: PopupComponent,
 ): ComponentApiBase(
     services,
-    PopupComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_APP,
     componentMenuName = "Popup beállítások",

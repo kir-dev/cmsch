@@ -19,7 +19,6 @@ class QrFightComponentController(
     private val qrFightService: QrFightService,
 ) : ComponentApiBase(
     services,
-    QrFightComponent::class.java,
     component,
         ControlPermissions.PERMISSION_CONTROL_QR_FIGHT,
         "QR Fight",

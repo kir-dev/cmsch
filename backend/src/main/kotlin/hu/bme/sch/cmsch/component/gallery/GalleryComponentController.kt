@@ -15,7 +15,6 @@ class GalleryComponentController(
     component: GalleryComponent,
 ) : ComponentApiBase(
     services,
-    GalleryComponent::class.java,
     component,
     PERMISSION_CONTROL_GALLERY,
     "Galéria",

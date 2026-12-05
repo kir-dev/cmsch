@@ -16,7 +16,6 @@ class HomeComponentController(
     component: HomeComponent,
 ) : ComponentApiBase(
     services,
-    HomeComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_HOME,
     insertComponentCategory = false,

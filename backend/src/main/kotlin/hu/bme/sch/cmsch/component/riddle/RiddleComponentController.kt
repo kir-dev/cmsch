@@ -15,7 +15,6 @@ class RiddleComponentController(
     component: RiddleComponent,
 ) : ComponentApiBase(
     services,
-    RiddleComponent::class.java,
     component,
     PERMISSION_CONTROL_RIDDLE,
     "Riddleök",

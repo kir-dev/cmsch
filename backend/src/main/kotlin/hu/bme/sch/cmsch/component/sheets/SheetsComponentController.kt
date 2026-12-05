@@ -15,7 +15,6 @@ class SheetsComponentController(
     component: SheetsComponent,
 ) : ComponentApiBase(
     services = services,
-    componentClass = SheetsComponent::class.java,
     component = component,
     permissionToShow = PERMISSION_CONTROL_SHEETS,
     componentCategoryName = "Sheets (beta)",

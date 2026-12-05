@@ -16,7 +16,6 @@ class ProfileComponentController(
     component: ProfileComponent,
 ) : ComponentApiBase(
     services,
-    ProfileComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_PROFILE,
     componentMenuName = "Profil beállítások",

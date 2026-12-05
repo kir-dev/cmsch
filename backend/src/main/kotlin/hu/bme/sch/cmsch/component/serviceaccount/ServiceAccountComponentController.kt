@@ -15,7 +15,6 @@ class ServiceAccountComponentController(
     component: ServiceAccountComponent,
 ) : ComponentApiBase(
     services,
-    ServiceAccountComponent::class.java,
     component,
     ImplicitPermissions.PERMISSION_NOBODY,
     "Service Account",

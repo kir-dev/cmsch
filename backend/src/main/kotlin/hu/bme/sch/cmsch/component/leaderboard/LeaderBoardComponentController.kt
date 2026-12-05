@@ -15,7 +15,6 @@ class LeaderBoardComponentController(
     component: LeaderBoardComponent,
 ) : ComponentApiBase(
     services,
-    LeaderBoardComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_LEADERBOARD,
     componentCategoryName = "Toplista",

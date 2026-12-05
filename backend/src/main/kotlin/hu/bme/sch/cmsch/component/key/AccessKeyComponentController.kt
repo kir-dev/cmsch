@@ -15,7 +15,6 @@ class AccessKeyComponentController(
     component: AccessKeyComponent,
 ) : ComponentApiBase(
     services,
-    AccessKeyComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_EVENTS,
     "Hozzáférési kulcsok",

@@ -15,7 +15,6 @@ class AdmissionComponentController(
     component: AdmissionComponent,
 ) : ComponentApiBase(
     services,
-    AdmissionComponent::class.java,
     component,
         ControlPermissions.PERMISSION_CONTROL_ADMISSION,
         componentCategoryName = "Beléptetés",

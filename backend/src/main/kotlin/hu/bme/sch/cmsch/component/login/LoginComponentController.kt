@@ -16,7 +16,6 @@ class LoginComponentController(
     component: LoginComponent,
 ) : ComponentApiBase(
     services,
-    LoginComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_PROFILE,
     componentMenuName = "Auth beállítások",
@@ -34,7 +33,6 @@ class UnitScopeComponentController(
     component: UnitScopeComponent,
 ) : ComponentApiBase(
     services,
-    UnitScopeComponent::class.java,
     component,
     ControlPermissions.PERMISSION_CONTROL_PROFILE,
     componentMenuName = "Jogviszony beállítások",

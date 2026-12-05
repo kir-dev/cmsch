@@ -17,7 +17,6 @@ class ApplicationComponentController(
     private val env: Environment,
 ) : ComponentApiBase(
     services,
-    ApplicationComponent::class.java,
     component,
         PERMISSION_CONTROL_APP,
         "Admin",
