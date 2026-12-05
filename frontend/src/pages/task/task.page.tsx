@@ -60,12 +60,13 @@ const TaskPage = () => {
 
   const taskSubmissionMutation = useTaskSubmissionMutation()
   const { isLoading, isError, data, isSuccess, refetch } = useTaskFullDetailsQuery(id || 'UNKNOWN')
+  const codePrefilledFor = useRef<string | undefined>(undefined)
   useEffect(() => {
-    if (!isSuccess && data?.submission && data?.task?.format === TaskFormat.CODE) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (isSuccess && data?.submission && data?.task?.format === TaskFormat.CODE && codePrefilledFor.current !== id) {
+      codePrefilledFor.current = id
       setCodeAnswer(data.submission.textAnswer)
     }
-  }, [isSuccess, data])
+  }, [isSuccess, data, id])
 
   if (!id) return <Navigate to={AbsolutePaths.TASKS} />
 
@@ -140,7 +141,10 @@ const TaskPage = () => {
             if (customFormData) {
               formData.append(
                 'textAnswer',
-                customFormData.reduce((acc, current) => acc + current.title + ': ' + current.value.toString() + ` ${current.suffix}\n`, '')
+                customFormData.reduce(
+                  (acc, current) => acc + current.title + ': ' + current.value.toString() + ` ${current.suffix ?? ''}\n`,
+                  ''
+                )
               )
             }
             break
@@ -403,7 +407,7 @@ async function processImageForUpload(file: File, maxWidth = 1920, maxHeight = 19
   const blob: Blob = await new Promise((resolve) => canvas.toBlob((b) => resolve(b || file), outputType, quality))
   if (!blob) return file
 
-  const name = file.name.replace(/\.(jpg|jpeg|png|gif|webp)$/i, outputType === 'image/webp' ? '.webp' : '.jpg')
+  const name = file.name.replace(/\.[^.]*$/, '') + (outputType === 'image/webp' ? '.webp' : '.jpg')
   return new File([blob], name, { type: outputType, lastModified: Date.now() })
 }
 

@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.component.task
 
 import com.fasterxml.jackson.annotation.JsonView
+import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.dto.FullDetails
@@ -8,6 +9,7 @@ import hu.bme.sch.cmsch.dto.Preview
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.TimeService
 import hu.bme.sch.cmsch.util.getUserOrNull
+import hu.bme.sch.cmsch.util.isAvailableForRole
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -27,12 +29,17 @@ class TaskApiController(
 
     private val log = LoggerFactory.getLogger(javaClass)
 
+    private fun hasComponentAccess(user: CmschUser) =
+        taskComponent.minRole.isAvailableForRole(user.role) || user.role.isAdmin
+
     @JsonView(Preview::class)
     @GetMapping("/task")
     fun tasks(auth: Authentication?): TasksView {
         val categories: List<TaskCategoryDto>
 
         val user = auth?.getUserOrNull()
+        if (user != null && !hasComponentAccess(user))
+            return TasksView()
         when (startupPropertyConfig.taskOwnershipMode) {
             OwnershipType.USER -> {
                 user ?: return TasksView()
@@ -65,6 +72,8 @@ class TaskApiController(
         )
 
         val user = auth?.getUserOrNull()
+        if (user != null && !hasComponentAccess(user))
+            return TaskCategoryView(categoryName = "Nem található", tasks = listOf())
         val taskList = when (startupPropertyConfig.taskOwnershipMode) {
             OwnershipType.USER -> {
                 user ?: return TaskCategoryView(
@@ -89,11 +98,19 @@ class TaskApiController(
                 tasks = listOf()
             )
         }
+        if (!user.isAdmin() && !clock.inRange(category.availableFrom, category.availableTo, clock.getTimeInSeconds())) {
+            return TaskCategoryView(
+                categoryName = "Nem található",
+                tasks = listOf()
+            )
+        }
 
         return TaskCategoryView(
             categoryName = category.name,
             description = category.description,
-            tasks = taskList,
+            tasks = taskList.filter {
+                user.isAdmin() || (user.role.value >= it.task.minRole.value && user.role.value <= it.task.maxRole.value)
+            },
             availableFrom = category.availableFrom,
             availableTo = category.availableTo,
             type = category.type
@@ -106,6 +123,8 @@ class TaskApiController(
         val taskOptional = tasks.getById(taskId)
         val user = auth?.getUserOrNull()
             ?: return SingleTaskView(task = null, submission = null)
+        if (!hasComponentAccess(user))
+            return SingleTaskView(task = null, submission = null)
 
         val now = clock.getTimeInSeconds()
         val task = taskOptional.orElse(null)
@@ -117,6 +136,14 @@ class TaskApiController(
 
         if ((user.role.value < task.minRole.value || user.role.value > task.maxRole.value) && !user.isAdmin()) {
             log.warn("User ${user.userName} wants to access protected task '${task.title}'")
+            return SingleTaskView(task = null, submission = null)
+        }
+        val category = tasks.getCategory(task.categoryId)
+        if (category != null && !user.isAdmin() && (
+                    !clock.inRange(category.availableFrom, category.availableTo, now)
+                            || user.role.value < category.minRole.value
+                            || user.role.value > category.maxRole.value)
+        ) {
             return SingleTaskView(task = null, submission = null)
         }
 
@@ -157,6 +184,8 @@ class TaskApiController(
     ): TaskSubmissionResponseDto {
         val user = auth?.getUserOrNull()
             ?: return TaskSubmissionResponseDto(TaskSubmissionStatus.NO_PERMISSION)
+        if (!hasComponentAccess(user))
+            return TaskSubmissionResponseDto(TaskSubmissionStatus.NO_PERMISSION)
 
         return when (startupPropertyConfig.taskOwnershipMode) {
             OwnershipType.USER -> TaskSubmissionResponseDto(tasks.submitTaskForUser(answer, file, user))

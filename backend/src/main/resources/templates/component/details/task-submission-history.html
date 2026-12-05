@@ -40,6 +40,23 @@
 
     <script th:inline="javascript">
 
+        function escapeTaskHistoryHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeTaskHistoryUrl(value) {
+            const url = String(value ?? '').trim();
+            // only http(s) and relative URLs, never javascript: or data:
+            if (/^[a-z][a-z0-9+.-]*:/i.test(url) && !/^https?:/i.test(url))
+                return '#';
+            return url;
+        }
+
         function loadTaskHistory(property) {
             if (document.getElementById(`input${property}`).value === '')
                 return;
@@ -47,12 +64,13 @@
             let result = "";
             const dataArray = JSON.parse(document.getElementById(`input${property}`).value);
             for (id in dataArray) {
+                const contentUrl = escapeTaskHistoryHtml(dataArray[id].contentUrl);
                 result += ` <div class="sub-card ${dataArray[id].adminResponse ? 'admin-response' : ''}">
                             <div class="field-group">
-                                <ins>${dataArray[id].submitterName}</ins> ${dataArray[id].adminResponse ? '[RENDEZŐ]' : '[RÉSZTVEVŐ]'}<br>
-                                <b>Státusz:</b> <ins>${dataArray[id].status}</ins><br>
-                                <b>${dataArray[id].adminResponse ? 'Válasz' : 'Beadás'}:</b> <ins>${dataArray[id].content}</ins><br>
-                                ${dataArray[id].type !== 'TEXT' ? `<a href="${dataArray[id].contentUrl}" target="_blank">${dataArray[id].contentUrl}</a>` : ''}
+                                <ins>${escapeTaskHistoryHtml(dataArray[id].submitterName)}</ins> ${dataArray[id].adminResponse ? '[RENDEZŐ]' : '[RÉSZTVEVŐ]'}<br>
+                                <b>Státusz:</b> <ins>${escapeTaskHistoryHtml(dataArray[id].status)}</ins><br>
+                                <b>${dataArray[id].adminResponse ? 'Válasz' : 'Beadás'}:</b> <ins>${escapeTaskHistoryHtml(dataArray[id].content)}</ins><br>
+                                ${dataArray[id].type !== 'TEXT' ? `<a href="${escapeTaskHistoryHtml(safeTaskHistoryUrl(dataArray[id].contentUrl))}" target="_blank" rel="noopener noreferrer">${contentUrl}</a>` : ''}
                             </div>
                         </div>`;
             }

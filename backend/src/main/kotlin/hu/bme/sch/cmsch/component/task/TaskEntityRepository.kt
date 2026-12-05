@@ -27,8 +27,8 @@ interface TaskEntityRepository : CrudRepository<TaskEntity, Int>,
     fun findAllByTag(tag: String): List<TaskEntity>
     fun findTop1ByTag(tag: String): List<TaskEntity>
 
-    @Query("SELECT NEW hu.bme.sch.cmsch.component.task.TaskCountByCategory(t.categoryId, COUNT(t)) FROM TaskEntity t WHERE t.visible = true AND t.availableFrom < :now AND t.availableTo > :now GROUP BY t.categoryId")
-    fun findTaskCountByCategory(now: Long): List<TaskCountByCategory>
+    @Query("SELECT NEW hu.bme.sch.cmsch.component.task.TaskCountByCategory(t.categoryId, COUNT(t)) FROM TaskEntity t WHERE t.visible = true GROUP BY t.categoryId")
+    fun findTaskCountByCategory(): List<TaskCountByCategory>
 
     fun findAllByVisibleTrueAndCategoryIdOrderByOrder(categoryId: Int): List<TaskEntity>
 

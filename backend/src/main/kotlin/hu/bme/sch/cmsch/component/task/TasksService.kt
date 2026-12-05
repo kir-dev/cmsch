@@ -207,10 +207,16 @@ class TasksService(
     }
 
     fun submitTaskForGroup(answer: TaskSubmissionDto, file: MultipartFile?, user: CmschUser): TaskSubmissionStatus {
-        return withSerializableRetry("task submission") { doSubmitTaskForGroup(answer, file, user) }
+        val storedFile = storeOnce(file)
+        return withSerializableRetry("task submission") { doSubmitTaskForGroup(answer, file, storedFile, user) }
     }
 
-    private fun doSubmitTaskForGroup(answer: TaskSubmissionDto, file: MultipartFile?, user: CmschUser): TaskSubmissionStatus {
+    private fun doSubmitTaskForGroup(
+        answer: TaskSubmissionDto,
+        file: MultipartFile?,
+        storedFile: Lazy<String?>,
+        user: CmschUser
+    ): TaskSubmissionStatus {
         val groupId = user.groupId
             ?: return TaskSubmissionStatus.NO_ASSOCIATE_GROUP
         val task = taskRepository.findById(answer.taskId).orElse(null)
@@ -224,6 +230,7 @@ class TasksService(
             log.warn("User ${user.userName} wants to access protected task '${task.title}'")
             return TaskSubmissionStatus.NO_PERMISSION
         }
+        checkVisibilityAndCategory(task, user, now)?.let { return it }
 
         val previous = submitted.findByTask_IdAndGroupId(answer.taskId, groupId)
         if (previous.isPresent) {
@@ -232,18 +239,24 @@ class TasksService(
                 return TaskSubmissionStatus.ALREADY_APPROVED
             if (!submission.rejected && !taskComponent.resubmissionEnabled)
                 return TaskSubmissionStatus.ALREADY_SUBMITTED
-            return updateSubmission(user, task, answer, file, submission)
+            return updateSubmission(user, task, answer, file, storedFile, submission)
 
         } else {
-            return newSubmission(task, answer, groupId, null, user, file)
+            return newSubmission(task, answer, groupId, null, user, file, storedFile)
         }
     }
 
     fun submitTaskForUser(answer: TaskSubmissionDto, file: MultipartFile?, user: CmschUser): TaskSubmissionStatus {
-        return withSerializableRetry("task submission") { doSubmitTaskForUser(answer, file, user) }
+        val storedFile = storeOnce(file)
+        return withSerializableRetry("task submission") { doSubmitTaskForUser(answer, file, storedFile, user) }
     }
 
-    private fun doSubmitTaskForUser(answer: TaskSubmissionDto, file: MultipartFile?, user: CmschUser): TaskSubmissionStatus {
+    private fun doSubmitTaskForUser(
+        answer: TaskSubmissionDto,
+        file: MultipartFile?,
+        storedFile: Lazy<String?>,
+        user: CmschUser
+    ): TaskSubmissionStatus {
         val task = taskRepository.findById(answer.taskId).orElse(null)
             ?: return TaskSubmissionStatus.INVALID_TASK_ID
 
@@ -255,6 +268,7 @@ class TasksService(
             log.warn("User ${user.userName} wants to access protected task '${task.title}'")
             return TaskSubmissionStatus.NO_PERMISSION
         }
+        checkVisibilityAndCategory(task, user, now)?.let { return it }
 
         val previous = submitted.findByTask_IdAndUserId(answer.taskId, user.id)
         if (previous.isPresent) {
@@ -263,10 +277,10 @@ class TasksService(
                 return TaskSubmissionStatus.ALREADY_APPROVED
             if (!submission.rejected && !taskComponent.resubmissionEnabled)
                 return TaskSubmissionStatus.ALREADY_SUBMITTED
-            return updateSubmission(user, task, answer, file, submission)
+            return updateSubmission(user, task, answer, file, storedFile, submission)
 
         } else {
-            return newSubmission(task, answer, null, user.id, user, file)
+            return newSubmission(task, answer, null, user.id, user, file, storedFile)
         }
     }
 
@@ -276,7 +290,8 @@ class TasksService(
         groupId: Int?,
         userId: Int?,
         user: CmschUser,
-        file: MultipartFile?
+        file: MultipartFile?,
+        storedFile: Lazy<String?>
     ): TaskSubmissionStatus {
 
         val groupName = if (groupId != null) user.groupName else null
@@ -313,7 +328,7 @@ class TasksService(
                 if (file == null || imageFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_IMAGE
 
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_IMAGE
 
                 val submission = SubmittedTaskEntity(
                     0, task, groupId, groupName ?: "",
@@ -338,9 +353,9 @@ class TasksService(
 
             }
             TaskType.BOTH -> {
-                val fileName = file?.let { storageService.saveObjectWithRandomName(target, it) }?.getOrNull() ?: ""
                 if (file != null && imageFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_IMAGE
+                val fileName = if (file != null) storedFile.value ?: return TaskSubmissionStatus.INVALID_IMAGE else ""
 
                 val submission = SubmittedTaskEntity(
                     0, task, groupId, groupName ?: "",
@@ -368,7 +383,7 @@ class TasksService(
                 if (file == null || pdfFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_PDF
 
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_PDF
 
                 val submission = SubmittedTaskEntity(
                     0, task, groupId, groupName ?: "",
@@ -395,7 +410,7 @@ class TasksService(
                 if (file == null || zipFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_ZIP
 
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_ZIP
 
                 val submission = SubmittedTaskEntity(
                     0, task, groupId, groupName ?: "",
@@ -426,6 +441,7 @@ class TasksService(
         task: TaskEntity,
         answer: TaskSubmissionDto,
         file: MultipartFile?,
+        storedFile: Lazy<String?>,
         submission: SubmittedTaskEntity
     ): TaskSubmissionStatus {
 
@@ -454,7 +470,7 @@ class TasksService(
             TaskType.IMAGE -> {
                 if (file == null || imageFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_IMAGE
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_IMAGE
 
                 submission.imageUrlAnswer = fileName
                 submission.rejected = false
@@ -474,9 +490,10 @@ class TasksService(
 
             }
             TaskType.BOTH -> {
-                if (file != null && !imageFileNameInvalid(file)) {
-                    val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
-                    submission.imageUrlAnswer = fileName
+                if (file != null) {
+                    if (imageFileNameInvalid(file))
+                        return TaskSubmissionStatus.INVALID_IMAGE
+                    submission.imageUrlAnswer = storedFile.value ?: return TaskSubmissionStatus.INVALID_IMAGE
                 }
                 submission.textAnswerLob = answer.textAnswer
                 submission.rejected = false
@@ -498,7 +515,7 @@ class TasksService(
             TaskType.ONLY_PDF -> {
                 if (file == null || pdfFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_PDF
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_PDF
 
                 submission.fileUrlAnswer = fileName
                 submission.rejected = false
@@ -520,7 +537,7 @@ class TasksService(
             TaskType.ONLY_ZIP -> {
                 if (file == null || zipFileNameInvalid(file))
                     return TaskSubmissionStatus.INVALID_ZIP
-                val fileName = storageService.saveObjectWithRandomName(target, file).orElse("")
+                val fileName = storedFile.value ?: return TaskSubmissionStatus.INVALID_ZIP
 
                 submission.fileUrlAnswer = fileName
                 submission.rejected = false
@@ -539,6 +556,30 @@ class TasksService(
                 return TaskSubmissionStatus.OK
             }
         }
+    }
+
+    /**
+     * Saves the uploaded file at most once, on first use, so a retried transaction does not store it again.
+     * The value is null when there is no file or the storage could not save it.
+     */
+    private fun storeOnce(file: MultipartFile?): Lazy<String?> = lazy {
+        file?.let { storageService.saveObjectWithRandomName(target, it).getOrNull()?.takeIf { name -> name.isNotBlank() } }
+    }
+
+    private fun checkVisibilityAndCategory(task: TaskEntity, user: CmschUser, now: Long): TaskSubmissionStatus? {
+        if (!task.visible)
+            return TaskSubmissionStatus.INVALID_TASK_ID
+        if (user.isAdmin())
+            return null
+        val category = categories.findAllByCategoryId(task.categoryId).firstOrNull()
+            ?: return null
+        if (category.availableFrom > now || category.availableTo < now)
+            return TaskSubmissionStatus.TOO_EARLY_OR_LATE
+        if (user.role.value < category.minRole.value || user.role.value > category.maxRole.value) {
+            log.warn("User ${user.userName} wants to submit to protected category '${category.name}'")
+            return TaskSubmissionStatus.NO_PERMISSION
+        }
+        return null
     }
 
     private fun imageFileNameInvalid(file: MultipartFile): Boolean {
@@ -565,7 +606,7 @@ class TasksService(
         val submissionSummaries = submitted.findSubmissionSummaryByGroupId(groupId)
         val submissionByCategory = submissionSummaries.associateBy({ it.categoryId }, { it })
 
-        val taskCountList = taskRepository.findTaskCountByCategory(now)
+        val taskCountList = taskRepository.findTaskCountByCategory()
         val taskCountByCategory = taskCountList.associate { it.categoryId to it.count.toInt() }
 
         val allCategories = if (advertisedOnly) {
@@ -601,7 +642,7 @@ class TasksService(
         val submissionSummaries = submitted.findSubmissionSummaryByUserId(userId)
         val submissionByCategory = submissionSummaries.associateBy({ it.categoryId }, { it })
 
-        val taskCountList = taskRepository.findTaskCountByCategory(now)
+        val taskCountList = taskRepository.findTaskCountByCategory()
         val taskCountByCategory = taskCountList.associate { it.categoryId to it.count.toInt() }
 
         val allCategories = categories.findAllByAvailableFromLessThanAndAvailableToGreaterThan(now, now)
