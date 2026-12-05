@@ -895,7 +895,7 @@ GET /admin/control/my-debts/create -> 200 view=admin403 model=[context, menu, pe
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/create, required permission: NOBODY
 GET /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/delete/1, required permission: NOBODY
-GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts/ model=[]
+GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts model=[]
 GET /admin/control/my-debts/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/edit/1, required permission: NOBODY
 GET /admin/control/my-debts/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
@@ -1476,7 +1476,7 @@ GET /admin/control/stamps/create -> 200 view=admin403 model=[context, menu, perm
     audit: UNAUTH | token | Unauthorized request to GET /stamps/create, required permission: NOBODY
 GET /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | token | Unauthorized request to GET /stamps/delete/1, required permission: NOBODY
-GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps/ model=[]
+GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps model=[]
 GET /admin/control/stamps/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | token | Unauthorized request to GET /stamps/edit/1, required permission: NOBODY
 GET /admin/control/stamps/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]

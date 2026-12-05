@@ -19,7 +19,7 @@ GET /admin/control/admission-by-form/create -> 200 view=admin403 model=[context,
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/create, required permission: NOBODY
 GET /admin/control/admission-by-form/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/delete/1, required permission: NOBODY
-GET /admin/control/admission-by-form/duplicate/1 -> 302 redirect=/admin/control/admission-by-form/ model=[]
+GET /admin/control/admission-by-form/duplicate/1 -> 302 redirect=/admin/control/admission-by-form model=[]
 GET /admin/control/admission-by-form/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/edit/1, required permission: NOBODY
 GET /admin/control/admission-by-form/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -71,7 +71,7 @@ GET /admin/control/bounty-points/create -> 200 view=admin403 model=[context, men
     audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/create, required permission: NOBODY
 GET /admin/control/bounty-points/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/delete/1, required permission: NOBODY
-GET /admin/control/bounty-points/duplicate/1 -> 302 redirect=/admin/control/bounty-points/ model=[]
+GET /admin/control/bounty-points/duplicate/1 -> 302 redirect=/admin/control/bounty-points model=[]
 GET /admin/control/bounty-points/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | bounty | Unauthorized request to GET /bounty-points/edit/1, required permission: NOBODY
 GET /admin/control/bounty-points/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -125,7 +125,7 @@ GET /admin/control/check-ratings/create -> 200 view=admin403 model=[context, men
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/create, required permission: NOBODY
 GET /admin/control/check-ratings/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/delete/1, required permission: NOBODY
-GET /admin/control/check-ratings/duplicate/1 -> 302 redirect=/admin/control/check-ratings/ model=[]
+GET /admin/control/check-ratings/duplicate/1 -> 302 redirect=/admin/control/check-ratings model=[]
 GET /admin/control/check-ratings/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/edit/1, required permission: NOBODY
 GET /admin/control/check-ratings/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -291,7 +291,7 @@ GET /admin/control/debts-by-group/create -> 200 view=admin403 model=[context, me
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/create, required permission: NOBODY
 GET /admin/control/debts-by-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/delete/1, required permission: NOBODY
-GET /admin/control/debts-by-group/duplicate/1 -> 302 redirect=/admin/control/debts-by-group/ model=[]
+GET /admin/control/debts-by-group/duplicate/1 -> 302 redirect=/admin/control/debts-by-group model=[]
 GET /admin/control/debts-by-group/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Csoport Tartozása view=debts-by-group editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=cfbf3ae8ff99
 GET /admin/control/debts-by-group/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
 GET /admin/control/debts-by-group/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -306,7 +306,7 @@ GET /admin/control/debts-by-users/create -> 200 view=admin403 model=[context, me
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-users/create, required permission: NOBODY
 GET /admin/control/debts-by-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-users/delete/1, required permission: NOBODY
-GET /admin/control/debts-by-users/duplicate/1 -> 302 redirect=/admin/control/debts-by-users/ model=[]
+GET /admin/control/debts-by-users/duplicate/1 -> 302 redirect=/admin/control/debts-by-users model=[]
 GET /admin/control/debts-by-users/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Tartozás view=debts-by-users editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=38fc1762bd1d
 GET /admin/control/debts-by-users/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
 GET /admin/control/debts-by-users/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -339,7 +339,7 @@ GET /admin/control/debts-of-my-group/show/1 -> 200 view=admin403 model=[context,
 GET /admin/control/debts/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /debts/create, required permission: NOBODY
 GET /admin/control/debts/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Tranzakció view=debts id=1 type=text/html body=d7af8350f04c
-GET /admin/control/debts/duplicate/1 -> 302 redirect=/admin/control/debts/ model=[]
+GET /admin/control/debts/duplicate/1 -> 302 redirect=/admin/control/debts model=[]
 GET /admin/control/debts/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Tranzakció view=debts editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=abaaf58a5e01
 GET /admin/control/debts/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
 GET /admin/control/debts/export/csv -> 200 type=application/octet-stream body=9bc7246bd442 disposition=attachment; filename="debts-export.csv"
@@ -368,7 +368,7 @@ GET /admin/control/errorlog -> 200 view=overview4 model=[allControlActions, butt
 GET /admin/control/errorlog/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=<volatile>
     audit: UNAUTH | errorlog | Unauthorized request to GET /errorlog/create, required permission: NOBODY
 GET /admin/control/errorlog/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Hibaüzenet view=errorlog error=Object with this id was not found in the database id=1 type=text/html body=<volatile>
-GET /admin/control/errorlog/duplicate/1 -> 302 redirect=/admin/control/errorlog/ model=[]
+GET /admin/control/errorlog/duplicate/1 -> 302 redirect=/admin/control/errorlog model=[]
 GET /admin/control/errorlog/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=<volatile>
     audit: UNAUTH | errorlog | Unauthorized request to GET /errorlog/edit/1, required permission: NOBODY
 GET /admin/control/errorlog/entity/ErrorLogEntity -> 302 redirect=/admin/control/entity/ErrorLogEntity model=[]
@@ -412,7 +412,7 @@ GET /admin/control/form-votes/create -> 200 view=admin403 model=[context, menu, 
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/create, required permission: NOBODY
 GET /admin/control/form-votes/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/delete/1, required permission: NOBODY
-GET /admin/control/form-votes/duplicate/1 -> 302 redirect=/admin/control/form-votes/ model=[]
+GET /admin/control/form-votes/duplicate/1 -> 302 redirect=/admin/control/form-votes model=[]
 GET /admin/control/form-votes/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/edit/1, required permission: NOBODY
 GET /admin/control/form-votes/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -472,7 +472,7 @@ GET /admin/control/group-toplist/create -> 200 view=admin403 model=[context, men
     audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/create, required permission: NOBODY
 GET /admin/control/group-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/delete/1, required permission: NOBODY
-GET /admin/control/group-toplist/duplicate/1 -> 302 redirect=/admin/control/group-toplist/ model=[]
+GET /admin/control/group-toplist/duplicate/1 -> 302 redirect=/admin/control/group-toplist model=[]
 GET /admin/control/group-toplist/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/edit/1, required permission: NOBODY
 GET /admin/control/group-toplist/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -522,7 +522,7 @@ GET /admin/control/locations -> 200 view=overview4 model=[allControlActions, but
 GET /admin/control/locations/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | location | Unauthorized request to GET /locations/create, required permission: NOBODY
 GET /admin/control/locations/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Pozíció view=locations error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
-GET /admin/control/locations/duplicate/1 -> 302 redirect=/admin/control/locations/ model=[]
+GET /admin/control/locations/duplicate/1 -> 302 redirect=/admin/control/locations model=[]
 GET /admin/control/locations/edit/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/locations/entity/Location -> 302 redirect=/admin/control/entity/Location model=[]
 GET /admin/control/locations/export/csv -> EXCEPTION CsvWriteException: Schema specified that header line is to be written; but contains no column names
@@ -559,7 +559,7 @@ GET /admin/control/my-debts/create -> 200 view=admin403 model=[context, menu, pe
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/create, required permission: NOBODY
 GET /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/delete/1, required permission: NOBODY
-GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts/ model=[]
+GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts model=[]
 GET /admin/control/my-debts/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/edit/1, required permission: NOBODY
 GET /admin/control/my-debts/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
@@ -595,7 +595,7 @@ GET /admin/control/permission-groups-assign/create -> 200 view=admin403 model=[c
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/create, required permission: NOBODY
 GET /admin/control/permission-groups-assign/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/delete/1, required permission: NOBODY
-GET /admin/control/permission-groups-assign/duplicate/1 -> 302 redirect=/admin/control/permission-groups-assign/ model=[]
+GET /admin/control/permission-groups-assign/duplicate/1 -> 302 redirect=/admin/control/permission-groups-assign model=[]
 GET /admin/control/permission-groups-assign/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/edit/1, required permission: NOBODY
 GET /admin/control/permission-groups-assign/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -614,7 +614,7 @@ GET /admin/control/permission-groups-for-users/create -> 200 view=admin403 model
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/create, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/delete/1, required permission: NOBODY
-GET /admin/control/permission-groups-for-users/duplicate/1 -> 302 redirect=/admin/control/permission-groups-for-users/ model=[]
+GET /admin/control/permission-groups-for-users/duplicate/1 -> 302 redirect=/admin/control/permission-groups-for-users model=[]
 GET /admin/control/permission-groups-for-users/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/edit/1, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -699,7 +699,7 @@ GET /admin/control/race-category-stat/create -> 200 view=admin403 model=[context
     audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/create, required permission: NOBODY
 GET /admin/control/race-category-stat/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/delete/1, required permission: NOBODY
-GET /admin/control/race-category-stat/duplicate/1 -> 302 redirect=/admin/control/race-category-stat/ model=[]
+GET /admin/control/race-category-stat/duplicate/1 -> 302 redirect=/admin/control/race-category-stat model=[]
 GET /admin/control/race-category-stat/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | race | Unauthorized request to GET /race-category-stat/edit/1, required permission: NOBODY
 GET /admin/control/race-category-stat/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -716,7 +716,7 @@ GET /admin/control/race-leaderboard/create -> 200 view=admin403 model=[context, 
     audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/create, required permission: NOBODY
 GET /admin/control/race-leaderboard/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/delete/1, required permission: NOBODY
-GET /admin/control/race-leaderboard/duplicate/1 -> 302 redirect=/admin/control/race-leaderboard/ model=[]
+GET /admin/control/race-leaderboard/duplicate/1 -> 302 redirect=/admin/control/race-leaderboard model=[]
 GET /admin/control/race-leaderboard/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | race | Unauthorized request to GET /race-leaderboard/edit/1, required permission: NOBODY
 GET /admin/control/race-leaderboard/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -738,7 +738,7 @@ GET /admin/control/rate-tasks -> 200 view=overview4 model=[allControlActions, bu
 GET /admin/control/rate-tasks/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | task | Unauthorized request to GET /rate-tasks/create, required permission: NOBODY
 GET /admin/control/rate-tasks/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Értékelés view=rate-tasks id=1 type=text/html body=1259d025c4eb
-GET /admin/control/rate-tasks/duplicate/1 -> 302 redirect=/admin/control/rate-tasks/ model=[]
+GET /admin/control/rate-tasks/duplicate/1 -> 302 redirect=/admin/control/rate-tasks model=[]
 GET /admin/control/rate-tasks/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Értékelés view=rate-tasks editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=8bf5ccdd8583
 GET /admin/control/rate-tasks/entity/SubmittedTask -> 302 redirect=/admin/control/entity/SubmittedTask model=[]
 GET /admin/control/rate-tasks/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -753,7 +753,7 @@ GET /admin/control/raw-token-properties -> 200 view=overview4 model=[allControlA
 GET /admin/control/raw-token-properties/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /raw-token-properties/create, required permission: NOBODY
 GET /admin/control/raw-token-properties/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Nyers beolvasás view=raw-token-properties id=1 type=text/html body=52d90533c07c
-GET /admin/control/raw-token-properties/duplicate/1 -> 302 redirect=/admin/control/raw-token-properties/ model=[]
+GET /admin/control/raw-token-properties/duplicate/1 -> 302 redirect=/admin/control/raw-token-properties model=[]
 GET /admin/control/raw-token-properties/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /raw-token-properties/edit/1, required permission: NOBODY
 GET /admin/control/raw-token-properties/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -778,7 +778,7 @@ GET /admin/control/riddles-by-groups -> 200 view=overview4 model=[allControlActi
 GET /admin/control/riddles-by-groups/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-groups/create, required permission: NOBODY
 GET /admin/control/riddles-by-groups/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Riddle beadás csoportonként view=riddles-by-groups error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
-GET /admin/control/riddles-by-groups/duplicate/1 -> 302 redirect=/admin/control/riddles-by-groups/ model=[]
+GET /admin/control/riddles-by-groups/duplicate/1 -> 302 redirect=/admin/control/riddles-by-groups model=[]
 GET /admin/control/riddles-by-groups/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-groups/edit/1, required permission: NOBODY
 GET /admin/control/riddles-by-groups/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -793,7 +793,7 @@ GET /admin/control/riddles-by-users -> 200 view=overview4 model=[allControlActio
 GET /admin/control/riddles-by-users/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-users/create, required permission: NOBODY
 GET /admin/control/riddles-by-users/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
-GET /admin/control/riddles-by-users/duplicate/1 -> 302 redirect=/admin/control/riddles-by-users/ model=[]
+GET /admin/control/riddles-by-users/duplicate/1 -> 302 redirect=/admin/control/riddles-by-users model=[]
 GET /admin/control/riddles-by-users/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles-by-users/edit/1, required permission: NOBODY
 GET /admin/control/riddles-by-users/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -834,7 +834,7 @@ GET /admin/control/script-results/back -> 302 redirect=/admin/control/scripts mo
 GET /admin/control/script-results/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | script | Unauthorized request to GET /script-results/create, required permission: NOBODY
 GET /admin/control/script-results/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Script log view=script-results id=1 type=text/html body=858a55d91f3d
-GET /admin/control/script-results/duplicate/1 -> 302 redirect=/admin/control/script-results/ model=[]
+GET /admin/control/script-results/duplicate/1 -> 302 redirect=/admin/control/script-results model=[]
 GET /admin/control/script-results/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Script log view=script-results editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=420677c53df9
 GET /admin/control/script-results/entity/ScriptResult -> 302 redirect=/admin/control/entity/ScriptResult model=[]
 GET /admin/control/script-results/export/csv -> 200 type=application/octet-stream body=9bacc94a16cc disposition=attachment; filename="script-results-export.csv"
@@ -860,7 +860,7 @@ GET /admin/control/sell-food/create -> 200 view=admin403 model=[context, menu, p
     audit: UNAUTH | debt | Unauthorized request to GET /sell-food/create, required permission: NOBODY
 GET /admin/control/sell-food/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-food/delete/1, required permission: NOBODY
-GET /admin/control/sell-food/duplicate/1 -> 302 redirect=/admin/control/sell-food/ model=[]
+GET /admin/control/sell-food/duplicate/1 -> 302 redirect=/admin/control/sell-food model=[]
 GET /admin/control/sell-food/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-food/edit/1, required permission: NOBODY
 GET /admin/control/sell-food/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
@@ -876,7 +876,7 @@ GET /admin/control/sell-merch/create -> 200 view=admin403 model=[context, menu, 
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/create, required permission: NOBODY
 GET /admin/control/sell-merch/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/delete/1, required permission: NOBODY
-GET /admin/control/sell-merch/duplicate/1 -> 302 redirect=/admin/control/sell-merch/ model=[]
+GET /admin/control/sell-merch/duplicate/1 -> 302 redirect=/admin/control/sell-merch model=[]
 GET /admin/control/sell-merch/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/edit/1, required permission: NOBODY
 GET /admin/control/sell-merch/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
@@ -892,7 +892,7 @@ GET /admin/control/sell-products/create -> 200 view=admin403 model=[context, men
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/create, required permission: NOBODY
 GET /admin/control/sell-products/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/delete/1, required permission: NOBODY
-GET /admin/control/sell-products/duplicate/1 -> 302 redirect=/admin/control/sell-products/ model=[]
+GET /admin/control/sell-products/duplicate/1 -> 302 redirect=/admin/control/sell-products model=[]
 GET /admin/control/sell-products/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/edit/1, required permission: NOBODY
 GET /admin/control/sell-products/entity/Product -> 302 redirect=/admin/control/entity/Product model=[]
@@ -934,7 +934,7 @@ GET /admin/control/signup-responses -> 200 view=overview4 model=[allControlActio
 GET /admin/control/signup-responses/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | form | Unauthorized request to GET /signup-responses/create, required permission: NOBODY
 GET /admin/control/signup-responses/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Kitöltés view=signup-responses id=1 type=text/html body=7d7fb669bf00
-GET /admin/control/signup-responses/duplicate/1 -> 302 redirect=/admin/control/signup-responses/ model=[]
+GET /admin/control/signup-responses/duplicate/1 -> 302 redirect=/admin/control/signup-responses model=[]
 GET /admin/control/signup-responses/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Kitöltés view=signup-responses editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=9cd5d5ace1ee
 GET /admin/control/signup-responses/entity/Response -> 302 redirect=/admin/control/entity/Response model=[]
 GET /admin/control/signup-responses/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -950,7 +950,7 @@ GET /admin/control/stamps/create -> 200 view=admin403 model=[context, menu, perm
     audit: UNAUTH | token | Unauthorized request to GET /stamps/create, required permission: NOBODY
 GET /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /stamps/delete/1, required permission: NOBODY
-GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps/ model=[]
+GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps model=[]
 GET /admin/control/stamps/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /stamps/edit/1, required permission: NOBODY
 GET /admin/control/stamps/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -974,7 +974,7 @@ GET /admin/control/submitted-tasks -> 200 view=overview4 model=[allControlAction
 GET /admin/control/submitted-tasks/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | task | Unauthorized request to GET /submitted-tasks/create, required permission: NOBODY
 GET /admin/control/submitted-tasks/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Nyers beadás view=submitted-tasks id=1 type=text/html body=17e48e5ef119
-GET /admin/control/submitted-tasks/duplicate/1 -> 302 redirect=/admin/control/submitted-tasks/ model=[]
+GET /admin/control/submitted-tasks/duplicate/1 -> 302 redirect=/admin/control/submitted-tasks model=[]
 GET /admin/control/submitted-tasks/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Nyers beadás view=submitted-tasks editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=e6ec4da60301
 GET /admin/control/submitted-tasks/entity/SubmittedTask -> 302 redirect=/admin/control/entity/SubmittedTask model=[]
 GET /admin/control/submitted-tasks/export/csv -> 200 type=application/octet-stream body=3ea7477e7158 disposition=attachment; filename="submitted-tasks-export.csv"
@@ -1001,8 +1001,8 @@ GET /admin/control/support/create -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | support | Unauthorized request to GET /support/create, required permission: NOBODY
 GET /admin/control/support/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | support | Unauthorized request to GET /support/delete/1, required permission: NOBODY
-GET /admin/control/support/duplicate/1 -> 302 redirect=/admin/control/support/ model=[]
-GET /admin/control/support/edit/1 -> 302 redirect=/admin/control/support/ model=[]
+GET /admin/control/support/duplicate/1 -> 302 redirect=/admin/control/support model=[]
+GET /admin/control/support/edit/1 -> 302 redirect=/admin/control/support model=[]
 GET /admin/control/support/entity/SupportThread -> 302 redirect=/admin/control/entity/SupportThread model=[]
 GET /admin/control/support/export/csv -> EXCEPTION CsvWriteException: Schema specified that header line is to be written; but contains no column names
 GET /admin/control/support/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1037,7 +1037,7 @@ GET /admin/control/team-introductions/create -> 200 view=admin403 model=[context
     audit: UNAUTH | team | Unauthorized request to GET /team-introductions/create, required permission: NOBODY
 GET /admin/control/team-introductions/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | team | Unauthorized request to GET /team-introductions/delete/1, required permission: NOBODY
-GET /admin/control/team-introductions/duplicate/1 -> 302 redirect=/admin/control/team-introductions/ model=[]
+GET /admin/control/team-introductions/duplicate/1 -> 302 redirect=/admin/control/team-introductions model=[]
 GET /admin/control/team-introductions/edit/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/team-introductions/entity/TeamIntroduction -> 302 redirect=/admin/control/entity/TeamIntroduction model=[]
 GET /admin/control/team-introductions/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -1080,9 +1080,9 @@ GET /admin/control/tinder-answer/resource -> 200 view=admin403 model=[context, m
     audit: UNAUTH | communities | Unauthorized request to GET /tinder-answer/resource, required permission: NOBODY
 GET /admin/control/tinder-answer/show/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/tinder-interactions -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionDelete, permissionEdit, permissionShow, showStats, tableData, title, titleSingular, user, userContext, view] title=Interakciók view=tinder-interactions importEnabled=false exportEnabled=false type=text/html body=ca0530ae962b
-GET /admin/control/tinder-interactions/create -> 302 redirect=/admin/control/tinder-interactions/ model=[]
+GET /admin/control/tinder-interactions/create -> 302 redirect=/admin/control/tinder-interactions model=[]
 GET /admin/control/tinder-interactions/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Interakció view=tinder-interactions error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
-GET /admin/control/tinder-interactions/duplicate/1 -> 302 redirect=/admin/control/tinder-interactions/ model=[]
+GET /admin/control/tinder-interactions/duplicate/1 -> 302 redirect=/admin/control/tinder-interactions model=[]
 GET /admin/control/tinder-interactions/edit/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/tinder-interactions/entity/TinderInteraction -> 302 redirect=/admin/control/entity/TinderInteraction model=[]
 GET /admin/control/tinder-interactions/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
@@ -1108,7 +1108,7 @@ GET /admin/control/token-properties-of-groups/create -> 200 view=admin403 model=
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/create, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/delete/1, required permission: NOBODY
-GET /admin/control/token-properties-of-groups/duplicate/1 -> 302 redirect=/admin/control/token-properties-of-groups/ model=[]
+GET /admin/control/token-properties-of-groups/duplicate/1 -> 302 redirect=/admin/control/token-properties-of-groups model=[]
 GET /admin/control/token-properties-of-groups/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1124,7 +1124,7 @@ GET /admin/control/token-properties-team/create -> 200 view=admin403 model=[cont
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/create, required permission: NOBODY
 GET /admin/control/token-properties-team/delete/-1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/delete/-1, required permission: NOBODY
-GET /admin/control/token-properties-team/duplicate/-1 -> 302 redirect=/admin/control/token-properties-team/ model=[]
+GET /admin/control/token-properties-team/duplicate/-1 -> 302 redirect=/admin/control/token-properties-team model=[]
 GET /admin/control/token-properties-team/edit/-1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/edit/-1, required permission: NOBODY
 GET /admin/control/token-properties-team/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1138,7 +1138,7 @@ GET /admin/control/token-properties-type -> 200 view=overview4 model=[allControl
 GET /admin/control/token-properties-type/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-type/create, required permission: NOBODY
 GET /admin/control/token-properties-type/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
-GET /admin/control/token-properties-type/duplicate/1 -> 302 redirect=/admin/control/token-properties-type/ model=[]
+GET /admin/control/token-properties-type/duplicate/1 -> 302 redirect=/admin/control/token-properties-type model=[]
 GET /admin/control/token-properties-type/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-type/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-type/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1152,7 +1152,7 @@ GET /admin/control/token-properties-user -> 200 view=overview4 model=[allControl
 GET /admin/control/token-properties-user/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-user/create, required permission: NOBODY
 GET /admin/control/token-properties-user/delete/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
-GET /admin/control/token-properties-user/duplicate/1 -> 302 redirect=/admin/control/token-properties-user/ model=[]
+GET /admin/control/token-properties-user/duplicate/1 -> 302 redirect=/admin/control/token-properties-user model=[]
 GET /admin/control/token-properties-user/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-user/edit/1, required permission: NOBODY
 GET /admin/control/token-properties-user/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1181,7 +1181,7 @@ GET /admin/control/track-group/create -> 200 view=admin403 model=[context, menu,
     audit: UNAUTH | location | Unauthorized request to GET /track-group/create, required permission: NOBODY
 GET /admin/control/track-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | location | Unauthorized request to GET /track-group/delete/1, required permission: NOBODY
-GET /admin/control/track-group/duplicate/1 -> 302 redirect=/admin/control/track-group/ model=[]
+GET /admin/control/track-group/duplicate/1 -> 302 redirect=/admin/control/track-group model=[]
 GET /admin/control/track-group/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | location | Unauthorized request to GET /track-group/edit/1, required permission: NOBODY
 GET /admin/control/track-group/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1197,7 +1197,7 @@ GET /admin/control/track-sold/create -> 200 view=admin403 model=[context, menu, 
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/create, required permission: NOBODY
 GET /admin/control/track-sold/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/delete/1, required permission: NOBODY
-GET /admin/control/track-sold/duplicate/1 -> 302 redirect=/admin/control/track-sold/ model=[]
+GET /admin/control/track-sold/duplicate/1 -> 302 redirect=/admin/control/track-sold model=[]
 GET /admin/control/track-sold/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/edit/1, required permission: NOBODY
 GET /admin/control/track-sold/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1217,7 +1217,7 @@ GET /admin/control/user-toplist/create -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/create, required permission: NOBODY
 GET /admin/control/user-toplist/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/delete/1, required permission: NOBODY
-GET /admin/control/user-toplist/duplicate/1 -> 302 redirect=/admin/control/user-toplist/ model=[]
+GET /admin/control/user-toplist/duplicate/1 -> 302 redirect=/admin/control/user-toplist model=[]
 GET /admin/control/user-toplist/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/edit/1, required permission: NOBODY
 GET /admin/control/user-toplist/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]

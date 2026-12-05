@@ -377,7 +377,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         if (!editEnabled)
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
         if (entity.isEmpty)
@@ -416,7 +416,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         if (createEnabled.not())
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         return renderDetails(model, user, null, null, editMode = false)
     }
@@ -430,7 +430,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         if (duplicateEnabled.not())
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
         if (entity.isEmpty)
@@ -600,7 +600,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         if (!editEnabled)
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val newValues = StringBuilder("entity new value: ")
         updateEntity(descriptor, user, actualEntity, dto, newValues, multipartRequest)
