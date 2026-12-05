@@ -617,7 +617,7 @@ GET /admin/control/permission-groups-assign/purge -> 200 view=admin403 model=[co
 GET /admin/control/permission-groups-assign/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/resource, required permission: NOBODY
 GET /admin/control/permission-groups-assign/show/1 -> 302 redirect=/admin/control/permission-groups-assign model=[]
-GET /admin/control/permission-groups-assign/1 -> EXCEPTION NoSuchElementException: No value present
+GET /admin/control/permission-groups-assign/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/permission-groups-assign/1/back -> 302 redirect=/admin/control/permission-groups-for-users/1 model=[]
 GET /admin/control/permission-groups-for-users -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Jogkör felhasználói view=permission-groups-for-users importEnabled=false exportEnabled=false type=text/html body=6a8c7b727e10
 GET /admin/control/permission-groups-for-users/back -> 302 redirect=/admin/control/permission-groups model=[]
@@ -636,7 +636,7 @@ GET /admin/control/permission-groups-for-users/purge -> 200 view=admin403 model=
 GET /admin/control/permission-groups-for-users/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/resource, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/show/1 -> 302 redirect=/admin/control/permission-groups-for-users model=[]
-GET /admin/control/permission-groups-for-users/1 -> EXCEPTION NoSuchElementException: No value present
+GET /admin/control/permission-groups-for-users/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
 GET /admin/control/permission-groups-for-users/1/assign-permissions -> 302 redirect=/admin/control/permission-groups-assign/1 model=[]
 GET /admin/control/permission-groups/create -> 200 view=details model=[adminPermissionList, adminPermissions, context, customPermissionList, customPermissions, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, staffPermissionList, staffPermissions, title, user, userContext, view] title=Jogkör view=permission-groups editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=e8020bd874e2
 GET /admin/control/permission-groups/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Jogkör view=permission-groups error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95

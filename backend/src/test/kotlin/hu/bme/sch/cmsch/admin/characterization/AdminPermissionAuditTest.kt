@@ -610,6 +610,19 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    @Test
+    fun permissionGroupViewPagesMissingIdIsNotFound() {
+        val assignPage = perform(superuser, get("/admin/control/permission-groups-assign/999999"))
+        val usersPage = perform(superuser, get("/admin/control/permission-groups-for-users/999999"))
+
+        checkAll(
+            { assertView(assignPage, "admin404") },
+            { assertAudit(assignPage) },
+            { assertView(usersPage, "admin404") },
+            { assertAudit(usersPage) },
+        )
+    }
+
     // ---------------------------------------------------------------- A4: form sheets refresh
 
     @Test

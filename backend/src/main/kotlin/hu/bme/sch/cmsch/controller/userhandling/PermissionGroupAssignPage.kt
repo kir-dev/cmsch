@@ -108,7 +108,12 @@ class PermissionGroupAssignPage(
             return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
-        val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).orElseThrow() }
+        val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).getOrNull() }
+        if (permissionGroup == null) {
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
+        }
 
         val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) {
