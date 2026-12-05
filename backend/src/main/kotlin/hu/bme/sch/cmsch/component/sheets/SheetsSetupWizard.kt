@@ -215,8 +215,8 @@ class SheetsSetupWizard(
     private fun formValidateRequest(token: String, url: String, name: String, formId: Int): SheetsUpdateStatus {
         val forms = formRepository.orElseThrow()
         val formEntity = platformTransactionManager.transaction(readOnly = true) {
-            forms.findById(formId).getOrNull() ?: return SheetsUpdateStatus.FORM_NOT_FOUND
-        }
+            forms.findById(formId).getOrNull()
+        } ?: return SheetsUpdateStatus.FORM_NOT_FOUND
 
         val formStruct = formStructReader.readValue<List<FormElement>>(formEntity.formJson)
         val columns = formStruct.map { it.label }

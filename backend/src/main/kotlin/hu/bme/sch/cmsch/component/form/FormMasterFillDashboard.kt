@@ -177,9 +177,9 @@ class FormMasterFillDashboard(
             throw IllegalStateException("Insufficient permissions")
         }
 
-        platformTransactionManager.transaction(readOnly = false) {
+        val formNotFound = platformTransactionManager.transaction(readOnly = false) {
             val form = formRepository.findById(formId).getOrNull()
-                ?: return dashboardPage(FORM_MASTER_FILL, -1, "Űrlap nem található!")
+                ?: return@transaction true
             val formStruct = objectMapper.readerFor(object : TypeReference<List<FormElement>>() {})
                 .readValue<List<FormElement>>(form.formJson)
 
@@ -213,8 +213,10 @@ class FormMasterFillDashboard(
 
             responseRepository.save(responseEntity)
             listeners.forEach { it.onFormSubmitted(user, form, responseEntity) }
+            false
         }
-
+        if (formNotFound)
+            return dashboardPage(FORM_MASTER_FILL, -1, "Űrlap nem található!")
 
         return dashboardPage("$FORM_MASTER_FILL/form/$formId", 2, "Beküldés sikeres!")
     }
