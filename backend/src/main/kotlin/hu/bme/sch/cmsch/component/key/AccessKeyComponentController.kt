@@ -35,7 +35,7 @@ A beváltás önmagában csak felhasználttá teszi a kulcsot; csoportot és sze
 | Mező a kulcs sorában | Hatás beváltáskor |
 | --- | --- |
 | **Csoport átállítása** + **Csoport neve** | a felhasználó csoportja erre a névre áll be. A névnek pontosan egyeznie kell egy létező csoporttal (a **Csoportok** menüben láthatók), különben a csoport nem változik, viszont a kód elhasználódik. |
-| **Szerep átállítása** + **Szerepkör** | a felhasználó szerepe erre áll be (`BASIC`-tól `SUPERUSER`-ig). |
+| **Szerep átállítása** + **Szerepkör** | a felhasználó szerepe erre emelkedik (`BASIC`, `ATTENDEE` vagy `PRIVILEGED`). Magasabb szerepet nem vesz el: akinek már ennél magasabb a szerepe, annak nem változik. `STAFF` vagy magasabb szerepkörű kulcs nem váltható be. |
 
 Beváltáskor a **Felhasználó ID-je**, a **Felhasználó neve** és a **Mikor használta fel** mezők kitöltődnek; a név és az idő csak napló, a **Felhasználó ID-je** dönti el, hogy a kód fel van-e használva. Ha ezt visszaírod 0-ra, a kód újra beváltható.
 
@@ -43,7 +43,7 @@ Beváltáskor a **Felhasználó ID-je**, a **Felhasználó neve** és a **Mikor 
 
 - Egy **Kulcs** csak egyszer érvényes, és pontos egyezéssel keresődik: a beírt szöveg elejéről és végéről a szóköz levágódik, de a kis- és nagybetű számít.
 - Ha az **Egy felhasználó többet is beválthat** ki van kapcsolva, aki már beváltott egy kódot, az semmilyen további kódot nem tud beváltani (ilyenkor a **Te már használtál fel hibaüzenet** jön).
-- A **Szerepkör** valódi jogosultságot ad, akár `SUPERUSER`-ig, ezért a kulcs gyakorlatilag jelszó: csak annak add oda, akit fel akarsz jogosítani.
+- A **Szerepkör** valódi jogosultságot ad (legfeljebb `PRIVILEGED`-ig), ezért a kulcs gyakorlatilag jelszó: csak annak add oda, akit fel akarsz jogosítani.
 - A hibaüzenetek külön beállításokként átírhatók: **Hibás kód hibaüzenet**, **Kód be lett váltva hibaüzenet**, **Nem lett bejelentkezve hibaüzenet** (bejelentkezés nélkül nem lehet beváltani), **Te már használtál fel hibaüzenet**, **Kikapcsolt hibaüzenet**.
 - A **Lehet beváltani** kikapcsolásakor a beváltó oldal figyelmeztetést mutat, beküldésre pedig a **Kikapcsolt hibaüzenet** szövege jön vissza.
 - A kulcsok listája CSV-ben importálható és exportálható, egy sorról pedig a **Másolat készítése** gombbal készíthető új kulcs.

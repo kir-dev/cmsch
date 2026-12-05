@@ -7,7 +7,7 @@
   insertComponentCategory: true
   componentCategory: "AccessKeyComponent"
   docsTitle: "Hozzáférési kulcsok Dokumentáció"
-  documentationMarkdown: sha=85f95d1ddd3d len=2770
+  documentationMarkdown: sha=17d2e632b961 len=2936
 == settings admission
   permissionToShow: perm(ADMISSION_CONTROL)
   componentCategoryName: "Beléptetés"

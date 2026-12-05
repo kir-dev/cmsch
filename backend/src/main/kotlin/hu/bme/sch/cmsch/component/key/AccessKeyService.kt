@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.component.key
 
 import hu.bme.sch.cmsch.component.login.CmschUser
+import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.AuditLogService
@@ -71,6 +72,15 @@ class AccessKeyService(
             )
         }
 
+        if (selectedKey.setRole && selectedKey.roleType.value >= RoleType.STAFF.value) {
+            auditLogService.fine(user, ACCESS_KEY, "refused key with too high role: $key (${selectedKey.roleType})")
+            log.warn("User {} tried key {} that grants too high role {}", user.userName, key, selectedKey.roleType)
+            return AccessKeyResponse(success = false,
+                reason = accessKeyComponent.invalidCodeErrorMessage,
+                refreshSession = false
+            )
+        }
+
         selectedKey.usedByUserId = user.id
         selectedKey.usedByUserName = user.userName
         selectedKey.usedAt = clock.getTimeInSeconds()
@@ -91,9 +101,13 @@ class AccessKeyService(
             }
         }
         if (selectedKey.setRole) {
-            userEntity.role = selectedKey.roleType
-            changed = true
-            logMessage += "role:${userEntity.role}"
+            if (selectedKey.roleType.value > userEntity.role.value) {
+                userEntity.role = selectedKey.roleType
+                changed = true
+                logMessage += "role:${userEntity.role}"
+            } else {
+                log.info("NOT granting {} for user {} for access key because higher role", selectedKey.roleType, userEntity.id)
+            }
         }
 
         log.info("User {} used key {} and changed {}", userEntity.userName, key, logMessage)

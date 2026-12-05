@@ -89,7 +89,7 @@ data class AccessKeyEntity(
     @field:JsonView(value = [ Edit::class ])
     @property:GenerateInput(type = InputType.BLOCK_SELECT, order = 7,
         label = "Szerepkör",
-        source = [ "BASIC", "ATTENDEE", "PRIVILEGED", "STAFF", "ADMIN", "SUPERUSER" ],
+        source = [ "BASIC", "ATTENDEE", "PRIVILEGED" ],
         defaultValue = "ATTENDEE")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
