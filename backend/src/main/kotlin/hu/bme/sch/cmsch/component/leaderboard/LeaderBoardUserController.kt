@@ -1,85 +1,29 @@
 package hu.bme.sch.cmsch.component.leaderboard
 
-import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.EntityPageServices
-import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
-import hu.bme.sch.cmsch.service.*
-import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_LEADERBOARD
-import hu.bme.sch.cmsch.util.getUser
-import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.http.MediaType
-import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.ui.Model
-import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.ResponseBody
 
 @Controller
 @RequestMapping("/admin/control/user-toplist")
 @ConditionalOnBean(LeaderBoardComponent::class)
 class LeaderBoardUserController(
-    private val leaderBoardService: LeaderBoardService,
+    leaderBoardService: LeaderBoardService,
     component: LeaderBoardComponent,
     services: EntityPageServices,
-) : SimpleEntityPage<LeaderBoardAsUserEntryDto>(
+) : LeaderBoardAdminController<LeaderBoardAsUserEntryDto>(
     "user-toplist",
     LeaderBoardAsUserEntryDto::class, ::LeaderBoardAsUserEntryDto,
-    "Felhasználói toplista", "Felhasználói toplista",
+    "Felhasználói toplista",
     "Felhasználó helyezése a pontversenyben. " +
             "A pontok 10 percenként számítódnak újra. " +
             "Manuális újrageneráláshoz van egy gomb a lap alján.",
 
     services,
-    { leaderBoardService.getBoardAnywaysForUsers() },
-
-    permission = StaffPermissions.PERMISSION_SHOW_LEADERBOARD,
-
     component,
 
-    adminMenuIcon = "leaderboard",
-
-    buttonActions = mutableListOf(
-        ButtonAction(
-            "Újraszámol",
-            "refresh",
-            PERMISSION_CONTROL_LEADERBOARD,
-            500,
-            "refresh",
-            true
-        ),
-        ButtonAction(
-            "Mentés",
-            "save/csv",
-            StaffPermissions.PERMISSION_SHOW_LEADERBOARD,
-            600,
-            "save",
-            false
-        )
-    )
-) {
-
-    private val refreshPermission = PERMISSION_CONTROL_LEADERBOARD
-
-    @GetMapping("/refresh")
-    fun refreshUserTopList(model: Model, auth: Authentication): String {
-        val user = auth.getUser()
-        if (refreshPermission.validate(user).not()) {
-            return forbidden(model, user, "GET /$view/refresh", refreshPermission)
-        }
-
-        leaderBoardService.forceRecalculateForUsers()
-        return "redirect:/admin/control/$view"
-    }
-
-    @ResponseBody
-    @GetMapping("/save/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
-    fun saveGroupAsCsv(auth: Authentication, response: HttpServletResponse): ByteArray {
-        val user = auth.getUser()
-        showPermission.requireFor(user)
-        response.setHeader("Content-Disposition", "attachment; filename=\"group-toplist-export.csv\"")
-        return descriptor.exportToCsv(leaderBoardService.getBoardAnywaysForUsers()).toByteArray()
-    }
-
-}
+    board = leaderBoardService::getBoardAnywaysForUsers,
+    recalculate = leaderBoardService::forceRecalculateForUsers,
+    csvFileName = "group-toplist-export.csv",
+)
