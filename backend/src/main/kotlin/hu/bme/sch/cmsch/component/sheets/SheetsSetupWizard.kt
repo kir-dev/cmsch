@@ -189,11 +189,11 @@ class SheetsSetupWizard(
         val status = formValidateRequest(token, url, name, formId)
 
         return when (status) {
-            SheetsUpdateStatus.INVALID_TOKEN -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hibás token! Ellenőrizd, hogy jó szerepel a kódban!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
-            SheetsUpdateStatus.UNSUPPORTED_MODE -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Nem támogatott funkció!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.INVALID_TOKEN -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hibás token! Ellenőrizd, hogy jó szerepel a kódban!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.UNSUPPORTED_MODE -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Nem támogatott funkció!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
             SheetsUpdateStatus.VERIFIED, SheetsUpdateStatus.OK -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Beállítás sikeres!".urlEncode()}#${card}"
-            SheetsUpdateStatus.CONNECTION_ERROR -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hiba a kommunikáció közben!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
-            SheetsUpdateStatus.FORM_NOT_FOUND -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Ez az űrlap nem található!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.CONNECTION_ERROR -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hiba a kommunikáció közben!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.FORM_NOT_FOUND -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Ez az űrlap nem található!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
         }
     }
 

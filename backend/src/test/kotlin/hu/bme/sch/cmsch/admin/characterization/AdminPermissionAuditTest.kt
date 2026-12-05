@@ -1010,6 +1010,30 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- sheets wizard redirect
+
+    @Test
+    fun sheetsWizardEncodesTheTokenInTheRedirect() {
+        // Not a script.google.com URL, so the wizard answers CONNECTION_ERROR without any network call
+        val outcome = perform(
+            superuser,
+            post("/admin/control/sheets-setup-wizard/form/1")
+                .param("token", "a&b=c #d")
+                .param("url", "https://example.invalid/")
+                .param("name", "V4 sheets")
+        )
+
+        checkAll(
+            { assertNull(outcome.error, "exception") },
+            { assertEquals(302, outcome.result?.response?.status, "status") },
+            {
+                val redirect = outcome.result?.response?.redirectedUrl ?: ""
+                assertTrue(redirect.contains("&token=a%26b%3Dc+%23d&name=V4+sheets#3"), "redirect: $redirect")
+            },
+            { assertAudit(outcome) },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
