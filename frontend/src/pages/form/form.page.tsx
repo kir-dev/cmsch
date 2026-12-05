@@ -41,8 +41,8 @@ const FormPage = () => {
 
   if (isError || isLoading || !data) return <PageStatus isLoading={isLoading} isError={isError} title="Űrlap" />
 
-  const { form, submission, message, status, detailsValidated } = data
-  const available = form && form.availableFrom * 1000 < now && form.availableUntil * 1000 > now && !detailsValidated
+  const { form, submission, message, status, detailsValidated, closed } = data
+  const available = form && form.availableFrom * 1000 < now && form.availableUntil * 1000 > now && !detailsValidated && !closed
 
   const onSubmit = (values: Record<string, unknown>) => {
     const newValues: Record<string, unknown> = {}

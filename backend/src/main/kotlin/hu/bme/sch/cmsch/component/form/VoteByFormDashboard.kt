@@ -94,15 +94,14 @@ class VoteByFormDashboard(
     }
 
     private fun getDetailsValidator(form: FormEntity, voteField: FormElement): DashboardComponent {
-        val submissions = formService.getSubmissions(form)
+        val submissions = formService.getSubmissions(form).filter { !it.rejected }
         val stats = submissions
             .asSequence()
             .map { submittedFieldsReader.readValue<Map<String, String>>(it.submission)[voteField.fieldName] ?: "<<n/a>>" }
             .groupBy { it }
+            .entries
+            .sortedByDescending { it.value.size }
             .map { listOf(it.key, it.value.size.toString()) }
-            .toList()
-            .sortedBy { it[1] }
-            .toList()
 
         return DashboardTableCard(
             2,

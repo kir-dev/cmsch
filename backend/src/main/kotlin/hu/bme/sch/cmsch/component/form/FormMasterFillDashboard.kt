@@ -23,6 +23,13 @@ import kotlin.jvm.optionals.getOrNull
 
 const val FORM_MASTER_FILL = "form-master-fill"
 
+private val BACKEND_ONLY_TYPES = setOf(
+    FormElementType.FILE, FormElementType.HISTORY_VIEW, FormElementType.LINK_VIEW, FormElementType.IMAGE_VIEW,
+    FormElementType.HTML_INFO_BOX, FormElementType.SEARCHABLE_SELECT, FormElementType.CUSTOM_BACKEND_ONLY,
+    FormElementType.SELECTED_TEXT,
+)
+
+private const val FORM_NOT_FOUND_MESSAGE = "Űrlap nem található!"
 private const val OWNER_ID_FIELD = "__ownerId"
 private const val OWNER_NAME_FIELD = "__ownerName"
 private const val OWNER_EMAIL_FIELD = "__ownerEmail"
@@ -106,7 +113,8 @@ class FormMasterFillDashboard(
         } catch (e: JacksonException) {
             listOf()
         }.map { element ->
-            if (!element.type.rendersOnServerSide) {
+            // Backend-only types (raw HTML, links, images, ...) must not render staff-written values on the admin page
+            if (!element.type.rendersOnServerSide || element.type in BACKEND_ONLY_TYPES) {
                 element.type = FormElementType.TEXT
             }
             element
@@ -124,10 +132,10 @@ class FormMasterFillDashboard(
             ),
         ))
         if (!form.ownerIsGroup) {
-            formElement(
+            formElements.add(formElement(
                 OWNER_EMAIL_FIELD, "Felhasználó email címe", FormElementType.TEXT,
                 note = "(opcionális)",
-            )
+            ))
         }
         formElements.addAll(elements)
 
@@ -153,15 +161,29 @@ class FormMasterFillDashboard(
         val user = auth.getUser()
         showPermission.requireFor(user)
 
-        val formNotFound = platformTransactionManager.transaction(readOnly = false) {
+        val error = platformTransactionManager.transaction(readOnly = false) {
             val form = formRepository.findById(formId).getOrNull()
-                ?: return@transaction true
+                ?: return@transaction FORM_NOT_FOUND_MESSAGE
             val formStruct = objectMapper.readerFor(object : TypeReference<List<FormElement>>() {})
                 .readValue<List<FormElement>>(form.formJson)
+
+            // The owner can have only one response, otherwise their form page fails
+            val ownerId = allRequestParams[OWNER_ID_FIELD]?.toIntOrNull()
+            if (ownerId != null) {
+                val alreadyFilled = if (form.ownerIsGroup)
+                    responseRepository.countTop1ByFormIdAndSubmitterGroupId(form.id, ownerId) > 0
+                else
+                    responseRepository.countTop1ByFormIdAndSubmitterUserId(form.id, ownerId) > 0
+                if (alreadyFilled)
+                    return@transaction "A tulajdonosnak már van kitöltése ehhez az űrlaphoz, azt szerkeszd!"
+            }
 
             val submission = mutableMapOf<String, String>()
 
             for (field in formStruct) {
+                if (!field.type.persist)
+                    continue
+
                 var value = allRequestParams[field.fieldName] ?: ""
 
                 if (field.type == FormElementType.CHECKBOX) {
@@ -189,10 +211,12 @@ class FormMasterFillDashboard(
 
             responseRepository.save(responseEntity)
             listeners.forEach { it.onFormSubmitted(user, form, responseEntity) }
-            false
+            null
         }
-        if (formNotFound)
-            return dashboardPage(FORM_MASTER_FILL, -1, "Űrlap nem található!")
+        if (error == FORM_NOT_FOUND_MESSAGE)
+            return dashboardPage(FORM_MASTER_FILL, -1, error)
+        if (error != null)
+            return dashboardPage("$FORM_MASTER_FILL/form/$formId", 2, error)
 
         return dashboardPage("$FORM_MASTER_FILL/form/$formId", 2, "Beküldés sikeres!")
     }

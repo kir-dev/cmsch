@@ -6,6 +6,7 @@ export type FormData = {
   status: FormStatus
   message?: string
   detailsValidated?: boolean
+  closed?: boolean
 }
 
 export type Form = {

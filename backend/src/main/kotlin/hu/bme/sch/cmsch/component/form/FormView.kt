@@ -39,6 +39,10 @@ data class FormView(
     @field:JsonView(FullDetails::class)
     val detailsValidated: Boolean? = null,
 
+    /** The form is no longer (or not yet) fillable: an existing submission is shown read-only */
+    @field:JsonView(FullDetails::class)
+    val closed: Boolean? = null,
+
     @field:JsonView(FullDetails::class)
     val status: FormStatus = FormStatus.NO_SUBMISSION,
 

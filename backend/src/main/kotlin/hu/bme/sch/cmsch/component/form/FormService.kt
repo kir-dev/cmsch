@@ -33,11 +33,20 @@ class FormService(
 
     internal val log = LoggerFactory.getLogger(javaClass)
 
+    companion object {
+        /** Free-input types where `required` means the value can't be blank */
+        private val REQUIRED_NON_BLANK_TYPES = setOf(
+            FormElementType.TEXT, FormElementType.LONG_TEXT, FormElementType.DATE, FormElementType.EMAIL,
+            FormElementType.PHONE, FormElementType.VOTE, FormElementType.SELECT,
+        )
+    }
+
     private final val objectMapper = jacksonObjectMapper()
     private final val gridReader = objectMapper.readerFor(FormGridValue::class.java)
     private final val choiceGridReader = objectMapper.readerFor(object : TypeReference<MutableMap<String, String>>() {})
     private final val selectionGridReader = objectMapper.readerFor(object : TypeReference<MutableMap<String, Boolean>>() {})
     private final val multiCheckboxReader = objectMapper.readerFor(object : TypeReference<List<String>>() {})
+    private final val voteOptionsReader = objectMapper.readerFor(object : TypeReference<List<Map<String, Any?>>>() {})
     private final val choiceGridWriter = objectMapper.writerFor(object : TypeReference<MutableMap<String, String>>() {})
     private final val selectionGridWriter = objectMapper.writerFor(object : TypeReference<MutableMap<String, Boolean>>() {})
 
@@ -64,13 +73,14 @@ class FormService(
         if ((form.minRole.value > role.value || form.maxRole.value < role.value) && !role.isAdmin)
             return FormView(status = FormStatus.NOT_FOUND)
 
+        // An existing response stays readable after the form closes; the closed checks only block new submissions
         val now = clock.getTimeInSeconds()
-        if (!form.open)
-            return FormView(status = FormStatus.NOT_ENABLED)
-        if (form.availableFrom > now)
-            return FormView(status = FormStatus.TOO_EARLY)
-        if (form.availableUntil < now)
-            return FormView(status = FormStatus.TOO_LATE)
+        val closedStatus = when {
+            !form.open -> FormStatus.NOT_ENABLED
+            form.availableFrom > now -> FormStatus.TOO_EARLY
+            form.availableUntil < now -> FormStatus.TOO_LATE
+            else -> null
+        }
 
         if (user?.id != null && form.allowedGroups.isNotBlank() && userRepository.findById(user.id)
                 .map { it.groupName !in form.allowedGroups.split(Regex(", *")) }
@@ -92,12 +102,14 @@ class FormService(
             val entity = submission.orElseThrow()
             val submittedFields = objectMapper.readerFor(object : TypeReference<Map<String, String>>() {})
                 .readValue<Map<String, String>>(entity.submission)
+            val closed = closedStatus != null
 
             return when {
                 entity.rejected -> FormView(
                     form = FormEntityDto(form),
                     submission = submittedFields,
                     detailsValidated = entity.detailsValidated,
+                    closed = closed,
                     status = FormStatus.REJECTED,
                     message = entity.rejectionMessage
                 )
@@ -105,6 +117,7 @@ class FormService(
                     form = FormEntityDto(form),
                     submission = submittedFields,
                     detailsValidated = entity.detailsValidated,
+                    closed = closed,
                     status = FormStatus.ACCEPTED,
                     message = form.acceptedMessage
                 )
@@ -112,6 +125,7 @@ class FormService(
                     form = FormEntityDto(form),
                     submission = submittedFields,
                     detailsValidated = entity.detailsValidated,
+                    closed = closed,
                     status = FormStatus.SUBMITTED,
                     message = form.submittedMessage
                             + (if (!entity.detailsValidated && entity.rejectionMessage.isNotBlank())
@@ -119,6 +133,9 @@ class FormService(
                 )
             }
         }
+
+        if (closedStatus != null)
+            return FormView(status = closedStatus)
 
         if (isFull(form))
             return FormView(status = FormStatus.FULL)
@@ -217,25 +234,26 @@ class FormService(
                 when (field.type) {
                     FormElementType.NUMBER -> {
                         if (!value.matches(Regex("[0-9]+")) && (value != "" || field.required)) {
-                            log.info("User {} invalid NUMBER value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid NUMBER value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 11)
                         }
                     }
                     FormElementType.EMAIL -> {
-                        if (!value.matches(Regex(".+@.+\\..+"))) {
-                            log.info("User {} invalid EMAIL value {} = '{}'", user?.id, field.fieldName, value)
+                        if (!value.matches(Regex(".+@.+\\..+")) && (value != "" || field.required)) {
+                            log.info("User {} invalid EMAIL value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 12)
                         }
                     }
                     FormElementType.CHECKBOX -> {
-                        if (!value.equals("true", ignoreCase = true) && !value.equals("false", ignoreCase = true) && value != "") {
-                            log.info("User {} invalid CHECKBOX value {} = '{}'", user?.id, field.fieldName, value)
+                        if ((!value.equals("true", ignoreCase = true) && !value.equals("false", ignoreCase = true) && value != "")
+                            || (field.required && !value.equals("true", ignoreCase = true))) {
+                            log.info("User {} invalid CHECKBOX value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 13)
                         }
                     }
                     FormElementType.SELECT -> {
                         if (value !in parseFormOptions(field.values)) {
-                            log.info("User {} invalid SELECT value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid SELECT value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 14)
                         }
                     }
@@ -250,14 +268,25 @@ class FormService(
                                 throw IllegalArgumentException()
                             parsed
                         } catch (e: Exception) {
-                            log.info("User {} invalid MULTI_CHECKBOX value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid MULTI_CHECKBOX value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 19)
                         }
                         value = objectMapper.writeValueAsString(selected)
                     }
+                    FormElementType.VOTE -> {
+                        val options = try {
+                            voteOptionsReader.readValue<List<Map<String, Any?>>>(field.values).map { it["value"]?.toString() }
+                        } catch (e: Exception) {
+                            listOf()
+                        }
+                        if (value != "" && value !in options) {
+                            log.info("User {} invalid VOTE value {}", user?.id, field.fieldName)
+                            return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 20)
+                        }
+                    }
                     FormElementType.MUST_AGREE -> {
                         if (value != "true") {
-                            log.info("User {} invalid MUST_AGREE value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid MUST_AGREE value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 15)
                         }
                     }
@@ -265,7 +294,7 @@ class FormService(
                         val valueTree = try {
                             choiceGridReader.readValue<Map<String, String>>(value)
                         } catch (e: Exception) {
-                            log.info("User {} invalid CHOICE_GRID value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid CHOICE_GRID value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 16)
                         }
                         val componentStruct = gridReader.readValue<FormGridValue>(field.values)
@@ -285,7 +314,7 @@ class FormService(
                         val valueTree = try {
                             selectionGridReader.readValue<Map<String, Boolean>>(value)
                         } catch (e: Exception) {
-                            log.info("User {} invalid SELECTION_GRID value {} = '{}'", user?.id, field.fieldName, value)
+                            log.info("User {} invalid SELECTION_GRID value {}", user?.id, field.fieldName)
                             return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 17)
                         }
                         val componentStruct = gridReader.readValue<FormGridValue>(field.values)
@@ -303,8 +332,13 @@ class FormService(
                     }
                 }
 
+                if (field.required && value.isBlank() && field.type in REQUIRED_NON_BLANK_TYPES) {
+                    log.info("User {} missing required value {}", user?.id, field.fieldName)
+                    return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 21)
+                }
+
                 if (field.type != FormElementType.MULTI_CHECKBOX && !value.matches(Regex(field.formatRegex))) {
-                    log.info("User {} invalid REGEX value {} = {}", user?.id, field.fieldName, value)
+                    log.info("User {} invalid REGEX value {}", user?.id, field.fieldName)
                     return FormSubmissionResult(FormSubmissionStatus.INVALID_VALUES, 18)
                 }
 

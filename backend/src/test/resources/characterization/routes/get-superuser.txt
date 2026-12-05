@@ -410,7 +410,7 @@ GET /admin/control/files/cdn/** -> SKIPPED (wildcard path)
 GET /admin/control/files/delete/** -> SKIPPED (wildcard path)
 GET /admin/control/form-master-fill -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Űrlap kitöltése view=form-master-fill card=-1 message= wide=false type=text/html body=51f954ce5b53
 GET /admin/control/form-master-fill/export/1 -> 200
-GET /admin/control/form-master-fill/form/1 -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Űrlap kitöltése view=form-master-fill card=-1 message= wide=false type=text/html body=22d8a967db36
+GET /admin/control/form-master-fill/form/1 -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Űrlap kitöltése view=form-master-fill card=-1 message= wide=false type=text/html body=445efa3f57c9
 GET /admin/control/form-vote -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Szavazások eredménye view=form-vote card=-1 message= wide=false type=text/html body=3d77c8875ff5
 GET /admin/control/form-vote/export/1 -> 200
 GET /admin/control/form-vote/1 -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=Szavazások eredménye view=form-vote card=-1 message= wide=false type=text/html body=a1780cd73b64
@@ -960,8 +960,8 @@ GET /admin/control/signup-responses/duplicate/1 -> 200 view=admin403 model=[cont
 GET /admin/control/signup-responses/edit/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Kitöltés view=signup-responses editMode=true duplicateMode=false readOnly=false entityMode=false id=1 type=text/html body=9c73d0c20d46
 GET /admin/control/signup-responses/entity/Response -> 302 redirect=/admin/control/entity/Response model=[]
 GET /admin/control/signup-responses/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
-GET /admin/control/signup-responses/export/csv/1 -> 200 type=text/plain body=fb2b5925ee56 disposition=attachment; filename="form-1-responses.csv"
-GET /admin/control/signup-responses/export/json/1 -> 200 type=text/plain body=ea1bb560b032
+GET /admin/control/signup-responses/export/csv/1 -> 200 type=text/plain body=d6f1863731e8 disposition=attachment; filename="form-1-responses.csv"
+GET /admin/control/signup-responses/export/json/1 -> 200 type=text/plain body=023bb6c112b7 disposition=attachment; filename="form-1-responses.json"
 GET /admin/control/signup-responses/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Kitöltések view=signup-responses type=text/html body=6eccd4847ce1
 GET /admin/control/signup-responses/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=0e2c0dd7ea92
     audit: UNAUTH | form | Unauthorized request to GET /signup-responses/resource, required permission: NOBODY

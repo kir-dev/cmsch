@@ -32,6 +32,7 @@ class ResponsesController(
     component: FormComponent,
     services: EntityPageServices,
     private val listeners: List<FormSubmissionListener>,
+    private val clock: TimeService,
 ) : TwoDeepEntityPage<FormVirtualEntity, ResponseEntity>(
     "signup-responses",
     FormVirtualEntity::class,
@@ -119,38 +120,72 @@ class ResponsesController(
         val objReader = objectMapper.readerFor(object : TypeReference<Map<String, Any>>() {})
         val responses = formService.getResponsesById(id)
         val submissions = responses.map { objReader.readValue<Map<String, Any>>(it.submission) }
-            .map { it.values }
-            .toList()
+
+        // Align values by key: responses can have different key sets or orders (form edited after opening, master fill)
+        val formFields = formService.getForm(id)?.let { form ->
+            try {
+                objectMapper.readerFor(object : TypeReference<List<FormElement>>() {})
+                    .readValue<List<FormElement>>(form.formJson)
+                    .filter { it.type.persist }
+                    .map { it.fieldName }
+            } catch (e: Exception) {
+                listOf()
+            }
+        } ?: listOf()
+        val columns = LinkedHashSet(formFields)
+        submissions.forEach { columns.addAll(it.keys) }
+
         val submissionData = responses.map { listOf(
             it.submitterGroupId?:"", it.submitterGroupName, it.submitterUserId?:"", it.submitterUserName,
             Date(creationDateMillis(it.creationDate)).toString(), it.accepted, it.rejected
         ) }
+        val entries = submissionData.zip(submissions) { a, b -> a + columns.map { column -> b[column] ?: "" } }
 
-        val entries = submissionData.zip(submissions) { a, b -> a + b }
+        val header = listOf("submitterGroupId", "submitterGroupName", "submitterUserId", "submitterUserName",
+            "creationDate", "accepted", "rejected") + columns
 
-        val header = objReader.readValue<Map<String, Any>>(formService.getResponsesById(id).firstOrNull()?.submission ?: "{}")
-            .keys
-            .joinToString(",")
-        val headers = "submitterGroupId,submitterGroupName,submitterUserId,submitterUserName,creationDate,accepted,rejected,$header"
-
-        val result = CsvMapper().writeValueAsString(entries)
+        val result = CsvMapper().writeValueAsString(listOf(header) + entries)
         response.setDownloadFileName("form-${id}-responses.csv")
-        return headers + "\n" + result
+        return result
     }
 
     @ResponseBody
     @GetMapping(value = ["/export/json/{id}"], produces = [MediaType.APPLICATION_OCTET_STREAM_VALUE])
-    fun exportJson(@PathVariable id: Int, auth: Authentication): String {
+    fun exportJson(@PathVariable id: Int, response: HttpServletResponse, auth: Authentication): String {
         val user = auth.getUser()
         if (exportPermission.validate(user).not()) {
             return "403"
         }
 
+        val objReader = objectMapper.readerFor(object : TypeReference<Map<String, Any?>>() {})
         val entries = formService.getResponsesById(id)
-            .map { "{submitterGroupId:${it.submitterGroupId},submitterGroupName:${it.submitterGroupName},submitterUserId:${it.submitterUserId},submitterUserName:${it.submitterUserName},creationDate:${it.creationDate},submission:${it.submission}}" }
-            .joinToString(",") { it }
+            .map {
+                mapOf(
+                    "submitterGroupId" to it.submitterGroupId,
+                    "submitterGroupName" to it.submitterGroupName,
+                    "submitterUserId" to it.submitterUserId,
+                    "submitterUserName" to it.submitterUserName,
+                    "creationDate" to it.creationDate,
+                    "submission" to objReader.readValue<Map<String, Any?>>(it.submission),
+                )
+            }
 
-        return "[${entries}]"
+        response.setDownloadFileName("form-${id}-responses.json")
+        return objectMapper.writeValueAsString(entries)
+    }
+
+    override fun onEntityPreSave(entity: ResponseEntity, auth: Authentication): Boolean {
+        val now = clock.getTimeInSeconds()
+        if (entity.accepted && entity.acceptedAt == 0L)
+            entity.acceptedAt = now
+        if (entity.detailsValidated && entity.detailsValidatedAt == 0L)
+            entity.detailsValidatedAt = now
+        return true
+    }
+
+    override fun onEntityChanged(entity: ResponseEntity) {
+        val form = formService.getForm(entity.formId) ?: return
+        listeners.forEach { it.onFormUpdated(null, form, entity) }
     }
 
     override fun onEntityDeleted(entity: ResponseEntity) {

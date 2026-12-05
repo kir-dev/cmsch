@@ -1,7 +1,6 @@
 package hu.bme.sch.cmsch.component.form
 
 import com.fasterxml.jackson.annotation.JsonView
-import tools.jackson.module.kotlin.jacksonObjectMapper
 import hu.bme.sch.cmsch.dto.FullDetails
 import hu.bme.sch.cmsch.dto.Preview
 import hu.bme.sch.cmsch.model.RoleType
@@ -23,7 +22,6 @@ class FormApiController(
 ) {
 
     internal val log = LoggerFactory.getLogger(javaClass)
-    private val objectMapper = jacksonObjectMapper()
 
     @JsonView(Preview::class)
     @GetMapping("/forms")
@@ -67,13 +65,12 @@ class FormApiController(
     ): FormSubmissionStatus {
         val (status, exitId, result) = formService.submitForm(user, path, data, update)
         log.info(
-            "User '{}' {} form '{}' status: {} exitId: {} data: {}",
-            user?.userName,
+            "User {} {} form '{}' status: {} exitId: {}",
+            user?.id,
             if (update) "updating" else "filling out",
             path,
             status,
-            exitId,
-            objectMapper.writeValueAsString(data)
+            exitId
         )
 
         if (result != null) {
