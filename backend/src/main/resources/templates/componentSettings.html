@@ -536,11 +536,7 @@
                     </object>
 
                     <div class="button-group">
-                        <button type="submit" class="btn btn-primary" id="save-button">
-                            <span class="material-symbols-outlined">save</span>
-                            <ins>MENTÉS</ins>
-                        </button>
-                        <button class="floating-save btn btn-primary"><span class="material-symbols-outlined">save</span></button>
+                        <th:block th:replace="~{fragments/scripts :: saveButtons()}"></th:block>
                     </div>
                 </div>
             </form>
@@ -548,36 +544,8 @@
     </div>
 </div>
 
-<script>
-    let hashValue = '';
-    if (window.location.hash !== '') {
-        hashValue = window.location.hash.substring(1);
-        const element = document.getElementById(hashValue);
-        element.classList.add('selected');
-    }
-    window.addEventListener('hashchange', function() {
-        if (hashValue !== '') {
-            const oldElement = document.getElementById(hashValue);
-            oldElement.classList.remove('selected');
-        }
-
-        if (window.location.hash !== '') {
-            hashValue = window.location.hash.substring(1);
-            const element = document.getElementById(hashValue);
-            element.classList.add('selected');
-        } else {
-            hashValue = '';
-        }
-    });
-</script>
-<script>
-    flatpickr(".datetime-picker", {
-        enableTime: true,
-        altInput: true,
-        altFormat: "Y-m-d H:i",
-        dateFormat: "U"
-    });
-</script>
+<script th:replace="~{fragments/scripts :: hashHighlight()}"></script>
+<script th:replace="~{fragments/scripts :: flatpickrInit(false)}"></script>
 
 </body>
 </html>

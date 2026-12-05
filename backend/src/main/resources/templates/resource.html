@@ -45,16 +45,7 @@
                         </button>
                     </div>
 
-                    <script>
-                        document.getElementById('file').addEventListener('change', function() {
-                            let fileNameSpan = document.getElementById('file-name');
-                            if (this.files.length > 0) {
-                                fileNameSpan.textContent = this.files[0].name;
-                            } else {
-                                fileNameSpan.textContent = '';
-                            }
-                        });
-                    </script>
+                    <script th:replace="~{fragments/scripts :: fileNameDisplay()}"></script>
                 </form>
             </div>
             <div class="card wide-false" th:if="${exportEnabled}">
