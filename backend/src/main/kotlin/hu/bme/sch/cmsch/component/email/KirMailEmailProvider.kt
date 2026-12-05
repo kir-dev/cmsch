@@ -30,7 +30,7 @@ class KirMailEmailProvider(
         if (!emailComponent.enableKirMail)
             return
 
-        logSend(to, subject, content, responsible)
+        logSend(to, subject, responsible)
 
         for (target in to) {
             val requestBody = KirMailEmail(
@@ -54,7 +54,7 @@ class KirMailEmailProvider(
                 .addHeader(HttpHeaders.CONTENT_TYPE, MimeTypeUtils.APPLICATION_JSON_VALUE)
                 .build()
 
-            retrieve(request, target, subject, content, responsible)
+            retrieve(request, subject, responsible)
         }
     }
 
@@ -62,7 +62,7 @@ class KirMailEmailProvider(
         if (!emailComponent.enableKirMail)
             return
 
-        logSend(to, subject, content, responsible)
+        logSend(to, subject, responsible)
 
         for (target in to) {
             val requestBody = KirMailEmail(
@@ -86,21 +86,17 @@ class KirMailEmailProvider(
                 .addHeader(HttpHeaders.CONTENT_TYPE, MimeTypeUtils.APPLICATION_JSON_VALUE)
                 .build()
 
-            retrieve(request, target, subject, content, responsible)
+            retrieve(request, subject, responsible)
         }
     }
 
     private fun logSend(
         to: List<String>,
         subject: String,
-        content: String,
         responsible: CmschUser?
     ) {
-        val action = "Mail sent to:$to subject:$subject text:'${
-            content
-                .replace("\n", "")
-                .replace("\r", "")
-        }'"
+        // The body is never logged: it can contain password reset and confirmation links
+        val action = "Mail sent to:${to.size} recipient(s) subject:$subject"
         log.info(action)
         if (responsible != null) {
             auditLogService.fine(responsible, "email", action)
@@ -111,9 +107,7 @@ class KirMailEmailProvider(
 
     private fun retrieve(
         request: Request,
-        to: String,
         subject: String,
-        content: String,
         responsible: CmschUser?
     ) {
         try {
@@ -123,11 +117,7 @@ class KirMailEmailProvider(
                 }
             }
         } catch (e: IOException) {
-            val action = "Failed to send email exception:${e.message} to:$to subject:'$subject' text:'${
-                content
-                    .replace("\n", "")
-                    .replace("\r", "")
-            }'"
+            val action = "Failed to send email exception:${e.message} subject:'$subject'"
             log.error(action)
             if (responsible != null) {
                 auditLogService.error(responsible, "email", action)

@@ -28,7 +28,7 @@ class MailgunEmailProvider(
         .build()
 
     override fun sendTextEmail(responsible: CmschUser?, subject: String, content: String, to: List<String>) {
-        if (!emailComponent.enableMailgun)
+        if (!emailComponent.enableMailgun || !isDomainValid(responsible))
             return
 
         val formData = LinkedMultiValueMap<String, String>()
@@ -38,15 +38,15 @@ class MailgunEmailProvider(
         formData.add("text", content)
 
         val request = client.method(HttpMethod.POST)
-            .uri("${emailComponent.mailgunDomain}/messages")
+            .uri { it.pathSegment(emailComponent.mailgunDomain, "messages").build() }
             .contentType(MediaType.APPLICATION_FORM_URLENCODED)
             .bodyValue(formData)
 
-        retrieve(request, to, subject, content, responsible)
+        retrieve(request, to, subject, responsible)
     }
 
     override fun sendHtmlEmail(responsible: CmschUser?, subject: String, content: String, to: List<String>) {
-        if (!emailComponent.enableMailgun)
+        if (!emailComponent.enableMailgun || !isDomainValid(responsible))
             return
 
         val formData = LinkedMultiValueMap<String, String>()
@@ -56,28 +56,38 @@ class MailgunEmailProvider(
         formData.add("html", content)
 
         val request = client.method(HttpMethod.POST)
-            .uri("${emailComponent.mailgunDomain}/messages")
+            .uri { it.pathSegment(emailComponent.mailgunDomain, "messages").build() }
             .contentType(MediaType.APPLICATION_FORM_URLENCODED)
             .bodyValue(formData)
 
-        retrieve(request, to, subject, content, responsible)
+        retrieve(request, to, subject, responsible)
+    }
+
+    private fun isDomainValid(responsible: CmschUser?): Boolean {
+        if (MAILGUN_DOMAIN_PATTERN.matches(emailComponent.mailgunDomain))
+            return true
+
+        val action = "Mailgun domain '${emailComponent.mailgunDomain}' is not a valid domain name, mail not sent"
+        log.error(action)
+        if (responsible != null) {
+            auditLogService.error(responsible, "email", action)
+        } else {
+            auditLogService.system("email", action)
+        }
+        return false
     }
 
     private fun retrieve(
         request: WebClient.RequestHeadersSpec<*>,
         to: List<String>,
         subject: String,
-        content: String,
         responsible: CmschUser?
     ) {
+        // The body is never logged: it can contain password reset and confirmation links
         try {
             val response = request.retrieve().toEntity(String::class.java).block()
 
-            val action = "Mail sent to:$to subject:$subject text:'${
-                content
-                    .replace("\n", "")
-                    .replace("\r", "")
-            }' response:'${response}'"
+            val action = "Mail sent to:${to.size} recipient(s) subject:$subject status:'${response?.statusCode}'"
             log.info(action)
             if (responsible != null) {
                 auditLogService.fine(responsible, "email", action)
@@ -85,11 +95,7 @@ class MailgunEmailProvider(
                 auditLogService.system("email", action)
             }
         } catch (e: WebClientException) {
-            val action = "Failed to send email exception:${e.message} to:$to subject:'$subject' text:'${
-                content
-                    .replace("\n", "")
-                    .replace("\r", "")
-            }'"
+            val action = "Failed to send email exception:${e.message} to:${to.size} recipient(s) subject:'$subject'"
             log.error(action)
             if (responsible != null) {
                 auditLogService.error(responsible, "email", action)
@@ -97,6 +103,10 @@ class MailgunEmailProvider(
                 auditLogService.system("email", action)
             }
         }
+    }
+
+    companion object {
+        private val MAILGUN_DOMAIN_PATTERN = Regex("^[A-Za-z0-9.-]+$")
     }
 
 }

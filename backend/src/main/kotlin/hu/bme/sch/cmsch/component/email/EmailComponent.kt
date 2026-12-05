@@ -1,7 +1,6 @@
 package hu.bme.sch.cmsch.component.email
 
 import hu.bme.sch.cmsch.component.ComponentBase
-import hu.bme.sch.cmsch.component.event.EventEntity
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.setting.*
@@ -19,8 +18,8 @@ class EmailComponent(
     "email",
     "/",
     "Email",
-    ControlPermissions.PERMISSION_CONTROL_EVENTS,
-    listOf(EventEntity::class),
+    ControlPermissions.PERMISSION_CONTROL_EMAILS,
+    listOf(EmailTemplateEntity::class),
     env
 ) {
 
@@ -29,7 +28,8 @@ class EmailComponent(
     final override var minRole by MinRoleSettingRef(setOf(), minRoleToEdit = RoleType.NOBODY,
         fieldName = "Jogosultságok", description = "Melyik roleokkal nyitható meg az oldal")
 
-    var provider by EnumSettingRef(EmailProviderType.KIR_MAIL, fieldName = "Email szolgáltató", serverSideOnly = true)
+    var provider by EnumSettingRef(EmailProviderType.KIR_MAIL, fieldName = "Email szolgáltató", serverSideOnly = true,
+        minRoleToEdit = RoleType.SUPERUSER)
 
     /// -------------------------------------------------------------------------------------------------------------------
 
@@ -59,6 +59,7 @@ class EmailComponent(
     val mailgunGroup by SettingGroup(fieldName = "Mailgun beállítások")
 
     var enableMailgun by BooleanSettingRef(fieldName = "Küldés Mailgunnal", serverSideOnly = true,
+        minRoleToEdit = RoleType.SUPERUSER,
         description = "Csak akkor működik ha API key meg van adva környezeti változónak")
 
     var mailgunEmailAccount by StringSettingRef("noreply", fieldName = "Email felhasználó", serverSideOnly = true,
@@ -68,6 +69,7 @@ class EmailComponent(
         description = "Ez a név lesz elküldve a felhasználóhoz")
 
     var mailgunDomain by StringSettingRef("", fieldName = "Email domainje", serverSideOnly = true,
+        minRoleToEdit = RoleType.SUPERUSER,
         description = "Ez a @ utáni rész. Fel kell konfigolva legyen, nem lehet akármit ideírni.")
 
 }
