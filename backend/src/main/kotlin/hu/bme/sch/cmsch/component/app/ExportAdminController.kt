@@ -73,9 +73,7 @@ class ExportAdminController(
         @RequestParam(required = false, defaultValue = "false") useIsoEncoding: Boolean
     ): ByteArray {
         val user = auth.getUser()
-        if (!permissionControl.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        permissionControl.requireFor(user)
         response.setHeader("Content-Disposition",
             "attachment; filename=\"application-live-${clock.getTime()}.properties\"")
 

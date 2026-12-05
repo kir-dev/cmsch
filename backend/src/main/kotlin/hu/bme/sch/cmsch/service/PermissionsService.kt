@@ -60,7 +60,15 @@ class PermissionValidator(
     val validate: Function1<CmschUser, Boolean> = { user ->
         user.isAdmin() || (permissionString.isNotEmpty() && user.hasPermission(permissionString))
     }
-)
+) {
+
+    /** Throws `IllegalStateException("Insufficient permissions")` if [user] lacks this permission. Writes no audit row. */
+    fun requireFor(user: CmschUser) {
+        if (!validate(user))
+            throw IllegalStateException("Insufficient permissions")
+    }
+
+}
 
 @Component
 class CorePermissionSource : CmschPermissionSource {

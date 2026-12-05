@@ -88,9 +88,7 @@ class MaintenanceDashboard(
     @PostMapping("/shutdown")
     fun shutdown(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         auditLogService.system("admin", "${user.userName} #${user.id} scheduled a shutdown!")
 

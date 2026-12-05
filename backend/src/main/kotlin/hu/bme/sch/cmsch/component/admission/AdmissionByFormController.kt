@@ -111,9 +111,7 @@ class AdmissionByFormController(
     @GetMapping("/export/csv/{id}", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun export(auth: Authentication, response: HttpServletResponse, @PathVariable id: Int): ByteArray {
         val user = auth.getUser()
-        if (!exportPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        exportPermission.requireFor(user)
 
         val outputStream = admissionService.generateAdmissionExportForForm(id)
 

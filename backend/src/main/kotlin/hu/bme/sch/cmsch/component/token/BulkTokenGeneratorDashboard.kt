@@ -130,7 +130,7 @@ class BulkTokenGeneratorDashboard(
         @RequestParam allRequestParams: Map<String, String>
     ): String {
         val user = auth.getUser()
-        check(showPermission.validate(user)) { "Insufficient permissions" }
+        showPermission.requireFor(user)
 
         val names = allRequestParams.getOrDefault(NAMES, "").split("(\r\n|\r|\n)".toRegex())
             .map { it.trim() }

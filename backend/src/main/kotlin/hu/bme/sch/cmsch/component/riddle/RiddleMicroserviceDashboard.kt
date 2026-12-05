@@ -82,9 +82,7 @@ class RiddleMicroserviceDashboard(
     @PostMapping("/reload-riddle-and-category-cache")
     fun reloadRiddleAndCategoryCachePost(auth: Authentication): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val status = sendRequest("reload-riddle-and-category-cache", user)
 
@@ -108,9 +106,7 @@ class RiddleMicroserviceDashboard(
     @PostMapping("/reload-all")
     fun reloadAllPost(auth: Authentication): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val status = sendRequest("reload-all", user)
 
@@ -134,9 +130,7 @@ class RiddleMicroserviceDashboard(
     @PostMapping("/save-all")
     fun saveAllPost(auth: Authentication): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val status = sendRequest("save-all", user)
 
@@ -160,9 +154,7 @@ class RiddleMicroserviceDashboard(
     @PostMapping("/force-unlock-everything")
     fun forceUnlockEverythingPost(auth: Authentication): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val status = sendRequest("force-unlock-everything", user)
 
@@ -186,9 +178,7 @@ class RiddleMicroserviceDashboard(
     @PostMapping("/ping")
     fun pingPost(auth: Authentication): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val status = sendRequest("ping", user)
 

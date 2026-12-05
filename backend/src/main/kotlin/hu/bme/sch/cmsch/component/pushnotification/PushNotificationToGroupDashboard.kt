@@ -108,9 +108,7 @@ class PushNotificationToGroupDashboard(
     @PostMapping("/send-to-group")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val groupIdString = allRequestParams.getOrDefault("groupId", "")
         val groupId = groupIdString.split(":")[0].toIntOrNull() ?: throw IllegalStateException("Invalid groupId format")

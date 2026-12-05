@@ -126,9 +126,7 @@ class SubmittedTaskReviewDashboard(
         @RequestParam(required = true) score: Int
     ): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val authorId = author.split(":")[0].toIntOrNull() ?: throw IllegalStateException("Invalid authorId format")
         val taskId = task.split(":")[0].toIntOrNull() ?: throw IllegalStateException("Invalid userId format")

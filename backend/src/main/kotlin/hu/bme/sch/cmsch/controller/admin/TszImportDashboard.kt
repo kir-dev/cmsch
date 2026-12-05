@@ -174,9 +174,7 @@ class TszImportDashboard(
         @RequestParam allRequestParams: Map<String, String>
     ): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val selectorColumn = allRequestParams.getOrDefault(SELECTOR_COLUMN, "").trim()
         val nameColumn = allRequestParams.getOrDefault(NAME_COLUMN, "").trim()

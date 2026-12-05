@@ -78,9 +78,7 @@ class LeaderBoardGroupController(
     @GetMapping("/save/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun saveGroupAsCsv(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
         response.setHeader("Content-Disposition", "attachment; filename=\"group-toplist-export.csv\"")
         return descriptor.exportToCsv(leaderBoardService.getBoardAnywaysForGroups()).toByteArray()
     }

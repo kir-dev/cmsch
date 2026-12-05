@@ -185,9 +185,7 @@ class SheetsSetupWizard(
     @PostMapping("/form/{formId}")
     fun refreshTask(auth: Authentication, @RequestParam requestParams: Map<String, String>, @PathVariable formId: Int): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val card = 3
         val token = requestParams.getOrDefault("token", "n/a")

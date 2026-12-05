@@ -152,9 +152,7 @@ class ScriptRunnerDashboard(
     @PostMapping("/{scriptId}/execute")
     fun sendTemplate(auth: Authentication, @PathVariable scriptId: Int, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUserEntityFromDatabase(userService)
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val scriptEntity = platformTransactionManager.transaction(readOnly = true) {
             scriptRepository.findById(scriptId).getOrNull()

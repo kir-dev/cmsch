@@ -77,9 +77,7 @@ class RaceCategoryStatController(
     @GetMapping("/view/{id}/save/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun saveStatsAsCsv(@PathVariable id: Int, auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
         response.setHeader("Content-Disposition", "attachment; filename=\"race-category-export-${id}.csv\"")
         return descriptor.exportToCsv(fetchSublist(id).toList()).toByteArray()
     }

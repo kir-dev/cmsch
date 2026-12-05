@@ -149,9 +149,7 @@ class PushNotificationToUserDashboard(
     @PostMapping("/send-to-all-users")
     fun sendToAll(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val title = allRequestParams["allTitle"] ?: throw IllegalStateException("The title must be provided!")
         val body = allRequestParams["allBody"] ?: throw IllegalStateException("The body must be provided!")
@@ -178,9 +176,7 @@ class PushNotificationToUserDashboard(
     @PostMapping("/send-to-user")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val userIdString = allRequestParams.getOrDefault("userId", "")
         val authorId = userIdString.split(":")[0].toIntOrNull() ?: throw IllegalStateException("Invalid userId format")

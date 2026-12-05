@@ -115,9 +115,7 @@ class AuditLogController(
     @GetMapping("/export", produces = [MediaType.APPLICATION_OCTET_STREAM_VALUE])
     fun exportAll(auth: Authentication, response: HttpServletResponse): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
         response.setHeader("Content-Disposition", "attachment; filename=\"audit-log-full.txt\"")
         return auditLogService.getAllLogText()
     }

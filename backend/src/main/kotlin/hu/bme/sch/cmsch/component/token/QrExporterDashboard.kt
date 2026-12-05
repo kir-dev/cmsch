@@ -147,7 +147,7 @@ class QrExporterDashboard(
     @PostMapping("/download", produces = ["application/zip"])
     fun downloadAndGenerateQrs(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): ResponseEntity<ByteArrayResource> {
         val user = auth.getUser()
-        check (showPermission.validate(user)) { "Insufficient permissions" }
+        showPermission.requireFor(user)
 
         val addBaseUrl = allRequestParams.getOrDefault(ADD_BASE_URL, "off").equals("on", ignoreCase = true)
         val correctionLevel = ErrorCorrectionLevel.valueOf(allRequestParams.getOrDefault(CORRECTION_LEVEL, "").trim())

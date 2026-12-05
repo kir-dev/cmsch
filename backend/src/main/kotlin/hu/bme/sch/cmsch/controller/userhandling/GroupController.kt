@@ -86,9 +86,7 @@ class GroupController(
     @GetMapping("/filtered-export/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
         response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
         return filterDescriptor.exportToCsv(fetchOverview(user).map { GroupFilteredExportView(it.id, it.name) }).toByteArray()
     }

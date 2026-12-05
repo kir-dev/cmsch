@@ -107,9 +107,7 @@ class PushNotificationToRoleDashboard(
     @PostMapping("/send-to-role")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val roleString = allRequestParams["role"] ?: throw IllegalStateException("The role must be provided")
         val roleValue = roleString.split(":")[0].toIntOrNull() ?: throw IllegalStateException("Invalid role format")

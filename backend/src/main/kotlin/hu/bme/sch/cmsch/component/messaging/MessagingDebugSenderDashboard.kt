@@ -101,9 +101,7 @@ class MessagingDebugSenderDashboard(
     @PostMapping("/send")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val message = allRequestParams.getOrDefault("message", "")
         val targets = allRequestParams.getOrDefault("target", "").split(", *".toRegex())

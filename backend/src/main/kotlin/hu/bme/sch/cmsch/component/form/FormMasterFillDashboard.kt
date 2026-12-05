@@ -170,9 +170,7 @@ class FormMasterFillDashboard(
         @PathVariable formId: Int
     ): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val formNotFound = platformTransactionManager.transaction(readOnly = false) {
             val form = formRepository.findById(formId).getOrNull()

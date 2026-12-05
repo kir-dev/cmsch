@@ -107,9 +107,7 @@ class EmergencyDashboard(
     @PostMapping("/activate")
     fun activate(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val index = allRequestParams.getOrDefault(INDEX, "").trim().toIntOrNull()
             ?: return dashboardPage(view = EMERGENCY_MEASURE_VIEW, message = "Index nem található")

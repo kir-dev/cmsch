@@ -182,9 +182,7 @@ class MenuAdminController(
     @GetMapping("/export-csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun exportCsv(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val csvMapper = CsvMapper()
         val csvSchema = csvMapper.schemaFor(MenuService.MenuImportEntry::class.java)
@@ -229,9 +227,7 @@ class MenuAdminController(
         @RequestPart("file") file: MultipartFile
     ): String {
         val user = auth.getUser()
-        if (!editPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        editPermission.requireFor(user)
 
         val roles = RoleType.entries.filter { params.containsKey(it.name) }
         val menuEntries = mutableListOf<MenuService.MenuImportEntry>()

@@ -53,9 +53,7 @@ class BountyAdminController(
     @PostMapping("/resolve")
     fun resolve(@RequestBody resolve: ResolveRequest, auth: Authentication): BountyRegistrationResponse {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         log.info("Previewing bounty registration for: {}", resolve.cmschId)
         return bountyService.previewRegistrationByCmschId(resolve.cmschId)
     }
@@ -64,9 +62,7 @@ class BountyAdminController(
     @PostMapping("/register")
     fun register(@RequestBody resolve: ResolveRequest, auth: Authentication): BountyRegistrationResponse {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         log.info("Registering bounty participant: {}", resolve.cmschId)
         return bountyService.registerByCmschId(resolve.cmschId)
     }
@@ -75,9 +71,7 @@ class BountyAdminController(
     @GetMapping("/capacity")
     fun capacity(auth: Authentication): ResponseEntity<BountyRegistrationCapacity> {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         val capacity = bountyService.getRegistrationCapacity()
             ?: return ResponseEntity.status(HttpStatus.NO_CONTENT).build()
         return ResponseEntity.ok(capacity)

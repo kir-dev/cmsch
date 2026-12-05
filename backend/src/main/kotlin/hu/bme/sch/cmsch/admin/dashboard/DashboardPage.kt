@@ -99,9 +99,7 @@ abstract class DashboardPage(
         @RequestParam requestParams: Map<String, String>
     ): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val outputStream = ByteArrayOutputStream()
         val components = getComponents(user, requestParams)
