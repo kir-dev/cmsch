@@ -1438,7 +1438,7 @@ GET /admin/control/service-account/resource -> 200 view=admin403 model=[context,
     audit: UNAUTH | service-account | Unauthorized request to GET /service-account/resource, required permission: 
 GET /admin/control/service-account/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission= type=text/html body=4b8c14883758
     audit: UNAUTH | service-account | Unauthorized request to GET /service-account/show/1, required permission: 
-GET /admin/control/settings -> 200 view=settings model=[adminPermissions, context, customPermissions, menu, permissionGroups, settingsExtensions, showStats, staffPermissions, user, userContext] type=text/html body=fcac9b5d94f5
+GET /admin/control/settings -> 200 view=settings model=[adminPermissions, context, customPermissions, menu, permissionGroups, settingsExtensions, showStats, staffPermissions, user, userContext] type=text/html body=6e5eadb83bad
 GET /admin/control/settings/relog -> SKIPPED (changes the session user)
 GET /admin/control/share-location -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=HAS_GROUP type=text/html body=ef97dbd78d9e
     audit: UNAUTH | location | Unauthorized request to GET /share-location, required permission: HAS_GROUP

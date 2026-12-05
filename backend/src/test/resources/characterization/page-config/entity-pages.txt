@@ -398,9 +398,9 @@
     - button(Típus adatok | entity/ConferenceCompany | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
 == entity-page conference-entity (ConferenceController, OneDeep)
   classType: ConferenceEntity
-  titleSingular: "Konferenciák"
+  titleSingular: "Konferencia"
   titlePlural: "Korábbi konferenciák"
-  description: "Korábbi konfenrenciák"
+  description: "Korábbi konferenciák"
   showPermission: perm(CONFERENCE_SHOW)
   createPermission: perm(CONFERENCE_CREATE)
   editPermission: perm(CONFERENCE_EDIT)
@@ -424,7 +424,7 @@
     - control(Másolat készítése | duplicate/{id} | content_copy | perm(CONFERENCE_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
     - control(Törlés | delete/{id} | delete | perm(CONFERENCE_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
   buttonActions:
-    - button(Új Konferenciák | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
+    - button(Új Konferencia | create | perm(CONFERENCE_CREATE) | order=100 | add_box | primary=true | newPage=false)
     - button(Import / Export | resource | perm(CONFERENCE_CREATE) | order=200 | upload_file | primary=false | newPage=false)
     - button(Összes törlése | purge | perm(CONFERENCE_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
     - button(Típus adatok | entity/Conference | perm(CONFERENCE_SHOW) | order=400 | database | primary=false | newPage=false)
@@ -2302,12 +2302,12 @@
   editPermission: perm(COMMUNITIES_EDIT)
   deletePermission: perm(COMMUNITIES_DELETE)
   showEnabled: true
-  createEnabled: true
-  editEnabled: true
+  createEnabled: false
+  editEnabled: false
   deleteEnabled: true
   importEnabled: false
   exportEnabled: false
-  duplicateEnabled: true
+  duplicateEnabled: false
   adminMenuCategory: null
   adminMenuIcon: "inbox"
   adminMenuPriority: 4
@@ -2316,11 +2316,8 @@
   entitySourceMapping: [Void]
   controlActions:
     - control(Megtekintés | show/{id} | visibility | perm(COMMUNITIES_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
-    - control(Szerkesztés | edit/{id} | edit | perm(COMMUNITIES_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
-    - control(Másolat készítése | duplicate/{id} | content_copy | perm(COMMUNITIES_CREATE) | order=150 | newPage=false | usage="Új bejegyzés létrehozása meglévő alapján" | basic=true)
     - control(Törlés | delete/{id} | delete | perm(COMMUNITIES_DELETE) | order=200 | newPage=false | usage="Bejegyzés törlése" | basic=true)
   buttonActions:
-    - button(Új Tinder válasz | create | perm(COMMUNITIES_CREATE) | order=100 | add_box | primary=true | newPage=false)
     - button(Összes törlése | purge | perm(COMMUNITIES_DELETE) | order=300 | delete_forever | primary=false | newPage=false)
     - button(Típus adatok | entity/Answer | perm(COMMUNITIES_SHOW) | order=400 | database | primary=false | newPage=false)
 == entity-page tinder-interactions (TinderInteractionController, TwoDeep)

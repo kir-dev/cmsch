@@ -67,7 +67,7 @@
   insertComponentCategory: true
   componentCategory: "CommunitiesComponent"
   docsTitle: "Körök Dokumentáció"
-  documentationMarkdown: sha=44a83aed2934 len=4304
+  documentationMarkdown: sha=2d8c308a6ab9 len=4306
 == settings conference
   permissionToShow: perm(CONFERENCE_CONTROL)
   componentCategoryName: "Konferencia"
@@ -77,7 +77,7 @@
   insertComponentCategory: true
   componentCategory: "ConferenceComponent"
   docsTitle: "Konferencia Dokumentáció"
-  documentationMarkdown: sha=c387feacba53 len=4012
+  documentationMarkdown: sha=2d3ad87ba661 len=4056
 == settings countdown
   permissionToShow: perm(COUNTDOWN_CONTROL)
   componentCategoryName: ""
@@ -277,7 +277,7 @@
   insertComponentCategory: true
   componentCategory: "ProtoComponent"
   docsTitle: "Prototípusok Dokumentáció"
-  documentationMarkdown: sha=7d807a8964aa len=1842
+  documentationMarkdown: sha=976b24856d08 len=1996
 == settings pushnotification
   permissionToShow: perm(NOTIFICATION_SEND)
   componentCategoryName: "Push Értesítések"
