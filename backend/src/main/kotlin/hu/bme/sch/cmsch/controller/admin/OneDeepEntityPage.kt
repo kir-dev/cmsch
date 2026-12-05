@@ -400,6 +400,9 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return forbidden(model, user, "GET /$view/show/$id", showPermission)
         }
 
+        if (!showEnabled)
+            return "redirect:/admin/control/$view"
+
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
         if (entity.isEmpty)
             return notFound(model, user)

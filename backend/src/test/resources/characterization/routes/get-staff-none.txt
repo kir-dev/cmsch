@@ -913,7 +913,7 @@ GET /admin/control/my-debts/purge -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/purge, required permission: NOBODY
 GET /admin/control/my-debts/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=db49c2d8ca76
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/resource, required permission: NOBODY
-GET /admin/control/my-debts/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/my-debts/show/1 -> 302 redirect=/admin/control/my-debts model=[]
 GET /admin/control/news -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NEWS_SHOW type=text/html body=c09f417cc109
     audit: UNAUTH | news | Unauthorized request to GET /news, required permission: NEWS_SHOW
 GET /admin/control/news/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NEWS_CREATE type=text/html body=61447e65ac7a
@@ -1503,7 +1503,7 @@ GET /admin/control/stamps/purge -> 200 view=admin403 model=[context, menu, permi
     audit: UNAUTH | token | Unauthorized request to GET /stamps/purge, required permission: NOBODY
 GET /admin/control/stamps/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=db49c2d8ca76
     audit: UNAUTH | token | Unauthorized request to GET /stamps/resource, required permission: NOBODY
-GET /admin/control/stamps/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/stamps/show/1 -> 302 redirect=/admin/control/stamps model=[]
 GET /admin/control/static-pages -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_SHOW type=text/html body=f821eb5faa5b
     audit: UNAUTH | staticPage | Unauthorized request to GET /static-pages, required permission: STATIC_PAGE_SHOW
 GET /admin/control/static-pages/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_CREATE type=text/html body=8d3b736a65cb

@@ -30,7 +30,7 @@ GET /admin/control/admission-by-form/purge -> 200 view=admin403 model=[context, 
 GET /admin/control/admission-by-form/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | admission | Unauthorized request to GET /admission-by-form/resource, required permission: NOBODY
 GET /admin/control/admission-by-form/scan/1 -> 302 redirect=/admin/admission/form/1 model=[]
-GET /admin/control/admission-by-form/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/admission-by-form/show/1 -> 302 redirect=/admin/control/admission-by-form model=[]
 GET /admin/control/admission-entries -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Belépés logok view=admission-entries importEnabled=true exportEnabled=true type=text/html body=56b299ccadaf
 GET /admin/control/admission-entries/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Belépés log view=admission-entries editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=b6af19970c9b
 GET /admin/control/admission-entries/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Belépés log view=admission-entries error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
@@ -134,7 +134,7 @@ GET /admin/control/check-ratings/purge -> 200 view=admin403 model=[context, menu
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/purge, required permission: NOBODY
 GET /admin/control/check-ratings/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | task | Unauthorized request to GET /check-ratings/resource, required permission: NOBODY
-GET /admin/control/check-ratings/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/check-ratings/show/1 -> 302 redirect=/admin/control/check-ratings model=[]
 GET /admin/control/community -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Körök view=community importEnabled=true exportEnabled=true type=text/html body=35a7fb535551
 GET /admin/control/community/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Kör view=community editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=5e6b94562ac4
 GET /admin/control/community/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=Kör view=community error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
@@ -421,7 +421,7 @@ GET /admin/control/form-votes/purge -> 200 view=admin403 model=[context, menu, p
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/purge, required permission: NOBODY
 GET /admin/control/form-votes/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | form | Unauthorized request to GET /form-votes/resource, required permission: NOBODY
-GET /admin/control/form-votes/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/form-votes/show/1 -> 302 redirect=/admin/control/form-votes model=[]
 GET /admin/control/form-votes/votes/1 -> 302 redirect=/admin/control/form-vote/1 model=[]
 GET /admin/control/forms -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Űrlapok view=forms importEnabled=true exportEnabled=true type=text/html body=b4ff5eae93bf
 GET /admin/control/forms/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Űrlap view=forms editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=b722f2a1709f
@@ -483,7 +483,7 @@ GET /admin/control/group-toplist/refresh -> SKIPPED (state-changing GET)
 GET /admin/control/group-toplist/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /group-toplist/resource, required permission: NOBODY
 GET /admin/control/group-toplist/save/csv -> 200 type=application/octet-stream body=e39b4b71de83 disposition=attachment; filename="group-toplist-export.csv"
-GET /admin/control/group-toplist/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/group-toplist/show/1 -> 302 redirect=/admin/control/group-toplist model=[]
 GET /admin/control/groups -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Csoportok view=groups importEnabled=true exportEnabled=true type=text/html body=096c5cefd113
 GET /admin/control/groups/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Csoport view=groups editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=dd836ceb79df
 GET /admin/control/groups/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Csoport view=groups id=1 type=text/html body=74d1d70b4883
@@ -568,7 +568,7 @@ GET /admin/control/my-debts/purge -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/purge, required permission: NOBODY
 GET /admin/control/my-debts/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/resource, required permission: NOBODY
-GET /admin/control/my-debts/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/my-debts/show/1 -> 302 redirect=/admin/control/my-debts model=[]
 GET /admin/control/news -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Hírek view=news importEnabled=true exportEnabled=true type=text/html body=39aea9194668
 GET /admin/control/news/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Hír view=news editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=0b9665fb83a0
 GET /admin/control/news/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Hír view=news id=1 type=text/html body=f721eabc0ec3
@@ -604,7 +604,7 @@ GET /admin/control/permission-groups-assign/purge -> 200 view=admin403 model=[co
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/purge, required permission: NOBODY
 GET /admin/control/permission-groups-assign/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-assign/resource, required permission: NOBODY
-GET /admin/control/permission-groups-assign/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/permission-groups-assign/show/1 -> 302 redirect=/admin/control/permission-groups-assign model=[]
 GET /admin/control/permission-groups-assign/1 -> EXCEPTION NoSuchElementException: No value present
 GET /admin/control/permission-groups-assign/1/back -> 302 redirect=/admin/control/permission-groups-for-users/1 model=[]
 GET /admin/control/permission-groups-assign/{permissionGroupId}/add/{userId} -> SKIPPED (state-changing GET)
@@ -623,7 +623,7 @@ GET /admin/control/permission-groups-for-users/purge -> 200 view=admin403 model=
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/purge, required permission: NOBODY
 GET /admin/control/permission-groups-for-users/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | userHandling | Unauthorized request to GET /permission-groups-for-users/resource, required permission: NOBODY
-GET /admin/control/permission-groups-for-users/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/permission-groups-for-users/show/1 -> 302 redirect=/admin/control/permission-groups-for-users model=[]
 GET /admin/control/permission-groups-for-users/1 -> EXCEPTION NoSuchElementException: No value present
 GET /admin/control/permission-groups-for-users/1/assign-permissions -> 302 redirect=/admin/control/permission-groups-assign/1 model=[]
 GET /admin/control/permission-groups-for-users/{permissionGroupId}/remove/{userId} -> SKIPPED (state-changing GET)
@@ -841,7 +841,7 @@ GET /admin/control/script-results/export/csv -> 200 type=application/octet-strea
 GET /admin/control/script-results/logs/1 -> 302 redirect=/admin/control/script-logs/1 model=[]
 GET /admin/control/script-results/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Script logok view=script-results type=text/html body=fd52c29027f7
 GET /admin/control/script-results/resource -> 200 view=resource model=[context, exportEnabled, importEnabled, menu, showStats, title, user, userContext, view] title=Script logok view=script-results importEnabled=false exportEnabled=true type=text/html body=6076625731a4
-GET /admin/control/script-results/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Script log view=script-results editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=0c73b9cce9ff
+GET /admin/control/script-results/show/1 -> 302 redirect=/admin/control/script-results model=[]
 GET /admin/control/script-results/1 -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionDelete, permissionEdit, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Script logok view=script-results importEnabled=false exportEnabled=true type=text/html body=0d7640cee99f
 GET /admin/control/scripts -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Scriptek view=scripts importEnabled=true exportEnabled=true type=text/html body=86e3fcbab899
 GET /admin/control/scripts/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Script view=scripts editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=3df08a2f48a2
@@ -870,7 +870,7 @@ GET /admin/control/sell-food/purge -> 200 view=admin403 model=[context, menu, pe
 GET /admin/control/sell-food/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-food/resource, required permission: NOBODY
 GET /admin/control/sell-food/sell/1 -> 302 redirect=/admin/sell/1 model=[]
-GET /admin/control/sell-food/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/sell-food/show/1 -> 302 redirect=/admin/control/sell-food model=[]
 GET /admin/control/sell-merch -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Merch árusítás view=sell-merch importEnabled=false exportEnabled=false type=text/html body=073fca10b46f
 GET /admin/control/sell-merch/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/create, required permission: NOBODY
@@ -886,7 +886,7 @@ GET /admin/control/sell-merch/purge -> 200 view=admin403 model=[context, menu, p
 GET /admin/control/sell-merch/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-merch/resource, required permission: NOBODY
 GET /admin/control/sell-merch/sell/1 -> 302 redirect=/admin/sell/1 model=[]
-GET /admin/control/sell-merch/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/sell-merch/show/1 -> 302 redirect=/admin/control/sell-merch model=[]
 GET /admin/control/sell-products -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Termék árusítás view=sell-products importEnabled=false exportEnabled=false type=text/html body=3c054aae3498
 GET /admin/control/sell-products/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/create, required permission: NOBODY
@@ -902,7 +902,7 @@ GET /admin/control/sell-products/purge -> 200 view=admin403 model=[context, menu
 GET /admin/control/sell-products/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /sell-products/resource, required permission: NOBODY
 GET /admin/control/sell-products/sell/1 -> 302 redirect=/admin/sell/1 model=[]
-GET /admin/control/sell-products/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/sell-products/show/1 -> 302 redirect=/admin/control/sell-products model=[]
 GET /admin/control/service-account -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=API kulcsok view=service-account importEnabled=true exportEnabled=true type=text/html body=d3ce7c884272
 GET /admin/control/service-account/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=API kulcs view=service-account editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=590861cde591
 GET /admin/control/service-account/delete/1 -> 200 view=admin404 model=[context, error, id, menu, showStats, title, user, userContext, view] title=API kulcs view=service-account error=Object with this id was not found in the database id=1 type=text/html body=0e9650626f95
@@ -959,7 +959,7 @@ GET /admin/control/stamps/purge -> 200 view=admin403 model=[context, menu, permi
     audit: UNAUTH | token | Unauthorized request to GET /stamps/purge, required permission: NOBODY
 GET /admin/control/stamps/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /stamps/resource, required permission: NOBODY
-GET /admin/control/stamps/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/stamps/show/1 -> 302 redirect=/admin/control/stamps model=[]
 GET /admin/control/static-pages -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Statikus oldalak view=static-pages importEnabled=true exportEnabled=true type=text/html body=81bce9e8500c
 GET /admin/control/static-pages/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Statikus Oldal view=static-pages editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=530b3b13bbd9
 GET /admin/control/static-pages/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Statikus Oldal view=static-pages id=1 type=text/html body=0420b787400e
@@ -1008,7 +1008,7 @@ GET /admin/control/support/export/csv -> EXCEPTION CsvWriteException: Schema spe
 GET /admin/control/support/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | support | Unauthorized request to GET /support/purge, required permission: NOBODY
 GET /admin/control/support/resource -> 200 view=resource model=[context, exportEnabled, importEnabled, menu, showStats, title, user, userContext, view] title=Ügyfélszolgálat view=support importEnabled=false exportEnabled=true type=text/html body=8764500efa8b
-GET /admin/control/support/show/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=0e9650626f95
+GET /admin/control/support/show/1 -> 302 redirect=/admin/control/support model=[]
 GET /admin/control/support/view/1 -> 302 redirect=/admin/control/support model=[]
 GET /admin/control/task -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Feladatok view=task importEnabled=true exportEnabled=true type=text/html body=e9c35357e6b1
 GET /admin/control/task-categories -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Feladat kategóriák view=task-categories importEnabled=true exportEnabled=true type=text/html body=37333334cc94
@@ -1118,7 +1118,7 @@ GET /admin/control/token-properties-of-groups/purge -> 200 view=admin403 model=[
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/purge, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/resource, required permission: NOBODY
-GET /admin/control/token-properties-of-groups/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/token-properties-of-groups/show/1 -> 302 redirect=/admin/control/token-properties-of-groups model=[]
 GET /admin/control/token-properties-team -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Csoportos tokenek view=token-properties-team importEnabled=false exportEnabled=false type=text/html body=d7527a2c8bfb
 GET /admin/control/token-properties-team/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team/create, required permission: NOBODY
@@ -1190,7 +1190,7 @@ GET /admin/control/track-group/purge -> 200 view=admin403 model=[context, menu, 
     audit: UNAUTH | location | Unauthorized request to GET /track-group/purge, required permission: NOBODY
 GET /admin/control/track-group/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | location | Unauthorized request to GET /track-group/resource, required permission: NOBODY
-GET /admin/control/track-group/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/track-group/show/1 -> 302 redirect=/admin/control/track-group model=[]
 GET /admin/control/track-group/tracking/1 -> 302 redirect=/admin/control/tracking/1 model=[]
 GET /admin/control/track-sold -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Eladott termékek view=track-sold importEnabled=false exportEnabled=false type=text/html body=eb385e028972
 GET /admin/control/track-sold/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
@@ -1206,7 +1206,7 @@ GET /admin/control/track-sold/purge -> 200 view=admin403 model=[context, menu, p
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/purge, required permission: NOBODY
 GET /admin/control/track-sold/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | debt | Unauthorized request to GET /track-sold/resource, required permission: NOBODY
-GET /admin/control/track-sold/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/track-sold/show/1 -> 302 redirect=/admin/control/track-sold model=[]
 GET /admin/control/tracking -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=ac364fc9199f
 GET /admin/control/tracking/1 -> 200 view=tracker model=[blackGroupName, blueGroupName, cyanGroupName, defaultGroupColor, grayGroupName, greenGroupName, orangeGroupName, pinkGroupName, purpleGroupName, redGroupName, url, whiteGroupName, yellowGroupName] type=text/html body=e120940cad8d
 GET /admin/control/tsz-import -> 200 view=dashboard model=[card, components, context, description, menu, message, showStats, title, user, userContext, view, wide] title=TSZ import view=tsz-import card=-1 message= wide=false type=text/html body=2af5e5a1f682
@@ -1228,7 +1228,7 @@ GET /admin/control/user-toplist/refresh -> SKIPPED (state-changing GET)
 GET /admin/control/user-toplist/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=67f94fb68781
     audit: UNAUTH | leaderboard | Unauthorized request to GET /user-toplist/resource, required permission: NOBODY
 GET /admin/control/user-toplist/save/csv -> 200 type=application/octet-stream body=05eeca06251e disposition=attachment; filename="group-toplist-export.csv"
-GET /admin/control/user-toplist/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/user-toplist/show/1 -> 302 redirect=/admin/control/user-toplist model=[]
 GET /admin/control/users -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Felhasználók view=users importEnabled=false exportEnabled=true type=text/html body=d6f4faedd9bf
 GET /admin/control/users/create -> 200 view=details model=[adminPermissionList, adminPermissions, context, customPermissionList, customPermissions, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, permissionGroupList, permissionGroups, readOnly, showStats, staffPermissionList, staffPermissions, title, user, userContext, view] title=Felhasználó view=users editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=b1296a43f711
 GET /admin/control/users/delete/1 -> 200 view=delete model=[context, id, item, menu, showStats, title, user, userContext, view] title=Felhasználó view=users id=1 type=text/html body=ad7dac125060

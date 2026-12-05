@@ -149,6 +149,9 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
             return forbidden(model, user, "GET /$view/view/$id", viewPermission)
         }
 
+        if (!viewEnabled)
+            return "redirect:/admin/control/$view"
+
         model.addAttribute("title", titlePlural)
         model.addAttribute("titleSingular", titleSingular)
         model.addAttribute("description", description)

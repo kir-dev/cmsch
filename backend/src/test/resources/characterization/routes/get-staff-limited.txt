@@ -904,7 +904,7 @@ GET /admin/control/my-debts/purge -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/purge, required permission: NOBODY
 GET /admin/control/my-debts/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/resource, required permission: NOBODY
-GET /admin/control/my-debts/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/my-debts/show/1 -> 302 redirect=/admin/control/my-debts model=[]
 GET /admin/control/news -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Hírek view=news importEnabled=true exportEnabled=true type=text/html body=3ba240d48f84
 GET /admin/control/news/create -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Hír view=news editMode=false duplicateMode=false readOnly=false entityMode=false type=text/html body=5bd449a627b1
 GET /admin/control/news/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NEWS_DELETE type=text/html body=a70a228ac07a
@@ -1485,7 +1485,7 @@ GET /admin/control/stamps/purge -> 200 view=admin403 model=[context, menu, permi
     audit: UNAUTH | token | Unauthorized request to GET /stamps/purge, required permission: NOBODY
 GET /admin/control/stamps/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | token | Unauthorized request to GET /stamps/resource, required permission: NOBODY
-GET /admin/control/stamps/show/1 -> EXCEPTION UnsupportedOperationException: This data source does not support: findById(id)
+GET /admin/control/stamps/show/1 -> 302 redirect=/admin/control/stamps model=[]
 GET /admin/control/static-pages -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_SHOW type=text/html body=c6d74b0d2be1
     audit: UNAUTH | staticPage | Unauthorized request to GET /static-pages, required permission: STATIC_PAGE_SHOW
 GET /admin/control/static-pages/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=STATIC_PAGE_CREATE type=text/html body=9e924f10e038
