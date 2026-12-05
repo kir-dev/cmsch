@@ -62,14 +62,6 @@ class RiddlesByGroupsController(
                     )
                 }.toMutableList()
         }
-
-        override fun delete(entity: RiddleStatsVirtualEntity) {
-            riddleMappingRepository.deleteById(entity.id)
-        }
-
-        override fun deleteAll() {
-            riddleMappingRepository.deleteAll()
-        }
     },
     object : ManualRepository<RiddleMappingVirtualEntity, Int>() {
         override fun findById(id: Int): Optional<RiddleMappingVirtualEntity> {

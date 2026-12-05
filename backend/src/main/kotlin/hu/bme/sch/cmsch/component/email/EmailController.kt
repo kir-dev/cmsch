@@ -1,7 +1,6 @@
 package hu.bme.sch.cmsch.component.email
 
 import tools.jackson.databind.ObjectMapper
-import hu.bme.sch.cmsch.component.RealEntityController
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/email-templates")
 @ConditionalOnBean(EmailComponent::class)
 class EmailController(
-    override val repo: EmailTemplateRepository,
+    repo: EmailTemplateRepository,
     importService: ImportService,
     adminMenuService: AdminMenuService,
     component: EmailComponent,
@@ -54,4 +53,4 @@ class EmailController(
     adminMenuIcon = "mail",
     adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<EmailTemplateEntity>(true)
-), RealEntityController
+)

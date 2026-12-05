@@ -55,14 +55,6 @@ class TokenAdminTokensByGroupController(
                     )
                 }.toMutableList()
         }
-
-        override fun delete(entity: TokenListByGroupVirtualEntity) {
-            repo.deleteById(entity.id)
-        }
-
-        override fun deleteAll() {
-            repo.deleteAll()
-        }
     },
     object : ManualRepository<TokenVirtualEntity, Int>() {
         override fun delete(entity: TokenVirtualEntity) {
