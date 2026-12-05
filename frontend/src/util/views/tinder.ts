@@ -25,6 +25,7 @@ export interface TinderCommunity {
   descriptionParagraphs: string
   website: string
   logo: string
+  darkLogo: string
   established: string
   email: string
   interests: string[]

@@ -67,7 +67,7 @@ A **Kör neve**, a **Rövid leírás** (a listában és a Tinder kártyán láts
 ## Mire figyelj
 
 - **Reszort előbb**: a kör **Reszort ID-je** mezőjébe a reszort numerikus azonosítója kell. Ha nem létező ID szerepel benne (a 0 is ilyen), a mentés hibaüzenet nélkül elmarad, ezért előbb vedd fel a reszortot.
-- **Látható**: csak a bekapcsolt körök és reszortok jelennek meg a nyilvános oldalakon. A Tinder ezt nem nézi, minden kört listáz.
+- **Látható**: csak a bekapcsolt körök és reszortok jelennek meg a nyilvános oldalakon. A Tinder is csak a látható köröket listázza.
 - **Név rejtett**: csak az adatlapról tünteti el a nevet, a listában és a Tinder kártyán továbbra is látszik.
 - Néhány mező egyelőre nem hat semmire: **Szín**, **SVG térképek id-je**, **Keresés engedélyezése**, valamint a Tinder kérdés **Látható** kapcsolója.
 """

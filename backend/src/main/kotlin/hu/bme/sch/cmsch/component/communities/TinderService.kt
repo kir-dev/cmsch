@@ -93,7 +93,7 @@ class TinderService(
 
     @Transactional(readOnly = true)
     fun getTinderCommunities(user: UserEntity): List<CommunitiesTinderDto> {
-        val communities = communityRepository.findAll().toList()
+        val communities = communityRepository.findAll().filter { it.visible }
         val answerList = answerRepository.findAllWithCommunityIdNotNull()
         val answers = mutableMapOf<Int, Map<String, String>>()
         for (answer in answerList) {
@@ -123,6 +123,7 @@ class TinderService(
             descriptionParagraphs = it.descriptionParagraphs,
             website = it.website,
             logo = it.logo,
+            darkLogo = it.darkLogo,
             established = it.established,
             email = it.email,
             interests = it.interests.split(","),
@@ -164,9 +165,11 @@ class TinderService(
         for (question in questions) {
             val ans = data[question.question] ?: continue
             val options = question.answerOptions.split(',').map { it.trim() }
-            if (options.contains(ans)) {
+            if (ans == "") {
+                answer.remove(question.question)
+            } else if (options.contains(ans)) {
                 answer[question.question] = ans
-            } else if (ans != "") {
+            } else {
                 throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Hibás válaszlehetőség: $ans")
             }
         }
@@ -181,7 +184,8 @@ class TinderService(
 
     @Transactional
     fun interactWithCommunity(user: UserEntity, interaction: TinderInteractionDto): Boolean {
-        val community = communityRepository.findById(interaction.communityId).getOrNull() ?: return false
+        val community = communityRepository.findById(interaction.communityId).getOrNull()
+            ?.takeIf { it.visible } ?: return false
         if (tinderInteractionRepository.findByCommunityIdAndUserId(community.id, user.id).isPresent){
             return false
         }

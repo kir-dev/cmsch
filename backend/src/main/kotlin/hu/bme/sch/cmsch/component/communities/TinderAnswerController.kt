@@ -36,6 +36,10 @@ class TinderAnswerController(
         override fun delete(entity: TinderAnswerEntity) {
             repo.delete(entity)
         }
+        override fun deleteAll() {
+            // Only the users' answers are listed here, the communities' answers must stay
+            repo.deleteAll(repo.findAllWithUserIdNotNull())
+        }
     },
     component,
 
@@ -44,8 +48,8 @@ class TinderAnswerController(
     editPermission = StaffPermissions.PERMISSION_EDIT_COMMUNITIES,
     deletePermission = StaffPermissions.PERMISSION_DELETE_COMMUNITIES,
 
-    createEnabled = true,
-    editEnabled = true,
+    createEnabled = false,
+    editEnabled = false,
     deleteEnabled = true,
     importEnabled = false,
     exportEnabled = false,

@@ -44,6 +44,7 @@ data class CommunitiesTinderDto(
     var descriptionParagraphs: String = "",
     var website: String = "",
     var logo: String = "",
+    var darkLogo: String = "",
     var established: String = "",
     var email: String = "",
     var interests: List<String> = listOf(),

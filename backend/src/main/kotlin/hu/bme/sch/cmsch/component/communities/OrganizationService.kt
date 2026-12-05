@@ -21,6 +21,7 @@ class OrganizationService(
     fun getCommunityById(id: Int): Optional<CommunityEntity> {
         return communityRepo.findById(id).map {  community ->
             community.resortName = organizationRepo.findById(community.resortId)
+                .filter { it.visible }
                 .map { it.name }
                 .orElse("")
             community

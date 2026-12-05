@@ -73,7 +73,7 @@ data class CommunityEntity(
     var logo: String = "",
 
     @Column(nullable = false)
-    @field:JsonView(value = [ Edit::class, FullDetails::class ])
+    @field:JsonView(value = [ Edit::class, FullDetails::class, Preview::class ])
     @property:GenerateInput(order = 7, label = "Sötét logó url", enabled = true)
     @property:GenerateOverview(visible = false)
     @property:ImportFormat

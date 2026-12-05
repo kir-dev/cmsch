@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useColorModeValue } from '@/util/core-functions.util'
 import type { TinderCommunity } from '@/util/views/tinder'
 import { Heart, X } from 'lucide-react'
 import type { CSSProperties } from 'react'
@@ -16,7 +17,8 @@ export const TinderCard = ({ data, depth = 0, onLike, onDislike, className }: Pr
   // Prefer the typed `TinderCommunity` fields and use optional chaining/fallbacks.
   const title = data?.name || 'Unknown community'
   const description = data?.shortDescription || ''
-  const image = data?.logo || ''
+  const logoColor = useColorModeValue(data?.logo, data?.darkLogo)
+  const image = (data?.logo && data?.darkLogo ? logoColor : data?.logo || data?.darkLogo) || ''
   const tags = data?.tinderAnswers || []
 
   return (

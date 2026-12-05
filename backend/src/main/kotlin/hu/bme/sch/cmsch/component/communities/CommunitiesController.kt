@@ -149,20 +149,11 @@ class CommunitiesController(
     }
 
     private fun getTinderEditComponent(communityId: Int): DashboardComponent {
+        // A missing answer row (e.g. after CSV import) is created on save, so edit it as empty
         val answerEntity = transactionManager.transaction(readOnly = true) { tinderService.getAnswerForCommunity(communityId).getOrNull() }
-            .let {
-                reader.readValue<Map<String, String>>(it?.answers)
-            }
-            ?: return DashboardFormCard(
-                id = 3,
-                wide = false,
-                title = "Nincsenek válaszok",
-                content = listOf(),
-                buttonCaption = "",
-                method = "",
-                action = "",
-                buttonIcon = ""
-            )
+            ?.answers
+            ?.let { reader.readValue<Map<String, String>>(it) }
+            ?: mapOf()
 
         val questions = transactionManager.transaction(readOnly = true) { tinderService.getAllQuestions() }
 
@@ -217,9 +208,8 @@ class CommunitiesController(
 
     private fun getTinderShowComponent(communityId: Int): DashboardComponent {
         val answerEntity = transactionManager.transaction(readOnly = true) { tinderService.getAnswerForCommunity(communityId).getOrNull() }
-            .let {
-                reader.readValue<Map<String, String>>(it?.answers)
-            }
+            ?.answers
+            ?.let { reader.readValue<Map<String, String>>(it) }
             ?: return DashboardFormCard(
                 id = 3,
                 wide = false,
@@ -257,6 +247,11 @@ class CommunitiesController(
 
     override fun onEntityChanged(entity: CommunityEntity) {
         tinderService.ensureCommunityAnswer(entity)
+    }
+
+    override fun onImported() {
+        transactionManager.transaction(readOnly = true) { dataSource.findAll().toList() }
+            .forEach { tinderService.ensureCommunityAnswer(it) }
     }
 
     override fun onEntityPreSave(entity: CommunityEntity, auth: Authentication): Boolean {

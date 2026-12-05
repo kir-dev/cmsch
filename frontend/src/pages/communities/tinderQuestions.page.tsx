@@ -15,6 +15,8 @@ import { useEffect } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { Link } from 'react-router'
 
+const fieldKeyOf = (index: number) => `q${index}`
+
 const TinderQuestionsPage = () => {
   const { toast } = useToast()
   const formMethods = useForm<Record<string, string>>()
@@ -30,11 +32,13 @@ const TinderQuestionsPage = () => {
 
   useEffect(() => {
     if (!questions || !answersStatus) return
+    // Fields are keyed by index: react-hook-form treats '.', '[', ']' and quotes in a field name as a path
     const defaults: Record<string, string> = {}
-    const existing = answersStatus?.answer || {}
-    for (const [k, v] of Object.entries(existing)) {
-      defaults[String(k)] = String(v)
-    }
+    const existing: Record<string, string> = answersStatus?.answer || {}
+    questions.forEach((q, i) => {
+      const value = existing[q.question]
+      if (value !== undefined) defaults[fieldKeyOf(i)] = String(value)
+    })
     formMethods.reset(defaults)
   }, [questions, answersStatus, formMethods])
 
@@ -61,7 +65,12 @@ const TinderQuestionsPage = () => {
   if (isError || isLoading || !data) return <PageStatus isLoading={isLoading} isError={isError} title="Tinder kérdések" />
 
   const onSubmit = (values: Record<string, string>) => {
-    submit(values, answersStatus.answered)
+    const answers: Record<string, string> = {}
+    questions.forEach((q, i) => {
+      const value = values[fieldKeyOf(i)]
+      if (value !== undefined) answers[q.question] = value
+    })
+    submit(answers, answersStatus.answered)
   }
 
   const handleReset = async () => {
@@ -101,8 +110,8 @@ const TinderQuestionsPage = () => {
         </div>
         <FormProvider {...formMethods}>
           <form onSubmit={formMethods.handleSubmit(onSubmit)}>
-            {questions.map((q) => {
-              const fieldKey = String(q.question)
+            {questions.map((q, i) => {
+              const fieldKey = fieldKeyOf(i)
               const selected = watch(fieldKey) || ''
 
               return (
