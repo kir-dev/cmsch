@@ -789,6 +789,42 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- leaderboard toplists (R19)
+
+    @Test
+    fun leaderboardRefreshAndCsv() {
+        val checks = listOf("user-toplist", "group-toplist").flatMap { view ->
+            val refreshed = perform(superuser, get("$TOPLIST/$view/refresh"))
+            val refreshDenied = perform(staffLimited, get("$TOPLIST/$view/refresh"))
+            val csv = perform(superuser, get("$TOPLIST/$view/save/csv"))
+            val csvDenied = perform(staffLimited, get("$TOPLIST/$view/save/csv"))
+            listOf(
+                { assertRedirect(refreshed, "$TOPLIST/$view") },
+                { assertAudit(refreshed) },
+                { assertDenied(refreshDenied, "LEADERBOARD_CONTROL") },
+                {
+                    assertAudit(
+                        refreshDenied,
+                        "UNAUTH | leaderboard | ${actor(staffLimited)} | Unauthorized request to GET /$view/refresh, required permission: LEADERBOARD_CONTROL",
+                    )
+                },
+                { assertNull(csv.error, "exception") },
+                { assertEquals(200, csv.result?.response?.status, "status") },
+                {
+                    // C6: the user toplist is downloaded under the group toplist's file name
+                    assertEquals(
+                        "attachment; filename=\"group-toplist-export.csv\"",
+                        csv.result?.response?.getHeader("Content-Disposition"),
+                    )
+                },
+                { assertAudit(csv) },
+                { assertThrew(csvDenied, "IllegalStateException: Insufficient permissions") },
+                { assertAudit(csvDenied) },
+            )
+        }
+        checkAll(*checks.toTypedArray())
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
@@ -898,6 +934,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         const val DEBTS = "/admin/control/debts-of-my-group"
         const val RIDDLE_MS = "/admin/control/riddle-ms"
         const val PUSH = "/admin/control/pushnotification-to"
+        const val TOPLIST = "/admin/control"
         const val SETTINGS = "/admin/control/component/news/settings"
         const val EXPORT_HEADER = "briefContent,content,highlighted,minRole,timestamp,title,url,visible"
     }
