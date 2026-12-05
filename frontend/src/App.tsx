@@ -167,7 +167,7 @@ export function App() {
                 <Route path="login" element={<LoginPage />} />
                 <Route path={Paths.LOGIN_ORG} element={<LoginOrgPage />} />
                 <Route path={Paths.RESET_PASSWORD} element={<ResetPasswordPage />} />
-                <Route path="logout" element={<HomePage />} />
+                <Route path="logout" element={<IndexPage />} />
                 {/** Error handling pages */}
                 <Route path="error" element={<ErrorPage />} />
                 <Route path="*" element={<ErrorPage message={l('not-found-message')} />} />

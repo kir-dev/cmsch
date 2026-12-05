@@ -27,8 +27,11 @@ class ComponentSettingService(
         if (!setting.cache || settingCache.isEmpty) {
             val property = componentSettingRepository
                 .findByComponentAndProperty(setting.component, setting.property).map { it.value }
-            if (property.isEmpty) commitDefaultValue(setting)
-            return null
+            if (property.isEmpty) {
+                commitDefaultValue(setting)
+                return null
+            }
+            return property.get()
         }
         val cached: Optional<String>? = settingCache.get().getValue(setting)
         if (cached != null) return cached.getOrNull()

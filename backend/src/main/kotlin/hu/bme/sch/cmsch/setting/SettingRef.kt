@@ -52,7 +52,7 @@ open class SettingRef<T : Any>(
     }
 
     override fun getValue(): T = rawValue?.let {
-        serializer.deserialize(it, defaultValue, strictConversion)
+        serializer.deserialize(it, defaultValue, strictConversion && type != SettingType.MIN_ROLE)
     } ?: defaultValue
 
     override fun parseAndSet(value: String) = setValue(serializer.deserialize(value, defaultValue, strictConversion))

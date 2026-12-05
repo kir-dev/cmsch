@@ -108,10 +108,11 @@ class FilesystemStorageService(
 
     private fun getSanitizedPath(fullName: String): Path? {
         val storagePath = getFileStoragePath()
-        val path = Paths.get(storagePath, fullName)
+        val root = Paths.get(storagePath).toAbsolutePath().normalize()
+        val path = Paths.get(storagePath, fullName).toAbsolutePath().normalize()
 
         // This means we are reading outside the storage folder, which might be malicious
-        if (!path.startsWith(storagePath)) {
+        if (!path.startsWith(root)) {
             log.warn(
                 "Got a relative path that escapes the parent folder '{}', possibly malicious: '{}'",
                 storagePath,

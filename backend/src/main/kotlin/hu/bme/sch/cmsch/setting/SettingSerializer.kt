@@ -87,6 +87,8 @@ data class RoleTypeSetSettingSerializer(val grantedRoles: Set<RoleType>) : Setti
 
         val parsedRoles = value
             .splitToSequence(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
             .map { parseRoleType(it, strict) }
             .filterNotNull()
 
@@ -99,7 +101,7 @@ data class RoleTypeSetSettingSerializer(val grantedRoles: Set<RoleType>) : Setti
         return runCatching { RoleType.valueOf(value) }.fold(
             onSuccess = { it },
             onFailure = {
-                if (!strict) throw IllegalArgumentException("Value $value cannot be converted to RoleType", it)
+                if (strict) throw IllegalArgumentException("Value $value cannot be converted to RoleType", it)
 
                 log.error("Value {} cannot be converted to RoleType", value, it)
                 return@fold null
