@@ -32,7 +32,7 @@ A **Prototípusok** (Proto) komponens egy „dummy” végpontgyűjtemény: a be
 | --- | --- |
 | **Útvonal** | A végpont útvonala, kötelezően `/` jellel kezdődik. Pontos egyezéssel keresődik, regex és minta nem használható. |
 | **Válasz** | A visszaadott válasz törzse, szó szerint, változóhelyettesítés nélkül. |
-| **Mime type** | A válasz `Content-Type` fejléce, például `application/json`. |
+| **Mime type** | A válasz `Content-Type` fejléce, például `application/json`. Csak `application/json`, `application/xml`, `text/plain` és `text/csv` engedélyezett; minden más (pl. `text/html`) `text/plain`-ként kerül kiszolgálásra. |
 | **HTTP code** | A válasz státuszkódja, például `200`. |
 | **Aktív** | Kikapcsolt sor nem érhető el: a kérés 404-gyel tér vissza. |
 

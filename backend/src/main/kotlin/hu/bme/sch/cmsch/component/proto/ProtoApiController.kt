@@ -31,9 +31,9 @@ class ProtoApiController(
             )
 
             val headers = HttpHeaders()
-            if (protoEntity.mimeType.isNotBlank()) {
-                headers.set("Content-Type", protoEntity.mimeType)
-            }
+            headers.set(HttpHeaders.CONTENT_TYPE, safeContentType(protoEntity.mimeType))
+            headers.set("X-Content-Type-Options", "nosniff")
+            headers.set("Content-Security-Policy", "sandbox; default-src 'none'")
             ResponseEntity.status(protoEntity.statusCode).headers(headers).body(protoEntity.responseValue)
         } else {
             log.info("No proto found with path {}, returning NOT_FOUND", dynamicPath)
@@ -41,8 +41,18 @@ class ProtoApiController(
         }
     }
 
+    private fun safeContentType(mimeType: String): String {
+        val baseType = mimeType.substringBefore(";").trim().lowercase()
+        return if (baseType in ALLOWED_MIME_TYPES) mimeType else "text/plain"
+    }
+
     private fun extractDynamicPath(request: HttpServletRequest): String? {
         return request.requestURI?.substring(request.contextPath.length + "/api/proto".length)
+    }
+
+    companion object {
+        // Only passive types: anything renderable as an active document (HTML, SVG, ...) is served as text/plain
+        val ALLOWED_MIME_TYPES = setOf("application/json", "text/plain", "application/xml", "text/csv")
     }
 
 }

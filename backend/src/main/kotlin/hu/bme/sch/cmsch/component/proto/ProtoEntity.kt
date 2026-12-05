@@ -46,7 +46,8 @@ data class ProtoEntity(
     @field:JsonView(value = [ Edit::class ])
     @Column(nullable = false)
     @property:GenerateInput(maxLength = 255, order = 3, label = "Mime type",
-        note = "A válasz mime type-ja. Pl.: application/json", defaultValue = "application/json")
+        note = "A válasz mime type-ja. Engedélyezett: application/json, application/xml, text/plain, text/csv; " +
+                "minden más text/plain-ként kerül kiszolgálásra.", defaultValue = "application/json")
     @property:GenerateOverview(visible = false)
     @property:ImportFormat
     var mimeType: String = "",
