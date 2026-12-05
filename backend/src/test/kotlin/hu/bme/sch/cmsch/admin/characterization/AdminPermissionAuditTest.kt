@@ -477,6 +477,31 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- A2: admission resolve endpoints
+
+    @Test
+    fun admissionResolveRequiresValidatePermission() {
+        val denied = perform(staffNone, json(post("/admin/admission/resolve"), """{"cmschId":"cmsch1"}"""))
+        val deniedForm = perform(staffLimited, json(post("/admin/admission/resolve/1"), """{"cmschId":"cmsch1"}"""))
+
+        checkAll(
+            { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
+            {
+                assertAudit(
+                    denied,
+                    "UNAUTH | admission | ${actor(staffNone)} | Unauthorized request to POST /admission/resolve, required permission: ADMISSION_VALIDATE",
+                )
+            },
+            { assertThrew(deniedForm, "IllegalStateException: Insufficient permissions") },
+            {
+                assertAudit(
+                    deniedForm,
+                    "UNAUTH | admission | ${actor(staffLimited)} | Unauthorized request to POST /admission/resolve/1, required permission: ADMISSION_VALIDATE",
+                )
+            },
+        )
+    }
+
     // ---------------------------------------------------------------- helpers
 
     /** What one request did: the MVC result (or the exception it threw) and the audit rows it wrote. */
