@@ -586,7 +586,8 @@ GET /admin/control/email-templates/create -> 200 view=admin403 model=[context, m
     audit: UNAUTH | email | Unauthorized request to GET /email-templates/create, required permission: EVENT_CREATE
 GET /admin/control/email-templates/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=323d9e3ec07e
     audit: UNAUTH | email | Unauthorized request to GET /email-templates/delete/1, required permission: EVENT_DELETE
-GET /admin/control/email-templates/duplicate/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=cf0a6abe4bbb
+GET /admin/control/email-templates/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_CREATE type=text/html body=12413a91ad43
+    audit: UNAUTH | email | Unauthorized request to GET /email-templates/duplicate/1, required permission: EVENT_CREATE
 GET /admin/control/email-templates/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_EDIT type=text/html body=70d83375fbb2
     audit: UNAUTH | email | Unauthorized request to GET /email-templates/edit/1, required permission: EVENT_EDIT
 GET /admin/control/email-templates/entity/EmailTemplate -> 302 redirect=/admin/control/entity/EmailTemplate model=[]
@@ -623,7 +624,8 @@ GET /admin/control/events/create -> 200 view=admin403 model=[context, menu, perm
     audit: UNAUTH | event | Unauthorized request to GET /events/create, required permission: EVENT_CREATE
 GET /admin/control/events/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_DELETE type=text/html body=323d9e3ec07e
     audit: UNAUTH | event | Unauthorized request to GET /events/delete/1, required permission: EVENT_DELETE
-GET /admin/control/events/duplicate/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Esemény view=events editMode=false duplicateMode=true readOnly=false entityMode=false type=text/html body=f3d1a712669c
+GET /admin/control/events/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_CREATE type=text/html body=12413a91ad43
+    audit: UNAUTH | event | Unauthorized request to GET /events/duplicate/1, required permission: EVENT_CREATE
 GET /admin/control/events/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=EVENT_EDIT type=text/html body=70d83375fbb2
     audit: UNAUTH | event | Unauthorized request to GET /events/edit/1, required permission: EVENT_EDIT
 GET /admin/control/events/entity/Event -> 302 redirect=/admin/control/entity/Event model=[]
@@ -895,7 +897,8 @@ GET /admin/control/my-debts/create -> 200 view=admin403 model=[context, menu, pe
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/create, required permission: NOBODY
 GET /admin/control/my-debts/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/delete/1, required permission: NOBODY
-GET /admin/control/my-debts/duplicate/1 -> 302 redirect=/admin/control/my-debts model=[]
+GET /admin/control/my-debts/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
+    audit: UNAUTH | debt | Unauthorized request to GET /my-debts/duplicate/1, required permission: NOBODY
 GET /admin/control/my-debts/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | debt | Unauthorized request to GET /my-debts/edit/1, required permission: NOBODY
 GET /admin/control/my-debts/entity/SoldProduct -> 302 redirect=/admin/control/entity/SoldProduct model=[]
@@ -1264,7 +1267,8 @@ GET /admin/control/riddles/create -> 200 view=admin403 model=[context, menu, per
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles/create, required permission: RIDDLE_CREATE
 GET /admin/control/riddles/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_DELETE type=text/html body=e57b7e14e284
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles/delete/1, required permission: RIDDLE_DELETE
-GET /admin/control/riddles/duplicate/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Riddle view=riddles editMode=false duplicateMode=true readOnly=false entityMode=false type=text/html body=8dd8c92ed06d
+GET /admin/control/riddles/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_CREATE type=text/html body=fe4c97308db8
+    audit: UNAUTH | riddle | Unauthorized request to GET /riddles/duplicate/1, required permission: RIDDLE_CREATE
 GET /admin/control/riddles/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=RIDDLE_EDIT type=text/html body=ccc44184816a
     audit: UNAUTH | riddle | Unauthorized request to GET /riddles/edit/1, required permission: RIDDLE_EDIT
 GET /admin/control/riddles/entity/Riddle -> 302 redirect=/admin/control/entity/Riddle model=[]
@@ -1476,7 +1480,8 @@ GET /admin/control/stamps/create -> 200 view=admin403 model=[context, menu, perm
     audit: UNAUTH | token | Unauthorized request to GET /stamps/create, required permission: NOBODY
 GET /admin/control/stamps/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | token | Unauthorized request to GET /stamps/delete/1, required permission: NOBODY
-GET /admin/control/stamps/duplicate/1 -> 302 redirect=/admin/control/stamps model=[]
+GET /admin/control/stamps/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
+    audit: UNAUTH | token | Unauthorized request to GET /stamps/duplicate/1, required permission: NOBODY
 GET /admin/control/stamps/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=8ecaf304186a
     audit: UNAUTH | token | Unauthorized request to GET /stamps/edit/1, required permission: NOBODY
 GET /admin/control/stamps/entity/unknown -> 302 redirect=/admin/control/entity/unknown model=[]
@@ -1805,7 +1810,8 @@ GET /admin/control/tokens/create -> 200 view=admin403 model=[context, menu, perm
     audit: UNAUTH | token | Unauthorized request to GET /tokens/create, required permission: TOKEN_CREATE
 GET /admin/control/tokens/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_DELETE type=text/html body=ef65c16e016d
     audit: UNAUTH | token | Unauthorized request to GET /tokens/delete/1, required permission: TOKEN_DELETE
-GET /admin/control/tokens/duplicate/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, ext, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Token view=tokens editMode=false duplicateMode=true readOnly=false entityMode=false type=text/html body=1dd13c1d974d
+GET /admin/control/tokens/duplicate/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CREATE type=text/html body=5f9a02f6f21e
+    audit: UNAUTH | token | Unauthorized request to GET /tokens/duplicate/1, required permission: TOKEN_CREATE
 GET /admin/control/tokens/edit/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_EDIT type=text/html body=314ee3ac6982
     audit: UNAUTH | token | Unauthorized request to GET /tokens/edit/1, required permission: TOKEN_EDIT
 GET /admin/control/tokens/entity/Token -> 302 redirect=/admin/control/entity/Token model=[]

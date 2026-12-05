@@ -263,18 +263,22 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
-    /** `GET /duplicate` denies only when the user has neither the create nor the show permission. */
+    /** C21 (fixed): `GET /duplicate` needs both the create and the show permission. */
     @Test
-    fun newsDuplicatePageAllowedWithShowPermissionOnly() {
+    fun newsDuplicatePageDeniedWithShowPermissionOnly() {
         val showOnly = persona("news-show-only", RoleType.STAFF, listOf(StaffPermissions.PERMISSION_SHOW_NEWS.permissionString))
         val id = createNews("V4 show only").id
         val page = perform(showOnly, get("$NEWS/duplicate/$id"))
         val create = perform(showOnly, newsForm(multipart("$NEWS/create"), "V4 show only copy", "v4-show-only-copy"))
 
         checkAll(
-            { assertView(page, "details") },
-            { assertEquals(true, page.model("duplicateMode")) },
-            { assertAudit(page) },
+            { assertDenied(page, "NEWS_CREATE") },
+            {
+                assertAudit(
+                    page,
+                    "UNAUTH | news | ${actor(showOnly)} | Unauthorized request to GET /news/duplicate/$id, required permission: NEWS_CREATE",
+                )
+            },
             { assertDenied(create, "NEWS_CREATE") },
             {
                 assertAudit(

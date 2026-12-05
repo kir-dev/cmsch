@@ -428,8 +428,11 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     fun duplicate(model: Model, auth: Authentication, @PathVariable id: Int): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
-        if (createPermission.validate(user).not() && showPermission.validate(user).not()) {
+        if (createPermission.validate(user).not()) {
             return forbidden(model, user, "GET /$view/duplicate/$id", createPermission)
+        }
+        if (showPermission.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/duplicate/$id", showPermission)
         }
 
         if (duplicateEnabled.not())
