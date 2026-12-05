@@ -144,7 +144,7 @@ abstract class ComponentApiBase(
                     multipartRequest.fileMap[setting.property]?.let {
                         if (it.size > 0) {
                             val (path, name) = setting.getStringValue().split("/")
-                            val url = storageService.saveNamedObject(path, name, it)
+                            val url = storageService.saveNamedObject(path, name, it).orElse("")
                             log.info("Uploading image {}.{} url: {}", setting.component, setting.property, url)
                             newValues.append(setting.property).append("=url@").append(url).append(", ")
                         }
