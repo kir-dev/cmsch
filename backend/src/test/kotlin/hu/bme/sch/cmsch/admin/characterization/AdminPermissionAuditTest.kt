@@ -518,6 +518,7 @@ class AdminPermissionAuditTest : AdminTestSupport() {
     fun admissionResolveRequiresValidatePermission() {
         val denied = perform(staffNone, json(post("/admin/admission/resolve"), """{"cmschId":"cmsch1"}"""))
         val deniedForm = perform(staffLimited, json(post("/admin/admission/resolve/1"), """{"cmschId":"cmsch1"}"""))
+        val deniedTicket = perform(staffNone, json(post("/admin/admission/ticket-resolve"), """{"cmschId":"cmsch1"}"""))
 
         checkAll(
             { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
@@ -532,6 +533,13 @@ class AdminPermissionAuditTest : AdminTestSupport() {
                 assertAudit(
                     deniedForm,
                     "UNAUTH | admission | ${actor(staffLimited)} | Unauthorized request to POST /admission/resolve/1, required permission: ADMISSION_VALIDATE",
+                )
+            },
+            { assertThrew(deniedTicket, "IllegalStateException: Insufficient permissions") },
+            {
+                assertAudit(
+                    deniedTicket,
+                    "UNAUTH | admission | ${actor(staffNone)} | Unauthorized request to POST /admission/ticket-resolve, required permission: ADMISSION_VALIDATE",
                 )
             },
         )
@@ -717,7 +725,12 @@ class AdminPermissionAuditTest : AdminTestSupport() {
             },
             { assertAudit(allowed) },
             { assertThrew(denied, "IllegalStateException: Insufficient permissions") },
-            { assertAudit(denied) },
+            {
+                assertAudit(
+                    denied,
+                    "UNAUTH | task | ${actor(groupEditor)} | Unauthorized request to GET /submitted-tasks/filtered-export/csv, required permission: TASK_CONTROL",
+                )
+            },
         )
     }
 

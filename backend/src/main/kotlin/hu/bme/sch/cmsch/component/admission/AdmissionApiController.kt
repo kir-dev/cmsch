@@ -113,8 +113,8 @@ class AdmissionApiController(
     @ResponseBody
     @PostMapping("/ticket-resolve")
     fun ticketResolve(@RequestBody resolve: ResolveRequest, auth: Authentication): AdmissionResponse {
+        requireValidatePermission(auth, "POST /admission/ticket-resolve")
         val user = auth.getUser()
-        StaffPermissions.PERMISSION_VALIDATE_ADMISSION.requireFor(user)
         log.info("Resolving ticket admission for: ${resolve.cmschId}")
         var additionalInfo = ""
 
@@ -201,7 +201,7 @@ class AdmissionApiController(
         return admissionResponse
     }
 
-    /** The same guard as [ticketResolve], plus an audit row. */
+    /** Throws "Insufficient permissions" without ADMISSION_VALIDATE, after writing an audit row. */
     private fun requireValidatePermission(auth: Authentication, endpoint: String) {
         val user = auth.getUser()
         if (!StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user)) {

@@ -1520,6 +1520,7 @@ GET /admin/control/submitted-tasks/edit/1 -> 200 view=admin403 model=[context, m
 GET /admin/control/submitted-tasks/entity/SubmittedTask -> 302 redirect=/admin/control/entity/SubmittedTask model=[]
 GET /admin/control/submitted-tasks/export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
 GET /admin/control/submitted-tasks/filtered-export/csv -> EXCEPTION IllegalStateException: Insufficient permissions
+    audit: UNAUTH | task | Unauthorized request to GET /submitted-tasks/filtered-export/csv, required permission: TASK_CONTROL
 GET /admin/control/submitted-tasks/purge -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CONTROL type=text/html body=19987a5abec1
     audit: UNAUTH | task | Unauthorized request to GET /submitted-tasks/purge, required permission: TASK_CONTROL
 GET /admin/control/submitted-tasks/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TASK_CONTROL type=text/html body=19987a5abec1
