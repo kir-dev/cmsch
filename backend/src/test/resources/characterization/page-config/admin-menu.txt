@@ -83,7 +83,7 @@
   "Korábbi konferenciák" | "podium" | "/admin/control/conference-entity" | 1 | perm(CONFERENCE_SHOW)
   "Rendezők" | "person" | "/admin/control/conference-organizer" | 5 | perm(CONFERENCE_SHOW)
 == category DebtComponent: AdminMenuCategory(title=Tartozások, priority=107)
-  "Csoportok tartozásai" | "account_balance" | "/admin/control/debts-by-group" | 11 | perm(DEBT_EDIT)
+  "Csoportok tartozásai" | "account_balance" | "/admin/control/debts-by-group" | 11 | perm(DEBT_SHOW)
   "Csoportom tartozásai" | "fact_check" | "/admin/control/debts-of-my-group" | 7 | perm(HAS_GROUP)
   "Eladott termékek" | "receipt_long" | "/admin/control/track-sold" | 5 | perm(DEBT_SHOW_SOLD_STATS)
   "Felhasználó tartozásai" | "account_balance" | "/admin/control/debts-by-users" | 12 | perm(DEBT_SHOW)

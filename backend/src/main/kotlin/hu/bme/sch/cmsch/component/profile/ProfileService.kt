@@ -211,7 +211,8 @@ class ProfileService(
                         it.payed,
                         it.shipped,
                         it.log,
-                        it.materialIcon
+                        it.materialIcon,
+                        id = it.id
                     )
                 }
         }

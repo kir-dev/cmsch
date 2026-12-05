@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EDIT_DEBTS
+import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_DEBTS
 import hu.bme.sch.cmsch.util.getUser
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -50,7 +51,7 @@ class DebtAdminDebtsByGroupController(
     soldProductRepository,
     component,
 
-    showPermission = PERMISSION_EDIT_DEBTS,
+    showPermission = PERMISSION_SHOW_DEBTS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   PERMISSION_EDIT_DEBTS,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,

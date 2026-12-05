@@ -67,6 +67,7 @@
     let lastReading = "n/a";
     let lastSuccessful = 0;
     let scanning = true;
+    let promptOpen = false;
 
     const video = document.getElementById('qr-video');
     const camHasCamera = document.getElementById('cam-has-camera');
@@ -77,7 +78,9 @@
     const camQrResultTimestamp = document.getElementById('cam-qr-result-timestamp');
 
     function showPaymentPrompt(cmschId) {
+        promptOpen = true;
         setTimeout(async () => {
+          try {
             const name = await httpFetchData('POST', baseUrl + '/resolve', {
                 "cmschId": cmschId
             });
@@ -95,12 +98,20 @@
             } else {
                 alert("Fizetés megszakítva");
             }
+          } finally {
+            // The cooldown starts when the dialogs are closed, so the same QR code still in view is not prompted again
+            lastSuccessful = Date.now();
+            promptOpen = false;
+          }
         }, 0)
     }
 
     function setResult(label, result) {
         if (!result.startsWith(codePrefix)) {
             document.getElementById('debug').innerText = "Nem VALID QR kód!";
+            return;
+        }
+        if (promptOpen) {
             return;
         }
         if (result === lastReading && (Date.now() - lastSuccessful) < 5000) {

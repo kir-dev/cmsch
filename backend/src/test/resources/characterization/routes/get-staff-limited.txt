@@ -497,8 +497,8 @@ GET /admin/control/conference-presenter/show/1 -> 200 view=admin403 model=[conte
     audit: UNAUTH | conference | Unauthorized request to GET /conference-presenter/show/1, required permission: CONFERENCE_SHOW
 GET /admin/control/debts -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SHOW type=text/html body=9ec23dd25e48
     audit: UNAUTH | debt | Unauthorized request to GET /debts, required permission: DEBT_SHOW
-GET /admin/control/debts-by-group -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_EDIT type=text/html body=2c5380ab1b2b
-    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group, required permission: DEBT_EDIT
+GET /admin/control/debts-by-group -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SHOW type=text/html body=9ec23dd25e48
+    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group, required permission: DEBT_SHOW
 GET /admin/control/debts-by-group/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/create, required permission: NOBODY
 GET /admin/control/debts-by-group/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
@@ -513,10 +513,10 @@ GET /admin/control/debts-by-group/purge -> 200 view=admin403 model=[context, men
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/purge, required permission: NOBODY
 GET /admin/control/debts-by-group/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/resource, required permission: NOBODY
-GET /admin/control/debts-by-group/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_EDIT type=text/html body=2c5380ab1b2b
-    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/show/1, required permission: DEBT_EDIT
-GET /admin/control/debts-by-group/view/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_EDIT type=text/html body=2c5380ab1b2b
-    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/view/1, required permission: DEBT_EDIT
+GET /admin/control/debts-by-group/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SHOW type=text/html body=9ec23dd25e48
+    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/show/1, required permission: DEBT_SHOW
+GET /admin/control/debts-by-group/view/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SHOW type=text/html body=9ec23dd25e48
+    audit: UNAUTH | debt | Unauthorized request to GET /debts-by-group/view/1, required permission: DEBT_SHOW
 GET /admin/control/debts-by-users -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=DEBT_SHOW type=text/html body=9ec23dd25e48
     audit: UNAUTH | debt | Unauthorized request to GET /debts-by-users, required permission: DEBT_SHOW
 GET /admin/control/debts-by-users/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd

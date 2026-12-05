@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
+import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
 
@@ -37,4 +38,11 @@ class ProductController(
     adminMenuIcon = "inventory_2",
 
     searchSettings = calculateSearchSettings<ProductEntity>(false)
-)
+) {
+
+    override fun onEntityPreSave(entity: ProductEntity, auth: Authentication): Boolean {
+        // The min value of the form field is only checked by the browser
+        return entity.price >= 1
+    }
+
+}

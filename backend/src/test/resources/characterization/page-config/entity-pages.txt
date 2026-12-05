@@ -559,7 +559,7 @@
   titleSingular: "Csoport Tartozása"
   titlePlural: "Csoportok tartozásai"
   description: "Tartozások csoportonként csoportosítva"
-  showPermission: perm(DEBT_EDIT)
+  showPermission: perm(DEBT_SHOW)
   createPermission: perm(NOBODY)
   editPermission: perm(DEBT_EDIT)
   deletePermission: perm(NOBODY)
@@ -576,16 +576,16 @@
   ignoreFromMenu: false
   searchSettings: null
   entitySourceMapping: [Void]
-  viewPermission: perm(DEBT_EDIT)
+  viewPermission: perm(DEBT_SHOW)
   viewEnabled: true
   innerSearchSettings: null
   outerControlActions:
-    - control(Megnyitás | view/{id} | double_arrow | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
+    - control(Megnyitás | view/{id} | double_arrow | perm(DEBT_SHOW) | order=100 | newPage=false | usage="Kategória megnyitása" | basic=true)
   controlActions:
-    - control(Megtekintés | show/{id} | visibility | perm(DEBT_EDIT) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
+    - control(Megtekintés | show/{id} | visibility | perm(DEBT_SHOW) | order=50 | newPage=false | usage="Bejegyzés megnyitása" | basic=true)
     - control(Szerkesztés | edit/{id} | edit | perm(DEBT_EDIT) | order=100 | newPage=false | usage="Bejegyzés szerkesztése" | basic=true)
   buttonActions:
-    - button(Típus adatok | entity/SoldProduct | perm(DEBT_EDIT) | order=400 | database | primary=false | newPage=false)
+    - button(Típus adatok | entity/SoldProduct | perm(DEBT_SHOW) | order=400 | database | primary=false | newPage=false)
 == entity-page debts-by-users (DebtAdminDebtsByUsersController, TwoDeep)
   classType: SoldProductEntity
   titleSingular: "Tartozás"

@@ -39,7 +39,7 @@ const DebtPage = () => {
       )}
       <div className="flex flex-col space-y-2">
         {data.debts.map((item) => (
-          <DebtListItem key={item.product + item.price} item={item} />
+          <DebtListItem key={item.id} item={item} />
         ))}
       </div>
       {data.debts.length === 0 && <p className="text-center mt-10 font-bold">Nincs tranzakciód eddig, szaladj és vegyél valami zurát!</p>}

@@ -32,5 +32,8 @@ data class DebtDto(
     var log: String,
 
     @field:JsonView(FullDetails::class)
-    var icons: String
+    var icons: String,
+
+    @field:JsonView(FullDetails::class)
+    var id: Int = 0
 )

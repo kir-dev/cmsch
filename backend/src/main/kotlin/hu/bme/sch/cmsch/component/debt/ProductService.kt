@@ -41,7 +41,7 @@ open class ProductService(
 
     private fun sellProduct(productId: Int, seller: CmschUser, buyer: CmschUser): SellStatus {
         val product = productRepository.findById(productId).getOrNull() ?: return SellStatus.PRODUCT_NOT_FOUND
-        if (product.available.not())
+        if (product.available.not() || product.price < 1)
             return SellStatus.ITEM_NOT_AVAILABLE
         val groupId = buyer.groupId ?: return SellStatus.NOT_IN_GROUP
         val date = clock.getTimeInSeconds()
