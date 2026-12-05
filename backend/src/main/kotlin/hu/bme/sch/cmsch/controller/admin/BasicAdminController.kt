@@ -11,6 +11,7 @@ import hu.bme.sch.cmsch.service.ImplicitPermissions.PERMISSION_IMPLICIT_ANYONE
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.markdownToHtml
 import jakarta.annotation.PostConstruct
+import org.slf4j.LoggerFactory
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
 import org.springframework.ui.Model
@@ -62,6 +63,8 @@ class BasicAdminController(
         return "redirect:/admin/control/basics"
     }
 
+    private val log = LoggerFactory.getLogger(javaClass)
+
     private val docsReader = jacksonObjectMapper().readerFor(object : TypeReference<List<DocsForOrganizers>>() {})
 
     @GetMapping("/basics")
@@ -71,11 +74,30 @@ class BasicAdminController(
         model.addAttribute("user", user)
 
         model.addAttribute("staffMessage", markdownToHtml(applicationComponent.staffMessage))
-        model.addAttribute("docs", docsReader
-            .readValue<List<DocsForOrganizers>>(applicationComponent.documentsForOrganizers)
-            .filter { it.visible })
+        model.addAttribute("docs", readDocs(applicationComponent.documentsForOrganizers)
+            .filter { it.visible && isHttpUrl(it.url) })
 
         return "admin"
+    }
+
+    @Volatile
+    private var lastInvalidDocs: String? = null
+
+    private fun readDocs(json: String): List<DocsForOrganizers> {
+        return try {
+            docsReader.readValue<List<DocsForOrganizers>>(json)
+        } catch (e: Exception) {
+            if (lastInvalidDocs != json) {
+                lastInvalidDocs = json
+                log.warn("Invalid documentsForOrganizers setting, showing no documents: {}", e.message)
+            }
+            listOf()
+        }
+    }
+
+    private fun isHttpUrl(url: String): Boolean {
+        val lower = url.trim().lowercase()
+        return lower.startsWith("https://") || lower.startsWith("http://")
     }
 
 }

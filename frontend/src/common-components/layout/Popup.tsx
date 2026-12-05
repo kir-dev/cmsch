@@ -20,7 +20,7 @@ export const Popup = ({ children }: PropsWithChildren) => {
     popupUrls.join(',')
   ].join('|')
   const [popup, setPopup] = useState<{ url: string; configKey: string }>()
-  //const [timerKey, setTimerKey] = useState(0)
+  const [timerKey, setTimerKey] = useState(0)
 
   useEffect(() => {
     if (!component?.popupEnabled || popupUrls.length === 0) return
@@ -34,11 +34,11 @@ export const Popup = ({ children }: PropsWithChildren) => {
     }, intervalSeconds * 1000)
 
     return () => window.clearTimeout(timer)
-  }, [component?.intervalHighBound, component?.intervalLowBound, component?.popupEnabled, popupConfigKey, popupUrls /*, timerKey*/])
+  }, [component?.intervalHighBound, component?.intervalLowBound, component?.popupEnabled, popupConfigKey, popupUrls, timerKey])
 
   const dismissPopup = () => {
     setPopup(undefined)
-    //setTimerKey((key) => key + 1)
+    setTimerKey((key) => key + 1)
   }
 
   return (

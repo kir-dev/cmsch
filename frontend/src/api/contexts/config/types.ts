@@ -55,7 +55,7 @@ export interface App {
 
 export interface Footer {
   devWebsiteUrl: string
-  bugReportUrl: string
+  bugReportURL: string
   facebookUrl: string
   footerMessage: string
   hostAlt: string

@@ -65,7 +65,7 @@ data class SelectSettingRef(
             description = description,
             minRoleToEdit = minRoleToEdit,
         ) {
-            val options = SelectSettingRef::options
+            val options = this@SelectSettingRef.options
         }
 
 }

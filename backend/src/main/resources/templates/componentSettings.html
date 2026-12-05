@@ -24,6 +24,14 @@
         document.getElementById(property).value = roles.join(",")
     }
 
+    function escapeSettingHtml(value) {
+        return String(value ?? '').replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     function changePeopleText(property) {
         const people = JSON.parse(document.getElementById(property).value);
         let resultHtml = "";
@@ -41,18 +49,18 @@
 
                         <div class="field-group">
                             <label for="${property}_${id}_name">Név</label>
-                            <input id="${property}_${id}_name" type="text" value="${person.name}" onchange="savePeople('${property}')">
+                            <input id="${property}_${id}_name" type="text" value="${escapeSettingHtml(person.name)}" onchange="savePeople('${property}')">
                         </div>
 
                         <div class="field-group">
                             <label for="${property}_${id}_roles">Cimkék</label>
-                            <input id="${property}_${id}_roles" type="text" value="${person.roles}" onchange="savePeople('${property}')">
+                            <input id="${property}_${id}_roles" type="text" value="${escapeSettingHtml(person.roles)}" onchange="savePeople('${property}')">
                             <span class="note">Név mellett megjelenő cimkék. Vesszővel elválasztva kell megadni ha több van.</span>
                         </div>
 
                         <div class="field-group">
                             <label for="${property}_${id}_avatar">Avatar url</label>
-                            <input id="${property}_${id}_avatar" type="text" value="${person.avatar}" onchange="savePeople('${property}')">
+                            <input id="${property}_${id}_avatar" type="text" value="${escapeSettingHtml(person.avatar)}" onchange="savePeople('${property}')">
                             <span class="note">Opcionális. Ha van akkor ez jelenik meg a név mellett.</span>
                         </div>
                     </div>`;

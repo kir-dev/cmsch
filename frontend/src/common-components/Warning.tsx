@@ -1,7 +1,7 @@
 import { useConfigContext } from '@/api/contexts/config/ConfigContext.tsx'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { cn } from '@/lib/utils'
-import { AlertCircle, AlertTriangle, Info, X } from 'lucide-react'
+import { AlertCircle, AlertTriangle, CircleCheck, Info, X } from 'lucide-react'
 import { useState } from 'react'
 
 export const Warning = () => {
@@ -16,6 +16,8 @@ export const Warning = () => {
     switch (level) {
       case 'error':
         return { bg: 'bg-danger', text: 'text-danger-foreground', icon: AlertCircle }
+      case 'success':
+        return { bg: 'bg-success', text: 'text-success-foreground', icon: CircleCheck }
       case 'info':
         return { bg: 'bg-info', text: 'text-info-foreground', icon: Info }
       case 'warning':

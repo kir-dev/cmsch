@@ -211,8 +211,10 @@ data class AdminMenuEntry(
     val showPermission: PermissionValidator
 )
 
+private val HEX_COLOR_PREFIX = Regex("^#[0-9a-fA-F]{6}")
+
 fun darkenHexColor(hexColor: String, percentage: Int): String {
-    val color = if (hexColor.length < 7) "#DEDEDE" else hexColor
+    val color = if (HEX_COLOR_PREFIX.containsMatchIn(hexColor)) hexColor else "#DEDEDE"
     require(percentage in 0..100) { "Percentage should be between 0 and 100" }
 
     val r = color.substring(1, 3).toInt(16)

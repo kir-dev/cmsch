@@ -97,7 +97,7 @@ export const Footer = () => {
             <OrganizerLogo
               imageSrc={kirDevLogo}
               websiteUrl={component.devWebsiteUrl}
-              contactUrl={component.bugReportUrl}
+              contactUrl={component.bugReportURL}
               minimalistic={component.minimalisticFooter}
             />
           )}

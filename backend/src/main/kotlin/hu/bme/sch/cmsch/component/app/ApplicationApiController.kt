@@ -6,6 +6,7 @@ import tools.jackson.databind.ObjectMapper
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.MultiFormatWriter
+import com.google.zxing.WriterException
 import com.google.zxing.client.j2se.MatrixToImageWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import hu.bme.sch.cmsch.component.ComponentBase
@@ -128,9 +129,14 @@ class ApplicationApiController(
         return ResponseEntity.status(HttpStatusCode.valueOf(303)).headers(headers).build()
     }
 
+    companion object {
+        private const val MAX_QR_TEXT_LENGTH = 512
+        private const val MAX_QR_SIZE = 1024
+    }
+
     @GetMapping("/app/render-qr")
     fun renderQr(response: HttpServletResponse, @RequestParam text: String?, @RequestParam size: Int = 300) {
-        if (text.isNullOrBlank() || size < 20 || size > 2048) {
+        if (text.isNullOrBlank() || text.length > MAX_QR_TEXT_LENGTH || size < 20 || size > MAX_QR_SIZE) {
             response.status = HttpStatus.BAD_REQUEST.value()
             return
         }
@@ -140,7 +146,12 @@ class ApplicationApiController(
             EncodeHintType.CHARACTER_SET to StandardCharsets.UTF_8.toString(),
             EncodeHintType.MARGIN to 1
         )
-        val matrix = MultiFormatWriter().encode(text, BarcodeFormat.QR_CODE, size, size, qrHints)
+        val matrix = try {
+            MultiFormatWriter().encode(text, BarcodeFormat.QR_CODE, size, size, qrHints)
+        } catch (_: WriterException) {
+            response.status = HttpStatus.BAD_REQUEST.value()
+            return
+        }
 
         val imageFormat = "PNG"
         response.contentType = MediaType.IMAGE_PNG_VALUE

@@ -137,7 +137,7 @@
   insertComponentCategory: false
   componentCategory: "ApplicationComponent.style"
   docsTitle: "Lábléc Dokumentáció"
-  documentationMarkdown: sha=3a24e085ba6a len=2862
+  documentationMarkdown: sha=9ff51d54e30e len=2679
 == settings form
   permissionToShow: perm(FORM_CONTROL)
   componentCategoryName: "Űrlap"

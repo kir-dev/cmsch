@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Isolation
 import org.springframework.transaction.annotation.Transactional
 import java.sql.SQLException
 import java.util.*
+import java.util.concurrent.ConcurrentHashMap
 
 @Service
 @ConditionalOnBean(ApplicationComponent::class)
@@ -37,12 +38,12 @@ class MenuService(
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private val menusForRoles = EnumMap<RoleType, MutableList<MenuItem>>(RoleType::class.java)
+    private val menusForRoles: MutableMap<RoleType, List<MenuItem>> = ConcurrentHashMap()
 
     @PostConstruct
     fun init() {
         RoleType.entries.forEach { role ->
-            menusForRoles[role] = mutableListOf()
+            menusForRoles[role] = listOf()
         }
     }
 
@@ -157,7 +158,6 @@ class MenuService(
 
     @Transactional(readOnly = true, isolation = Isolation.READ_COMMITTED)
     fun regenerateMenuCache(role: RoleType) {
-        menusForRoles[role]!!.clear()
         val storedMenus = getMenusForRole(role)
             .filter { it.visible }
             .sortedBy { it.order }
@@ -177,7 +177,7 @@ class MenuService(
             }
         }
 
-        menusForRoles[role]!!.addAll(result)
+        menusForRoles[role] = result.toList()
     }
 
     fun getCachedMenuForRole(role: RoleType): List<MenuItem> {
@@ -212,7 +212,7 @@ class MenuService(
                             initialMenu.subMenu = it.subMenu
                             initialMenu.external = it.external
                             ++imported
-                        } ?: {
+                        } ?: run {
                             initialMenu.order = -1
                             initialMenu.visible = false
                             initialMenu.subMenu = false

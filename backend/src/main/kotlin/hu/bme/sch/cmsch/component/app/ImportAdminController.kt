@@ -32,6 +32,7 @@ class ImportAdminController(
     private val adminMenuService: AdminMenuService,
     private val auditLogService: AuditLogService,
     private val components: List<ComponentBase>,
+    private val menuService: MenuService,
 ) {
 
     private val log = LoggerFactory.getLogger(javaClass)
@@ -139,13 +140,22 @@ class ImportAdminController(
 
     private fun importFromMap(propertiesMap: MutableMap<String, String>, user: CmschUser): Int {
         var imported = 0
+        val touchedComponents = mutableSetOf<ComponentBase>()
         components.forEach { component ->
             component.allSettings
                 .filterIsInstance<MutableSetting<*>>()
                 .forEach { setting ->
                 propertiesMap["hu.bme.sch.cmsch.${component.component}.${setting.property}"]?.let {
-                    setting.parseAndSet(it)
+                    try {
+                        setting.parseAndSet(it)
+                    } catch (e: IllegalArgumentException) {
+                        val action = "skipped invalid value for ${component.component}.${setting.property}: '${it}'"
+                        log.warn("{}: {} ({})", user.userName, action, e.message)
+                        auditLogService.edit(user, "import", action)
+                        return@let
+                    }
                     ++imported
+                    touchedComponents.add(component)
 
                     val action = "set ${component.component}.${setting.property} to '${it}'"
                     log.info("{}: {}", user.userName, action)
@@ -153,6 +163,8 @@ class ImportAdminController(
                 }
             }
         }
+        touchedComponents.forEach { it.onPersist() }
+        menuService.regenerateMenuCache()
         adminMenuService.invalidateSiteContext()
         return imported
     }

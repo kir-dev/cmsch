@@ -36,8 +36,7 @@ class ComponentSettingService(
         val cached: Optional<String>? = settingCache.get().getValue(setting)
         if (cached != null) return cached.getOrNull()
 
-        loadComponentSettingsIntoCache(setting, settingCache.get())
-        return settingCache.get().getValue(setting)?.getOrNull()
+        return loadComponentSettingsIntoCache(setting, settingCache.get())
     }
 
     fun setValue(setting: SettingRef<*>, value: String?) {
@@ -59,18 +58,21 @@ class ComponentSettingService(
         settingCache.ifPresent { it.removeValue(setting) }
     }
 
-    private fun <T : Any> loadComponentSettingsIntoCache(setting: SettingRef<T>, cache: SettingCache) {
+    private fun <T : Any> loadComponentSettingsIntoCache(setting: SettingRef<T>, cache: SettingCache): String? {
+        val generation = cache.generation(setting.component)
         // Usually we use more than one setting from a component in a single request, fetch all properties in a batch
         val allSettings = componentSettingRepository.findAllByComponent(setting.component)
         val properties = allSettings.map { it.property to Optional.ofNullable(it.value) }
 
         // If the property that triggered the read is not present in the db, then create a record for it
-        if (allSettings.none { it.property == setting.property }) {
+        val stored = allSettings.firstOrNull { it.property == setting.property }
+        if (stored == null) {
             commitDefaultValue(setting)
             cache.setValue(setting, Optional.of(serializeSettingDefaultValue(setting)))
         }
 
-        cache.setValuesForComponent(setting.component, properties)
+        cache.setValuesForComponent(setting.component, properties, generation)
+        return if (stored == null) serializeSettingDefaultValue(setting) else stored.value
     }
 
     private fun <T : Any> serializeSettingDefaultValue(setting: SettingRef<T>): String {

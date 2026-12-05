@@ -8,6 +8,11 @@ import java.util.concurrent.ConcurrentHashMap
 class SettingCache {
     private val backingStorage: MutableMap<String, MutableMap<String, Optional<String>>> = ConcurrentHashMap()
 
+    /// Bumped on every removal, so a batch load that started before a write can't put stale values back
+    private val generations: ConcurrentHashMap<String, Long> = ConcurrentHashMap()
+
+    fun generation(component: String): Long = generations[component] ?: 0L
+
     /// Optional.EMPTY means that there is no value
     fun getValue(setting: SettingRef<*>): Optional<String>? =
         backingStorage[setting.component]?.get(setting.property)
@@ -18,13 +23,22 @@ class SettingCache {
         backingStorage[setting.component]?.put(setting.property, value)
     }
 
-    fun setValuesForComponent(component: String, properties: List<Pair<String, Optional<String>>>) {
-        checkIfComponentStorageIsCreated(component)
-        backingStorage[component]?.putAll(properties)
+    /// Only stores the values if nothing was removed from the component since [generation] was read
+    fun setValuesForComponent(component: String, properties: List<Pair<String, Optional<String>>>, generation: Long) {
+        generations.compute(component) { _, current ->
+            if ((current ?: 0L) == generation) {
+                checkIfComponentStorageIsCreated(component)
+                backingStorage[component]?.putAll(properties)
+            }
+            current
+        }
     }
 
     fun removeValue(setting: SettingRef<*>) {
-        backingStorage[setting.component]?.remove(setting.property)
+        generations.compute(setting.component) { _, current ->
+            backingStorage[setting.component]?.remove(setting.property)
+            (current ?: 0L) + 1
+        }
     }
 
     fun checkIfComponentStorageIsCreated(component: String) {
