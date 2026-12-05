@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.component.kirpay
 
 import hu.bme.sch.cmsch.component.ComponentBase
+import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.setting.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProperty
@@ -39,12 +40,14 @@ class KirPayComponent(
     val connectionGroup by SettingGroup(fieldName = "Kapcsolat")
 
     var kirPayBackendUrl by StringSettingRef("http://localhost:8081/v1/api", serverSideOnly = true,
-        fieldName = "Kir-Pay backend URL", description = "A Kir-Pay backend admin API URL-je")
+        minRoleToEdit = RoleType.SUPERUSER, fieldName = "Kir-Pay backend URL", description = "A Kir-Pay backend admin API URL-je")
 
-    var kirPayBackendUsername by StringSettingRef(serverSideOnly = true, fieldName = "Kir-Pay felhasználónév",
+    var kirPayBackendUsername by StringSettingRef(serverSideOnly = true,
+        minRoleToEdit = RoleType.SUPERUSER, fieldName = "Kir-Pay felhasználónév",
         description = "A Kir-Pay admin API-hoz használt felhasználónév")
 
-    var kirPayBackendPassword by StringSettingRef(serverSideOnly = true, fieldName = "Kir-Pay jelszó",
+    var kirPayBackendPassword by StringSettingRef(serverSideOnly = true,
+        minRoleToEdit = RoleType.SUPERUSER, fieldName = "Kir-Pay jelszó",
         description = "A Kir-Pay admin API-hoz használt jelszó")
 
     /// -------------------------------------------------------------------------------------------------------------------

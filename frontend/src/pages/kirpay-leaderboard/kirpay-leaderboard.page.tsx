@@ -32,7 +32,7 @@ const KirPayLeaderboardPage = () => {
           </TableHeader>
           <TableBody>
             {data.entries.map((entry, index) => (
-              <TableRow key={entry.name}>
+              <TableRow key={index}>
                 <TableCell className="font-medium">{index + 1}</TableCell>
                 <TableCell>{entry.name}</TableCell>
                 <TableCell className="text-right">{entry.itemCount} db</TableCell>

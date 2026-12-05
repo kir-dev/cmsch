@@ -29,6 +29,8 @@ class KirPayService(
 
     @Volatile
     private var cachedSessionCookie: String? = null
+    @Volatile
+    private var cachedSessionUrl: String? = null
     private val sessionLock = Any()
 
     private val kirPayClient: WebClient by lazy {
@@ -40,6 +42,7 @@ class KirPayService(
     }
 
     private fun login(): String? {
+        cachedSessionUrl = kirPayComponent.kirPayBackendUrl
         return try {
             val response = kirPayClient.post()
                 .uri("${kirPayComponent.kirPayBackendUrl}/login")
@@ -62,6 +65,12 @@ class KirPayService(
     }
 
     private fun currentSessionCookie(): String? {
+        // Never send a session cookie obtained from one backend URL to another one
+        if (cachedSessionUrl != kirPayComponent.kirPayBackendUrl) {
+            synchronized(sessionLock) {
+                if (cachedSessionUrl != kirPayComponent.kirPayBackendUrl) cachedSessionCookie = null
+            }
+        }
         cachedSessionCookie?.let { return it }
         synchronized(sessionLock) {
             cachedSessionCookie?.let { return it }
@@ -101,8 +110,9 @@ class KirPayService(
 
     private fun refreshCache() {
         if (!kirPayComponent.leaderboardEnabled) return
+        // On failure keep the previous data and retry on the next tick
+        val refreshed = fetchConsumptionLeaderboard() ?: return
         lastRefreshedAt = System.currentTimeMillis()
-        val refreshed = fetchConsumptionLeaderboard()
         synchronized(leaderboardLock) {
             cachedLeaderboard = refreshed
         }
@@ -113,7 +123,8 @@ class KirPayService(
         cachedLeaderboard?.let { return it }
         synchronized(leaderboardLock) {
             cachedLeaderboard?.let { return it }
-            val result = fetchConsumptionLeaderboard()
+            // On failure cache an empty list; the scheduled tick keeps retrying until a fetch succeeds
+            val result = fetchConsumptionLeaderboard() ?: listOf()
             cachedLeaderboard = result
             return result
         }
@@ -140,7 +151,7 @@ class KirPayService(
         }
     }
 
-    private fun fetchConsumptionLeaderboard(): List<KirPayLeaderboardEntry> {
+    private fun fetchConsumptionLeaderboard(): List<KirPayLeaderboardEntry>? {
         return try {
             val response = fetchWithSessionRetry { cookie ->
                 kirPayClient.get()
@@ -150,7 +161,7 @@ class KirPayService(
                     .retrieve()
                     .bodyToMono<List<Map<String, Any>>>()
                     .block()
-            } ?: listOf()
+            } ?: return null
 
             return response.map {
                 // Some gorgeous Kotlin code!
@@ -162,7 +173,7 @@ class KirPayService(
 
         } catch (e: Exception) {
             log.error("Failed to fetch Kir-Pay consumption leaderboard", e)
-            listOf()
+            null
         }
     }
 
