@@ -1821,7 +1821,7 @@ GET /admin/control/tokens/purge -> 200 view=admin403 model=[context, menu, permi
 GET /admin/control/tokens/qrExport -> 302 redirect=/admin/control/token-qr-export model=[]
 GET /admin/control/tokens/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CREATE type=text/html body=7f68d7541e5c
     audit: UNAUTH | token | Unauthorized request to GET /tokens/resource, required permission: TOKEN_CREATE
-GET /admin/control/tokens/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, ext, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Token view=tokens editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=164bc832854f
+GET /admin/control/tokens/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, ext, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Token view=tokens editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=edce486da2e1
 GET /admin/control/track-group -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_TRACK_ONE_GROUP type=text/html body=bd78a829e84f
     audit: UNAUTH | location | Unauthorized request to GET /track-group, required permission: LOCATION_TRACK_ONE_GROUP
 GET /admin/control/track-group/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=2769b8960f09

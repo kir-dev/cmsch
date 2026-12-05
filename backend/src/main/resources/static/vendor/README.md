@@ -13,3 +13,4 @@ change the paths in the templates, delete the old folder and update the table be
 | `luxon-3.7.2/` | Luxon 3.7.2 (`build/global/luxon.min.js`) | https://registry.npmjs.org/luxon/-/luxon-3.7.2.tgz |
 | `coloris-0.26.0/` | Coloris 0.26.0 (`dist/coloris.min.js`, `dist/coloris.min.css`; the admin overrides are in the `layout4` head) | https://github.com/mdbassit/Coloris/archive/refs/tags/v0.26.0.tar.gz |
 | `ol-10.11.0/` | OpenLayers 10.11.0 (legacy full build `dist/ol.js`, `ol.css`) | https://registry.npmjs.org/ol/-/ol-10.11.0.tgz |
+| `qrcode-generator-2.0.4/` | qrcode-generator 2.0.4 by Kazuhiko Arase (`dist/qrcode.js`; MIT, the license is in the file header, the package ships no license file) | https://registry.npmjs.org/qrcode-generator/-/qrcode-generator-2.0.4.tgz |
