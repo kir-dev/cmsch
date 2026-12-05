@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.setting.MutableSetting
+import hu.bme.sch.cmsch.setting.Setting
 import hu.bme.sch.cmsch.setting.SettingType
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.markdownToHtml
@@ -49,23 +50,21 @@ abstract class ComponentApiBase(
                 AdminMenuCategory(componentCategoryName, component.menuPriority)
             )
         }
+        registerMenuEntry(componentMenuName, componentMenuIcon, "settings")
+        if (documentationMarkdown != null) {
+            registerMenuEntry(docsTitle, "docs", "docs")
+        }
+        onInit()
+    }
+
+    private fun registerMenuEntry(name: String, icon: String, page: String) {
         adminMenuService.registerEntry(
             componentCategory,
             AdminMenuEntry(
-                componentMenuName, componentMenuIcon, "/admin/control/component/${component.component}/settings",
+                name, icon, "/admin/control/component/${component.component}/$page",
                 componentMenuPriority, permissionToShow
             )
         )
-        if (documentationMarkdown != null) {
-            adminMenuService.registerEntry(
-                componentCategory,
-                AdminMenuEntry(
-                    docsTitle, "docs", "/admin/control/component/${component.component}/docs",
-                    componentMenuPriority, permissionToShow
-                )
-            )
-        }
-        onInit()
     }
 
     /** Renders admin403 and audits the denial; [auditPermission] is what goes into the audit row. */
@@ -138,9 +137,7 @@ abstract class ComponentApiBase(
                 SettingType.BOOLEAN -> {
                     val property = allRequestParams[setting.property]
                     val value = property != null && property != "off"
-                    log.info("Changing the value of {}.{} to '{}'", setting.component, setting.property, value)
-                    newValues.append(setting.property).append("=").append(value).append(", ")
-                    (setting as MutableSetting<*>).parseAndSet(if (value) "true" else "false")
+                    applySetting(setting, if (value) "true" else "false", newValues)
                 }
 
                 SettingType.IMAGE -> {
@@ -163,19 +160,11 @@ abstract class ComponentApiBase(
                             return@let storageService.saveObjectWithRandomName("public", file).getOrNull()
                         }
                         ?: urlInputValue
-                    url?.let {
-                        log.info("Changing the value of {}.{} to '{}'", setting.component, setting.property, it)
-                        newValues.append(setting.property).append("=").append(it).append(", ")
-                        (setting as MutableSetting<*>).parseAndSet(it)
-                    }
+                    url?.let { applySetting(setting, it, newValues) }
                 }
 
                 else -> {
-                    allRequestParams[setting.property]?.let {
-                        log.info("Changing the value of {}.{} to '{}'", setting.component, setting.property, it)
-                        newValues.append(setting.property).append("=").append(it).append(", ")
-                        (setting as MutableSetting<*>).parseAndSet(it)
-                    }
+                    allRequestParams[setting.property]?.let { applySetting(setting, it, newValues) }
                 }
             }
         }
@@ -184,6 +173,13 @@ abstract class ComponentApiBase(
         RoleType.entries.forEach { role -> menuService.regenerateMenuCache(role) }
         onUpdate()
         return "redirect:/admin/control/component/${component.component}/settings"
+    }
+
+    /** Logs the new value, appends it to the audit text and stores it. */
+    private fun applySetting(setting: Setting<*>, value: String, newValues: StringBuilder) {
+        log.info("Changing the value of {}.{} to '{}'", setting.component, setting.property, value)
+        newValues.append(setting.property).append("=").append(value).append(", ")
+        (setting as MutableSetting<*>).parseAndSet(value)
     }
 
     open fun onUpdate() {

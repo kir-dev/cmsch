@@ -156,37 +156,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             )
         }
 
-        when {
-            importEnabled && !exportEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Import",
-                    "resource",
-                    createPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
-            !importEnabled && exportEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Export",
-                    "resource",
-                    showPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
-            importEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Import / Export",
-                    "resource",
-                    createPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
+        val resourceButton = when {
+            importEnabled && !exportEnabled -> "Import" to createPermission
+            !importEnabled && exportEnabled -> "Export" to showPermission
+            importEnabled -> "Import / Export" to createPermission
+            else -> null
+        }
+        resourceButton?.let { (name, permission) ->
+            buttonActions.add(ButtonAction(name, "resource", permission, 200, "upload_file", false))
         }
         if (createEnabled) {
             buttonActions.add(ButtonAction(
@@ -528,9 +505,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return forbidden(model, user, "GET /$view/purge", deletePermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
+        addListPageBasics(model, user)
         return "purge"
     }
 
@@ -543,17 +518,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         log.info("Purging view '{}' by user '{}'#{}", view, user.userName, user.id)
-        var before = 0L
-        var after = 0L
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
-            before = dataSource.count()
+        val (before, after) = countAround {
             try {
                 purgeAllEntities(user)
             } catch (e: Exception) {
                 auditLog.delete(user, component.component, "purge all in $view failed: ${e.message}")
                 log.error("Purging failed on view '{}'", view, e)
             }
-            after = dataSource.count()
         }
         model.addAttribute("purgedCount", before - after)
         log.info("Purged {} on view '{}'", before - after, view)
@@ -561,11 +532,33 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
 
         onEntitiesPurged()
 
+        addListPageBasics(model, user)
+        adminMenuService.addPartsForMenu(user, model)
+        return "purge"
+    }
+
+    /** Counts the rows before and after [action], all inside one SERIALIZABLE transaction. */
+    private fun countAround(action: () -> Unit): Pair<Long, Long> {
+        var before = 0L
+        var after = 0L
+        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
+            before = dataSource.count()
+            action()
+            after = dataSource.count()
+        }
+        return before to after
+    }
+
+    private fun addListPageBasics(model: Model, user: CmschUser) {
         model.addAttribute("title", titlePlural)
         model.addAttribute("view", view)
         model.addAttribute("user", user)
-        adminMenuService.addPartsForMenu(user, model)
-        return "purge"
+    }
+
+    private fun addResourcePageModel(model: Model, user: CmschUser) {
+        addListPageBasics(model, user)
+        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
+        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
     }
 
     @PostMapping("/create")
@@ -664,13 +657,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
                         ?.let { file -> storageService.saveObjectWithRandomName(view, file).getOrNull() }
                         ?: urlInputValue
                     property.setter.call(entity, value)
-                    newValues.append(property.name).append("=").append(value).append(", ")
+                    newValues.appendValue(property.name, value)
                 }
 
                 (input.interpreter == InputInterpreter.INHERIT || input.interpreter == InputInterpreter.SEARCH) && input.type != InputType.IMAGE_URL -> {
                     property.setter.call(entity, property.getter.call(dto))
-                    newValues.append(property.name).append("=").append(property.getter.call(dto)?.toString()
-                        ?.replace("\r", "")?.replace("\n", "") ?: "<null>").append(", ")
+                    newValues.appendValue(property.name, property.getter.call(dto)?.toString()
+                        ?.replace("\r", "")?.replace("\n", "") ?: "<null>")
                 }
 
                 input.interpreter == InputInterpreter.PATH -> {
@@ -680,7 +673,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
                         ?.replace(" ", "-")
                         ?.replace(Regex("[^a-z0-9-.]"), "") ?: "<null>"
                     property.setter.call(entity, value)
-                    newValues.append(property.name).append("=").append(value).append(", ")
+                    newValues.appendValue(property.name, value)
                 }
 
                 input.interpreter == InputInterpreter.CUSTOM -> {
@@ -688,6 +681,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
                 }
             }
         }
+
+    private fun StringBuilder.appendValue(name: String, value: Any?) {
+        append(name).append("=").append(value).append(", ")
+    }
 
     @GetMapping("/resource")
     fun resource(model: Model, auth: Authentication): String {
@@ -705,11 +702,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return forbidden(model, user, "GET /$view/resource", PERMISSION_NOBODY)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
-        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
-        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
+        addResourcePageModel(model, user)
         return "resource"
     }
 
@@ -733,14 +726,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         log.info("Importing into {}", view)
-        var before = 0L
-        var after = 0L
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
-            before = dataSource.count()
+        val (before, after) = countAround {
             file?.inputStream?.let { stream ->
                 importService.importEntities(dataSource, stream, classType)
             }
-            after = dataSource.count()
         }
         onImported()
         model.addAttribute("importedCount", after - before)
@@ -748,11 +737,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         auditLog.create(user, component.component, action)
         log.info(action)
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
-        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
-        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
+        addResourcePageModel(model, user)
         adminMenuService.addPartsForMenu(user, model)
         return "resource"
     }
