@@ -511,6 +511,39 @@ class AdminPermissionAuditTest : AdminTestSupport() {
         )
     }
 
+    // ---------------------------------------------------------------- A7: permission group add/remove
+
+    @Test
+    fun permissionGroupAddAndRemove() {
+        val assign = "/admin/control/permission-groups-assign"
+        val forUsers = "/admin/control/permission-groups-for-users"
+        val deniedAdd = perform(staffNone, get("$assign/1/add/1"))
+        val deniedRemove = perform(staffNone, get("$forUsers/1/remove/1"))
+        val badAdd = perform(superuser, get("$assign/999999/add/999999"))
+        val badRemove = perform(superuser, get("$forUsers/999999/remove/999999"))
+
+        checkAll(
+            { assertDenied(deniedAdd, "USER_EDIT") },
+            {
+                assertAudit(
+                    deniedAdd,
+                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to GET /permission-groups-assign/1/add/1, required permission: USER_EDIT",
+                )
+            },
+            { assertDenied(deniedRemove, "USER_EDIT") },
+            {
+                assertAudit(
+                    deniedRemove,
+                    "UNAUTH | userHandling | ${actor(staffNone)} | Unauthorized request to GET /permission-groups-for-users/1/remove/1, required permission: USER_EDIT",
+                )
+            },
+            { assertView(badAdd, "admin404") },
+            { assertAudit(badAdd) },
+            { assertView(badRemove, "admin404") },
+            { assertAudit(badRemove) },
+        )
+    }
+
     // ---------------------------------------------------------------- A4: form sheets refresh
 
     @Test

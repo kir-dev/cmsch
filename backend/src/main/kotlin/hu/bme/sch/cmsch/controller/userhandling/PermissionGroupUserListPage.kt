@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.component.app.UserHandlingComponent
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
 import hu.bme.sch.cmsch.controller.admin.EntityPageServices
+import hu.bme.sch.cmsch.controller.admin.INVALID_ID_ERROR
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.IdentifiableEntity
@@ -23,6 +24,7 @@ import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
+import kotlin.jvm.optionals.getOrNull
 
 data class PermissionGroupsForUsersDto(
     @property:GenerateOverview(renderer = OverviewType.ID, columnName = "ID", order = -1)
@@ -153,15 +155,14 @@ class PermissionGroupUserListPage(
     fun removePermissionGroupFromUser(auth: Authentication, model: Model, @PathVariable permissionGroupId: Int, @PathVariable userId: Int): String {
         val user = auth.getUser()
         if (removePermission.validate(user).not()) {
-            return forbidden(
-                model, user, "GET /$view/$permissionGroupId/remove/$userId", removePermission,
-                auditPermission = deletePermission
-            )
+            return forbidden(model, user, "GET /$view/$permissionGroupId/remove/$userId", removePermission)
         }
 
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
-            val userToModify = userRepository.findById(userId).orElseThrow()
-            val permissionGroup = permissionGroupRepository.findById(permissionGroupId).orElseThrow()
+        val found = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
+            val userToModify = userRepository.findById(userId).getOrNull()
+            val permissionGroup = permissionGroupRepository.findById(permissionGroupId).getOrNull()
+            if (userToModify == null || permissionGroup == null)
+                return@transaction false
             userToModify.permissionGroups = userToModify.permissionGroups
                 .split(",")
                 .filter { !it.trim().equals(permissionGroup.key, ignoreCase = true) }
@@ -169,6 +170,13 @@ class PermissionGroupUserListPage(
             userRepository.save(userToModify)
             auditLog.edit(user, component.component, "Removed permission group: ${permissionGroup.key} for user ${userToModify.fullName}")
             adminMenuService.invalidateUser(userToModify.internalId)
+            true
+        }
+        if (!found) {
+            adminMenuService.addPartsForMenu(user, model)
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
         }
 
         return "redirect:/admin/control/$view/${permissionGroupId}"
