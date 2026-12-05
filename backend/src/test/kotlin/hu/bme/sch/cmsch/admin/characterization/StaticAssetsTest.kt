@@ -8,7 +8,8 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 
 /**
  * Every script and stylesheet the admin templates load from `static/` is served to anonymous users (the login page and
- * the standalone pages need them), and every file a vendored stylesheet points to with `url(...)` (fonts) exists.
+ * the standalone pages need them), including the ES modules they `import`, and every file a vendored stylesheet points
+ * to with `url(...)` (fonts) or a vendored module loads with `import("./...")` (the qr-scanner worker) exists.
  * Stage 7 of the admin dedup moved the third-party libraries from CDNs to `static/vendor/`.
  */
 class StaticAssetsTest : AdminTestSupport() {
@@ -17,8 +18,12 @@ class StaticAssetsTest : AdminTestSupport() {
 
     private fun templateAssetPaths(): Set<String> {
         val attribute = Regex("""(?:th:)?(?:src|href)="(?:@\{)?(/[^"{}?#]+)\}?"""")
+        val moduleImport = Regex("""import\s+\w+\s+from\s+"(/[^"]+)"""")
         return resolver.getResources("classpath:templates/**/*.html")
-            .flatMap { resource -> attribute.findAll(resource.inputStream.reader().readText()).map { it.groupValues[1] } }
+            .flatMap { resource ->
+                val html = resource.inputStream.reader().readText()
+                (attribute.findAll(html) + moduleImport.findAll(html)).map { it.groupValues[1] }
+            }
             .filter { !it.startsWith("//") && (it.endsWith(".js") || it.endsWith(".css") || it.startsWith("/vendor/")) }
             .toSortedSet()
     }
@@ -32,6 +37,14 @@ class StaticAssetsTest : AdminTestSupport() {
                 .map { it.groupValues[1] }
                 .filter { !it.startsWith("data:") }
                 .map { if (it.startsWith("/")) it else normalize("$base/$it") }
+        }.toSortedSet()
+    }
+
+    private fun vendoredJsImports(): Set<String> {
+        val dynamicImport = Regex("""import\(\s*["'](\.{1,2}/[^"']+)["']\s*\)""")
+        return resolver.getResources("classpath:static/vendor/**/*.js").flatMap { resource ->
+            val base = resource.url.toString().substringAfter("/static").substringBeforeLast('/')
+            dynamicImport.findAll(resource.inputStream.reader().readText()).map { normalize("$base/${it.groupValues[1]}") }
         }.toSortedSet()
     }
 
@@ -57,6 +70,13 @@ class StaticAssetsTest : AdminTestSupport() {
     @Test
     fun vendoredCssReferencesAreServedAnonymously() {
         assertServed(vendoredCssReferences())
+    }
+
+    @Test
+    fun vendoredModuleImportsAreServedAnonymously() {
+        val paths = vendoredJsImports()
+        assertTrue(paths.isNotEmpty(), "no relative import() found in the vendored scripts")
+        assertServed(paths)
     }
 
     private fun assertServed(paths: Set<String>) {

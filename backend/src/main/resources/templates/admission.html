@@ -54,8 +54,7 @@
     <!-- Igen, tudom, hogy ez egy fos! De ha nem tetszik lehet feladni pull requestet! :P -->
 <script type="module" th:inline="javascript">
 
-    import QrScanner from "/js/qr-scanner.min.js";
-    QrScanner.WORKER_PATH = '/js/qr-scanner-worker.min.js';
+    import QrScanner from "/vendor/qr-scanner-1.4.2/qr-scanner.min.js";
 
     const codePrefix = /*[[${prefix}]]*/ "G7_";
     const parentUrl = "/admin/control";
@@ -130,9 +129,12 @@
 
     QrScanner.hasCamera().then(hasCamera => camHasCamera.textContent = hasCamera);
 
-    const scanner = new QrScanner(video, result => setResult(camQrResult, result), error => {
-        camQrResult.textContent = error;
-        camQrResult.style.color = 'inherit';
+    const scanner = new QrScanner(video, result => setResult(camQrResult, result.data), {
+        returnDetailedScanResult: true,
+        onDecodeError: error => {
+            camQrResult.textContent = error;
+            camQrResult.style.color = 'inherit';
+        },
     });
     scanner.start().then(() => {
 

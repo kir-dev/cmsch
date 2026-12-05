@@ -1,7 +1,7 @@
-GET /admin/admission/ -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=1758990e4e8f
-GET /admin/admission/form/1 -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=746a62a0d043
-GET /admin/admission/ticket -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=ffde70213be6
-GET /admin/bounty-registration/ -> 200 view=bounty-registration model=[bountyPrefix, capacityUrl, prefix, registerUrl, registrationCapacity, resolveUrl] type=text/html body=4404ad452ab7
+GET /admin/admission/ -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=e025457fbbe1
+GET /admin/admission/form/1 -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=55a1dd0a6959
+GET /admin/admission/ticket -> 200 view=admission model=[prefix, resolveUrl] type=text/html body=a7bdae327401
+GET /admin/bounty-registration/ -> 200 view=bounty-registration model=[bountyPrefix, capacityUrl, prefix, registerUrl, registrationCapacity, resolveUrl] type=text/html body=bf7e84c6e4b6
 GET /admin/bounty-registration/capacity -> 204
 GET /admin/control -> 302 redirect=/admin/control/basics model=[]
 GET /admin/control/access-key -> 200 view=overview4 model=[allControlActions, buttonActions, columnData, context, controlActions, description, exportEnabled, importEnabled, menu, permissionCreate, permissionDelete, permissionEdit, permissionShow, searchSettings, showStats, tableData, title, titleSingular, user, userContext, view] title=Hozzáférési kulcsok view=access-key importEnabled=true exportEnabled=true type=text/html body=a0feece74140
@@ -1282,4 +1282,4 @@ GET /admin/control/waypoints/export/csv -> EXCEPTION CsvWriteException: Schema s
 GET /admin/control/waypoints/purge -> 200 view=purge model=[context, menu, showStats, title, user, userContext, view] title=Jelzők view=waypoints type=text/html body=98694f0cd60c
 GET /admin/control/waypoints/resource -> 200 view=resource model=[context, exportEnabled, importEnabled, menu, showStats, title, user, userContext, view] title=Jelzők view=waypoints importEnabled=true exportEnabled=true type=text/html body=9aae11320919
 GET /admin/control/waypoints/show/1 -> 200 view=admin404 model=[context, error, menu, showStats, user, userContext] error=Object with this id was not found in the database type=text/html body=a7330b1a9e32
-GET /admin/sell/1 -> 200 view=scanner model=[itemId, itemName, itemPrice, prefix] type=text/html body=42bbe5442617
+GET /admin/sell/1 -> 200 view=scanner model=[itemId, itemName, itemPrice, prefix] type=text/html body=ad288748b340
