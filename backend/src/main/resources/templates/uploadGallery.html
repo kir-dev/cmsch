@@ -22,15 +22,8 @@
     </style>
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow">
                 <ins>Képfeltöltés</ins>
                 <span th:replace="~{layout4 :: starButton('Képfeltöltés')}"></span>
@@ -125,8 +118,7 @@
 
             <div th:replace="~{layout4 :: permissionCard(${permission}, 'Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.', 'card wide-false')}"></div>
         </div>
-    </div>
-</div>
+</th:block>
 
 <template id="name-input-template">
     <div class="gallery-upload-card">
