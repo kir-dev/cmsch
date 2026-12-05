@@ -112,9 +112,18 @@ class AdmissionByFormController(
     @GetMapping("/export/csv/{id}", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun export(auth: Authentication, response: HttpServletResponse, @PathVariable id: Int): ByteArray {
         val user = auth.getUser()
-        exportPermission.requireFor(user)
+        if (exportPermission.validate(user).not()) {
+            auditLog.admin403(user, component.component, "GET /$view/export/csv/$id", exportPermission.permissionString)
+            throw IllegalStateException("Insufficient permissions")
+        }
+        val form = formRepository.flatMap { it.findById(id) }.orElse(null)
+        if (form == null || form.ownerIsGroup) {
+            auditLog.admin403(user, component.component, "GET /$view/export/csv/$id", exportPermission.permissionString)
+            throw IllegalStateException("Invalid form")
+        }
 
         val outputStream = admissionService.generateAdmissionExportForForm(id)
+        auditLog.fine(user, component.component, "admission export of form $id ('${form.name}')")
 
         response.setDownloadFileName("form-export-${id}.csv")
         return outputStream.toByteArray()

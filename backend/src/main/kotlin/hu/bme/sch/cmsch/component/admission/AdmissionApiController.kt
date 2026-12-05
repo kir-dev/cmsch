@@ -8,6 +8,7 @@ import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.dto.ResolveRequest
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.model.UserEntity
+import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions
@@ -31,6 +32,7 @@ import kotlin.jvm.optionals.getOrNull
 @ConditionalOnBean(AdmissionComponent::class)
 class AdmissionApiController(
     private val userService: UserService,
+    private val userRepository: UserRepository,
     private val admissionComponent: AdmissionComponent,
     private val startupPropertyConfig: StartupPropertyConfig,
     private val legacyBmejegyService: Optional<LegacyBmejegyService>,
@@ -147,7 +149,8 @@ class AdmissionApiController(
                     )
 
                 } else {
-                    mapTicketUser(ticket = ticket)
+                    val owner = userService.searchByCmschId(resolve.cmschId).getOrNull()
+                    mapTicketUser(ticket = ticket, owner = owner, cmschId = resolve.cmschId)
                 }
             }
         }
@@ -187,7 +190,19 @@ class AdmissionApiController(
                     ?.findTop1ByFormIdAndEntryTokenOrderByLineDesc(formId, resolve.cmschId)
                     ?.firstOrNull()
                 if (response != null) {
-                    return@transaction mapFormResponse(response, null, formId)
+                    val submitter = response.submitterUserId?.let { userRepository.findById(it).getOrNull() }
+                    if (submitter != null && isBanned(submitter.cmschId, submitter.groupName)) {
+                        return@transaction AdmissionResponse(
+                            groupName = submitter.groupName,
+                            userName = submitter.fullName,
+                            role = submitter.role,
+                            entryRole = EntryRole.BANNED,
+                            accessGranted = false,
+                            userEntity = submitter,
+                            formId = formId,
+                        )
+                    }
+                    return@transaction mapFormResponse(response, submitter, formId)
                 }
             }
 
@@ -243,11 +258,16 @@ class AdmissionApiController(
         )
     }
 
-    private fun mapTicketUser(ticket: TicketEntity): AdmissionResponse {
+    private fun mapTicketUser(ticket: TicketEntity, owner: UserEntity?, cmschId: String): AdmissionResponse {
+        if (isBanned(owner?.cmschId ?: cmschId, owner?.groupName ?: ""))
+            return AdmissionResponse(
+                "JEGY", "${ticket.owner} @ ${ticket.email}",
+                RoleType.BASIC, EntryRole.BANNED, false
+            )
         log.info("Admission (with voucher ticket) is GRANTED for user '${ticket.owner}' with email '${ticket.email}' as ${ticket.grantType.name}")
         return AdmissionResponse(
             "JEGY", "${ticket.owner} @ ${ticket.email}",
-            RoleType.BASIC, ticket.grantType, true
+            RoleType.BASIC, ticket.grantType, ticket.grantType.canAttend
         )
     }
 
@@ -367,14 +387,17 @@ class AdmissionApiController(
         )
     }
 
+    private fun parseList(value: String): Set<String> =
+        value.split(',', '\n', ';').map { it.trim().lowercase() }.filter { it.isNotEmpty() }.toSet()
+
     private fun isBanned(cmschId: String, groupName: String): Boolean {
-        if (cmschId.isNotEmpty() && admissionComponent.bannedUsers.lowercase().split(Regex(", *"))
+        if (cmschId.isNotEmpty() && parseList(admissionComponent.bannedUsers)
                 .contains(cmschId.lowercase())
         ) {
             log.info("User $cmschId BANNED by user-ban-list")
             return true
         }
-        if (groupName.isNotEmpty() && admissionComponent.bannedGroups.lowercase().split(Regex(", *"))
+        if (groupName.isNotEmpty() && parseList(admissionComponent.bannedGroups)
                 .contains(groupName.lowercase())
         ) {
             log.info("User $cmschId BANNED by group-ban-list for they group: $groupName")
@@ -390,19 +413,19 @@ class AdmissionApiController(
         if (cmschId.isEmpty())
             return
 
-        if (admissionComponent.userUsers.lowercase().split(Regex(", *")).contains(cmschId))
+        if (parseList(admissionComponent.userUsers).contains(cmschId))
             grants.add(EntryRole.USER)
 
-        if (admissionComponent.vipUsers.lowercase().split(Regex(", *")).contains(cmschId))
+        if (parseList(admissionComponent.vipUsers).contains(cmschId))
             grants.add(EntryRole.VIP)
 
-        if (admissionComponent.performerUsers.lowercase().split(Regex(", *")).contains(cmschId))
+        if (parseList(admissionComponent.performerUsers).contains(cmschId))
             grants.add(EntryRole.PERFORMER)
 
-        if (admissionComponent.organizerUsers.lowercase().split(Regex(", *")).contains(cmschId))
+        if (parseList(admissionComponent.organizerUsers).contains(cmschId))
             grants.add(EntryRole.ORGANIZER)
 
-        if (admissionComponent.leadOrganizerUsers.lowercase().split(Regex(", *")).contains(cmschId))
+        if (parseList(admissionComponent.leadOrganizerUsers).contains(cmschId))
             grants.add(EntryRole.LEAD_ORGANIZER)
     }
 
@@ -413,19 +436,19 @@ class AdmissionApiController(
         if (groupName.isEmpty())
             return
 
-        if (admissionComponent.userGroups.lowercase().split(Regex(", *")).contains(groupName))
+        if (parseList(admissionComponent.userGroups).contains(groupName))
             grants.add(EntryRole.USER)
 
-        if (admissionComponent.vipGroups.lowercase().split(Regex(", *")).contains(groupName))
+        if (parseList(admissionComponent.vipGroups).contains(groupName))
             grants.add(EntryRole.VIP)
 
-        if (admissionComponent.performerGroups.lowercase().split(Regex(", *")).contains(groupName))
+        if (parseList(admissionComponent.performerGroups).contains(groupName))
             grants.add(EntryRole.PERFORMER)
 
-        if (admissionComponent.organizerGroups.lowercase().split(Regex(", *")).contains(groupName))
+        if (parseList(admissionComponent.organizerGroups).contains(groupName))
             grants.add(EntryRole.ORGANIZER)
 
-        if (admissionComponent.leadOrganizerGroups.lowercase().split(Regex(", *")).contains(groupName))
+        if (parseList(admissionComponent.leadOrganizerGroups).contains(groupName))
             grants.add(EntryRole.LEAD_ORGANIZER)
     }
 

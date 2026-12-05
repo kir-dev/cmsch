@@ -19,13 +19,13 @@ class AdmissionComponent(
     "/",
     "Beléptetés",
     ControlPermissions.PERMISSION_CONTROL_ADMISSION,
-    listOf(AdmissionEntryEntity::class),
+    listOf(AdmissionEntryEntity::class, TicketEntity::class),
     env
 ) {
 
     final override val menuDisplayName = null
 
-    final override var minRole by MinRoleSettingRef(MinRoleSettingRef.ALL_ROLES, minRoleToEdit = RoleType.NOBODY,
+    final override var minRole by MinRoleSettingRef(setOf(), minRoleToEdit = RoleType.NOBODY,
         fieldName = "Jogosultságok", description = "Mely szerepkörökkel nyitható meg az oldal"
     )
 
@@ -34,10 +34,10 @@ class AdmissionComponent(
 
     val controlGroup by SettingGroup(fieldName = "Beléptetés működése")
 
-    var onlyAcceptApprovedForms by BooleanSettingRef(fieldName = "Csak az elfogadott űrlapok számítanak",
+    var onlyAcceptApprovedForms by BooleanSettingRef(serverSideOnly = true, fieldName = "Csak az elfogadott űrlapok számítanak",
         description = "Bekapcsolt állapotban csak az elfogadott és nem elutasított űrlapok (formok) számítanak. Csak akkor működik, ha az űrlapok (forms) komponens aktív.")
 
-    var saveEntryLog by BooleanSettingRef(defaultValue = true, fieldName = "Beléptetések mentése",
+    var saveEntryLog by BooleanSettingRef(serverSideOnly = true, defaultValue = true, fieldName = "Beléptetések mentése",
         description = "Bekapcsolt állapotban a rendszer minden beléptetést naplóz")
 
     /// -------------------------------------------------------------------------------------------------------------------
@@ -45,19 +45,19 @@ class AdmissionComponent(
     val groupAccessGroup by SettingGroup(fieldName = "Csoportok hozzáférése",
         description = "Ha nincs tiltólistán, akkor a legmagasabb beállított hozzáférést fogja megkapni")
 
-    var userGroups by StringSettingRef(fieldName = "USER hozzáférésű csoportok",
+    var userGroups by StringSettingRef(serverSideOnly = true, fieldName = "USER hozzáférésű csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
-    var vipGroups by StringSettingRef(fieldName = "VIP hozzáférésű csoportok",
+    var vipGroups by StringSettingRef(serverSideOnly = true, fieldName = "VIP hozzáférésű csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
-    var performerGroups by StringSettingRef(fieldName = "PERFORMER hozzáférésű csoportok",
+    var performerGroups by StringSettingRef(serverSideOnly = true, fieldName = "PERFORMER hozzáférésű csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
-    var organizerGroups by StringSettingRef(fieldName = "ORGANIZER hozzáférésű csoportok",
+    var organizerGroups by StringSettingRef(serverSideOnly = true, fieldName = "ORGANIZER hozzáférésű csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
-    var leadOrganizerGroups by StringSettingRef(fieldName = "LEAD_ORGANIZER hozzáférésű csoportok",
+    var leadOrganizerGroups by StringSettingRef(serverSideOnly = true, fieldName = "LEAD_ORGANIZER hozzáférésű csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
     /// -------------------------------------------------------------------------------------------------------------------
@@ -65,19 +65,19 @@ class AdmissionComponent(
     val userAccessGroup by SettingGroup(fieldName = "Felhasználók hozzáférése",
         description = "Ha nincs tiltólistán, akkor a legmagasabb beállított hozzáférést fogja megkapni")
 
-    var vipUsers by StringSettingRef(fieldName = "VIP hozzáférésű felhasználók",
+    var vipUsers by StringSettingRef(serverSideOnly = true, fieldName = "VIP hozzáférésű felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
-    var performerUsers by StringSettingRef(fieldName = "PERFORMER hozzáférésű felhasználók",
+    var performerUsers by StringSettingRef(serverSideOnly = true, fieldName = "PERFORMER hozzáférésű felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
-    var organizerUsers by StringSettingRef(fieldName = "ORGANIZER hozzáférésű felhasználók",
+    var organizerUsers by StringSettingRef(serverSideOnly = true, fieldName = "ORGANIZER hozzáférésű felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
-    var leadOrganizerUsers by StringSettingRef(fieldName = "LEAD_ORGANIZER hozzáférésű felhasználók",
+    var leadOrganizerUsers by StringSettingRef(serverSideOnly = true, fieldName = "LEAD_ORGANIZER hozzáférésű felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
-    var userUsers by StringSettingRef(fieldName = "USER hozzáférésű felhasználók",
+    var userUsers by StringSettingRef(serverSideOnly = true, fieldName = "USER hozzáférésű felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
     /// -------------------------------------------------------------------------------------------------------------------
@@ -85,10 +85,10 @@ class AdmissionComponent(
     val roleGroup by SettingGroup(fieldName = "Szerepek hozzáférése",
         description = "Ha nincs tiltólistán, akkor a legmagasabb beállított hozzáférést fogja megkapni")
 
-    var grantUserTo by EnumSettingRef(RoleType.SUPERUSER, fieldName = "USER hozzáférés",
+    var grantUserTo by EnumSettingRef(RoleType.SUPERUSER, serverSideOnly = true, fieldName = "USER hozzáférés",
         description = "A kiválasztott szerepkörtől és felette mindenki USER hozzáférést kap")
 
-    var grantOrganizerTo by EnumSettingRef(RoleType.SUPERUSER, fieldName = "ORGANIZER hozzáférés",
+    var grantOrganizerTo by EnumSettingRef(RoleType.SUPERUSER, serverSideOnly = true, fieldName = "ORGANIZER hozzáférés",
         description = "A kiválasztott szerepkörtől és felette mindenki ORGANIZER hozzáférést kap")
 
     /// -------------------------------------------------------------------------------------------------------------------
@@ -96,10 +96,10 @@ class AdmissionComponent(
     val banListGroup by SettingGroup(fieldName = "Tiltó lista",
         description = "Ha nincs tiltólistán, akkor a legmagasabb beállított hozzáférést fogja megkapni")
 
-    var bannedGroups by StringSettingRef(fieldName = "Kitiltott csoportok",
+    var bannedGroups by StringSettingRef(serverSideOnly = true, fieldName = "Kitiltott csoportok",
         description = "A csoportok nevei felsorolva és vesszővel (,) elválasztva")
 
-    var bannedUsers by StringSettingRef(fieldName = "Kitiltott felhasználók",
+    var bannedUsers by StringSettingRef(serverSideOnly = true, fieldName = "Kitiltott felhasználók",
         description = "A felhasználók CMSCH-ID-jei felsorolva és vesszővel (,) elválasztva")
 
     /// -------------------------------------------------------------------------------------------------------------------

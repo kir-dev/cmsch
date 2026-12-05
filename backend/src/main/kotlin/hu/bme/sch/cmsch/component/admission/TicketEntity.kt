@@ -78,7 +78,7 @@ data class TicketEntity(
     override fun getEntityConfig(env: Environment) = EntityConfig(
         name = "TicketEntry",
         view = "control/tickets",
-        showPermission = StaffPermissions.PERMISSION_SHOW_ADMISSIONS
+        showPermission = StaffPermissions.PERMISSION_SHOW_TICKETS
     )
 
     override fun equals(other: Any?): Boolean {
