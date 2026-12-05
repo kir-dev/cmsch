@@ -208,7 +208,7 @@
 == category TokenComponent: AdminMenuCategory(title=Tokenek, priority=112)
   "Csoportos tokenek" | "local_activity" | "/admin/control/token-properties-team" | 5 | perm(TOKEN_SUBMISSION_SHOW)
   "Felhasználói tokenek" | "local_activity" | "/admin/control/token-properties-user" | 3 | perm(TOKEN_SUBMISSION_SHOW)
-  "Jelenléti export" | "file_download" | "/admin/control/token-properties-of-groups" | 10 | perm(TOKEN_EDIT)
+  "Jelenléti export" | "file_download" | "/admin/control/token-properties-of-groups" | 10 | perm(TOKEN_SUBMISSION_SHOW)
   "Nyers beolvasások" | "raw_on" | "/admin/control/raw-token-properties" | 6 | perm(TOKEN_CONTROL)
   "Pecsét statisztika" | "approval" | "/admin/control/stamps" | 11 | perm(ANYONE)
   "QR export" | "qr_code" | "/admin/control/token-qr-export" | 3 | perm(TOKEN_SHOW)

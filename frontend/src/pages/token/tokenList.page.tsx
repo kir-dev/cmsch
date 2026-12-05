@@ -1,3 +1,4 @@
+import { useAuthContext } from '@/api/contexts/auth/useAuthContext'
 import { useConfigContext } from '@/api/contexts/config/ConfigContext'
 import { useTokensQuery } from '@/api/hooks/token/useTokensQuery'
 import { ComponentUnavailable } from '@/common-components/ComponentUnavailable'
@@ -12,12 +13,15 @@ import { QrCode } from 'lucide-react'
 import { StampComponent } from './components/StampComponent'
 
 const TokenList = () => {
-  const { data, isLoading, isError } = useTokensQuery()
+  const { isLoggedIn } = useAuthContext()
+  const { data, isLoading, isError } = useTokensQuery(isLoggedIn)
   const component = useConfigContext()?.components?.token
 
   const calculate_progress = (acquired: number, total: number) => (total == 0 ? 100 : (100 * acquired) / total)
 
   if (!component) return <ComponentUnavailable />
+
+  if (!isLoggedIn) return <CmschPage loginRequired={true} title={component.title || 'QR kódok'} />
 
   if (isError || isLoading || !data) return <PageStatus isLoading={isLoading} isError={isError} title={component.title} />
 

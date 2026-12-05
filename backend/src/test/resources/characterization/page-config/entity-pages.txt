@@ -2394,7 +2394,7 @@
   titleSingular: "Jelenléti export"
   titlePlural: "Jelenléti export"
   description: "Beolvasott tokenek csoportonként csoportosítva."
-  showPermission: perm(TOKEN_EDIT)
+  showPermission: perm(TOKEN_SUBMISSION_SHOW)
   createPermission: perm(NOBODY)
   editPermission: perm(NOBODY)
   deletePermission: perm(NOBODY)

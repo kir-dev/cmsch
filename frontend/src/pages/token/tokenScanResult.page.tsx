@@ -11,6 +11,8 @@ const TokenScanResult = () => {
 
   const server_response: ScanResponseView = {
     title: searchParams.get('title') || undefined,
+    description: searchParams.get('description') || undefined,
+    iconUrl: searchParams.get('icon') || undefined,
     status: (searchParams.get('status') || ScanStatus.WRONG) as ScanStatus
   }
   return (

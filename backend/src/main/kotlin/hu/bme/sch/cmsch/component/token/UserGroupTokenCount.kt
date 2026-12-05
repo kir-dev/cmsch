@@ -18,7 +18,8 @@ class UserGroupTokenCount(
 ) : IdentifiableEntity {
 
     @property:GenerateOverview(columnName = "Korregált töredék", order = 4, renderer = OverviewType.TEXT)
-    var correctedPoints: Float = if (memberCount != 0) (tokenPoints.toFloat() / memberCount.toFloat()) else 0.0f
+    val correctedPoints: Float
+        get() = if (memberCount > 0) (tokenPoints.toFloat() / memberCount.toFloat()) else 0.0f
 
     @property:GenerateOverview(columnName = "Korrigált pontok", order = 2, renderer = OverviewType.NUMBER)
     var finalPoints: Int = 0

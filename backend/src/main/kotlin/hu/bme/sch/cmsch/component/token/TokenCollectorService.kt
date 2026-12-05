@@ -5,6 +5,8 @@ import hu.bme.sch.cmsch.component.qrfight.QrFightComponent
 import hu.bme.sch.cmsch.component.qrfight.QrFightService
 import hu.bme.sch.cmsch.component.token.TokenCollectorStatus.ALREADY_SCANNED
 import hu.bme.sch.cmsch.component.token.TokenCollectorStatus.SCANNED
+import hu.bme.sch.cmsch.config.OwnershipType
+import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.model.GroupEntity
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.service.TimeService
@@ -31,7 +33,8 @@ class TokenCollectorService(
     private val userService: UserService,
     private val clock: TimeService,
     private val qrFightService: Optional<QrFightService>,
-    private val qrFightComponent: Optional<QrFightComponent>
+    private val qrFightComponent: Optional<QrFightComponent>,
+    private val startupPropertyConfig: StartupPropertyConfig
 ) {
 
     @Retryable(value = [ SQLException::class ], maxRetries = 5, delay = 500L, multiplier = 1.5)
@@ -141,6 +144,18 @@ class TokenCollectorService(
     @Transactional(readOnly = true)
     fun getTokenViewForUser(user: CmschUser): TokenView {
         val tokenCategoryToDisplay = tokenComponent.collectRequiredType
+        if (startupPropertyConfig.tokenOwnershipMode == OwnershipType.GROUP) {
+            val group = user.groupId?.let { groupRepository.findById(it).getOrNull() }
+            return TokenView(
+                tokens = group?.let { getTokensForGroup(it) } ?: listOf(),
+                collectedTokenCount = group?.let {
+                    if (tokenCategoryToDisplay == ALL_TOKEN_TYPE) countTokensForGroup(it)
+                    else getTokensForGroupWithCategory(it, tokenCategoryToDisplay)
+                } ?: 0,
+                totalTokenCount = fetchTotalTokenCount(tokenCategoryToDisplay),
+                minTokenToComplete = tokenComponent.collectRequiredTokens.toInt()
+            )
+        }
         return TokenView(
             tokens = getTokensForUser(user),
             collectedTokenCount = fetchCollectedTokenCount(user, tokenCategoryToDisplay),

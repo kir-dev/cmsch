@@ -18,6 +18,7 @@ import hu.bme.sch.cmsch.util.getUser
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.core.io.ByteArrayResource
 import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.Authentication
@@ -30,6 +31,9 @@ import java.awt.Font
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 import java.io.ByteArrayOutputStream
+import java.net.URI
+import java.net.URLEncoder
+import java.nio.charset.StandardCharsets
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 import java.util.zip.ZipEntry
@@ -45,6 +49,10 @@ private const val CORRECTION_LEVEL = "correctionLevel"
 private const val EXTENSION = "extension"
 private const val SIZE = "size"
 private const val EXTRA_TEXT = "extraText"
+private const val DOWNLOAD_CARD = 3
+private const val MIN_SIZE = 100
+private const val MAX_SIZE = 2000
+private val SUPPORTED_EXTENSIONS = setOf("png", "jpg")
 
 @Controller
 @RequestMapping("/admin/control/$VIEW")
@@ -95,7 +103,7 @@ class QrExporterDashboard(
 
     private fun downloadQr(): DashboardComponent {
         return DashboardFormCard(
-            id = 3,
+            id = DOWNLOAD_CARD,
             wide = false,
             title = "QR kódok kigenerálása",
             description = "Az összes tokenből generál egy QR kódot, amit egy zipben le lehet tölteni.",
@@ -145,9 +153,15 @@ class QrExporterDashboard(
         showPermission.requireFor(user)
 
         val addBaseUrl = allRequestParams.getOrDefault(ADD_BASE_URL, "off").equals("on", ignoreCase = true)
-        val correctionLevel = ErrorCorrectionLevel.valueOf(allRequestParams.getOrDefault(CORRECTION_LEVEL, "").trim())
+        val correctionLevel = runCatching {
+            ErrorCorrectionLevel.valueOf(allRequestParams.getOrDefault(CORRECTION_LEVEL, "").trim())
+        }.getOrNull() ?: return invalidInput("Érvénytelen hibajavító kódolás!")
         val size = allRequestParams.getOrDefault(SIZE, "").trim().toIntOrNull() ?: 1000
+        if (size !in MIN_SIZE..MAX_SIZE)
+            return invalidInput("A képek mérete $MIN_SIZE és $MAX_SIZE pixel között lehet!")
         val extension = allRequestParams.getOrDefault(EXTENSION, "").trim()
+        if (extension !in SUPPORTED_EXTENSIONS)
+            return invalidInput("Nem támogatott fájlformátum!")
         val extraText = allRequestParams.getOrDefault(EXTRA_TEXT, "").trim()
 
         val tokens = tokenRepository.findAll().sortedBy { it.title }
@@ -183,6 +197,11 @@ class QrExporterDashboard(
             .body(body)
     }
 
+    private fun invalidInput(message: String): ResponseEntity<ByteArrayResource> =
+        ResponseEntity.status(HttpStatus.FOUND)
+            .location(URI.create(dashboardPage(VIEW, DOWNLOAD_CARD, message).removePrefix("redirect:")))
+            .build()
+
     private fun renderQrWithMessages(
         token: TokenEntity,
         correctionLevel: ErrorCorrectionLevel,
@@ -197,7 +216,7 @@ class QrExporterDashboard(
             EncodeHintType.MARGIN to 1
         )
 
-        val bitMatrix = QRCodeWriter().encode(if (addBaseUrl) "${tokenComponent.qrFrontendBaseUrl}${token.token}" else token.token, BarcodeFormat.QR_CODE, size, size, hints)
+        val bitMatrix = QRCodeWriter().encode(if (addBaseUrl) "${tokenComponent.qrFrontendBaseUrl}${URLEncoder.encode(token.token, StandardCharsets.UTF_8).replace("+", "%20")}" else token.token, BarcodeFormat.QR_CODE, size, size, hints)
 
         val qrImage = BufferedImage(size, size, BufferedImage.TYPE_INT_RGB)
         for (x in 0 until size) {

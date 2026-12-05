@@ -1725,8 +1725,8 @@ GET /admin/control/tinder-question/show/1 -> 200 view=admin403 model=[context, m
 GET /admin/control/token-bulk-generate -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CREATE type=text/html body=486873395b1c
     audit: UNAUTH | token | Unauthorized request to GET /token-bulk-generate, required permission: TOKEN_CREATE
 GET /admin/control/token-bulk-generate/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
-GET /admin/control/token-properties-of-groups -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_EDIT type=text/html body=c7e0f29b3a81
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups, required permission: TOKEN_EDIT
+GET /admin/control/token-properties-of-groups -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=0dde734cd2aa
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-of-groups/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/create, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
@@ -1742,8 +1742,8 @@ GET /admin/control/token-properties-of-groups/purge -> 200 view=admin403 model=[
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/purge, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/resource, required permission: NOBODY
-GET /admin/control/token-properties-of-groups/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_EDIT type=text/html body=c7e0f29b3a81
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/show/1, required permission: TOKEN_EDIT
+GET /admin/control/token-properties-of-groups/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=0dde734cd2aa
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/show/1, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-team -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=0dde734cd2aa
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-team/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd
@@ -1821,7 +1821,7 @@ GET /admin/control/tokens/purge -> 200 view=admin403 model=[context, menu, permi
 GET /admin/control/tokens/qrExport -> 302 redirect=/admin/control/token-qr-export model=[]
 GET /admin/control/tokens/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CREATE type=text/html body=486873395b1c
     audit: UNAUTH | token | Unauthorized request to GET /tokens/resource, required permission: TOKEN_CREATE
-GET /admin/control/tokens/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, ext, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Token view=tokens editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=77b934b2f363
+GET /admin/control/tokens/show/1 -> 200 view=details model=[context, data, duplicateMode, editMode, entityMode, ext, id, inputs, mappings, menu, readOnly, showStats, title, user, userContext, view] title=Token view=tokens editMode=true duplicateMode=false readOnly=true entityMode=false id=1 type=text/html body=9603b38768d7
 GET /admin/control/track-group -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=LOCATION_TRACK_ONE_GROUP type=text/html body=f3da7c24f1a2
     audit: UNAUTH | location | Unauthorized request to GET /track-group, required permission: LOCATION_TRACK_ONE_GROUP
 GET /admin/control/track-group/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=f7c6226390bd

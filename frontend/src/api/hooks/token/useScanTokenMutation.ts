@@ -13,7 +13,8 @@ export function useScanTokenMutation(onSuccess?: () => void, onError?: () => voi
         console.error(e)
       }
       token = token || qrData
-      if (!token) throw new Error()
+      // The token becomes a single path segment: refuse anything that could leave /api/token
+      if (!token || token.length > 128 || /[/\\]/.test(token) || /^(\.|%2e)+$/i.test(token)) throw new Error()
       const response = await axios.post<ScanResponseView>(joinPath('/api/token', token))
       return response.data
     },

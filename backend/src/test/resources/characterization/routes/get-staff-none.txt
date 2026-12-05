@@ -1740,8 +1740,8 @@ GET /admin/control/tinder-question/show/1 -> 200 view=admin403 model=[context, m
 GET /admin/control/token-bulk-generate -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_CREATE type=text/html body=9164835981e6
     audit: UNAUTH | token | Unauthorized request to GET /token-bulk-generate, required permission: TOKEN_CREATE
 GET /admin/control/token-bulk-generate/export/1 -> EXCEPTION IllegalStateException: Insufficient permissions
-GET /admin/control/token-properties-of-groups -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_EDIT type=text/html body=4ddf03fb0b21
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups, required permission: TOKEN_EDIT
+GET /admin/control/token-properties-of-groups -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=320dfc89b4ce
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-of-groups/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/create, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/delete/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
@@ -1757,8 +1757,8 @@ GET /admin/control/token-properties-of-groups/purge -> 200 view=admin403 model=[
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/purge, required permission: NOBODY
 GET /admin/control/token-properties-of-groups/resource -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/resource, required permission: NOBODY
-GET /admin/control/token-properties-of-groups/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_EDIT type=text/html body=4ddf03fb0b21
-    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/show/1, required permission: TOKEN_EDIT
+GET /admin/control/token-properties-of-groups/show/1 -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=320dfc89b4ce
+    audit: UNAUTH | token | Unauthorized request to GET /token-properties-of-groups/show/1, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-team -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=TOKEN_SUBMISSION_SHOW type=text/html body=320dfc89b4ce
     audit: UNAUTH | token | Unauthorized request to GET /token-properties-team, required permission: TOKEN_SUBMISSION_SHOW
 GET /admin/control/token-properties-team/create -> 200 view=admin403 model=[context, menu, permission, showStats, user, userContext] permission=NOBODY type=text/html body=4a57a596d5ac

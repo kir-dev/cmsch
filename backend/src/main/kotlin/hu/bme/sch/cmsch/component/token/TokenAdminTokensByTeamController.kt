@@ -3,7 +3,6 @@ package hu.bme.sch.cmsch.component.token
 import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
-import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -24,7 +23,6 @@ class TokenAdminTokensByTeamController(
     private val repo: TokenPropertyRepository,
     component: TokenComponent,
     services: EntityPageServices,
-    private val userRepository: UserRepository,
 ) : OneDeepEntityPage<UserGroupTokenCount>(
     "token-properties-team",
     UserGroupTokenCount::class, ::UserGroupTokenCount,
@@ -36,7 +34,6 @@ class TokenAdminTokensByTeamController(
         override fun findAll(): MutableIterable<UserGroupTokenCount> {
             return services.transactionManager.transaction(readOnly = true) {
                 val data = repo.countByAllUserGroup()
-                data.forEach { it.memberCount = userRepository.findAllByGroupName(it.groupName).size }
                 val highestTeamMemberCount = data.maxByOrNull { it.correctedPoints }?.memberCount ?: 0
                 data.forEach { it.finalPoints = (it.correctedPoints * highestTeamMemberCount).toInt() }
                 data.toMutableList()

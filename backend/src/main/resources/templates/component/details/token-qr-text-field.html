@@ -105,7 +105,7 @@
 
             const fullQrCodeContainer = document.getElementById(`fullQr${index}`);
             fullQrCodeContainer.innerHTML = "";
-            tokenQrTextField_renderQr(fullQrCodeContainer, `${frontendBaseUrl}${text}`);
+            tokenQrTextField_renderQr(fullQrCodeContainer, `${frontendBaseUrl}${encodeURIComponent(text)}`);
         }
 
         function tokenQrTextField_generateSecureRandomSequence(length, index) {

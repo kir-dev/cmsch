@@ -20,13 +20,13 @@ import hu.bme.sch.cmsch.model.UserEntity
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.*
-import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EDIT_TOKENS
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_TOKEN_SUBMISSIONS
 import hu.bme.sch.cmsch.util.getUser
-import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
+import org.springframework.http.ContentDisposition
+import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
@@ -37,6 +37,7 @@ import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
 import java.io.ByteArrayOutputStream
+import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
@@ -71,7 +72,7 @@ class TokenAdminTokensByUsersOfGroupsController(
             )
         } },
 
-    permission = PERMISSION_EDIT_TOKENS,
+    permission = PERMISSION_SHOW_TOKEN_SUBMISSIONS,
 
     component,
 
@@ -223,7 +224,13 @@ class TokenAdminTokensByUsersOfGroupsController(
             .setMarginTop(20f))
 
         document.close()
-        response.setDownloadFileName("jelenleti-export-${group.name}.pdf", quoted = false)
+        response.setHeader(
+            HttpHeaders.CONTENT_DISPOSITION,
+            ContentDisposition.attachment()
+                .filename("jelenleti-export-${group.name}.pdf", StandardCharsets.UTF_8)
+                .build()
+                .toString()
+        )
         return ResponseEntity.ok(output.toByteArray())
     }
 
