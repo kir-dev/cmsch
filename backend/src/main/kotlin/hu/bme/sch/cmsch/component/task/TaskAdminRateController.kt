@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.component.task
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.INVALID_ID_ERROR
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
@@ -10,10 +10,8 @@ import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.markdownToHtml
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.multipart.MultipartRequest
@@ -24,14 +22,8 @@ import org.springframework.web.multipart.MultipartRequest
 class TaskAdminRateController(
     private val submittedRepository: SubmittedTaskRepository,
     private val taskRepository: TaskEntityRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TaskComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService,
+    services: EntityPageServices,
     private val clock: TimeService
 ) : TwoDeepEntityPage<GradedTaskGroupDto, SubmittedTaskEntity>(
     "rate-tasks",
@@ -40,7 +32,7 @@ class TaskAdminRateController(
     "Értékelés", "Értékelések",
     "A beadott feladatok értékelése",
 
-    transactionManager,
+    services,
     object : ManualRepository<GradedTaskGroupDto, Int>() {
         override fun findAll(): MutableIterable<GradedTaskGroupDto> {
             val aggregatedResults = submittedRepository.findAllAggregated()
@@ -57,13 +49,7 @@ class TaskAdminRateController(
         }
     },
     submittedRepository,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_RATE_TASKS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

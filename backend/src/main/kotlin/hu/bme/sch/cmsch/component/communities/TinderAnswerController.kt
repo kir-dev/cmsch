@@ -1,15 +1,13 @@
 package hu.bme.sch.cmsch.component.communities
 
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
-import tools.jackson.databind.ObjectMapper
 import java.util.Optional
 
 
@@ -19,21 +17,15 @@ import java.util.Optional
 class TinderAnswerController(
     val tinderService: TinderService,
     repo: TinderAnswerRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: CommunitiesComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<TinderAnswerEntity>(
     "tinder-answer",
     TinderAnswerEntity::class, ::TinderAnswerEntity,
     "Tinder válasz", "Tinder válaszok",
     "Tinder válaszok kezelése",
 
-    transactionManager,
+    services,
     object: ManualRepository<TinderAnswerEntity, Int>(){
         override fun findAll(): MutableIterable<TinderAnswerEntity> {
             return repo.findAllWithUserIdNotNull()
@@ -45,13 +37,7 @@ class TinderAnswerController(
             repo.delete(entity)
         }
     },
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = StaffPermissions.PERMISSION_SHOW_COMMUNITIES,
     createPermission = StaffPermissions.PERMISSION_CREATE_COMMUNITIES,

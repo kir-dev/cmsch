@@ -1,10 +1,10 @@
 package hu.bme.sch.cmsch.component.form
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.sheets.SHEETS_WIZARD
 import hu.bme.sch.cmsch.component.sheets.SheetsComponent
 import hu.bme.sch.cmsch.component.sheets.SheetsUpdaterService
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
@@ -12,10 +12,8 @@ import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import hu.bme.sch.cmsch.util.urlEncode
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -28,14 +26,8 @@ import kotlin.jvm.optionals.getOrNull
 @ConditionalOnBean(FormComponent::class)
 class FormController(
     repo: FormRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: FormComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService,
+    services: EntityPageServices,
     sheetsComponent: Optional<SheetsComponent>,
     private val formRepository: FormRepository,
     private val sheetsUpdaterService: Optional<SheetsUpdaterService>
@@ -45,15 +37,9 @@ class FormController(
     "Űrlap", "Űrlapok",
     "Űrlapok az eseményre vagy annak részprogramjára való jelentkezéshez.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_FORM,
     createPermission = StaffPermissions.PERMISSION_CREATE_FORM,

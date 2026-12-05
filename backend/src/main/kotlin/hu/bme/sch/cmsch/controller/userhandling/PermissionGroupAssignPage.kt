@@ -1,11 +1,11 @@
 package hu.bme.sch.cmsch.controller.userhandling
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.GenerateOverview
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.component.app.UserHandlingComponent
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.IdentifiableEntity
@@ -16,10 +16,8 @@ import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_PERMISSION_GROU
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.TransactionDefinition
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
@@ -48,14 +46,8 @@ data class PermissionGroupsAssignDto(
 @RequestMapping("/admin/control/permission-groups-assign")
 @ConditionalOnBean(UserHandlingComponent::class)
 class PermissionGroupAssignPage(
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: UserHandlingComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
-    storageService: StorageService,
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val userRepository: UserRepository,
     private val permissionGroupRepository: PermissionGroupRepository,
 ) : SimpleEntityPage<PermissionGroupsAssignDto>(
@@ -64,20 +56,14 @@ class PermissionGroupAssignPage(
     "Elérhető felhasználók", "Elérhető felhasználók",
     "Válassz, hogy melyik felhasználó kapja meg a(z) XY jogkört",
 
-    transactionManager,
+    services,
     {
         listOf()
     },
 
     permission = StaffPermissions.PERMISSION_SHOW_USERS,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "account_box",
     adminMenuPriority = 5,

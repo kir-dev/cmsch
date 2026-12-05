@@ -1,15 +1,13 @@
 package hu.bme.sch.cmsch.component.riddle
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.repository.UserRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 import kotlin.jvm.optionals.getOrNull
 
@@ -20,14 +18,8 @@ class RiddlesByUsersController(
     private val riddleMappingRepository: RiddleMappingRepository,
     private val riddleRepository: RiddleEntityRepository,
     private val userRepository: UserRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: RiddleComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<RiddleStatsVirtualEntity, RiddleMappingVirtualEntity>(
     "riddles-by-users",
     RiddleStatsVirtualEntity::class,
@@ -35,10 +27,10 @@ class RiddlesByUsersController(
     "Riddle beadás felhasználónként", "Riddle felhasználónként",
     "Beadott riddleök felhasználónként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<RiddleStatsVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<RiddleStatsVirtualEntity> {
-            return transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
+            return services.transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
                 .groupBy { it.ownerUserId }
                 .map { it.value }
                 .filter { it.isNotEmpty() }
@@ -62,13 +54,7 @@ class RiddlesByUsersController(
             riddleMappingRepository.deleteAll()
         }
     },
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_RIDDLE_SUBMISSIONS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

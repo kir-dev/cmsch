@@ -1,18 +1,16 @@
 package hu.bme.sch.cmsch.component.leaderboard
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_LEADERBOARD
 import hu.bme.sch.cmsch.util.getUser
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -23,14 +21,8 @@ import org.springframework.web.bind.annotation.ResponseBody
 @ConditionalOnBean(LeaderBoardComponent::class)
 class LeaderBoardGroupController(
     private val leaderBoardService: LeaderBoardService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: LeaderBoardComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : SimpleEntityPage<LeaderBoardAsGroupEntryDto>(
     "group-toplist",
     LeaderBoardAsGroupEntryDto::class, ::LeaderBoardAsGroupEntryDto,
@@ -39,18 +31,12 @@ class LeaderBoardGroupController(
             "A pontok 10 percenként számítódnak újra. " +
             "Manuális újrageneráláshoz van egy gomb a lap alján.",
 
-    transactionManager,
+    services,
     { leaderBoardService.getBoardAnywaysForGroups() },
 
     permission = StaffPermissions.PERMISSION_SHOW_LEADERBOARD,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "leaderboard",
     adminMenuPriority = 2,

@@ -99,15 +99,9 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     internal val titlePlural: String,
     internal val description: String,
 
-    internal var transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     internal val dataSource: EntityPageDataSource<T, Int>,
-    internal val importService: ImportService,
-    internal val adminMenuService: AdminMenuService,
-    internal val storageService: StorageService,
     internal val component: ComponentBase,
-    internal val auditLog: AuditLogService,
-    internal val objectMapper: ObjectMapper,
-    private val env: Environment,
     internal val entitySourceMapping: Map<String, (T?) -> List<String>> =
         mapOf(Nothing::class.simpleName!! to { listOf() }),
 
@@ -133,6 +127,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     internal val buttonActions: MutableList<ButtonAction> = mutableListOf(),
     internal val searchSettings: SearchSettings? = null
 ) {
+
+    internal var transactionManager: PlatformTransactionManager = services.transactionManager
+    internal val importService: ImportService = services.importService
+    internal val adminMenuService: AdminMenuService = services.adminMenuService
+    internal val storageService: StorageService = services.storageService
+    internal val auditLog: AuditLogService = services.auditLog
+    internal val objectMapper: ObjectMapper = services.objectMapper
+    private val env: Environment = services.env
 
     private val log = LoggerFactory.getLogger(javaClass)
     internal val descriptor = OverviewBuilder(classType)

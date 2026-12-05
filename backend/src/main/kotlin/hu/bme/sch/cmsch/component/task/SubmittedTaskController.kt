@@ -1,22 +1,20 @@
 package hu.bme.sch.cmsch.component.task
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.ImportFormat
 import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
@@ -27,14 +25,8 @@ import org.springframework.web.bind.annotation.ResponseBody
 class SubmittedTaskController(
     private val startupPropertyConfig: StartupPropertyConfig,
     repo: SubmittedTaskRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TaskComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService,
+    services: EntityPageServices,
     private val clock: TimeService
 ) : OneDeepEntityPage<SubmittedTaskEntity>(
     "submitted-tasks",
@@ -42,15 +34,9 @@ class SubmittedTaskController(
     "Nyers beadás", "Nyers beadások",
     "Nyers feladat beadások",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   ControlPermissions.PERMISSION_CONTROL_TASKS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

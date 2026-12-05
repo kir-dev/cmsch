@@ -1,18 +1,16 @@
 package hu.bme.sch.cmsch.component.form
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.GenerateOverview
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -34,15 +32,9 @@ data class FormVotesDto(
 @RequestMapping("/admin/control/form-votes")
 @ConditionalOnBean(FormComponent::class)
 class VoteListDashboard(
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: FormComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
-    storageService: StorageService,
     private val formService: FormService,
-    transactionManager: PlatformTransactionManager
+    services: EntityPageServices
 ) : SimpleEntityPage<FormVotesDto>(
     "form-votes",
     FormVotesDto::class, ::FormVotesDto,
@@ -51,7 +43,7 @@ class VoteListDashboard(
             "Az eredmények azt mutatják, hogy felhasználó szavazott az egyes opcióra. " +
             "Részletes kiértékeléshez töltsd le a válaszokat a kitöltések menüből!",
 
-    transactionManager,
+    services,
     {
         formService.getAllForms(RoleType.SUPERUSER).map {
             FormVotesDto(
@@ -64,13 +56,7 @@ class VoteListDashboard(
 
     permission = StaffPermissions.PERMISSION_SHOW_FORM_RESULTS,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "thumbs_up_down",
     adminMenuPriority = 3,

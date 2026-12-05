@@ -1,9 +1,9 @@
 package hu.bme.sch.cmsch.component.riddle
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.ImportFormat
 import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.ManualRepository
@@ -12,11 +12,9 @@ import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
@@ -30,14 +28,8 @@ class RiddlesByGroupsController(
     private val riddleMappingRepository: RiddleMappingRepository,
     private val riddleRepository: RiddleEntityRepository,
     private val groupRepository: GroupRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: RiddleComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<RiddleStatsVirtualEntity, RiddleMappingVirtualEntity>(
     "riddles-by-groups",
     RiddleStatsVirtualEntity::class,
@@ -45,10 +37,10 @@ class RiddlesByGroupsController(
     "Riddle beadás csoportonként", "Riddle csoportonként",
     "Beadott riddleök csoportonként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<RiddleStatsVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<RiddleStatsVirtualEntity> {
-            return transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
+            return services.transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
                 .groupBy { it.ownerGroupId }
                 .map { it.value }
                 .filter { it.isNotEmpty() }
@@ -76,13 +68,7 @@ class RiddlesByGroupsController(
             riddleMappingRepository.deleteAll()
         }
     },
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_RIDDLE_SUBMISSIONS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

@@ -1,9 +1,9 @@
 package hu.bme.sch.cmsch.component.form
 
 import tools.jackson.core.type.TypeReference
-import tools.jackson.databind.ObjectMapper
 import tools.jackson.dataformat.csv.CsvMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.extending.FormSubmissionListener
@@ -12,11 +12,9 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -30,15 +28,9 @@ class ResponsesController(
     responseRepository: ResponseRepository,
     private val formRepository: FormRepository,
     private val formService: FormService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: FormComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val listeners: List<FormSubmissionListener>,
-    storageService: StorageService
 ) : TwoDeepEntityPage<FormVirtualEntity, ResponseEntity>(
     "signup-responses",
     FormVirtualEntity::class,
@@ -46,7 +38,7 @@ class ResponsesController(
     "Kitöltés", "Kitöltések",
     "Kitöltések formonként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<FormVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<FormVirtualEntity> {
             return formService.getAllResponses()
@@ -71,13 +63,7 @@ class ResponsesController(
 
     },
     responseRepository,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_FORM_RESULTS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

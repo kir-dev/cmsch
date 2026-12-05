@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.component.support
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.repository.UserRepository
@@ -9,10 +9,8 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 
@@ -21,14 +19,8 @@ import org.springframework.web.bind.annotation.*
 @ConditionalOnBean(SupportComponent::class)
 class SupportAdminController(
     private val threadRepo: SupportThreadRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     private val supportComponent: SupportComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService,
+    services: EntityPageServices,
     private val supportService: SupportService,
     private val userRepository: UserRepository,
     private val userService: UserService,
@@ -39,15 +31,9 @@ class SupportAdminController(
     "Megkeresés", "Ügyfélszolgálat",
     "A beérkező ügyfélszolgálati kérések kezelése.",
 
-    transactionManager,
+    services,
     threadRepo,
-    importService,
-    adminMenuService,
-    storageService,
     supportComponent,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_SUPPORT_THREADS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
