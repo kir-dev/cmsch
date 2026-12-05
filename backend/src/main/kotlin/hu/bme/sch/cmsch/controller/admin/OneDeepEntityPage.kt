@@ -290,6 +290,39 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         EDIT_PERMISSION_CHECK_AUDIT, shownPermission = null
     )
 
+    /** Renders the details form; [id] is left out of the model when null (create, duplicate). */
+    internal fun renderDetails(
+        model: Model,
+        user: CmschUser,
+        data: T?,
+        id: Int?,
+        editMode: Boolean,
+        duplicateMode: Boolean = false,
+        readOnly: Boolean = false,
+    ): String {
+        model.addAttribute("title", titleSingular)
+        model.addAttribute("editMode", editMode)
+        model.addAttribute("duplicateMode", duplicateMode)
+        model.addAttribute("view", view)
+        if (id != null)
+            model.addAttribute("id", id)
+        model.addAttribute("inputs", descriptor.getInputs())
+        model.addAttribute("mappings", entitySourceMapping)
+        model.addAttribute("data", data)
+        model.addAttribute("user", user)
+        model.addAttribute("readOnly", readOnly)
+        model.addAttribute("entityMode", false)
+
+        onDetailsView(user, model)
+        return "details"
+    }
+
+    private fun notFound(model: Model, user: CmschUser): String {
+        model.addAttribute("error", INVALID_ID_ERROR)
+        model.addAttribute("user", user)
+        return "admin404"
+    }
+
     @GetMapping("")
     open fun view(model: Model, auth: Authentication): String {
         val user = auth.getUser()
@@ -347,31 +380,16 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return "redirect:/admin/control/$view/"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            val actualEntity = onPreEdit(entity.orElseThrow())
-            model.addAttribute("data", actualEntity)
-            if (!editPermissionCheck(user, actualEntity, null)) {
-                return forbiddenByEditCheck(model, user, "GET /$view/edit/$id")
-            }
+        if (entity.isEmpty)
+            return notFound(model, user)
+
+        val actualEntity = onPreEdit(entity.orElseThrow())
+        model.addAttribute("data", actualEntity)
+        if (!editPermissionCheck(user, actualEntity, null)) {
+            return forbiddenByEditCheck(model, user, "GET /$view/edit/$id")
         }
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, actualEntity, id, editMode = true)
     }
 
     @GetMapping("/show/{id}")
@@ -383,27 +401,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            model.addAttribute("data", entity.orElseThrow())
-        }
+        if (entity.isEmpty)
+            return notFound(model, user)
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", true)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, entity.orElseThrow(), id, editMode = true, readOnly = true)
     }
 
     @GetMapping("/create")
@@ -417,19 +418,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         if (createEnabled.not())
             return "redirect:/admin/control/$view/"
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", false)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("data", null)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, null, null, editMode = false)
     }
 
     @GetMapping("/duplicate/{id}")
@@ -444,26 +433,10 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             return "redirect:/admin/control/$view/"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            model.addAttribute("data", entity.orElseThrow())
-        }
+        if (entity.isEmpty)
+            return notFound(model, user)
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", false)
-        model.addAttribute("duplicateMode", true)
-        model.addAttribute("view", view)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, entity.orElseThrow(), null, editMode = false, duplicateMode = true)
     }
 
     @GetMapping("/delete/{id}")
@@ -483,16 +456,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         model.addAttribute("user", user)
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            val actualEntity = entity.orElseThrow()
-            model.addAttribute("item", actualEntity.toString())
-            if (!editPermissionCheck(user, actualEntity, null)) {
-                return forbiddenByEditCheck(model, user, "GET /$view/delete/$id")
-            }
+        if (entity.isEmpty)
+            return notFound(model, user)
+
+        val actualEntity = entity.orElseThrow()
+        model.addAttribute("item", actualEntity.toString())
+        if (!editPermissionCheck(user, actualEntity, null)) {
+            return forbiddenByEditCheck(model, user, "GET /$view/delete/$id")
         }
         return "delete"
     }
@@ -508,11 +478,8 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
 
         val result = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
             val entity = dataSource.findById(id).getOrNull()
-            if (entity == null) {
-                model.addAttribute("error", INVALID_ID_ERROR)
-                model.addAttribute("user", user)
-                return@transaction "admin404"
-            }
+            if (entity == null)
+                return@transaction notFound(model, user)
             if (!editPermissionCheck(user, entity, null)) {
                 return@transaction forbiddenByEditCheck(model, user, "POST /$view/delete/$id")
             }
