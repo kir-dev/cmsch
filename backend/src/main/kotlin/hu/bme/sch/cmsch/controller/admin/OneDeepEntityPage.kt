@@ -501,9 +501,12 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     fun purge(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
-        if (!deleteEnabled || deletePermission.validate(user).not()) {
+        if (deletePermission.validate(user).not()) {
             return forbidden(model, user, "GET /$view/purge", deletePermission)
         }
+
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
 
         addListPageBasics(model, user)
         return "purge"
@@ -512,10 +515,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     @PostMapping("/purge")
     fun purgeConfirmed(model: Model, auth: Authentication): String {
         val user = auth.getUser()
-        if (!deleteEnabled || deletePermission.validate(user).not()) {
+        if (deletePermission.validate(user).not()) {
             log.info("User '{}'#{} wanted to purge view '{}'", user.userName, user.id, view)
             throw IllegalStateException("Insufficient permissions")
         }
+
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
 
         log.info("Purging view '{}' by user '{}'#{}", view, user.userName, user.id)
         val (before, after) = countAround {
@@ -691,8 +697,11 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (importEnabled) {
-            if (createPermission.validate(user).not() || showPermission.validate(user).not()) {
+            if (createPermission.validate(user).not()) {
                 return forbidden(model, user, "GET /$view/resource", createPermission)
+            }
+            if (showPermission.validate(user).not()) {
+                return forbidden(model, user, "GET /$view/resource", showPermission)
             }
         } else if (exportEnabled) {
             if (showPermission.validate(user).not()) {
@@ -721,7 +730,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     @PostMapping("/import/csv")
     fun import(file: MultipartFile?, model: Model, auth: Authentication): String {
         val user = auth.getUser()
-        if (!importEnabled || !createEnabled || !createPermission.validate(user)) {
+        if (!importEnabled || !createEnabled || !createPermission.validate(user) || !showPermission.validate(user)) {
             throw IllegalStateException("Insufficient permissions")
         }
 
