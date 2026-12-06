@@ -141,6 +141,12 @@ class SecurityConfig(
                 "/c/**",
                 "/tracker.css",
                 "/scanner.css",
+                // Content-hashed URLs of the files above, see StaticResourceCacheConfig
+                "/style4-*.css",
+                "/flatpickr_custom-*.css",
+                "/tabulator_custom-*.css",
+                "/tracker-*.css",
+                "/scanner-*.css",
                 "/redirect/beacon",
                 "/actuator/prometheus",
                 "/actuator/health/liveness",
