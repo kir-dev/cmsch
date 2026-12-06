@@ -3,21 +3,10 @@
 <head th:replace="~{layout4 :: head(${context.siteName})}">
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1><ins th:text="${title}">Rendezői Oldal</ins>
-                <span class="material-symbols-outlined color-yellow star-button"
-                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, title) ? 'favorite' : ''}|"
-                      id="star-page"
-                      th:data-star="${title}"
-                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+                <span th:replace="~{layout4 :: starButton(${title})}"></span>
             </h1>
             <div class="details" th:text="${description}">Üdv a rendezvény rendezői felületén!</div>
 
@@ -98,8 +87,7 @@
             </div>
 
         </div>
-    </div>
-</div>
+</th:block>
 
 <script th:src="@{/js/tabulator.min.js}"></script>
 <script th:inline="javascript">
@@ -112,12 +100,18 @@
 
     const buttons = /*[[${controlActions}]]*/ [];
     let tableData = /*[[${tableData}]]*/ [];
-    let view = /*[[${view}]]*/ "";
+    let view = /*[[${view}]]*/ "";/*[# th:if="${!controlActions.?[post].isEmpty()}"]*/
+    const csrfParam = /*[[${_csrf.parameterName}]]*/ '_csrf';
+    const csrfToken = /*[[${_csrf.token}]]*/ '';/*[/]*/
     for (let rowId in tableData) {
         const row = tableData[rowId];
         let buttonColumn = "";
         for (let buttonId in buttons) {
-            const button = buttons[buttonId];
+            const button = buttons[buttonId];/*[# th:if="${!controlActions.?[post].isEmpty()}"]*/
+            if (button.post) {
+                buttonColumn += `<form method="post" action="/admin/control/${view}/${button.endpoint.replace("{id}", row.id)}" class="control-action-form"><input type="hidden" name="${csrfParam}" value="${csrfToken}"><button type="submit" class="control-action" title="${button.name}"><span class="material-symbols-outlined">${button.icon}</span></button></form>`
+                continue;
+            }/*[/]*/
             buttonColumn += `<a href="/admin/control/${view}/${button.endpoint.replace("{id}", row.id)}" ${button.newPage ? 'target="_blank"' : ''} class="control-action"><span class="material-symbols-outlined">${button.icon}</span></a>`
         }
         row['buttons'] = buttonColumn;

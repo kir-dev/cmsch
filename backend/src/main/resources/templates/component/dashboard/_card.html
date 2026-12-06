@@ -1,0 +1,7 @@
+<!--/* Partials shared by the dashboard card templates. The file name starts with "_" so it can't clash with a card
+       template name. The bodies keep the indentation of the cards that include them. */-->
+
+<!--/* The card title, the message after a card action (shown only on the card that sent it) and the description. */-->
+<th:block th:fragment="cardHeader(component, card, message)"><h4 th:text="${component.title}">Title</h4>
+        <span class="info-message" th:if="${card == component.id && message != ''}" th:text="${message}">Üzenet</span>
+        <span th:text="${component.description}" class="desc">A little description fits there.</span></th:block>

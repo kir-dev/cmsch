@@ -1,30 +1,22 @@
 package hu.bme.sch.cmsch.controller.userhandling
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.component.app.UserHandlingComponent
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.GuildToUserMappingEntity
 import hu.bme.sch.cmsch.repository.GuildToUserMappingRepository
 import hu.bme.sch.cmsch.service.*
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
 @RequestMapping("/admin/control/guild-to-user")
 class GuildToUserMappingController(
     repo: GuildToUserMappingRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: UserHandlingComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<GuildToUserMappingEntity>(
     "guild-to-user",
     GuildToUserMappingEntity::class, ::GuildToUserMappingEntity,
@@ -32,15 +24,9 @@ class GuildToUserMappingController(
     "Felhasználók neptun kód alapján gárdába rendelése. A hozzárendelés minden bejelentkezésnél " +
             "megtörténik ha van egyezés és még nincs beállítva.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_GUILD_MAPPINGS,
     createPermission = StaffPermissions.PERMISSION_CREATE_GUILD_MAPPINGS,
@@ -50,8 +36,6 @@ class GuildToUserMappingController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "badge",
     adminMenuPriority = 4,

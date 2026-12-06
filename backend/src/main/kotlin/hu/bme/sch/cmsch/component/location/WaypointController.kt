@@ -1,13 +1,11 @@
 package hu.bme.sch.cmsch.component.location
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -15,29 +13,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(LocationComponent::class)
 class WaypointController(
     repo: WaypointRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: LocationComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<WaypointEntity>(
     "waypoints",
     WaypointEntity::class, ::WaypointEntity,
     "Jelző", "Jelzők",
     "Fix pontok a térképen",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_LOCATIONS,
     createPermission = StaffPermissions.PERMISSION_CREATE_LOCATIONS,
@@ -47,8 +33,6 @@ class WaypointController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "push_pin",
     adminMenuPriority = 6,

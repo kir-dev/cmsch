@@ -1,15 +1,13 @@
 package hu.bme.sch.cmsch.component.token
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
@@ -19,29 +17,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(TokenComponent::class)
 class TokenController(
     repo: TokenRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     val tokenComponent: TokenComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<TokenEntity>(
     "tokens",
     TokenEntity::class, ::TokenEntity,
     "Token", "Tokenek",
     "Qr kódok kezelése.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     tokenComponent,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = StaffPermissions.PERMISSION_SHOW_TOKENS,
     createPermission = StaffPermissions.PERMISSION_CREATE_TOKENS,
@@ -51,11 +37,8 @@ class TokenController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "token",
-    adminMenuPriority = 1,
 
     buttonActions = mutableListOf(
         ButtonAction(

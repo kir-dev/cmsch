@@ -184,8 +184,6 @@ class MenuService(
         return menusForRoles[role]!!
     }
 
-    fun getComponentNames() = components.map { it.component }
-
     @JsonPropertyOrder("role", "name", "order", "visible", "subMenu", "external")
     data class MenuImportEntry(
         var role: RoleType = RoleType.GUEST,

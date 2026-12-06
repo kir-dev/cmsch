@@ -2,10 +2,7 @@ package hu.bme.sch.cmsch.component.app
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
 import hu.bme.sch.cmsch.service.AdminMenuCategory
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_APP
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
@@ -15,25 +12,18 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/app")
 @ConditionalOnBean(ApplicationComponent::class)
 class ApplicationComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: ApplicationComponent,
-    menuService: MenuService,
     private val env: Environment,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    ApplicationComponent::class.java,
+    services,
     component,
         PERMISSION_CONTROL_APP,
         "Admin",
         "Oldal beállítások",
         componentMenuIcon = "functions",
-        menuService = menuService,
         insertComponentCategory = false,
         componentCategory = ApplicationComponent.FUNCTIONALITIES_CATEGORY,
-        auditLogService = auditLogService,
-        storageService = storageService,
     )
      {
 

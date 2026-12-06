@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.component.admission
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
@@ -11,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/admission")
 @ConditionalOnBean(AdmissionComponent::class)
 class AdmissionComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: AdmissionComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    AdmissionComponent::class.java,
+    services,
     component,
         ControlPermissions.PERMISSION_CONTROL_ADMISSION,
         componentCategoryName = "Beléptetés",
         componentMenuName = "Jogosultságok",
-        menuService = menuService,
-        auditLogService = auditLogService,
-        storageService = storageService,
         documentationMarkdown = """
     A **Beléptetés** komponens a helyszíni beengedést végzi: a rendező beolvassa a belépő kódját, a rendszer pedig a beállított szabályok alapján dönt. Nyilvános (résztvevői) menüpontja nincs, minden funkció a rendezői menü **Beléptetés** kategóriájában érhető el.
 

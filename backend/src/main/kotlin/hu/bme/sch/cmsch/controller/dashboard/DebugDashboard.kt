@@ -2,7 +2,6 @@ package hu.bme.sch.cmsch.controller.dashboard
 
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardTableCard
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.component.login.CmschUser
@@ -44,12 +43,7 @@ class DebugDashboard(
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private val permissionCard = DashboardPermissionCard(
-        3,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard(id = 3)
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         return listOf(

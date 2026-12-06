@@ -1,13 +1,10 @@
 package hu.bme.sch.cmsch.controller.admin
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.ComponentBase
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
-import org.springframework.core.env.Environment
-import org.springframework.transaction.PlatformTransactionManager
 import java.util.function.Supplier
 import kotlin.reflect.KClass
 
@@ -19,17 +16,11 @@ abstract class SimpleEntityPage<T : IdentifiableEntity>(
     titlePlural: String,
     description: String,
 
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val contentProvider: ((user: CmschUser) -> Iterable<T>),
     permission: PermissionValidator,
 
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
-    storageService: StorageService,
     component: ComponentBase,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
 
     adminMenuCategory: String? = null,
     adminMenuIcon: String = "check_box_outline_blank",
@@ -47,15 +38,9 @@ abstract class SimpleEntityPage<T : IdentifiableEntity>(
     titlePlural,
     description,
 
-    transactionManager,
+    services,
     object : ManualRepository<T, Int>() {},
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = permission,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,

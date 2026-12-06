@@ -1,22 +1,21 @@
 package hu.bme.sch.cmsch.component.form
 
 import tools.jackson.core.type.TypeReference
-import tools.jackson.databind.ObjectMapper
 import tools.jackson.dataformat.csv.CsvMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.extending.FormSubmissionListener
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -30,15 +29,9 @@ class ResponsesController(
     responseRepository: ResponseRepository,
     private val formRepository: FormRepository,
     private val formService: FormService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: FormComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val listeners: List<FormSubmissionListener>,
-    storageService: StorageService
 ) : TwoDeepEntityPage<FormVirtualEntity, ResponseEntity>(
     "signup-responses",
     FormVirtualEntity::class,
@@ -46,7 +39,7 @@ class ResponsesController(
     "Kitöltés", "Kitöltések",
     "Kitöltések formonként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<FormVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<FormVirtualEntity> {
             return formService.getAllResponses()
@@ -71,20 +64,13 @@ class ResponsesController(
 
     },
     responseRepository,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_FORM_RESULTS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   StaffPermissions.PERMISSION_EDIT_FORM_RESULTS,
     deletePermission = StaffPermissions.PERMISSION_DELETE_FORM_RESULTS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,
@@ -137,7 +123,7 @@ class ResponsesController(
             .toList()
         val submissionData = responses.map { listOf(
             it.submitterGroupId?:"", it.submitterGroupName, it.submitterUserId?:"", it.submitterUserName,
-            Date(it.creationDate).toString(), it.accepted, it.rejected
+            Date(creationDateMillis(it.creationDate)).toString(), it.accepted, it.rejected
         ) }
 
         val entries = submissionData.zip(submissions) { a, b -> a + b }
@@ -148,7 +134,7 @@ class ResponsesController(
         val headers = "submitterGroupId,submitterGroupName,submitterUserId,submitterUserName,creationDate,accepted,rejected,$header"
 
         val result = CsvMapper().writeValueAsString(entries)
-        response.setHeader("Content-Disposition", "attachment; filename=\"form-${id}-responses.csv\"")
+        response.setDownloadFileName("form-${id}-responses.csv")
         return headers + "\n" + result
     }
 
@@ -174,5 +160,10 @@ class ResponsesController(
     override fun onEntitiesPurged() {
         listeners.forEach { it.onResponsesPurged() }
     }
+
+    // creationDate is stored in seconds, but the master fill dashboard used to store milliseconds (C25).
+    // Values above 1e11 (year ~5138 in seconds, 1973 in milliseconds) can only be such legacy millisecond rows.
+    private fun creationDateMillis(creationDate: Long): Long =
+        if (creationDate > 100_000_000_000L) creationDate else creationDate * 1000
 
 }

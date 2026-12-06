@@ -26,14 +26,8 @@
     .switch-row label.desc { margin: 0; cursor: pointer; font-size: 0.9rem; }
 </style>
 
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}"></div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1><ins th:text="|${thread.title}|">Szál</ins></h1>
             <div class="details">Megkeresés részletes nézete</div>
 
@@ -170,8 +164,7 @@
                 </a>
             </div>
         </div>
-    </div>
-</div>
+</th:block>
 
 <script th:inline="javascript">
     const currentAdminName = /*[[${currentAdminName}]]*/ '';

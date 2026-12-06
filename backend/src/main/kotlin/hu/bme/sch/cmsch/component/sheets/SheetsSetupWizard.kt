@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.sheets
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import tools.jackson.core.type.TypeReference
 import tools.jackson.databind.ObjectReader
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -55,12 +56,7 @@ class SheetsSetupWizard(
     private final val objectMapper = jacksonObjectMapper()
     private final val formStructReader: ObjectReader = objectMapper.readerFor(object : TypeReference<List<FormElement>>() {})
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = wide
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         return listOf(
@@ -80,22 +76,10 @@ class SheetsSetupWizard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/form/$formId", showPermission)
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", getComponentsForForms(user, requestParams, formId))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(model, user, getComponentsForForms(user, requestParams, formId), requestParams)
     }
 
     fun getComponentsForForms(user: CmschUser, requestParams: Map<String, String>, formId: Int): List<DashboardComponent> {
@@ -157,23 +141,22 @@ class SheetsSetupWizard(
                 title = "Véglegesítés",
                 description = "Kövesd a fenti leírást, és írd be a Deployment URL-jét!",
                 content = listOf(
-                    FormElement(
-                        fieldName = "url", label = "Url", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "url", "Url", FormElementType.TEXT,
                         note = "Deployment URL. Így kell kinézzen: https://script.google.com/macros/s/.../exec",
-                        required = true, permanent = false, defaultValue = ""
+                        required = true,
                     ),
-                    FormElement(
-                        fieldName = "name", label = "Integráció neve", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "name", "Integráció neve", FormElementType.TEXT,
                         note = "Ezzel a névvel fogod a menüben megtalálni. Másra nincs használva.",
-                        required = true, permanent = false, defaultValue = name
+                        required = true,
+                        defaultValue = name,
                     ),
-                    FormElement(
-                        fieldName = "token", label = "Token", type = FormElementType.TEXT,
-                        formatRegex = ".*", invalidFormatMessage = "", values = "",
+                    formElement(
+                        "token", "Token", FormElementType.TEXT,
                         note = "Ez lesz a token. Ne írd át, ha nem tudod mit csinálsz.",
-                        required = true, permanent = false, defaultValue = token
+                        required = true,
+                        defaultValue = token,
                     ),
                 ),
                 buttonCaption = "Mehet",
@@ -188,9 +171,7 @@ class SheetsSetupWizard(
     @PostMapping("/form/{formId}")
     fun refreshTask(auth: Authentication, @RequestParam requestParams: Map<String, String>, @PathVariable formId: Int): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val card = 3
         val token = requestParams.getOrDefault("token", "n/a")
@@ -204,11 +185,11 @@ class SheetsSetupWizard(
         val status = formValidateRequest(token, url, name, formId)
 
         return when (status) {
-            SheetsUpdateStatus.INVALID_TOKEN -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hibás token! Ellenőrizd, hogy jó szerepel a kódban!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
-            SheetsUpdateStatus.UNSUPPORTED_MODE -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Nem támogatott funkció!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.INVALID_TOKEN -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hibás token! Ellenőrizd, hogy jó szerepel a kódban!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.UNSUPPORTED_MODE -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Nem támogatott funkció!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
             SheetsUpdateStatus.VERIFIED, SheetsUpdateStatus.OK -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Beállítás sikeres!".urlEncode()}#${card}"
-            SheetsUpdateStatus.CONNECTION_ERROR -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hiba a kommunikáció közben!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
-            SheetsUpdateStatus.FORM_NOT_FOUND -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Ez az űrlap nem található!".urlEncode()}&token=$token&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.CONNECTION_ERROR -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Hiba a kommunikáció közben!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
+            SheetsUpdateStatus.FORM_NOT_FOUND -> "redirect:/admin/control/$view/form/$formId?card=$card&message=${"Ez az űrlap nem található!".urlEncode()}&token=${token.urlEncode()}&name=${name.urlEncode()}#${card}"
         }
     }
 

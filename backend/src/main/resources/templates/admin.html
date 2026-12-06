@@ -3,21 +3,10 @@
 <head th:replace="~{layout4 :: head(${context.siteName})}">
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1><ins>Rendezői oldal</ins>
-                <span class="material-symbols-outlined color-yellow star-button"
-                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, 'Rendezői oldal') ? 'favorite' : ''}|"
-                      id="star-page"
-                      data-star="Rendezői oldal"
-                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+                <span th:replace="~{layout4 :: starButton('Rendezői oldal')}"></span>
             </h1>
             <div class="details">Üdv a rendezvény rendezői felületén!</div>
 
@@ -43,8 +32,7 @@
             </div>
 
         </div>
-    </div>
-</div>
+</th:block>
 
 </body>
 </html>

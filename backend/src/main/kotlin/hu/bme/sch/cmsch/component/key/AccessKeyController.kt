@@ -1,13 +1,11 @@
 package hu.bme.sch.cmsch.component.key
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -15,29 +13,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(AccessKeyComponent::class)
 class AccessKeyController(
     repo: AccessKeyRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: AccessKeyComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<AccessKeyEntity>(
     "access-key",
     AccessKeyEntity::class, ::AccessKeyEntity,
     "Hozzáférési kulcs", "Hozzáférési kulcsok",
     "Ezekkel a kulcsokkal lehet hozzáférést adni csoportokhoz (group) és szerepekhez (role).",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_ACCESS_KEYS,
     createPermission = StaffPermissions.PERMISSION_CREATE_ACCESS_KEYS,
@@ -47,11 +33,8 @@ class AccessKeyController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "key",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<AccessKeyEntity>(false)
 )

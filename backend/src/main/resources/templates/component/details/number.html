@@ -11,10 +11,7 @@
 <object th:fragment="detailsSegment (index, data, property, generateInput, editMode, entityMode, duplicateMode, readOnly, ext)" th:remove="tag">
 
     <div th:class="|field-group ${generateInput.style}|" th:id="|_${index}|">
-        <label th:for="|input${index}|"
-               th:text="${generateInput.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/details/_label :: fieldLabel(${index}, ${generateInput})}"></th:block>
         <div th:class="|input-container ${generateInput.icon != '' ? 'icon' : ''}|">
             <input th:type="${generateInput.type}"
                    th:name="${property.name}"
