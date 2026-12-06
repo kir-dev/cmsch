@@ -105,6 +105,7 @@ class AdmissionApiController(
     @ResponseBody
     @PostMapping("/resolve")
     fun resolve(@RequestBody resolve: ResolveRequest, auth: Authentication): AdmissionResponse {
+        requireValidatePermission(auth, "POST /admission/resolve")
         log.info("Resolving admission for: ${resolve.cmschId}")
         val admissionResponse = transactionManager.transaction(readOnly = true) {
             if (resolve.cmschId.startsWith(startupPropertyConfig.profileQrPrefix)) {
@@ -144,10 +145,8 @@ class AdmissionApiController(
     @ResponseBody
     @PostMapping("/ticket-resolve")
     fun ticketResolve(@RequestBody resolve: ResolveRequest, auth: Authentication): AdmissionResponse {
+        requireValidatePermission(auth, "POST /admission/ticket-resolve")
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
         log.info("Resolving ticket admission for: ${resolve.cmschId}")
         var additionalInfo = ""
 
@@ -201,6 +200,7 @@ class AdmissionApiController(
         @PathVariable formId: Int,
         auth: Authentication
     ): AdmissionResponse {
+        requireValidatePermission(auth, "POST /admission/resolve/$formId")
         log.info("Resolving admission for: ${resolve.cmschId} by form: ${formId}")
         val admissionResponse = transactionManager.transaction(readOnly = true) {
             if (resolve.cmschId.startsWith(startupPropertyConfig.profileQrPrefix)) {
@@ -231,6 +231,18 @@ class AdmissionApiController(
         }
         admissionService.logEntryAttempt(admissionResponse, auth.getUser(), resolve.cmschId)
         return admissionResponse
+    }
+
+    /** Throws "Insufficient permissions" without ADMISSION_VALIDATE, after writing an audit row. */
+    private fun requireValidatePermission(auth: Authentication, endpoint: String) {
+        val user = auth.getUser()
+        if (!StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user)) {
+            auditLogService.admin403(
+                user, admissionComponent.component,
+                endpoint, StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
+            )
+            throw IllegalStateException("Insufficient permissions")
+        }
     }
 
     // TODO: This implementation is created for GÓLYABÁL 2022. Generalize it in the future if needed.

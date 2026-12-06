@@ -68,9 +68,9 @@ class SubmittedTaskController(
 
     buttonActions = mutableListOf(
         ButtonAction(
-            name = "Id-Név export",
+            name = "Szűrt export",
             "filtered-export/csv",
-            StaffPermissions.PERMISSION_EDIT_GROUPS,
+            ControlPermissions.PERMISSION_CONTROL_TASKS,
             300,
             icon = "export_notes",
             primary = false,
@@ -122,7 +122,8 @@ class SubmittedTaskController(
     @GetMapping("/filtered-export/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_EDIT_GROUPS.validate(auth.getUser()).not()) {
+        if (showPermission.validate(user).not()) {
+            auditLog.admin403(user, component.component, "GET /$view/filtered-export/csv", showPermission.permissionString)
             throw IllegalStateException("Insufficient permissions")
         }
         response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
