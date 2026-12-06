@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.bmejegy
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import hu.bme.sch.cmsch.util.getUserOrNull
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -18,22 +15,15 @@ import java.util.*
 @RequestMapping("/admin/control/component/bmejegy")
 @ConditionalOnBean(BmejegyComponent::class)
 class BmejegyComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: BmejegyComponent,
-    menuService: MenuService,
     private val legacyBmejegyTimer: Optional<LegacyBmejegyTimer>,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    BmejegyComponent::class.java,
+    services,
     component,
         ControlPermissions.PERMISSION_CONTROL_BMEJEGY,
         "BME JEGY",
         "Jegyek testreszabása",
-        auditLogService = auditLogService,
-        menuService = menuService,
-        storageService = storageService,
         documentationMarkdown = """
     A **BME JEGY** komponens a bmejegy.hu-s jegyvásárlásokat szinkronizálja a CMSch-ba: a megvásárolt jegyek a **Jegyek** menüben jelennek meg, a vásárló pedig automatikusan szerepkört vagy csoportot kaphat.
 

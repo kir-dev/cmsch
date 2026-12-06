@@ -1,13 +1,11 @@
 package hu.bme.sch.cmsch.component.token
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -15,14 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(TokenComponent::class)
 class TokenAdminTokensByTypeController(
     private val repo: TokenPropertyRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TokenComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<TokenStatVirtualEntity, TokenPropertyVirtualEntity>(
     "token-properties-type",
     TokenStatVirtualEntity::class,
@@ -30,7 +22,7 @@ class TokenAdminTokensByTypeController(
     "Token statisztika", "Token statisztika",
     "Ki szerezte be melyik tokent",
 
-    transactionManager,
+    services,
     object : ManualRepository<TokenStatVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<TokenStatVirtualEntity> {
             return repo.findAll()
@@ -46,14 +38,6 @@ class TokenAdminTokensByTypeController(
                     )
                 }.toMutableList()
         }
-
-        override fun delete(entity: TokenStatVirtualEntity) {
-            repo.deleteById(entity.id)
-        }
-
-        override fun deleteAll() {
-            repo.deleteAll()
-        }
     },
     object : ManualRepository<TokenPropertyVirtualEntity, Int>() {
         override fun delete(entity: TokenPropertyVirtualEntity) {
@@ -64,21 +48,13 @@ class TokenAdminTokensByTypeController(
             repo.deleteAll()
         }
     },
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_TOKEN_SUBMISSIONS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = StaffPermissions.PERMISSION_EDIT_TOKEN_SUBMISSIONS,
 
-    createEnabled = false,
-    editEnabled   = false,
     deleteEnabled = true,
     importEnabled = false,
     exportEnabled = false,

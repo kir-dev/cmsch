@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.conference
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/conference")
 @ConditionalOnBean(ConferenceComponent::class)
 class ConferenceComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: ConferenceComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    ConferenceComponent::class.java,
+    services,
     component,
     ControlPermissions.PERMISSION_CONTROL_CONFERENCE,
     "Konferencia",
     "Konferencia testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A **Konferencia** komponens szolgálja ki a konferencia nyilvános oldalát: a korábbi konferenciák, regisztráció, mobilapp, nyereményjáték, promó videó, támogatók, rendezők, kiemelt előadások és előadáslista szekciók tartalma az admin listákból, a feliratok és linkek a **Konferencia testreszabása** oldal beállításaiból jönnek. Ütemezett feladat nincs: minden szöveg és lista kézzel szerkesztett, a **Látható** kapcsolók döntenek a megjelenésről.
 

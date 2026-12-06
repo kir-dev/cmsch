@@ -1,19 +1,17 @@
 package hu.bme.sch.cmsch.controller.userhandling
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.ComponentBase
 import hu.bme.sch.cmsch.component.app.UserHandlingComponent
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.component.staticpage.StaticPageService
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.PermissionGroupEntity
 import hu.bme.sch.cmsch.repository.PermissionGroupRepository
 import hu.bme.sch.cmsch.service.*
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -24,16 +22,10 @@ import java.util.*
 @RequestMapping("/admin/control/permission-groups")
 class PermissionGroupController(
     repo: PermissionGroupRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: UserHandlingComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
     private val staticPageService: Optional<StaticPageService>,
     components: MutableList<out ComponentBase>,
-    env: Environment,
-    storageService: StorageService,
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val permissionsService: PermissionsService,
     private val permissionGroupService: PermissionGroupService,
 ) : OneDeepEntityPage<PermissionGroupEntity>(
@@ -43,15 +35,9 @@ class PermissionGroupController(
     "Jogosultságok csoportosítva, hogy könnyedén felhasználókhoz rendelhető legyen. " +
             "A felhasználó által használható jogosultságok listája az összes egyéni jogosultságainak és a jögköreiban szereplők halmaza.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = StaffPermissions.PERMISSION_SHOW_PERMISSION_GROUPS,
     createPermission = StaffPermissions.PERMISSION_CREATE_PERMISSION_GROUPS,
@@ -61,8 +47,6 @@ class PermissionGroupController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "shield_person",
     adminMenuPriority = 4,

@@ -60,7 +60,15 @@ class PermissionValidator(
     val validate: Function1<CmschUser, Boolean> = { user ->
         user.isAdmin() || (permissionString.isNotEmpty() && user.hasPermission(permissionString))
     }
-)
+) {
+
+    /** Throws `IllegalStateException("Insufficient permissions")` if [user] lacks this permission. Writes no audit row. */
+    fun requireFor(user: CmschUser) {
+        if (!validate(user))
+            throw IllegalStateException("Insufficient permissions")
+    }
+
+}
 
 @Component
 class CorePermissionSource : CmschPermissionSource {
@@ -77,15 +85,6 @@ class CorePermissionSource : CmschPermissionSource {
 
 fun interface PermissionGroup {
     fun allPermissions(): List<PermissionValidator>
-}
-
-object CompositePermission {
-    fun of(vararg permissions: PermissionValidator) = PermissionValidator(
-        permissionString = "<<composite-permission>>",
-        description = permissions.joinToString(", ") { it.description },
-        component = null,
-        validate = { user -> permissions.any { it.validate(user) } }
-    )
 }
 
 object ImplicitPermissions : PermissionGroup {

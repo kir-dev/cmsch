@@ -13,6 +13,7 @@ import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.service.UserService
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.transaction
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -43,62 +44,29 @@ class AdmissionApiController(
     private val log = LoggerFactory.getLogger(javaClass)
 
     @GetMapping("/")
-    fun admission(model: Model, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
-                "GET /admission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
-            )
-            return "admin403"
-        }
-
-        model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/resolve")
-        return "admission"
-    }
+    fun admission(model: Model, auth: Authentication): String =
+        scannerPage(model, auth, "GET /admission", "/resolve")
 
     @GetMapping("/ticket")
-    fun ticketAdmission(model: Model, auth: Authentication): String {
-        val user = auth.getUser()
-        if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
-                "GET /admission/ticket", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
-            )
-            return "admin403"
-        }
-
-        model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/ticket-resolve")
-        return "admission"
-    }
+    fun ticketAdmission(model: Model, auth: Authentication): String =
+        scannerPage(model, auth, "GET /admission/ticket", "/ticket-resolve")
 
     @GetMapping("/form/{formId}")
-    fun admissionForm(model: Model, auth: Authentication, @PathVariable formId: Int): String {
+    fun admissionForm(model: Model, auth: Authentication, @PathVariable formId: Int): String =
+        scannerPage(model, auth, "GET /admission/form/${formId}", "/resolve/${formId}")
+
+    /** The scanner page; [resolveUrl] is the endpoint (under /admin/admission) that the page sends the scanned ids to. */
+    private fun scannerPage(model: Model, auth: Authentication, endpoint: String, resolveUrl: String): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_VALIDATE_ADMISSION.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, admissionComponent.component,
-                "GET /admission/form/${formId}", StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, admissionComponent.component,
+                endpoint, StaffPermissions.PERMISSION_VALIDATE_ADMISSION.permissionString
             )
-            return "admin403"
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
-        model.addAttribute("resolveUrl", "/resolve/${formId}")
+        model.addAttribute("resolveUrl", resolveUrl)
         return "admission"
     }
 

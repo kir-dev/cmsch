@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.component.ComponentBase
 import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
@@ -54,26 +55,17 @@ class EntityViewerController(
         }
 
         if (config.showPermission.validate(user).not()) {
-            model.addAttribute("permission", config.showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "entity-view", "GET /entity/$entity", config.showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "entity-view",
+                "GET /entity/$entity", config.showPermission.permissionString
+            )
         }
 
-        val actualEntity = classes[config.name]
-        model.addAttribute("data", actualEntity)
-        model.addAttribute("title", config.name)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", config.view.split("/").last())
-        model.addAttribute("id", 0)
-        model.addAttribute("inputs", descriptors[config.name]?.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", true)
-
-        return "details"
+        return renderDetailsPage(
+            model, user, config.view.split("/").last(), config.name, 0,
+            descriptors[config.name]?.getInputs(), entitySourceMapping, classes[config.name],
+            editMode = true, entityMode = true
+        )
     }
 
 }

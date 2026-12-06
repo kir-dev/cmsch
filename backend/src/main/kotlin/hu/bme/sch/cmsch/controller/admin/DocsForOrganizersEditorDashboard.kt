@@ -6,5 +6,3 @@ data class DocsForOrganizers(
     val title: String,
     val visible: Boolean,
 )
-
-class DocsForOrganizersEditorDashboard

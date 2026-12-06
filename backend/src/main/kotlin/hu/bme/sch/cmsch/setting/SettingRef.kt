@@ -4,10 +4,8 @@ import hu.bme.sch.cmsch.model.RoleType
 
 enum class SettingType {
     BOOLEAN,
-    BOOLEAN_JSON_LIST,
     COLOR,
     COMPONENT_GROUP,
-    COMPONENT_NAME,
     DATE_TIME,
     IMAGE,
     IMAGE_URL,

@@ -4,16 +4,17 @@
 <!--@thymesVar id="component" type="hu.bme.sch.cmsch.admin.dashboard.DashboardCard"-->
 <!--@thymesVar id="view" type="String"-->
 
-<object th:fragment="dashboardFormInput (input, index, component, view)" th:remove="tag">
+<object th:fragment="dashboardFormInput (input, index, component, view)"
+        th:replace="~{component/dashboard/form/text-box :: textBox(${input}, ${index}, '#6f7478')}"></object>
+
+<!--/* A read-only text in the given colour; info-box and warning-box use it too. */-->
+<object th:fragment="textBox(input, index, color)" th:remove="tag">
 
     <div class="field-group">
-        <label th:for="|input${index}|"
-               th:text="${input.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/dashboard/form/_label :: fieldLabel(${input}, ${index})}"></th:block>
         <p th:id="|input${index}|"
            th:text="${input.values}"
-           style="color: #6f7478"
+           th:style="|color: ${color}|"
         />
         <span class="note" th:text="${input.note}" th:if="${input.note != ''}"></span>
     </div>

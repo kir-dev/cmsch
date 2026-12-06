@@ -7,10 +7,7 @@
 <object th:fragment="dashboardFormInput (input, index, component, view)" th:remove="tag">
 
     <div class="field-group">
-        <label th:for="|input${index}|"
-               th:text="${input.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/dashboard/form/_label :: fieldLabel(${input}, ${index})}"></th:block>
         <textarea
                 th:name="${input.fieldName}"
                 th:id="|input${index}|"

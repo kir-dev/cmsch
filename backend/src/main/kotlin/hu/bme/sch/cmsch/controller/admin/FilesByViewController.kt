@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.dto.virtual.FileVirtualEntity
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlDecode
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletRequest
@@ -66,20 +67,14 @@ class FilesByViewController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "files",
+                "GET /files", showPermission.permissionString
+            )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", submittedDescriptor.getColumns())
-        model.addAttribute("tableData", submittedDescriptor.getTableData(listFilesInView()))
-
-        model.addAttribute("user", user)
+        val columns = submittedDescriptor.getColumns()
+        val rows = submittedDescriptor.getTableData(listFilesInView())
         val controlActionForCategory = listOf(
             ControlAction(
                 "Megnyitás",
@@ -102,11 +97,10 @@ class FilesByViewController(
                 basic = true
             )
         )
-        model.addAttribute("controlActions", controlActionForCategory.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActionForCategory)
-        model.addAttribute("buttonActions", listOf<ButtonAction>())
-
-        return "overview4"
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            columns, rows, controlActionForCategory, listOf()
+        )
     }
 
     private fun listFilesInView(): List<FileVirtualEntity> {
@@ -127,10 +121,10 @@ class FilesByViewController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (deletePermission.validate(user).not()) {
-            model.addAttribute("permission", deletePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "files", "GET /delete/$objectPath", deletePermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "files",
+                "GET /delete/$objectPath", deletePermission.permissionString
+            )
         }
 
         model.addAttribute("title", titleSingular)
@@ -148,11 +142,10 @@ class FilesByViewController(
         val objectPath = requestPath.split("/admin/control/files/delete/")[1]
         val user = auth.getUser()
         if (deletePermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", deletePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "files", "POST /delete/$objectPath", deletePermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "files",
+                "POST /delete/$objectPath", deletePermission.permissionString
+            )
         }
 
         auditLog.delete(user, "files", objectPath)
