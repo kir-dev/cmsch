@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
     <title>Fizetési rendszer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../../static/vendor/roboto-5.3.0/roboto.css" th:href="@{/vendor/roboto-5.3.0/roboto.css}">
+    <link rel="stylesheet" href="../../static/vendor/material-symbols-0.50.0/material-symbols-outlined.css" th:href="@{/vendor/material-symbols-0.50.0/material-symbols-outlined.css}">
     <style>
         * { border: 0; padding: 0; margin: 0; box-sizing: border-box; }
         body {
-            width: 100%; background-color: #16171B; color: #929498; font-family: 'Be Vietnam Pro', sans-serif;
+            width: 100%; background-color: #16171B; color: #929498; font-family: 'Roboto', sans-serif;
             -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
         }
         .content {
@@ -113,6 +111,9 @@
         ins {
             text-decoration: none;
         }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
     </style>
 </head>
 <body>
@@ -152,28 +153,28 @@
             <h2>Tranzakciók</h2>
             <table>
                 <tr th:each="item : ${debts}" th:class="${item.payed ? 'closed' : ''}">
-                    <td><span class="material-icons" th:text="${item.materialIcon}">fastfood</span></td>
+                    <td><span class="material-symbols-outlined" th:text="${item.materialIcon}">fastfood</span></td>
                     <td>
                         <ins th:text="${item.product}">Záróest: 40L Popcorn</ins><br>
                         <span th:text="|${item.price} JMF|">1050 JMF</span>
                     </td>
                 </tr>
                 <tr th:remove="all">
-                    <td><span class="material-icons">sports_bar</span></td>
+                    <td><span class="material-symbols-outlined">sports_bar</span></td>
                     <td>
                         <ins>Vártúra: Sör</ins><br>
                         <span>200 JMF</span>
                     </td>
                 </tr>
                 <tr th:remove="all" class="closed">
-                    <td><span class="material-icons">local_bar</span></td>
+                    <td><span class="material-symbols-outlined">local_bar</span></td>
                     <td>
                         <ins>Gólyabuli: napimenü</ins><br>
                         <span>750 JMF</span>
                     </td>
                 </tr>
                 <tr th:remove="all">
-                    <td><span class="material-icons">payments</span></td>
+                    <td><span class="material-symbols-outlined">payments</span></td>
                     <td>
                         <ins>Világító basz</ins><br>
                         <span>300 JMF</span>

@@ -1,8 +1,8 @@
 package hu.bme.sch.cmsch.component.challenge
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.UserEntity
@@ -12,10 +12,8 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.transaction
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -23,17 +21,11 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(ChallengeComponent::class)
 class ChallengeController(
     repo: ChallengeSubmissionRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: ChallengeComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
     private val groups: GroupRepository,
     private val users: UserRepository,
     private val startupPropertyConfig: StartupPropertyConfig,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<ChallengeSubmissionEntity>(
     "challenge",
     ChallengeSubmissionEntity::class, ::ChallengeSubmissionEntity,
@@ -41,21 +33,15 @@ class ChallengeController(
     "Olyan feladatok aminek az adminisztrálása manuálisan megy. Például személyesen bemutatható feladatok " +
             "vagy külső adatforrásból származó pontok. Pont korrekciónak is használható.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     entitySourceMapping = mapOf(
         "GroupEntity" to {
             val results = mutableListOf<String>()
             results.add("-")
-            results.addAll(transactionManager.transaction(readOnly = true) { groups.findAll() }
+            results.addAll(services.transactionManager.transaction(readOnly = true) { groups.findAll() }
                 .map { it.name }
                 .sorted()
                 .toList())
@@ -64,7 +50,7 @@ class ChallengeController(
         "UserEntity" to {
             val results = mutableListOf<String>()
             results.add("-")
-            results.addAll(transactionManager.transaction(readOnly = true) { users.findAll() }
+            results.addAll(services.transactionManager.transaction(readOnly = true) { users.findAll() }
                 .sortedBy { it.fullName }
                 .map { mapUsername(it) }
                 .toList())
@@ -80,11 +66,8 @@ class ChallengeController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "task_alt",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ChallengeSubmissionEntity>(false)
 ) {

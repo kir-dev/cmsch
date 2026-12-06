@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_TRACK_EVERYBODY
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_TRACK_ONE_GROUP
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import jakarta.annotation.PostConstruct
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -61,12 +62,10 @@ class TrackingMapController(
     fun view(auth: Authentication, model: Model): String {
         val user = auth.getUser()
         if (PERMISSION_TRACK_EVERYBODY.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", PERMISSION_TRACK_EVERYBODY.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, locationComponent.component, "GET /tracking",
-                PERMISSION_TRACK_EVERYBODY.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, locationComponent.component,
+                "GET /tracking", PERMISSION_TRACK_EVERYBODY.permissionString
+            )
         }
 
         model.addAttribute("url", "/api/track")
@@ -78,12 +77,10 @@ class TrackingMapController(
     fun viewGroup(@PathVariable groupId: Int, auth: Authentication, model: Model): String {
         val user = auth.getUser()
         if (PERMISSION_TRACK_ONE_GROUP.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", PERMISSION_TRACK_ONE_GROUP.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, locationComponent.component, "GET /tracking/$groupId",
-                PERMISSION_TRACK_ONE_GROUP.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, locationComponent.component,
+                "GET /tracking/$groupId", PERMISSION_TRACK_ONE_GROUP.permissionString
+            )
         }
 
         model.addAttribute("url", "/api/track/${groupId}")

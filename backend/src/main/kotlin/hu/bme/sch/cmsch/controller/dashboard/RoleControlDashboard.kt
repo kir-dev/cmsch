@@ -2,7 +2,6 @@ package hu.bme.sch.cmsch.controller.dashboard
 
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardTableCard
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.component.login.CmschUser
@@ -39,56 +38,25 @@ class RoleControlDashboard(
     7
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        3,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard(id = 3)
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         val users = transactionManager.transaction(readOnly = true) { userRepository.findAll() }
             .filter { it.role.value >= RoleType.STAFF.value }
         return listOf(
             permissionCard,
-            getSuperusers(users),
-            getAdmins(users),
-            getStaffs(users)
+            roleTable(0, "Fejlesztők", RoleType.SUPERUSER, users),
+            roleTable(1, "Adminok", RoleType.ADMIN, users),
+            roleTable(2, "Rendezők", RoleType.STAFF, users)
         )
     }
 
-    private fun getSuperusers(users: List<UserEntity>) = DashboardTableCard(
-        0,
-        "Fejlesztők",
+    private fun roleTable(id: Int, title: String, role: RoleType, users: List<UserEntity>) = DashboardTableCard(
+        id,
+        title,
         "",
         listOf("Id", "Név"),
-        users.filter { it.role == RoleType.SUPERUSER }
-            .map {
-                listOf(it.id.toString(), it.fullNameWithAlias)
-            },
-        false,
-        exportable = false
-    )
-
-    private fun getAdmins(users: List<UserEntity>) = DashboardTableCard(
-        1,
-        "Adminok",
-        "",
-        listOf("Id", "Név"),
-        users.filter { it.role == RoleType.ADMIN }
-            .map {
-                listOf(it.id.toString(), it.fullNameWithAlias)
-            },
-        false,
-        exportable = false
-    )
-
-    private fun getStaffs(users: List<UserEntity>) = DashboardTableCard(
-        2,
-        "Rendezők",
-        "",
-        listOf("Id", "Név"),
-        users.filter { it.role == RoleType.STAFF }
+        users.filter { it.role == role }
             .map {
                 listOf(it.id.toString(), it.fullNameWithAlias)
             },

@@ -7,10 +7,7 @@
 <object th:fragment="dashboardFormInput (input, index, component, view)" th:remove="tag">
 
     <div class="field-group">
-        <label th:for="|input${index}|"
-               th:text="${input.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/dashboard/form/_label :: fieldLabel(${input}, ${index})}"></th:block>
 
         <div th:id="|input${index}_cards|" style="margin-top: 20px">
             <div th:each="historyPoint : ${T(hu.bme.sch.cmsch.admin.dashboard.SubmissionHistory).convertStringToHistory(input.values)}" th:class="|sub-card ${historyPoint.adminResponse ? 'admin-response' : ''}|">

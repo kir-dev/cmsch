@@ -1,0 +1,67 @@
+<!doctype html>
+<!--/* Shared admin page scripts and buttons. The fragment bodies keep the indentation of the pages that include them, so the
+       rendered pages stay byte-identical. */-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="hu">
+<body>
+
+<!--/* Marks the element named by the URL hash (#id) with the `selected` class. */-->
+<script th:fragment="hashHighlight()">
+    let hashValue = '';
+    if (window.location.hash !== '') {
+        hashValue = window.location.hash.substring(1);
+        const element = document.getElementById(hashValue);
+        element.classList.add('selected');
+    }
+    window.addEventListener('hashchange', function() {
+        if (hashValue !== '') {
+            const oldElement = document.getElementById(hashValue);
+            oldElement.classList.remove('selected');
+        }
+
+        if (window.location.hash !== '') {
+            hashValue = window.location.hash.substring(1);
+            const element = document.getElementById(hashValue);
+            element.classList.add('selected');
+        } else {
+            hashValue = '';
+        }
+    });
+</script>
+
+<!--/* Date-time pickers; with sqlDate also the date-only pickers of the sql-date inputs. */-->
+<script th:fragment="flatpickrInit(sqlDate)" th:inline="javascript">
+    flatpickr(".datetime-picker", {
+        enableTime: true,
+        altInput: true,
+        altFormat: "Y-m-d H:i",
+        dateFormat: "U"
+    });/*[# th:if="${sqlDate}"]*/
+    flatpickr(".datetime-picker-sql-date", {
+        enableTime: false,
+        altInput: true,
+        altFormat: "Y-m-d",
+        dateFormat: "Y-m-d"
+    });/*[/]*/
+</script>
+
+<!--/* Shows the name of the file chosen in the #file input in the #file-name span. */-->
+<script th:fragment="fileNameDisplay()">
+                        document.getElementById('file').addEventListener('change', function() {
+                            let fileNameSpan = document.getElementById('file-name');
+                            if (this.files.length > 0) {
+                                fileNameSpan.textContent = this.files[0].name;
+                            } else {
+                                fileNameSpan.textContent = '';
+                            }
+                        });
+                    </script>
+
+<!--/* The save button of an edit form and its floating copy. */-->
+<th:block th:fragment="saveButtons()"><button type="submit" class="btn btn-primary" id="save-button">
+                                <span class="material-symbols-outlined">save</span>
+                                <ins>MENTÉS</ins>
+                            </button>
+                            <button class="floating-save btn btn-primary"><span class="material-symbols-outlined">save</span></button></th:block>
+
+</body>
+</html>

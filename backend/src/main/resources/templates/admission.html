@@ -1,14 +1,12 @@
 <!doctype html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="hu">
-<head th:fragment="head">
+<head>
     <meta charset="UTF-8">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
     <title>Beengedés</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../static/vendor/roboto-5.3.0/roboto.css" th:href="@{/vendor/roboto-5.3.0/roboto.css}">
+    <link rel="stylesheet" href="../static/vendor/material-symbols-0.50.0/material-symbols-outlined.css" th:href="@{/vendor/material-symbols-0.50.0/material-symbols-outlined.css}">
     <link rel="stylesheet" href="../static/scanner.css" th:href="@{/scanner.css}">
     <meta name="theme-color" content="#000000">
     <meta name="msapplication-navbutton-color" content="#000000"/>
@@ -35,10 +33,10 @@
         <h2 id="item-price" ondblclick="document.getElementById('debug-box').style.display = 'block'"></h2>
     </div>
     <div class="controls">
-        <button id="exit"><span class="material-icons">arrow_back</span></button>
-        <button id="flash-toggle"><span id="flash-state" class="material-icons">flashlight_off</span></button>
-        <button id="start-button"><span class="material-icons">videocam_off</span></button>
-        <button id="stop-button"><span class="material-icons">videocam</span></button>
+        <button id="exit"><span class="material-symbols-outlined">arrow_back</span></button>
+        <button id="flash-toggle"><span id="flash-state" class="material-symbols-outlined">flashlight_off</span></button>
+        <button id="start-button"><span class="material-symbols-outlined">videocam_off</span></button>
+        <button id="stop-button"><span class="material-symbols-outlined">videocam</span></button>
 
         <div class="hidden">
             <b>Device has camera: </b><span id="cam-has-camera"></span><br>
@@ -56,8 +54,7 @@
     <!-- Igen, tudom, hogy ez egy fos! De ha nem tetszik lehet feladni pull requestet! :P -->
 <script type="module" th:inline="javascript">
 
-    import QrScanner from "/js/qr-scanner.min.js";
-    QrScanner.WORKER_PATH = '/js/qr-scanner-worker.min.js';
+    import QrScanner from "/vendor/qr-scanner-1.4.2/qr-scanner.min.js";
 
     const codePrefix = /*[[${prefix}]]*/ "G7_";
     const parentUrl = "/admin/control";
@@ -132,9 +129,12 @@
 
     QrScanner.hasCamera().then(hasCamera => camHasCamera.textContent = hasCamera);
 
-    const scanner = new QrScanner(video, result => setResult(camQrResult, result), error => {
-        camQrResult.textContent = error;
-        camQrResult.style.color = 'inherit';
+    const scanner = new QrScanner(video, result => setResult(camQrResult, result.data), {
+        returnDetailedScanResult: true,
+        onDecodeError: error => {
+            camQrResult.textContent = error;
+            camQrResult.style.color = 'inherit';
+        },
     });
     scanner.start().then(() => {
 

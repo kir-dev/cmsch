@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.form
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_FORM
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/form")
 @ConditionalOnBean(FormComponent::class)
 class FormComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: FormComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    FormComponent::class.java,
+    services,
     component,
     PERMISSION_CONTROL_FORM,
     "Űrlap",
     "Űrlapok testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 Az **Űrlapok** komponenssel adatbekérő íveket és jelentkezési felületeket készíthetsz. Egy űrlap a `/form/<Url>` címen érhető el, a válaszokat pedig a rendezői felületen dolgozod fel. Egy felhasználó – illetve **Csoport a birtokos** esetén egy csoport – egyszer küldhet be kitöltést, utána ugyanaz a sor szerkeszthető, nem jön létre új rekord.
 

@@ -1,6 +1,5 @@
 package hu.bme.sch.cmsch.controller.admin
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.component.ComponentBase
 import hu.bme.sch.cmsch.model.IdentifiableEntity
@@ -9,9 +8,7 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import jakarta.annotation.PostConstruct
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -27,16 +24,10 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
     titlePlural: String,
     description: String,
 
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val outerDataSource: EntityPageDataSource<OUTER, Int>,
     innerDataSource: EntityPageDataSource<INNER, Int>,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
-    storageService: StorageService,
     component: ComponentBase,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
     entitySourceMapping: Map<String, (INNER?) -> List<String>> =
         mapOf(Nothing::class.simpleName!! to { listOf() }),
 
@@ -72,15 +63,9 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
     titlePlural,
     description,
 
-    transactionManager,
+    services,
     innerDataSource,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
     entitySourceMapping,
 
     showPermission,
@@ -129,34 +114,20 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view", showPermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", outerDescriptor.getColumns())
+        val columns = outerDescriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) { fetchOuterOverview() }
-        model.addAttribute("tableData", outerDescriptor.getTableData(overview))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", outerControlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", outerControlActions)
-        model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
-
-        attachPermissionInfo(model)
+        val rows = outerDescriptor.getTableData(overview)
+        val result = renderOverview(model, user, columns, rows, outerControlActions, null, withSearchSettings = false)
         model.addAttribute("permissionShow",
             if (viewEnabled && viewPermission != ImplicitPermissions.PERMISSION_NOBODY)
                 viewPermission.permissionString
             else null)
         model.addAttribute("permissionDelete", null)
 
-        return "overview4"
+        return result
     }
 
     @GetMapping("/view/{id}")
@@ -164,30 +135,16 @@ abstract class TwoDeepEntityPage<OUTER : IdentifiableEntity, INNER: Identifiable
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (viewPermission.validate(user).not()) {
-            model.addAttribute("permission", viewPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/view/$id", viewPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/view/$id", viewPermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
+        if (!viewEnabled)
+            return "redirect:/admin/control/$view"
 
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) { filterOverview(user, fetchSublist(id)) }
-        model.addAttribute("tableData", descriptor.getTableData(overview))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-        model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", innerSearchSettings)
-
-        attachPermissionInfo(model)
-
-        return "overview4"
+        val rows = descriptor.getTableData(overview)
+        return renderOverview(model, user, columns, rows, controlActions, innerSearchSettings)
     }
 
     open fun fetchOuterOverview(): Iterable<OUTER> {

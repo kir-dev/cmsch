@@ -1,22 +1,21 @@
 package hu.bme.sch.cmsch.component.riddle
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.ImportFormat
 import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.ResponseBody
@@ -30,14 +29,8 @@ class RiddlesByGroupsController(
     private val riddleMappingRepository: RiddleMappingRepository,
     private val riddleRepository: RiddleEntityRepository,
     private val groupRepository: GroupRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: RiddleComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<RiddleStatsVirtualEntity, RiddleMappingVirtualEntity>(
     "riddles-by-groups",
     RiddleStatsVirtualEntity::class,
@@ -45,10 +38,10 @@ class RiddlesByGroupsController(
     "Riddle beadás csoportonként", "Riddle csoportonként",
     "Beadott riddleök csoportonként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<RiddleStatsVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<RiddleStatsVirtualEntity> {
-            return transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
+            return services.transactionManager.transaction(readOnly = true) { riddleMappingRepository.findAll() }
                 .groupBy { it.ownerGroupId }
                 .map { it.value }
                 .filter { it.isNotEmpty() }
@@ -61,14 +54,6 @@ class RiddlesByGroupsController(
                         submissions.count { it.hintUsed }
                     )
                 }.toMutableList()
-        }
-
-        override fun delete(entity: RiddleStatsVirtualEntity) {
-            riddleMappingRepository.deleteById(entity.id)
-        }
-
-        override fun deleteAll() {
-            riddleMappingRepository.deleteAll()
         }
     },
     object : ManualRepository<RiddleMappingVirtualEntity, Int>() {
@@ -84,22 +69,13 @@ class RiddlesByGroupsController(
             riddleMappingRepository.deleteAll()
         }
     },
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_RIDDLE_SUBMISSIONS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = StaffPermissions.PERMISSION_DELETE_RIDDLE_SUBMISSIONS,
 
-    showEnabled   = true,
-    createEnabled = false,
-    editEnabled   = false,
     deleteEnabled = true,
     importEnabled = false,
     exportEnabled = false,
@@ -160,10 +136,8 @@ class RiddlesByGroupsController(
     @GetMapping("/filtered-export/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun filteredExport(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-filtered-export.csv\"")
+        showPermission.requireFor(user)
+        response.setDownloadFileName("$view-filtered-export.csv")
         return filterDescriptor.exportToCsv(riddleMappingRepository.findAll()
             .filter { it.completed }
             .map {

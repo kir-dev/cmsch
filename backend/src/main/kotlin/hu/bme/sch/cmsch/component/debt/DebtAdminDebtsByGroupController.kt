@@ -1,6 +1,6 @@
 package hu.bme.sch.cmsch.component.debt
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.GroupRepository
 import hu.bme.sch.cmsch.repository.ManualRepository
@@ -8,10 +8,8 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EDIT_DEBTS
 import hu.bme.sch.cmsch.util.getUser
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -21,14 +19,8 @@ class DebtAdminDebtsByGroupController(
     private val soldProductRepository: SoldProductRepository,
     private val groupRepository: GroupRepository,
     private val clock: TimeService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: DebtComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<DebtsByGroupVirtualEntity, SoldProductEntity>(
     "debts-by-group",
     DebtsByGroupVirtualEntity::class,
@@ -36,7 +28,7 @@ class DebtAdminDebtsByGroupController(
     "Csoport Tartozása", "Csoportok tartozásai",
     "Tartozások csoportonként csoportosítva",
 
-    transactionManager,
+    services,
     object : ManualRepository<DebtsByGroupVirtualEntity, Int>() {
         override fun findAll(): MutableIterable<DebtsByGroupVirtualEntity> {
             return soldProductRepository.findAll().groupBy { it.responsibleGroupId }
@@ -56,22 +48,14 @@ class DebtAdminDebtsByGroupController(
 
     },
     soldProductRepository,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = PERMISSION_EDIT_DEBTS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   PERMISSION_EDIT_DEBTS,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
     editEnabled   = true,
-    deleteEnabled = false,
     importEnabled = false,
     exportEnabled = false,
 

@@ -11,10 +11,7 @@
 <object th:fragment="detailsSegment (index, data, property, generateInput, editMode, entityMode, duplicateMode, readOnly, ext)" th:remove="tag">
 
     <div th:class="|field-group ${generateInput.style}|" th:id="|_${index}|">
-        <label th:for="|input${index}|"
-               th:text="${generateInput.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/details/_label :: fieldLabel(${index}, ${generateInput})}"></th:block>
         <div th:class="|input-container ${generateInput.icon != '' ? 'icon' : ''}|">
             <input type="text"
                    th:name="${property.name}"
@@ -79,8 +76,21 @@
 
 <object th:fragment="detailsSegmentScript (ext)" th:remove="tag">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="../../../static/vendor/qrcode-generator-2.0.4/qrcode.js" th:src="@{/vendor/qrcode-generator-2.0.4/qrcode.js}"></script>
     <script th:inline="javascript">
+
+        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+        // Renders text as a QR code image (error correction H, about 512 px, no quiet zone) into the container.
+        function tokenQrTextField_renderQr(container, text) {
+            const qr = qrcode(0, 'H');
+            qr.addData(text, 'Byte');
+            qr.make();
+            const image = document.createElement('img');
+            image.alt = 'Scan me!';
+            image.src = qr.createDataURL(Math.max(1, Math.floor(512 / qr.getModuleCount())), 0);
+            container.appendChild(image);
+        }
 
         function tokenQrTextField_qrPopulate(index) {
             const frontendBaseUrl = /*[[${ext.qrFrontendBaseUrl}]]*/'';
@@ -91,26 +101,11 @@
 
             const smallQrCodeContainer = document.getElementById(`smallQr${index}`);
             smallQrCodeContainer.innerHTML = "";
-
-            new QRCode(smallQrCodeContainer, {
-                text: text,
-                width: 512,
-                height: 512,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
+            tokenQrTextField_renderQr(smallQrCodeContainer, text);
 
             const fullQrCodeContainer = document.getElementById(`fullQr${index}`);
             fullQrCodeContainer.innerHTML = "";
-
-            new QRCode(fullQrCodeContainer, {
-                text: `${frontendBaseUrl}${text}`,
-                width: 512,
-                height: 512,
-                colorDark : "#000000",
-                colorLight : "#ffffff",
-            });
+            tokenQrTextField_renderQr(fullQrCodeContainer, `${frontendBaseUrl}${text}`);
         }
 
         function tokenQrTextField_generateSecureRandomSequence(length, index) {

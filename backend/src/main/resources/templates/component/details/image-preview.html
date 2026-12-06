@@ -11,9 +11,7 @@
 <object th:fragment="detailsSegment (index, data, property, generateInput, editMode, entityMode, duplicateMode, readOnly, ext)" th:remove="tag">
 
     <div th:if="${generateInput.type == 'image-preview' && (editMode || duplicateMode)}" th:class="|field-group ${generateInput.style}|" th:id="|_${index}|">
-        <label th:text="${generateInput.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/details/_label :: labelOnly(${generateInput})}"></th:block>
         <object th:unless="${property.get(data) == null || property.get(data) == ''}" th:remove="tag">
             <a href="#"
                target="_blank"

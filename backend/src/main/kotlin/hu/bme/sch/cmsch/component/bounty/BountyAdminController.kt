@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.HttpStatus
@@ -33,15 +34,10 @@ class BountyAdminController(
     fun registrationScanner(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         if (StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", StaffPermissions.PERMISSION_REGISTER_BOUNTY.permissionString)
-            model.addAttribute("user", user)
-
-            auditLogService.admin403(
-                user, bountyComponent.component,
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, bountyComponent.component,
                 "GET /bounty-registration", StaffPermissions.PERMISSION_REGISTER_BOUNTY.permissionString
             )
-            return "admin403"
         }
 
         model.addAttribute("prefix", startupPropertyConfig.profileQrPrefix)
@@ -57,9 +53,7 @@ class BountyAdminController(
     @PostMapping("/resolve")
     fun resolve(@RequestBody resolve: ResolveRequest, auth: Authentication): BountyRegistrationResponse {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         log.info("Previewing bounty registration for: {}", resolve.cmschId)
         return bountyService.previewRegistrationByCmschId(resolve.cmschId)
     }
@@ -68,9 +62,7 @@ class BountyAdminController(
     @PostMapping("/register")
     fun register(@RequestBody resolve: ResolveRequest, auth: Authentication): BountyRegistrationResponse {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         log.info("Registering bounty participant: {}", resolve.cmschId)
         return bountyService.registerByCmschId(resolve.cmschId)
     }
@@ -79,9 +71,7 @@ class BountyAdminController(
     @GetMapping("/capacity")
     fun capacity(auth: Authentication): ResponseEntity<BountyRegistrationCapacity> {
         val user = auth.getUser()
-        if (!StaffPermissions.PERMISSION_REGISTER_BOUNTY.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        StaffPermissions.PERMISSION_REGISTER_BOUNTY.requireFor(user)
         val capacity = bountyService.getRegistrationCapacity()
             ?: return ResponseEntity.status(HttpStatus.NO_CONTENT).build()
         return ResponseEntity.ok(capacity)

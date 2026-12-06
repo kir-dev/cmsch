@@ -3,15 +3,8 @@
 <head th:replace="~{layout4 :: head(${context.siteName})}">
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow">Teljes Importálás</h1>
 
             <div class="card wide-false" th:if="${importedCount != null}">
@@ -25,19 +18,7 @@
                 </p>
             </div>
 
-            <div class="card wide-false" th:if="${user.isAdmin()}">
-                <h4>Jogosultságok</h4>
-
-                <div class="options">
-                    <div class="option">
-                        <div><span class="material-symbols-outlined">local_police</span></div>
-                        <div>
-                            <h5 th:text="${permission}">PERMISSION_NAME</h5>
-                            <span>Ez a jog szükséges az importálás használatához.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div th:replace="~{layout4 :: permissionCard(${permission}, 'Ez a jog szükséges az importálás használatához.', 'card wide-false')}"></div>
 
             <div class="card wide-false">
                 <h4>Importálás fájlból</h4>
@@ -63,16 +44,7 @@
                             <ins>IMPORTÁLÁS</ins>
                         </button>
                     </div>
-                    <script>
-                        document.getElementById('file').addEventListener('change', function() {
-                            let fileNameSpan = document.getElementById('file-name');
-                            if (this.files.length > 0) {
-                                fileNameSpan.textContent = this.files[0].name;
-                            } else {
-                                fileNameSpan.textContent = '';
-                            }
-                        });
-                    </script>
+                    <script th:replace="~{fragments/scripts :: fileNameDisplay()}"></script>
                 </form>
             </div>
 
@@ -99,7 +71,6 @@
                 </form>
             </div>
         </div>
-    </div>
-</div>
+</th:block>
 </body>
 </html>

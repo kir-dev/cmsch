@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.riddle
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_RIDDLE
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/riddle")
 @ConditionalOnBean(RiddleComponent::class)
 class RiddleComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: RiddleComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    RiddleComponent::class.java,
+    services,
     component,
     PERMISSION_CONTROL_RIDDLE,
     "Riddleök",
     "Riddleök testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A **Riddleök** komponens képrejtvény-játék: a játékosok kategóriánként egyszerre néhány feladványt látnak (kép, leírás), beírják a megoldást, a helyes válaszért **Pont** jár. A pontok a leaderboardon (a Leaderboard komponens **Riddle szorzó (%)**-ával súlyozva) jelennek meg, a riddle oldal maga nem mutat pontszámot. A játékos a **Riddleök** menüpont alatt játszik, a **Megoldott riddleök** gombon pedig a megoldott feladványokat nézheti vissza, megoldással és hinttel együtt.
 

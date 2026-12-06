@@ -4,9 +4,12 @@ import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.renderOverviewPage
 import hu.bme.sch.cmsch.model.AuditLogByDayEntry
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.HttpStatus
@@ -68,29 +71,19 @@ class AuditLogController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, AUDIT_LOG, "GET /auditlog", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, AUDIT_LOG,
+                "GET /auditlog", showPermission.permissionString
+            )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
         model.addAttribute("exportEnabled", true)
-
-        model.addAttribute("columnData", descriptor.getColumns())
-        model.addAttribute("tableData", descriptor.getTableData(auditLogService.listDaysWithLogs()))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-
         val exportAction = ButtonAction("Export", "export", showPermission, 200, "upload_file", false)
-        model.addAttribute("buttonActions", listOf<ButtonAction>(exportAction))
-
-        return "overview4"
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            descriptor.getColumns(), descriptor.getTableData(auditLogService.listDaysWithLogs()),
+            controlActions, listOf(exportAction)
+        )
     }
 
     @GetMapping("/view/{id}")
@@ -98,10 +91,10 @@ class AuditLogController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, AUDIT_LOG, "GET /auditlog/view/$id", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, AUDIT_LOG,
+                "GET /auditlog/view/$id", showPermission.permissionString
+            )
         }
 
         model.addAttribute("id", id)
@@ -114,10 +107,8 @@ class AuditLogController(
     @GetMapping("/export", produces = [MediaType.APPLICATION_OCTET_STREAM_VALUE])
     fun exportAll(auth: Authentication, response: HttpServletResponse): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-        response.setHeader("Content-Disposition", "attachment; filename=\"audit-log-full.txt\"")
+        showPermission.requireFor(user)
+        response.setDownloadFileName("audit-log-full.txt")
         return auditLogService.getAllLogText()
     }
 
@@ -132,7 +123,7 @@ class AuditLogController(
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build()
         }
 
-        response.addHeader("Content-Disposition", "attachment; filename=audit-log-${id}.txt")
+        response.setDownloadFileName("audit-log-${id}.txt", quoted = false)
         return ResponseEntity.ok(auditLogService.getLogTextForDay(id).toByteArray(StandardCharsets.UTF_8))
     }
 

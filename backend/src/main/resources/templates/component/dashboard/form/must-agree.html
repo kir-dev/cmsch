@@ -4,26 +4,9 @@
 <!--@thymesVar id="component" type="hu.bme.sch.cmsch.admin.dashboard.DashboardCard"-->
 <!--@thymesVar id="view" type="String"-->
 
-<object th:fragment="dashboardFormInput (input, index, component, view)" th:remove="tag">
-
-    <div class="field-group">
-        <label th:for="|input${index}|"
-               th:text="${input.label}">
-        </label>
-        <div style="clear: both"></div>
-        <label class="switch">
-            <input type="checkbox"
-                   th:checked="${input.defaultValue == 'true'}"
-                   th:name="${input.fieldName}"
-                   th:id="|input${index}|"
-            />
-            <span class="slider"></span>
-        </label>
-        <span class="note" th:text="${input.note}" th:if="${input.note != ''}"></span>
-        <div style="clear: both"></div>
-    </div>
-
-</object>
+<!--/* Same markup as checkbox. The file stays, because the template is picked by the FormElementType name. */-->
+<object th:fragment="dashboardFormInput (input, index, component, view)"
+        th:replace="~{component/dashboard/form/checkbox :: dashboardFormInput (${input}, ${index}, ${component}, ${view})}"></object>
 
 <object th:fragment="dashboardFormScript (components)" th:remove="tag">
 </object>
