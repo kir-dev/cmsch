@@ -2,8 +2,6 @@
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" lang="hu">
 <head th:fragment="head(title)">
     <meta charset="UTF-8">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
     <title th:text="${title}">CMSch Admin</title>
@@ -18,12 +16,12 @@
     <link rel="icon" type="image/png" sizes="384x384" th:href="@{/cdn/manifest/icon-384x384.png}" />
     <link rel="icon" type="image/png" sizes="512x512" th:href="@{/cdn/manifest/icon-512x512.png}" />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+    <link rel="stylesheet" href="../static/vendor/easymde-2.21.0/easymde.min.css" th:href="@{/vendor/easymde-2.21.0/easymde.min.css}">
     <link rel="stylesheet" href="../static/style4.css" th:href="@{/style4.css}">
     <link rel="stylesheet" href="../static/flatpickr_custom.css" th:href="@{/flatpickr_custom.css}">
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="../static/vendor/flatpickr-4.6.13/flatpickr.min.js" th:src="@{/vendor/flatpickr-4.6.13/flatpickr.min.js}"></script>
     <script src="../static/js/admin-script-4.js" th:src="@{/js/admin-script-4.js}"></script>
-    <link rel="stylesheet" href="../static/coloris.min.css" th:href="@{/coloris.min.css}"/>
+    <link rel="stylesheet" href="../static/vendor/coloris-0.26.0/coloris.min.css" th:href="@{/vendor/coloris-0.26.0/coloris.min.css}"/>
     <style> /*Customizations for Coloris*/
         .clr-dark {
             background-color: var(--background-color);
@@ -40,12 +38,12 @@
             margin-top: 2px;
         }
     </style>
-    <script src="../static/js/coloris.min.js" th:src="@{/js/coloris.min.js}"></script>
-    <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-    <link rel="stylesheet" href="../static/tabulator_simple.css" th:href="@{/tabulator_simple.css}">
-    <script src="https://cdn.jsdelivr.net/npm/luxon@3.3.0/build/global/luxon.min.js"></script>
+    <script src="../static/vendor/coloris-0.26.0/coloris.min.js" th:src="@{/vendor/coloris-0.26.0/coloris.min.js}"></script>
+    <script src="../static/vendor/easymde-2.21.0/easymde.min.js" th:src="@{/vendor/easymde-2.21.0/easymde.min.js}"></script>
+    <link rel="stylesheet" href="../static/vendor/roboto-5.3.0/roboto.css" th:href="@{/vendor/roboto-5.3.0/roboto.css}">
+    <link rel="stylesheet" href="../static/vendor/material-symbols-0.50.0/material-symbols-outlined.css" th:href="@{/vendor/material-symbols-0.50.0/material-symbols-outlined.css}">
+    <link rel="stylesheet" href="../static/vendor/tabulator-6.7.1/tabulator_simple.min.css" th:href="@{/vendor/tabulator-6.7.1/tabulator_simple.min.css}">
+    <link rel="stylesheet" href="../static/tabulator_custom.css" th:href="@{/tabulator_custom.css}">
     <style th:inline="text" th:if="${context != null}">
         :root {
             --primary-lighter-color: [[${context.brandColor}]];
