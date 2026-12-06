@@ -150,7 +150,8 @@ class AdminMenuService(
         if (context != null)
             return context
 
-        val userEntity = userService.getById(user.internalId)
+        val userEntity = userService.findByInternalId(user.internalId)
+            .orElseThrow { UserNoLongerExistsException(user.internalId) }
         val config = userService.resolveConfig(userEntity.config)
         val email = userEntity.deliveryEmail
         val result = UserSiteContext(
