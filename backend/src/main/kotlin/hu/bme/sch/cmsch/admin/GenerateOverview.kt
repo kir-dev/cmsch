@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.admin
 
 /**
- * For sorters: https://tabulator.info/docs/5.4/sort#func-builtin
+ * For sorters: https://tabulator.info/docs/6.7/sort#func-builtin
  */
 enum class OverviewType(val value: String, val sorter: String, val formatSettings: Array<Pair<String, Any>>) {
     ID("id", "number", arrayOf("width" to 100, "vertAlign" to "middle", "visible" to false)),

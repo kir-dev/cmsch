@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
     <title th:text="|BucketList_${groupName}|">Bucketlist_G07</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@200;400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="../static/vendor/roboto-5.3.0/roboto.css" th:href="@{/vendor/roboto-5.3.0/roboto.css}">
+    <link rel="stylesheet" href="../static/vendor/material-symbols-0.50.0/material-symbols-outlined.css" th:href="@{/vendor/material-symbols-0.50.0/material-symbols-outlined.css}">
     <style>
         * { border: 0; padding: 0; margin: 0; box-sizing: border-box; }
         body {
-            width: 100%; background-color: #cbcbcb; color: #2E2F37; font-family: 'Be Vietnam Pro', sans-serif;
+            width: 100%; background-color: #cbcbcb; color: #2E2F37; font-family: 'Roboto', sans-serif;
             -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
         }
         .content {
@@ -49,7 +47,10 @@
             color: #880000;
             text-align: center;
         }
-        h2 span.material-icons {
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        h2 span.material-symbols-outlined {
             position: relative;
             top: 4px;
         }
@@ -97,7 +98,7 @@
         <h2 class="lead-organizer-quote" th:utext="${notes}">"Ez a főrendezők üzenete"<br />- A Főrendezők</h2>
 
         <div class="submission" th:each="task : ${tasks}">
-            <h2><span class="material-icons">emoji_events</span> <span th:text="|${categories[task.task.categoryId]?.get(0)?.name ?: 'N/A'} - ${task.task.title}|">Kategória - Feladat neve</span></h2>
+            <h2><span class="material-symbols-outlined">emoji_events</span> <span th:text="|${categories[task.task.categoryId]?.get(0)?.name ?: 'N/A'} - ${task.task.title}|">Kategória - Feladat neve</span></h2>
             <table>
                 <tr>
                     <td>Feladat:</td>

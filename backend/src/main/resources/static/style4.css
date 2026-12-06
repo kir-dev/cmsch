@@ -216,11 +216,6 @@ scrollbar-corner,
     display: inline-block;
 }
 
-.right-panel .material-icons {
-    font-size: 24px;
-    margin-right: 10px;
-}
-
 .right-panel .text-container {
     background-color: var(--dark-4);
     padding: 20px;
@@ -1280,7 +1275,7 @@ form input[type="datetime-local"]:disabled,
 form select:disabled,
 form textarea:disabled,
 textarea:disabled,
-.disabled .CodeMirror {
+.disabled .EasyMDEContainer .CodeMirror {
     opacity: 1;
     background-color: var(--dark-4);
     background-image: linear-gradient(-45deg, rgba(255, 255, 255, 0.1) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.1) 75%, transparent 75%, transparent);
@@ -1485,14 +1480,14 @@ form ul {
     color: var(--primary-color);
 }
 
-.CodeMirror {
+.EasyMDEContainer .CodeMirror {
     background-color: var(--dark-4);
     color: var(--light-text-color);
     border: 0;
     font-weight: normal;
 }
 
-.CodeMirror-focused {
+.EasyMDEContainer .CodeMirror-focused {
     background-color: var(--dark-5);
 }
 
@@ -1506,20 +1501,24 @@ form ul {
     opacity: 1;
 }
 
-.editor-toolbar a {
+.editor-toolbar button {
     color: var(--light-text-color) !important;
     border: 0;
 }
 
-.editor-toolbar.disabled-for-preview a {
+.editor-toolbar.disabled-for-preview button {
     background: transparent !important;
     border: 0 !important;
 }
 
-.editor-toolbar a:hover {
+.editor-toolbar button:hover {
     color: var(--primary-color) !important;
     background-color: transparent;
     border: 0;
+}
+
+.editor-toolbar button span.material-symbols-outlined {
+    font-size: 20px;
 }
 
 .CodeMirror-cursor {
@@ -1542,7 +1541,7 @@ form ul {
     font-weight: 300;
 }
 
-.editor-toolbar a.active, .editor-toolbar a:hover {
+.editor-toolbar button.active, .editor-toolbar button:hover {
     background-color: transparent;
     color: var(--primary-color) !important;
 }

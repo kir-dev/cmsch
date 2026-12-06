@@ -67,6 +67,11 @@ body {
     opacity: 1;
 }
 
+/* Filled, like the classic Material Icons these pages used before */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
 .controls button span {
     font-size: 32px;
     position: relative;
