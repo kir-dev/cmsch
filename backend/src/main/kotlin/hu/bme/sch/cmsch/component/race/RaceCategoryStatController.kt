@@ -1,20 +1,19 @@
 package hu.bme.sch.cmsch.component.race
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -26,15 +25,9 @@ import org.springframework.web.bind.annotation.ResponseBody
 class RaceCategoryStatController(
     private val raceCategoryRepository: RaceCategoryRepository,
     private val raceService: RaceService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: RaceComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
     private val startupPropertyConfig: StartupPropertyConfig,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : TwoDeepEntityPage<RaceCategoryEntity, RaceEntryDto>(
     "race-category-stat",
     RaceCategoryEntity::class,
@@ -42,25 +35,16 @@ class RaceCategoryStatController(
     "Eredmény", "Extra mérések",
     "Időmérő eredmények nyers időeredményei",
 
-    transactionManager,
+    services,
     raceCategoryRepository,
     object : ManualRepository<RaceEntryDto, Int>() {},
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_EDIT_RACE_CATEGORY,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
-    editEnabled   = false,
-    deleteEnabled = false,
     importEnabled = false,
     exportEnabled = false,
 
@@ -94,10 +78,8 @@ class RaceCategoryStatController(
     @GetMapping("/view/{id}/save/csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun saveStatsAsCsv(@PathVariable id: Int, auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-        response.setHeader("Content-Disposition", "attachment; filename=\"race-category-export-${id}.csv\"")
+        showPermission.requireFor(user)
+        response.setDownloadFileName("race-category-export-${id}.csv")
         return descriptor.exportToCsv(fetchSublist(id).toList()).toByteArray()
     }
 

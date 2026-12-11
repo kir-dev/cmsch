@@ -42,12 +42,7 @@ class SupportStatsDashboard(
     2
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = wide
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         if (!showPermission.validate(user)) return listOf(permissionCard)
@@ -104,39 +99,45 @@ class SupportStatsDashboard(
         )
     }
 
-    private fun buildCompletedBySolverTable(doneThreads: List<SupportThreadEntity>): DashboardTableCard {
-        val bySolver = doneThreads
-            .groupBy { it.solver.ifBlank { "–" } }
-            .map { (solver, threads) -> Pair(threads.size, listOf(solver, threads.size.toString())) }
-            .sortedByDescending { it.first }
-            .map { it.second }
-
-        return DashboardTableCard(
-            id = 3,
-            title = "Lezárt megkeresések felelősönként",
-            description = "Az egyes felelősök által lezárt megkeresések száma, csökkenő sorrendben.",
-            header = listOf("Felelős", "Lezárt megkeresések"),
-            content = bySolver,
-            wide = wide,
-            exportable = true
-        )
-    }
+    private fun buildCompletedBySolverTable(doneThreads: List<SupportThreadEntity>) = solverCountTable(
+        id = 3,
+        title = "Lezárt megkeresések felelősönként",
+        description = "Az egyes felelősök által lezárt megkeresések száma, csökkenő sorrendben.",
+        countHeader = "Lezárt megkeresések",
+        threads = doneThreads
+    )
 
     private fun buildFastCompletedBySolverTable(doneThreads: List<SupportThreadEntity>): DashboardTableCard {
         val eightHoursInSeconds = 8 * 3600L
-        val fastBySolver = doneThreads
-            .filter { it.updatedAt - it.createdAt <= eightHoursInSeconds }
+        return solverCountTable(
+            id = 4,
+            title = "8 órán belül lezárt megkeresések felelősönként",
+            description = "Azok a lezárt megkeresések, amelyek a nyitástól számított 8 órán belül lezárásra kerültek.",
+            countHeader = "Gyors lezárások",
+            threads = doneThreads.filter { it.updatedAt - it.createdAt <= eightHoursInSeconds }
+        )
+    }
+
+    /** An exportable table of how many of [threads] each solver closed, most first. */
+    private fun solverCountTable(
+        id: Int,
+        title: String,
+        description: String,
+        countHeader: String,
+        threads: List<SupportThreadEntity>,
+    ): DashboardTableCard {
+        val bySolver = threads
             .groupBy { it.solver.ifBlank { "–" } }
-            .map { (solver, threads) -> Pair(threads.size, listOf(solver, threads.size.toString())) }
+            .map { (solver, solved) -> Pair(solved.size, listOf(solver, solved.size.toString())) }
             .sortedByDescending { it.first }
             .map { it.second }
 
         return DashboardTableCard(
-            id = 4,
-            title = "8 órán belül lezárt megkeresések felelősönként",
-            description = "Azok a lezárt megkeresések, amelyek a nyitástól számított 8 órán belül lezárásra kerültek.",
-            header = listOf("Felelős", "Gyors lezárások"),
-            content = fastBySolver,
+            id = id,
+            title = title,
+            description = description,
+            header = listOf("Felelős", countHeader),
+            content = bySolver,
             wide = wide,
             exportable = true
         )

@@ -9,6 +9,7 @@ import hu.bme.sch.cmsch.admin.OverviewBuilder
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.renderOverviewPage
 import hu.bme.sch.cmsch.model.IdentifiableEntity
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.service.AdminMenuEntry
@@ -16,7 +17,9 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
@@ -104,26 +107,18 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /menu", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /menu", showPermission.permissionString
+            )
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", overviewDescriptor.getColumns())
-        model.addAttribute("tableData", overviewDescriptor.getTableData(fetchOverview()))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-        model.addAttribute("buttonActions", buttonActions)
-
-        return "overview4"
+        // The button actions are not filtered by permission here
+        return renderOverviewPage(
+            model, user, view, titlePlural, titleSingular, description,
+            overviewDescriptor.getColumns(), overviewDescriptor.getTableData(fetchOverview()),
+            controlActions, buttonActions
+        )
     }
 
     private fun fetchOverview(): List<MenuSetupByRoleVirtualEntity> {
@@ -137,10 +132,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /$view/edit/$id", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /$view/edit/$id", showPermission.permissionString
+            )
         }
         val role = RoleType.entries[id]
         model.addAttribute("id", id)
@@ -155,10 +150,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "POST /$view/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "POST /$view/edit/$id", editPermission.permissionString
+            )
         }
 
         val menus = mutableListOf<MenuSettingItem>()
@@ -181,9 +176,7 @@ class MenuAdminController(
     @GetMapping("/export-csv", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun exportCsv(auth: Authentication, response: HttpServletResponse): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val csvMapper = CsvMapper()
         val csvSchema = csvMapper.schemaFor(MenuService.MenuImportEntry::class.java)
@@ -193,7 +186,7 @@ class MenuAdminController(
 
         csvMapper.writer(csvSchema).writeValue(outputStream, menuService.exportMenu())
 
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view.csv\"")
+        response.setDownloadFileName("$view.csv")
         return outputStream.toByteArray()
     }
 
@@ -208,10 +201,10 @@ class MenuAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "menu", "GET /$view/import-csv", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "menu",
+                "GET /$view/import-csv", showPermission.permissionString
+            )
         }
 
         model.addAttribute("view", view)
@@ -228,9 +221,7 @@ class MenuAdminController(
         @RequestPart("file") file: MultipartFile
     ): String {
         val user = auth.getUser()
-        if (!editPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        editPermission.requireFor(user)
 
         val roles = RoleType.entries.filter { params.containsKey(it.name) }
         val menuEntries = mutableListOf<MenuService.MenuImportEntry>()

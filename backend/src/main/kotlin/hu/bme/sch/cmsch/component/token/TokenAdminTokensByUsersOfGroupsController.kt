@@ -1,6 +1,5 @@
 package hu.bme.sch.cmsch.component.token
 
-import tools.jackson.databind.ObjectMapper
 import com.itextpdf.io.image.ImageDataFactory
 import com.itextpdf.kernel.font.PdfFont
 import com.itextpdf.kernel.font.PdfFontFactory
@@ -15,6 +14,7 @@ import com.itextpdf.layout.properties.VerticalAlignment
 import hu.bme.sch.cmsch.component.riddle.RiddleBusinessLogicService
 import hu.bme.sch.cmsch.component.task.TasksService
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.model.UserEntity
 import hu.bme.sch.cmsch.repository.GroupRepository
@@ -23,16 +23,15 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EDIT_TOKENS
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_TOKEN_SUBMISSIONS
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -54,21 +53,15 @@ class TokenAdminTokensByUsersOfGroupsController(
     private val riddleService: Optional<RiddleBusinessLogicService>,
     private val tasksService: Optional<TasksService>,
     private val clock: TimeService,
-    storageService: StorageService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TokenComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment
+    services: EntityPageServices,
 ) : SimpleEntityPage<TokenCollectorGroupVirtualEntity>(
     "token-properties-of-groups",
     TokenCollectorGroupVirtualEntity::class, ::TokenCollectorGroupVirtualEntity,
     "Jelenléti export", "Jelenléti export",
     "Beolvasott tokenek csoportonként csoportosítva.",
 
-    transactionManager,
+    services,
     { tokenPropertyRepository.findAll().groupBy { it.ownerUser?.groupName ?: "n/a" }
         .filter { it.value.isNotEmpty() }
         .map {
@@ -80,13 +73,7 @@ class TokenAdminTokensByUsersOfGroupsController(
 
     permission = PERMISSION_EDIT_TOKENS,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "file_download",
     adminMenuPriority = 10,
@@ -236,7 +223,7 @@ class TokenAdminTokensByUsersOfGroupsController(
             .setMarginTop(20f))
 
         document.close()
-        response.addHeader("Content-Disposition", "attachment; filename=jelenleti-export-${group.name}.pdf")
+        response.setDownloadFileName("jelenleti-export-${group.name}.pdf", quoted = false)
         return ResponseEntity.ok(output.toByteArray())
     }
 

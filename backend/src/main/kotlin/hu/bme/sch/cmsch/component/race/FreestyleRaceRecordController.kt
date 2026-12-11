@@ -1,8 +1,8 @@
 package hu.bme.sch.cmsch.component.race
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.config.OwnershipType
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.UserEntity
@@ -13,10 +13,8 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.transaction
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -24,39 +22,27 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(RaceComponent::class)
 class FreestyleRaceRecordController(
     repo: FreestyleRaceRecordRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: RaceComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
     private val groups: GroupRepository,
     private val users: UserRepository,
     private val startupPropertyConfig: StartupPropertyConfig,
     private val clock: TimeService,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<FreestyleRaceRecordEntity>(
     "freestyle-race",
     FreestyleRaceRecordEntity::class, ::FreestyleRaceRecordEntity,
     "Eredmény", "Funky mérések",
     "Időmérő eredmények nyers időeredményei. Ennél a kategóriánál minden beadás látszik.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     entitySourceMapping = mapOf(
         "GroupEntity" to {
             val results = mutableListOf<String>()
             results.add("-")
-            results.addAll(transactionManager.transaction(readOnly = true) { groups.findAllGroupNames() }
+            results.addAll(services.transactionManager.transaction(readOnly = true) { groups.findAllGroupNames() }
                 .map { it.name }
                 .sorted()
                 .toList())
@@ -65,7 +51,7 @@ class FreestyleRaceRecordController(
         "UserEntity" to {
             val results = mutableListOf<String>()
             results.add("-")
-            results.addAll(transactionManager.transaction(readOnly = true) { users.findAllSelectorView() }
+            results.addAll(services.transactionManager.transaction(readOnly = true) { users.findAllSelectorView() }
                 .sortedBy { it.name }
                 .map { mapUsername(it) }
                 .toList())
@@ -81,8 +67,6 @@ class FreestyleRaceRecordController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "time_auto",
     adminMenuPriority = 4,

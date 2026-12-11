@@ -1,11 +1,11 @@
 package hu.bme.sch.cmsch.controller.admin
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import tools.jackson.databind.MappingIterator
 import tools.jackson.dataformat.csv.CsvMapper
 import hu.bme.sch.cmsch.admin.IconStatus
 import hu.bme.sch.cmsch.admin.dashboard.*
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
-import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.repository.GroupRepository
@@ -83,12 +83,7 @@ class TszImportDashboard(
         )
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     fun getLastImport(user: CmschUser): DashboardComponent {
         return DashboardStatusTableCard(
@@ -110,53 +105,46 @@ class TszImportDashboard(
             title = "TSZ-ek importálása",
             description = "Csak azokat a tanköröket írja felül, akik melítve vannak. Érdemes a teljes táblázatot importálni vagy tankörönként csoportosítva.",
             content = listOf(
-                FormElement(
-                    fieldName = "csvFile", label = "CSV fájl", type = FormElementType.FILE,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    "csvFile", "CSV fájl", FormElementType.FILE,
                     note = "Ebből a fileból lesz importálva. A felső oszlop a fejléc.",
-                    required = true, permanent = false, defaultValue = ""
+                    required = true,
                 ),
-                FormElement(
-                    fieldName = SELECTOR_COLUMN, label = "Tankör oszlop neve", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    SELECTOR_COLUMN, "Tankör oszlop neve", FormElementType.TEXT,
                     note = "A CSV-ben ezzel a névvel szerepel az oszlop",
-                    required = true, permanent = false, defaultValue = lastValues?.selectorColumn ?: "group"
+                    required = true,
+                    defaultValue = lastValues?.selectorColumn ?: "group",
                 ),
-                FormElement(
-                    fieldName = NAME_COLUMN, label = "Név oszlop", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    NAME_COLUMN, "Név oszlop", FormElementType.TEXT,
                     note = "A CSV-ben ezzel a névvel szerepel a TSZ neve oszlop",
-                    required = true, permanent = false, defaultValue = lastValues?.nameColumn ?: "name"
+                    required = true,
+                    defaultValue = lastValues?.nameColumn ?: "name",
                 ),
-                FormElement(
-                    fieldName = NICKNAME_COLUMN, label = "Becenév oszlop", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    NICKNAME_COLUMN, "Becenév oszlop", FormElementType.TEXT,
                     note = "A CSV-ben ezzel a névvel szerepel a TSZ beceneve oszlop",
-                    required = true, permanent = false, defaultValue = lastValues?.nicknameColumn ?: "nickname"
+                    required = true,
+                    defaultValue = lastValues?.nicknameColumn ?: "nickname",
                 ),
-                FormElement(
-                    fieldName = PHONE_COLUMN, label = "Telefonszám oszlop", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    PHONE_COLUMN, "Telefonszám oszlop", FormElementType.TEXT,
                     note = "A CSV-ben ezzel a névvel szerepel a TSZ telefonszáma oszlop",
-                    required = true, permanent = false, defaultValue = lastValues?.phoneColumn ?: "phone"
+                    required = true,
+                    defaultValue = lastValues?.phoneColumn ?: "phone",
                 ),
-                FormElement(
-                    fieldName = FACEBOOK_COLUMN, label = "Facebook oszlop", type = FormElementType.TEXT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    FACEBOOK_COLUMN, "Facebook oszlop", FormElementType.TEXT,
                     note = "A CSV-ben ezzel a névvel szerepel a TSZ facebookja oszlop",
-                    required = true, permanent = false, defaultValue = lastValues?.facebookColumn ?: "facebook"
+                    required = true,
+                    defaultValue = lastValues?.facebookColumn ?: "facebook",
                 ),
-                FormElement(
-                    fieldName = DRY_RUN,
-                    label = "Dry run",
-                    type = FormElementType.CHECKBOX,
-                    formatRegex = ".*",
-                    invalidFormatMessage = "",
-                    values = "",
+                formElement(
+                    DRY_RUN, "Dry run", FormElementType.CHECKBOX,
                     note = "Ha ezt bekattintod, akkor nem lesz valódi import. Csak ki fogja írni mi jönne létre.",
                     required = true,
-                    permanent = false,
-                    defaultValue = if (lastValues?.dryRun != false) "true" else "false"
+                    defaultValue = if (lastValues?.dryRun != false) "true" else "false",
                 ),
             ),
             buttonCaption = "Importálás",
@@ -174,9 +162,7 @@ class TszImportDashboard(
         @RequestParam allRequestParams: Map<String, String>
     ): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val selectorColumn = allRequestParams.getOrDefault(SELECTOR_COLUMN, "").trim()
         val nameColumn = allRequestParams.getOrDefault(NAME_COLUMN, "").trim()

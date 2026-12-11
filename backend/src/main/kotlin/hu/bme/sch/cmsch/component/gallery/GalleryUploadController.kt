@@ -1,9 +1,11 @@
 package hu.bme.sch.cmsch.component.gallery
 
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
+import hu.bme.sch.cmsch.controller.admin.uploadPage
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.optimizeImage
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.resizeImage
 import hu.bme.sch.cmsch.util.urlEncode
 import jakarta.annotation.PostConstruct
@@ -48,23 +50,11 @@ class GalleryUploadController(
     }
 
     @GetMapping("")
-    fun view(model: Model, auth: Authentication, @RequestParam(defaultValue = "no") uploaded: String): String {
-        val user = auth.getUser()
-        adminMenuService.addPartsForMenu(user, model)
-        if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "gallery-upload", "GET /gallery-upload", permissionControl.permissionString)
-            return "admin403"
-        }
-
-        model.addAttribute("user", user)
-        model.addAttribute("uploaded", uploaded)
-        model.addAttribute("baseUrl", applicationComponent.adminSiteUrl)
-        model.addAttribute("permission", permissionControl.permissionString)
-
-        return "uploadGallery"
-    }
+    fun view(model: Model, auth: Authentication, @RequestParam(defaultValue = "no") uploaded: String): String =
+        uploadPage(
+            model, auth.getUser(), uploaded, permissionControl, "gallery-upload", "GET /gallery-upload", "uploadGallery",
+            adminMenuService, auditLog, applicationComponent
+        )
 
     @PostMapping("")
     fun uploadImage(
@@ -79,10 +69,10 @@ class GalleryUploadController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, "gallery-upload", "POST /gallery-upload", permissionControl.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, "gallery-upload",
+                "POST /gallery-upload", permissionControl.permissionString
+            )
         }
 
         if (names.size != files.size) {

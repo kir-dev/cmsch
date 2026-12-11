@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.component.bounty
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
@@ -11,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/bounty")
 @ConditionalOnBean(BountyComponent::class)
 class BountyComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: BountyComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    BountyComponent::class.java,
+    services,
     component,
     ControlPermissions.PERMISSION_CONTROL_BOUNTY,
     componentCategoryName = "Fejvadászat",
     componentMenuName = "Beállítások",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
     A **Fejvadászat** egy gyilkosos: minden induló csapat kap egy célpont csapatot és egy fegyvert, és a célpont csapat tagjait kell kiiktatnia úgy, hogy a kisorsolt fegyverrel beolvassák az áldozat titkos kódját. Aki sokáig nem gyilkol, inaktivitás miatt kiesik.
 

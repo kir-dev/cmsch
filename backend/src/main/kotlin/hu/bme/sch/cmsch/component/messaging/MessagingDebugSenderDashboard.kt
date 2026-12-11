@@ -3,8 +3,7 @@ package hu.bme.sch.cmsch.component.messaging
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -42,12 +41,7 @@ class MessagingDebugSenderDashboard(
     5
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         return listOf(
@@ -66,29 +60,25 @@ class MessagingDebugSenderDashboard(
                     "Fontos, hogy először a címzetteknek össze kell szinkronizálni az authschjukat a " +
                     "Discord fiókkal a Discoordinator app segítségével.",
             listOf(
-                FormElement(
+                formElement(
                     "api", "API URL", FormElementType.TEXT,
-                    ".*", "", "",
-                    "Itt érhető el az üzenet proxy",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Itt érhető el az üzenet proxy",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "token", "Token", FormElementType.TEXT,
-                    ".*", "", "",
-                    "Ez a token azonosítja majd a szervert",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Ez a token azonosítja majd a szervert",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "target", "Címzettek", FormElementType.TEXT,
-                    ".*", "", "",
-                    "PéK internalId-k vesszővel felsorolva",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "PéK internalId-k vesszővel felsorolva",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "message", "Üzenet", FormElementType.LONG_TEXT,
-                    ".*", "", "",
-                    "Ezt fogja majd elküldeni a szerver",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Ezt fogja majd elküldeni a szerver",
+                    required = true,
                 )
             ),
             buttonCaption = "Küldés",
@@ -101,9 +91,7 @@ class MessagingDebugSenderDashboard(
     @PostMapping("/send")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val message = allRequestParams.getOrDefault("message", "")
         val targets = allRequestParams.getOrDefault("target", "").split(", *".toRegex())

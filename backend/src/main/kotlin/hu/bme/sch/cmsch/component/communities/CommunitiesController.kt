@@ -4,23 +4,22 @@ import hu.bme.sch.cmsch.admin.dashboard.DashboardCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
+import hu.bme.sch.cmsch.admin.dashboard.renderDashboardPage
 import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 import tools.jackson.core.type.TypeReference
-import tools.jackson.databind.ObjectMapper
 import kotlin.jvm.optionals.getOrNull
 
 @Controller
@@ -30,29 +29,17 @@ class CommunitiesController(
     val tinderService: TinderService,
     val organizationService: OrganizationService,
     repo: CommunityRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: CommunitiesComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<CommunityEntity>(
     "community",
     CommunityEntity::class, ::CommunityEntity,
     "Kör", "Körök",
     "Körök kezelése",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_COMMUNITIES,
     createPermission = StaffPermissions.PERMISSION_CREATE_COMMUNITIES,
@@ -62,11 +49,8 @@ class CommunitiesController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "supervised_user_circle",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<CommunityEntity>(false),
 
@@ -93,12 +77,7 @@ class CommunitiesController(
     private val showDesc = "Tinder válaszok megtekintése"
     private val editDesc = "Tinder válaszok szerkesztése"
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = DashboardPermissionCard.forPermission(showPermission)
 
     private val reader = objectMapper.readerFor(object: TypeReference<Map<String, String>>(){})
 
@@ -107,22 +86,13 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/tinder/show/$id", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/tinder/show/$id", showPermission)
         }
 
-        model.addAttribute("title", showDesc)
-        model.addAttribute("description", "Körhöz tartozó tinder válaszok megtekintése")
-        model.addAttribute("view", "community/tinder/show/$id")
-        model.addAttribute("user", user)
-        model.addAttribute("wide", false)
-        model.addAttribute("components", getTinderShowComponents(id))
-        model.addAttribute("card", -1)
-        model.addAttribute("message", "")
-
-        return "dashboard"
+        return renderDashboardPage(
+            model, user, showDesc, "Körhöz tartozó tinder válaszok megtekintése", "community/tinder/show/$id", false,
+            getTinderShowComponents(id), card = -1, message = ""
+        )
     }
 
 
@@ -131,22 +101,13 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/tinder/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/tinder/edit/$id", editPermission)
         }
 
-        model.addAttribute("title", editDesc)
-        model.addAttribute("description", "Körhöz tartozó tinder válaszok szerkesztése")
-        model.addAttribute("view", "community/tinder/edit/$id")
-        model.addAttribute("user", user)
-        model.addAttribute("wide", false)
-        model.addAttribute("components", getTinderEditComponents(id))
-        model.addAttribute("card", -1)
-        model.addAttribute("message", "")
-
-        return "dashboard"
+        return renderDashboardPage(
+            model, user, editDesc, "Körhöz tartozó tinder válaszok szerkesztése", "community/tinder/edit/$id", false,
+            getTinderEditComponents(id), card = -1, message = ""
+        )
     }
 
 
@@ -155,10 +116,7 @@ class CommunitiesController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/tinder/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/tinder/edit/$id", editPermission)
         }
 
         return tinderService.updateCommunityAnswer(user, id, params)

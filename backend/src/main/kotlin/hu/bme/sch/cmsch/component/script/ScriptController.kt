@@ -1,14 +1,12 @@
 package hu.bme.sch.cmsch.component.script
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -18,14 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(ScriptComponent::class)
 class ScriptController(
     repo: ScriptRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: ScriptComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<ScriptEntity>(
     "scripts",
     ScriptEntity::class, ::ScriptEntity,
@@ -33,15 +25,9 @@ class ScriptController(
     "Report generáló vagy adatbázist módosító Kotlin nyelven írt scriptek. Az összes tábla elérhető vele " +
             "az adatbázisból.",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_SCRIPTS,
     createPermission = StaffPermissions.PERMISSION_CREATE_SCRIPTS,
@@ -51,11 +37,8 @@ class ScriptController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "code_blocks",
-    adminMenuPriority = 1,
     searchSettings = calculateSearchSettings<ScriptEntity>(false),
 
     controlActions = mutableListOf(

@@ -3,8 +3,7 @@ package hu.bme.sch.cmsch.component.email
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -40,12 +39,7 @@ class EmailDebugSenderDashboard(
     2
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         return listOf(
@@ -62,29 +56,25 @@ class EmailDebugSenderDashboard(
             "Ezzel az eszközzel tudsz teszt emailt küldeni. " +
                     "A szerver majd a beállítások alapján elküldi a címzettnek.",
             listOf(
-                FormElement(
+                formElement(
                     "target", "Címzett", FormElementType.TEXT,
-                    ".*", "", "",
-                    "Email cím",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Email cím",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "subject", "Tárgy", FormElementType.TEXT,
-                    ".*", "", "",
-                    "Az üzenet tárgya",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Az üzenet tárgya",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "message", "Üzenet", FormElementType.LONG_TEXT,
-                    ".*", "", "",
-                    "Ezt fogja majd elküldeni emailben",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Ezt fogja majd elküldeni emailben",
+                    required = true,
                 ),
-                FormElement(
+                formElement(
                     "html", "HTML üzenet", FormElementType.CHECKBOX,
-                    ".*", "", "",
-                    "Ha be van pipálva, akkor HTML-ként küldi el",
-                    required = true, permanent = false, defaultValue = ""
+                    note = "Ha be van pipálva, akkor HTML-ként küldi el",
+                    required = true,
                 ),
             ),
             buttonCaption = "Küldés",
@@ -97,9 +87,7 @@ class EmailDebugSenderDashboard(
     @PostMapping("/send")
     fun send(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val message = allRequestParams.getOrDefault("message", "")
         val target = allRequestParams.getOrDefault("target", "").trim()

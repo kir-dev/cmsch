@@ -3,13 +3,13 @@ package hu.bme.sch.cmsch.component.riddle
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.config.StartupPropertyConfig
 import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions
 import hu.bme.sch.cmsch.util.getUser
+import jakarta.servlet.http.HttpServletRequest
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.http.HttpMethod
@@ -26,17 +26,16 @@ import org.springframework.web.reactive.function.client.WebClientException
 @ConditionalOnBean(RiddleComponent::class)
 class RiddleMicroserviceDashboard(
     adminMenuService: AdminMenuService,
-    applicationComponent: RiddleComponent,
+    private val riddleComponent: RiddleComponent,
     private val auditLogService: AuditLogService,
     private val startupPropertyConfig: StartupPropertyConfig,
-    private val riddleComponent: RiddleComponent
 ) : DashboardPage(
     "riddle-ms",
     "Riddle MS dashboard",
     "Riddle microservice konfigurációs panel",
     false,
     adminMenuService,
-    applicationComponent,
+    riddleComponent,
     auditLogService,
     ControlPermissions.PERMISSION_CONTROL_RIDDLE,
     adminMenuCategory = null,
@@ -47,152 +46,55 @@ class RiddleMicroserviceDashboard(
 
     private val log = LoggerFactory.getLogger(javaClass)
 
-    private val permissionCard = DashboardPermissionCard(
-        1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
+    private val permissionCard = permissionCard()
+
+    /** A remote command of the riddle node: its form card and the POST endpoint it calls. */
+    private data class MsAction(
+        val path: String,
+        val card: Int,
+        val title: String,
+        val text: String,
+        val caption: String,
+        val icon: String = "start",
+    )
+
+    // Listed in the order the cards are shown
+    private val msActions = listOf(
+        MsAction("ping", 7, "Ping", "Kapcsolat tesztelése", "PING", "network_ping"),
+        MsAction("reload-riddle-and-category-cache", 3, "Riddle és kategória cache újratöltése",
+            "Riddle és Riddle kategória cache frissítése a riddle nodeon", "Frissítés"),
+        MsAction("reload-all", 4, "Teljes cache ürítése",
+            "A teljes riddle cache frissítése a riddle nodeon. Ettől lehet, hogy adatvesztés fog történni!", "Újratöltés"),
+        MsAction("save-all", 5, "Minden adat lementése", "A riddle cache lementése a riddle nodeon", "Minden mentése"),
+        MsAction("force-unlock-everything", 6, "Komponens config újratöltése", "Az összes lock felengedése", "Felengedés"),
     )
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
-        return listOf(
-            permissionCard,
-            pingForm(),
-            reloadRiddleAndCategoryCache(),
-            reloadAllForm(),
-            saveAllForm(),
-            forceUnlockEverythingForm(),
-        )
+        return listOf(permissionCard) + msActions.map { it.formCard() }
     }
 
-    private fun reloadRiddleAndCategoryCache(): DashboardFormCard {
-        return DashboardFormCard(
-            3,
-            false,
-            "Riddle és kategória cache újratöltése",
-            "Riddle és Riddle kategória cache frissítése a riddle nodeon",
-            listOf(),
-            buttonCaption = "Frissítés",
-            buttonIcon = "start",
-            action = "reload-riddle-and-category-cache",
-            method = "post"
-        )
-    }
+    private fun MsAction.formCard() = DashboardFormCard(
+        card,
+        false,
+        title,
+        text,
+        listOf(),
+        buttonCaption = caption,
+        buttonIcon = icon,
+        action = path,
+        method = "post"
+    )
 
-    @PostMapping("/reload-riddle-and-category-cache")
-    fun reloadRiddleAndCategoryCachePost(auth: Authentication): String {
+    // One literal path per entry of msActions, so every action keeps its own route
+    @PostMapping("/reload-riddle-and-category-cache", "/reload-all", "/save-all", "/force-unlock-everything", "/ping")
+    fun actionPost(auth: Authentication, request: HttpServletRequest): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
-        val status = sendRequest("reload-riddle-and-category-cache", user)
+        val action = msActions.first { it.path == request.requestURI.substringAfterLast('/') }
+        val status = sendRequest(action.path, user)
 
-        return "redirect:/admin/control/riddle-ms?card=3&message=$status"
-    }
-
-    private fun reloadAllForm(): DashboardFormCard {
-        return DashboardFormCard(
-            4,
-            false,
-            "Teljes cache ürítése",
-            "A teljes riddle cache frissítése a riddle nodeon. Ettől lehet, hogy adatvesztés fog történni!",
-            listOf(),
-            buttonCaption = "Újratöltés",
-            buttonIcon = "start",
-            action = "reload-all",
-            method = "post"
-        )
-    }
-
-    @PostMapping("/reload-all")
-    fun reloadAllPost(auth: Authentication): String {
-        val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-
-        val status = sendRequest("reload-all", user)
-
-        return "redirect:/admin/control/riddle-ms?card=4&message=$status"
-    }
-
-    private fun saveAllForm(): DashboardFormCard {
-        return DashboardFormCard(
-            5,
-            false,
-            "Minden adat lementése",
-            "A riddle cache lementése a riddle nodeon",
-            listOf(),
-            buttonCaption = "Minden mentése",
-            buttonIcon = "start",
-            action = "save-all",
-            method = "post"
-        )
-    }
-
-    @PostMapping("/save-all")
-    fun saveAllPost(auth: Authentication): String {
-        val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-
-        val status = sendRequest("save-all", user)
-
-        return "redirect:/admin/control/riddle-ms?card=5&message=$status"
-    }
-
-    private fun forceUnlockEverythingForm(): DashboardFormCard {
-        return DashboardFormCard(
-            6,
-            false,
-            "Komponens config újratöltése",
-            "Az összes lock felengedése",
-            listOf(),
-            buttonCaption = "Felengedés",
-            buttonIcon = "start",
-            action = "force-unlock-everything",
-            method = "post"
-        )
-    }
-
-    @PostMapping("/force-unlock-everything")
-    fun forceUnlockEverythingPost(auth: Authentication): String {
-        val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-
-        val status = sendRequest("force-unlock-everything", user)
-
-        return "redirect:/admin/control/riddle-ms?card=6&message=$status"
-    }
-
-    private fun pingForm(): DashboardFormCard {
-        return DashboardFormCard(
-            7,
-            false,
-            "Ping",
-            "Kapcsolat tesztelése",
-            listOf(),
-            buttonCaption = "PING",
-            buttonIcon = "network_ping",
-            action = "ping",
-            method = "post"
-        )
-    }
-
-    @PostMapping("/ping")
-    fun pingPost(auth: Authentication): String {
-        val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-
-        val status = sendRequest("ping", user)
-
-        return "redirect:/admin/control/riddle-ms?card=7&message=$status"
+        return dashboardPage(view, action.card, status)
     }
 
     private fun sendRequest(path: String, user: CmschUser?): String {

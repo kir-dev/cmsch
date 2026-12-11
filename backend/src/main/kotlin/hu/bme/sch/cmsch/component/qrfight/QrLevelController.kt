@@ -1,13 +1,11 @@
 package hu.bme.sch.cmsch.component.qrfight
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -15,29 +13,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(QrFightComponent::class)
 class QrLevelController(
     repo: QrLevelRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: QrFightComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<QrLevelEntity>(
     "qr-levels",
     QrLevelEntity::class, ::QrLevelEntity,
     "Szint", "Szintek",
     "QR Fight szintek hozzáadása és szerkesztése",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_QR_FIGHT,
     createPermission = StaffPermissions.PERMISSION_CREATE_QR_FIGHT,
@@ -47,11 +33,8 @@ class QrLevelController(
     createEnabled = true,
     editEnabled   = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "apartment",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<QrLevelEntity>(false)
 )

@@ -2,7 +2,6 @@ package hu.bme.sch.cmsch.controller.recovery
 
 import hu.bme.sch.cmsch.admin.dashboard.*
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
-import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -66,26 +65,23 @@ class EmergencyDashboard(
                     description = measure.description,
                     content = listOf(
                         *(measure.getFields(user).toTypedArray()),
-                        FormElement(
-                            fieldName = ARE_YOU_SURE, label = "Biztos vagy benne?",
-                            type = FormElementType.CHECKBOX,
-                            formatRegex = ".*", invalidFormatMessage = "", values = "",
+                        formElement(
+                            ARE_YOU_SURE, "Biztos vagy benne?", FormElementType.CHECKBOX,
                             note = "Megértetted, hogy mivel jár ha lefuttatod ezt!",
-                            required = true, permanent = false, defaultValue = "false"
+                            required = true,
+                            defaultValue = "false",
                         ),
-                        FormElement(
-                            fieldName = CLASS_NAME, label = "", type = FormElementType.CUSTOM_BACKEND_ONLY,
-                            formatRegex = ".*", invalidFormatMessage = "", values = "", note = "",
+                        formElement(
+                            CLASS_NAME, "", FormElementType.CUSTOM_BACKEND_ONLY,
+                            required = true,
+                            defaultValue = measure.javaClass.name,
                             customType = FormElementBackendCustomType.HIDDEN,
-                            required = true, permanent = false,
-                            defaultValue = measure.javaClass.name
                         ),
-                        FormElement(
-                            fieldName = INDEX, label = "", type = FormElementType.CUSTOM_BACKEND_ONLY,
-                            formatRegex = ".*", invalidFormatMessage = "", values = "", note = "",
+                        formElement(
+                            INDEX, "", FormElementType.CUSTOM_BACKEND_ONLY,
+                            required = true,
+                            defaultValue = index.toString(),
                             customType = FormElementBackendCustomType.HIDDEN,
-                            required = true, permanent = false,
-                            defaultValue = index.toString()
                         ),
                     ),
                     buttonCaption = "Mehet",
@@ -97,19 +93,12 @@ class EmergencyDashboard(
             .toTypedArray()
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 5000,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard(id = 5000)
 
     @PostMapping("/activate")
     fun activate(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val index = allRequestParams.getOrDefault(INDEX, "").trim().toIntOrNull()
             ?: return dashboardPage(view = EMERGENCY_MEASURE_VIEW, message = "Index nem található")

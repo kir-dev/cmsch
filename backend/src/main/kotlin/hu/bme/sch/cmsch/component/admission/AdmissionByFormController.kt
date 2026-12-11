@@ -1,26 +1,21 @@
 package hu.bme.sch.cmsch.component.admission
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.GenerateOverview
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.component.form.FormRepository
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.model.IdentifiableEntity
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
-import hu.bme.sch.cmsch.service.ImportService
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_EXPORT_ADMISSION
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_VALIDATE_ADMISSION
-import hu.bme.sch.cmsch.service.StorageService
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.http.MediaType
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestMapping
@@ -46,21 +41,15 @@ data class AdmissionFormEntry(
 class AdmissionByFormController(
     private val formRepository: Optional<FormRepository>,
     private val admissionService: AdmissionService,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: AdmissionComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : SimpleEntityPage<AdmissionFormEntry>(
     "admission-by-form",
     AdmissionFormEntry::class, ::AdmissionFormEntry,
     "Űrlapos beléptetés", "Űrlapos beléptetés",
     "${if (formRepository.isEmpty) "FORM KOMPONENS NINCS BETÖLTVE! " else ""}Felhasználó tulajdonú űrlapok alapján beengedés",
 
-    transactionManager,
+    services,
     {
         formRepository.map { repository ->
             repository.findAll()
@@ -71,13 +60,7 @@ class AdmissionByFormController(
 
     permission = PERMISSION_VALIDATE_ADMISSION,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "mobile_friendly",
     adminMenuPriority = 2,
@@ -129,13 +112,11 @@ class AdmissionByFormController(
     @GetMapping("/export/csv/{id}", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
     fun export(auth: Authentication, response: HttpServletResponse, @PathVariable id: Int): ByteArray {
         val user = auth.getUser()
-        if (!exportPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        exportPermission.requireFor(user)
 
         val outputStream = admissionService.generateAdmissionExportForForm(id)
 
-        response.setHeader("Content-Disposition", "attachment; filename=\"form-export-${id}.csv\"")
+        response.setDownloadFileName("form-export-${id}.csv")
         return outputStream.toByteArray()
     }
 

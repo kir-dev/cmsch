@@ -3,15 +3,8 @@
 <head th:replace="~{layout4 :: head(${context.siteName})}">
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow" th:if="${importEnabled && exportEnabled}" th:text="|${title} importálása/exportálása|">Import/Export</h1>
             <h1 class="narrow" th:if="${!importEnabled && exportEnabled}" th:text="|${title} exportálása|">Import/Export</h1>
             <h1 class="narrow" th:if="${importEnabled && !exportEnabled}" th:text="|${title} importálása|">Import/Export</h1>
@@ -45,16 +38,7 @@
                         </button>
                     </div>
 
-                    <script>
-                        document.getElementById('file').addEventListener('change', function() {
-                            let fileNameSpan = document.getElementById('file-name');
-                            if (this.files.length > 0) {
-                                fileNameSpan.textContent = this.files[0].name;
-                            } else {
-                                fileNameSpan.textContent = '';
-                            }
-                        });
-                    </script>
+                    <script th:replace="~{fragments/scripts :: fileNameDisplay()}"></script>
                 </form>
             </div>
             <div class="card wide-false" th:if="${exportEnabled}">
@@ -74,7 +58,6 @@
                 </form>
             </div>
         </div>
-    </div>
-</div>
+</th:block>
 </body>
 </html>

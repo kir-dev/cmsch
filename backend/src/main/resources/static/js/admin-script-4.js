@@ -282,4 +282,43 @@ function rememberMenuPosition() {
     menu?.addEventListener("scroll", event => localStorage.setItem('menuScrollPosition', event.target.scrollTop.toString()));
 }
 
+// The buttons of the old SimpleMDE default toolbar, drawn with the Material Symbols font the admin already loads
+// instead of Font Awesome, which EasyMDE would otherwise fetch from a CDN.
+function markdownToolbar() {
+    const button = (name, action, icon, title, flags = {}) =>
+        ({name, action, title, icon: `<span class="material-symbols-outlined">${icon}</span>`, ...flags});
+    return [
+        button('bold', EasyMDE.toggleBold, 'format_bold', 'Bold'),
+        button('italic', EasyMDE.toggleItalic, 'format_italic', 'Italic'),
+        button('heading', EasyMDE.toggleHeadingSmaller, 'title', 'Heading'),
+        '|',
+        button('quote', EasyMDE.toggleBlockquote, 'format_quote', 'Quote'),
+        button('unordered-list', EasyMDE.toggleUnorderedList, 'format_list_bulleted', 'Generic List'),
+        button('ordered-list', EasyMDE.toggleOrderedList, 'format_list_numbered', 'Numbered List'),
+        '|',
+        button('link', EasyMDE.drawLink, 'link', 'Create Link'),
+        button('image', EasyMDE.drawImage, 'image', 'Insert Image'),
+        '|',
+        button('preview', EasyMDE.togglePreview, 'visibility', 'Toggle Preview', {noDisable: true}),
+        button('side-by-side', EasyMDE.toggleSideBySide, 'vertical_split', 'Toggle Side by Side', {noDisable: true, noMobile: true}),
+        button('fullscreen', EasyMDE.toggleFullScreen, 'fullscreen', 'Toggle Fullscreen', {noDisable: true, noMobile: true}),
+        '|',
+        button('guide', 'https://www.markdownguide.org/basic-syntax/', 'help', 'Markdown Guide', {noDisable: true}),
+    ];
+}
+
+function createMarkdownEditor(element, readOnly = false) {
+    const editor = new EasyMDE({
+        element: element,
+        spellChecker: false,
+        nativeSpellcheck: false,
+        autoDownloadFontAwesome: false,
+        toolbar: readOnly ? false : markdownToolbar(),
+    });
+    if (readOnly) {
+        editor.codemirror.options.readOnly = true;
+    }
+    return editor;
+}
+
 window.onload = init;

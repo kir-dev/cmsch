@@ -9,7 +9,9 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.PermissionValidator
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.urlEncode
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.http.MediaType
@@ -57,28 +59,48 @@ abstract class DashboardPage(
         }
     }
 
+    /** Renders admin403 showing [permission] and audits the denial with it. */
+    protected fun forbidden(
+        model: Model,
+        user: CmschUser,
+        endpoint: String,
+        permission: PermissionValidator,
+    ): String = permissionDenied(
+        model, user, adminMenuService, auditLog, component.component, endpoint, permission.permissionString
+    )
+
     @GetMapping("")
     fun view(model: Model, auth: Authentication, @RequestParam requestParams: Map<String, String>): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view", showPermission)
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", getComponents(user, requestParams))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(model, user, getComponents(user, requestParams), requestParams)
     }
+
+    /**
+     * Renders the dashboard template with the `card` and `message` request parameters (defaults -1 and ""); a
+     * non-numeric card leaves that attribute out of the model.
+     */
+    protected fun renderDashboard(
+        model: Model,
+        user: CmschUser,
+        components: List<DashboardComponent>,
+        requestParams: Map<String, String>,
+    ): String = renderDashboardPage(
+        model, user, title, description, view, wide, components,
+        requestParams.getOrDefault("card", "-1").toIntOrNull(),
+        requestParams.getOrDefault("message", "")
+    )
+
+    /** The permission card for [showPermission]. */
+    protected fun permissionCard(
+        id: Int = 1,
+        description: String = DashboardPermissionCard.READ_DESCRIPTION,
+        wide: Boolean = this.wide,
+    ) = DashboardPermissionCard.forPermission(showPermission, id, description, wide)
 
     @ResponseBody
     @GetMapping("/export/{id}", produces = [ MediaType.APPLICATION_OCTET_STREAM_VALUE ])
@@ -89,66 +111,39 @@ abstract class DashboardPage(
         @RequestParam requestParams: Map<String, String>
     ): ByteArray {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
-        val outputStream = ByteArrayOutputStream()
         val components = getComponents(user, requestParams)
         val exportable = components.firstOrNull { it.id == id }
-        if (exportable == null)
-            return outputStream.toByteArray()
+        // A missing or non-exportable card gives an empty 200 response
+        return when {
+            exportable is DashboardTableCard && exportable.exportable ->
+                writeCsv(response, exportable.header, exportable.content, exportable.fileName())
 
-        val csvMapper = CsvMapper()
+            exportable is DashboardStatusTableCard && exportable.exportable ->
+                writeCsv(response, exportable.header + "icon",
+                    exportable.content.map { it.row + it.status.icon }, exportable.fileName())
+
+            else -> ByteArray(0)
+        }
+    }
+
+    private fun writeCsv(response: HttpServletResponse, header: List<String>, rows: List<List<Any>>, fileName: String): ByteArray {
         val csvSchemaBuilder = CsvSchema.builder()
             .setUseHeader(true)
             .setReorderColumns(true)
+        header.forEach { csvSchemaBuilder.addColumn(it) }
+        val csvSchema = csvSchemaBuilder.build()
+            .withQuoteChar('"')
+            .withEscapeChar('\\')
+            .withColumnSeparator(',')
 
-        if (exportable is DashboardTableCard) {
-            if (!exportable.exportable)
-                return outputStream.toByteArray()
+        val outputStream = ByteArrayOutputStream()
+        CsvMapper().writerFor(List::class.java)
+            .with(csvSchema)
+            .writeValue(outputStream, rows)
 
-            exportable.header.forEach {
-                csvSchemaBuilder.addColumn(it)
-            }
-
-            val csvSchema = csvSchemaBuilder.build()
-                .withQuoteChar('"')
-                .withEscapeChar('\\')
-                .withColumnSeparator(',')
-
-            csvMapper.writerFor(List::class.java)
-                .with(csvSchema)
-                .writeValue(outputStream, exportable.content)
-
-            response.setHeader("Content-Disposition", "attachment; filename=\"${exportable.fileName()}.csv\"")
-        }
-
-        if (exportable is DashboardStatusTableCard) {
-            if (!exportable.exportable)
-                return outputStream.toByteArray()
-
-            exportable.header.forEach {
-                csvSchemaBuilder.addColumn(it)
-            }
-            csvSchemaBuilder.addColumn("icon")
-
-            val csvSchema = csvSchemaBuilder.build()
-                .withQuoteChar('"')
-                .withEscapeChar('\\')
-                .withColumnSeparator(',')
-
-            csvMapper.writerFor(List::class.java)
-                .with(csvSchema)
-                .writeValue(outputStream, exportable.content.map {
-                    val rows = it.row.toMutableList()
-                    rows.add(it.status.icon)
-                    rows
-                })
-
-            response.setHeader("Content-Disposition", "attachment; filename=\"${exportable.fileName()}.csv\"")
-        }
-
+        response.setDownloadFileName("$fileName.csv")
         return outputStream.toByteArray()
     }
 
@@ -163,4 +158,32 @@ abstract class DashboardPage(
         }
     }
 
+}
+
+/**
+ * Fills the dashboard template's model and returns the view name; a null [card] leaves that attribute out of the
+ * model. For dashboards rendered outside a [DashboardPage].
+ */
+internal fun renderDashboardPage(
+    model: Model,
+    user: CmschUser,
+    title: String,
+    description: String,
+    view: String,
+    wide: Boolean,
+    components: List<DashboardComponent>,
+    card: Int?,
+    message: String,
+): String {
+    model.addAttribute("title", title)
+    model.addAttribute("description", description)
+    model.addAttribute("view", view)
+    model.addAttribute("wide", wide)
+    model.addAttribute("components", components)
+    model.addAttribute("user", user)
+    if (card != null)
+        model.addAttribute("card", card)
+    model.addAttribute("message", message)
+
+    return "dashboard"
 }

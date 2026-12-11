@@ -1,14 +1,12 @@
 package hu.bme.sch.cmsch.component.communities
 
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
-import tools.jackson.databind.ObjectMapper
 
 
 @Controller
@@ -16,29 +14,17 @@ import tools.jackson.databind.ObjectMapper
 @ConditionalOnBean(CommunitiesComponent::class)
 class TinderQuestionController(
     repo: TinderQuestionRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: CommunitiesComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<TinderQuestionEntity>(
     "tinder-question",
     TinderQuestionEntity::class, ::TinderQuestionEntity,
     "Tinder kérdés", "Tinder kérdések",
     "Tinder kérdések kezelése",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = StaffPermissions.PERMISSION_SHOW_COMMUNITIES,
     createPermission = StaffPermissions.PERMISSION_CREATE_COMMUNITIES,
@@ -48,8 +34,6 @@ class TinderQuestionController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "mic",
     adminMenuPriority = 3,

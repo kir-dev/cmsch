@@ -5,27 +5,6 @@
 <body>
 <script th:inline="javascript">
 
-    function changeBoolList(property) {
-        const dataArray = [];
-
-        for (let i = 0; i < 10; i++) {
-            const checkbox = document.getElementById(`${property}_${i}`);
-            dataArray.push(checkbox.checked);
-        }
-
-        document.getElementById(property).value = JSON.stringify(dataArray).replaceAll(",", ", ");
-    }
-
-    function loadBoolList(property) {
-        if (document.getElementById(property).value === '')
-            return;
-        const dataArray = JSON.parse(document.getElementById(property).value);
-        for (let i = 0; i < 10; i++) {
-            const checkbox = document.getElementById(`${property}_${i}`);
-            checkbox.checked = dataArray[i];
-        }
-    }
-
     function changeRoleText(property) {
         const roles = document.getElementById(property).value.split(',');
         /*<![CDATA[*/
@@ -174,36 +153,13 @@
         document.getElementById(colorId).style.backgroundColor = document.getElementById(colorValue).value;
     }
 </script>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow"><ins th:text="${title}">View edit</ins>
-                <span class="material-symbols-outlined color-yellow star-button"
-                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, title) ? 'favorite' : ''}|"
-                      id="star-page"
-                      th:data-star="${title}"
-                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+                <span th:replace="~{layout4 :: starButton(${title})}"></span>
             </h1>
 
-            <div class="card wide-false" th:if="${user.isAdmin()}">
-                <h4>Jogosultságok</h4>
-
-                <div class="options">
-                    <div class="option">
-                        <div><span class="material-symbols-outlined">local_police</span></div>
-                        <div>
-                            <h5 th:text="${permission}">PERMISSION_NAME</h5>
-                            <span>Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div th:replace="~{layout4 :: permissionCard(${permission}, 'Ez a jog szükséges ennek az oldalnak az módosításához és olvasásához.', 'card wide-false')}"></div>
 
             <form th:action="|@{/admin/control}/component/${component}/settings|"
                   method="post"
@@ -220,30 +176,8 @@
                                 <div class="desc" th:text="${input.description}" th:if="${input.description != ''}"></div>
                             </div>
 
-                            <div th:if="${input.type.name() == 'TEXT'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
-                                <div style="clear:both"></div>
-                                <input type="text"
-                                       th:name="${input.property}"
-                                       th:id="${input.property}"
-                                       th:value="${input.getStringValue()}"
-                                       autocomplete="off"
-                                />
-                                <span class="note" th:text="${input.description}"></span>
-                            </div>
-
-                            <div th:if="${input.type.name() == 'URL'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                            <div th:if="${input.type.name() == 'TEXT' or input.type.name() == 'URL'}" class="field-group" th:id="|_${input.property}|">
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <input type="text"
                                        th:name="${input.property}"
@@ -255,12 +189,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'COLOR'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <input type="text"
                                        th:name="${input.property}"
@@ -279,12 +208,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'NUMBER'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <input type="number"
                                        th:name="${input.property}"
@@ -298,12 +222,7 @@
 
 
                             <div th:if="${input.type.name() == 'IMAGE'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <span th:id="|file-name-${input.property}|" class="file-name"></span>
                                 <input type="file"
@@ -333,12 +252,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'IMAGE_URL'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <input type="text"
                                        th:name="${input.property}"
@@ -389,12 +303,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'DATE_TIME'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <input type="text"
                                        class="datetime-picker"
@@ -408,12 +317,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'LONG_TEXT'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <textarea
                                        th:name="${input.property}"
@@ -425,12 +329,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'LONG_TEXT_MARKDOWN'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear: both"></div>
                                 <textarea
                                         th:name="${input.property}"
@@ -440,20 +339,12 @@
                                 </textarea>
                                 <span class="note" th:text="${input.description}"></span>
                                 <script th:inline="javascript">
-                                    new SimpleMDE({
-                                        element: document.getElementById(/*[[${input.property}]]*/ ''),
-                                        spellChecker: false
-                                    });
+                                    createMarkdownEditor(document.getElementById(/*[[${input.property}]]*/ ''));
                                 </script>
                             </div>
 
                             <div th:if="${input.type.name() == 'BOOLEAN'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <label class="switch">
                                     <input type="checkbox"
@@ -468,14 +359,9 @@
 
                             <div th:if="${input.type.name() == 'SELECT'}" class="field-group"
                                  th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
-                                <select th:id="|input.property|" th:name="${input.property}">
+                                <select th:id="${input.property}" th:name="${input.property}">
                                     <option th:each="opt : ${input?.options}"
                                             th:value="${opt}"
                                             th:text="${opt}"
@@ -485,28 +371,8 @@
                                 <div style="clear:both"></div>
                             </div>
 
-                            <div th:if="${input.type.name() == 'COMPONENT_NAME'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
-                                <div style="clear:both"></div>
-                                <select th:name="${input.property}"
-                                        th:id="${input.property}">
-                                    <option th:each="opt : ${componentNames}" th:value="${opt}" th:text="${opt}" th:selected="${input.getStringValue() == opt}"></option>
-                                </select>
-                                <span class="note" th:text="${input.description}"></span>
-                            </div>
-
                             <div th:if="${input.type.name() == 'MULTIPLE_PEOPLE'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <span class="note" th:text="${input.description}" style="margin-bottom: 20px;"></span>
 
@@ -527,12 +393,7 @@
                             </div>
 
                             <div th:if="${input.type.name() == 'MIN_ROLE'}" class="field-group" th:id="|_${input.property}|">
-                                <label th:for="${input.property}"
-                                       th:text="${input.fieldName}">
-                                </label>
-                                <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                      th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
+                                <th:block th:replace="~{fragments/settings :: settingHeader(${input})}"></th:block>
                                 <div style="clear:both"></div>
                                 <span class="note" th:text="${input.description}" style="margin-bottom: 20px;"></span>
 
@@ -569,113 +430,18 @@
 
                         </object>
 
-
-                        <div th:if="${input.type.name() == 'BOOLEAN_JSON_LIST'}" class="field-group" th:id="|_${input.property}|">
-                            <label th:for="${input.property}"
-                                   th:text="${input.fieldName}">
-                            </label>
-                            <span th:class="|flagged-label ${input.isServerSideOnly ? 'green-label' : 'red-label'}|"
-                                  th:text="${input.isServerSideOnly ? 'PRIVATE': 'PUBLIC'}">
-                                </span>
-                            <div style="clear: both"></div>
-
-                            <table style="width: auto; margin: 20px auto 10px auto">
-                                <tr>
-                                    <td th:each="i : ${#numbers.sequence(-5, -1)}"
-                                        th:text="|T${i}|"
-                                        style="text-align: center">T-5</td>
-                                </tr>
-                                <tr>
-                                    <td th:each="i : ${#numbers.sequence(0, 4)}" width="60">
-                                        <label class="switch">
-                                            <input type="checkbox"
-                                                   th:name="|${input.property}_${i}|"
-                                                   th:id="|${input.property}_${i}|"
-                                                   th:data-prop="${input.property}"
-                                                   onchange="changeBoolList(this.getAttribute('data-prop'))" />
-                                            <span class="slider"></span>
-                                        </label>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td th:each="i : ${#numbers.sequence(1, 5)}"
-                                        th:text="|T+${i}|"
-                                        style="text-align: center">T+1</td>
-                                </tr>
-                                <tr>
-                                    <td th:each="i : ${#numbers.sequence(5, 9)}" width="60">
-                                        <label class="switch">
-                                            <input type="checkbox"
-                                                   th:name="|${input.property}_${i}|"
-                                                   th:id="|${input.property}_${i}|"
-                                                   th:data-prop="${input.property}"
-                                                   onchange="changeBoolList(this.getAttribute('data-prop'))" />
-                                            <span class="slider"></span>
-                                        </label>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <input type="text"
-                                   th:name="${input.property}"
-                                   th:id="${input.property}"
-                                   th:value="${input.getStringValue()}"
-                                   autocomplete="off"
-                                   th:data-prop="${input.property}"
-                                   onchange="loadBoolList(this.getAttribute('data-prop'))"
-                            />
-
-                            <span class="note" th:text="${input.description}"></span>
-                            <script th:inline="javascript">
-                                loadBoolList(/*[[${input.property}]]*/ '');
-                            </script>
-                        </div>
-
                     </object>
 
                     <div class="button-group">
-                        <button type="submit" class="btn btn-primary" id="save-button">
-                            <span class="material-symbols-outlined">save</span>
-                            <ins>MENTÉS</ins>
-                        </button>
-                        <button class="floating-save btn btn-primary"><span class="material-symbols-outlined">save</span></button>
+                        <th:block th:replace="~{fragments/scripts :: saveButtons()}"></th:block>
                     </div>
                 </div>
             </form>
         </div>
-    </div>
-</div>
+</th:block>
 
-<script>
-    let hashValue = '';
-    if (window.location.hash !== '') {
-        hashValue = window.location.hash.substring(1);
-        const element = document.getElementById(hashValue);
-        element.classList.add('selected');
-    }
-    window.addEventListener('hashchange', function() {
-        if (hashValue !== '') {
-            const oldElement = document.getElementById(hashValue);
-            oldElement.classList.remove('selected');
-        }
-
-        if (window.location.hash !== '') {
-            hashValue = window.location.hash.substring(1);
-            const element = document.getElementById(hashValue);
-            element.classList.add('selected');
-        } else {
-            hashValue = '';
-        }
-    });
-</script>
-<script>
-    flatpickr(".datetime-picker", {
-        enableTime: true,
-        altInput: true,
-        altFormat: "Y-m-d H:i",
-        dateFormat: "U"
-    });
-</script>
+<script th:replace="~{fragments/scripts :: hashHighlight()}"></script>
+<script th:replace="~{fragments/scripts :: flatpickrInit(false)}"></script>
 
 </body>
 </html>

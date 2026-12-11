@@ -1,13 +1,11 @@
 package hu.bme.sch.cmsch.component.serviceaccount
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -15,29 +13,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(ServiceAccountComponent::class)
 class ServiceAccountKeyController(
     repo: ServiceAccountKeyRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: ServiceAccountComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    storageService: StorageService,
-    env: Environment
+    services: EntityPageServices,
 ) : OneDeepEntityPage<ServiceAccountKeyEntity>(
     "service-account",
     ServiceAccountKeyEntity::class, ::ServiceAccountKeyEntity,
     "API kulcs", "API kulcsok",
     "Automatizált hozzáféréshez API kulcsok",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = ImplicitPermissions.PERMISSION_SUPERUSER_ONLY,
     createPermission = ImplicitPermissions.PERMISSION_SUPERUSER_ONLY,
@@ -47,11 +33,8 @@ class ServiceAccountKeyController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "lock",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<ServiceAccountKeyEntity>(false)
 )

@@ -1,14 +1,12 @@
 package hu.bme.sch.cmsch.component.token
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 import java.util.*
 
@@ -17,21 +15,15 @@ import java.util.*
 @ConditionalOnBean(TokenComponent::class)
 class TokenSubmissionsController(
     private val repo: TokenPropertyRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TokenComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<TokenPropertyRawView>(
     "raw-token-properties",
     TokenPropertyRawView::class, ::TokenPropertyRawView,
     "Nyers beolvasás", "Nyers beolvasások",
     "Nyers token beolvasások",
 
-    transactionManager,
+    services,
     object : ManualRepository<TokenPropertyRawView, Int>() {
         override fun findAll(): MutableIterable<TokenPropertyRawView> {
             return repo.findAll().map { mapTokenProperty(it) }.toMutableList()
@@ -68,27 +60,18 @@ class TokenSubmissionsController(
 
     },
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = ControlPermissions.PERMISSION_CONTROL_TOKEN,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = ControlPermissions.PERMISSION_CONTROL_TOKEN,
 
-    createEnabled = false,
-    editEnabled   = false,
     deleteEnabled = true,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "raw_on",
     adminMenuPriority = 6,
 
-    searchSettings = calculateSearchSettings<TokenPropertyEntity>(false)
+    searchSettings = calculateSearchSettings<TokenPropertyRawView>(false)
 )

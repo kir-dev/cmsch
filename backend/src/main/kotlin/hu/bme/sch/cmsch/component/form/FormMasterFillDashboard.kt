@@ -1,5 +1,6 @@
 package hu.bme.sch.cmsch.component.form
 
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import tools.jackson.core.JacksonException
 import tools.jackson.core.type.TypeReference
 import tools.jackson.module.kotlin.jacksonObjectMapper
@@ -53,12 +54,7 @@ class FormMasterFillDashboard(
     adminMenuPriority = 1
 ) {
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     private val formNotFound = DashboardCard(
         id = 2,
@@ -88,22 +84,10 @@ class FormMasterFillDashboard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/form/$formId", showPermission)
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", getFormComponents(user, requestParams, formId))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(model, user, getFormComponents(user, requestParams, formId), requestParams)
     }
 
     fun getFormComponents(user: CmschUser, requestParams: Map<String, String>, formId: Int): List<DashboardComponent> {
@@ -130,25 +114,19 @@ class FormMasterFillDashboard(
 
         val formElements = mutableListOf<FormElement>()
         formElements.addAll(listOf(
-            FormElement(
+            formElement(
                 OWNER_ID_FIELD, "Tulajdonos ID-je", FormElementType.TEXT,
-                ".*", "", "",
-                if (form.ownerIsGroup) "Csoport ID-je (opcionális)" else "Felhasználó ID-je (opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = if (form.ownerIsGroup) "Csoport ID-je (opcionális)" else "Felhasználó ID-je (opcionális)",
             ),
-            FormElement(
+            formElement(
                 OWNER_NAME_FIELD, "Tulajdonos neve", FormElementType.TEXT,
-                ".*", "", "",
-                if (form.ownerIsGroup) "Csoport neve (opcionális)" else "Felhasználó neve (opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = if (form.ownerIsGroup) "Csoport neve (opcionális)" else "Felhasználó neve (opcionális)",
             ),
         ))
         if (!form.ownerIsGroup) {
-            FormElement(
+            formElement(
                 OWNER_EMAIL_FIELD, "Felhasználó email címe", FormElementType.TEXT,
-                ".*", "", "",
-                "(opcionális)",
-                required = false, permanent = false, defaultValue = ""
+                note = "(opcionális)",
             )
         }
         formElements.addAll(elements)
@@ -173,9 +151,7 @@ class FormMasterFillDashboard(
         @PathVariable formId: Int
     ): String {
         val user = auth.getUser()
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val formNotFound = platformTransactionManager.transaction(readOnly = false) {
             val form = formRepository.findById(formId).getOrNull()
@@ -203,7 +179,7 @@ class FormMasterFillDashboard(
                 submitterGroupId = if (form.ownerIsGroup) allRequestParams[OWNER_ID_FIELD]?.toIntOrNull() else null,
                 submitterGroupName = if (form.ownerIsGroup) (allRequestParams[OWNER_NAME_FIELD] ?: "") else "",
                 formId = form.id,
-                creationDate = timeService.getTime(),
+                creationDate = timeService.getTimeInSeconds(),
                 accepted = false,
                 rejected = false,
                 email = allRequestParams[OWNER_EMAIL_FIELD] ?: "",

@@ -1,7 +1,7 @@
 package hu.bme.sch.cmsch.controller.recovery
 
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.RoleType
@@ -24,12 +24,11 @@ class RevokeAdminEmergencyMeasure(
     override val order: Int = 2
 
     override fun getFields(user: CmschUser) = listOf(
-        FormElement(
-            fieldName = PERMISSIONS_AS_WELL, label = "Jogok ürítése",
-            type = FormElementType.CHECKBOX,
-            formatRegex = ".*", invalidFormatMessage = "", values = "",
+        formElement(
+            PERMISSIONS_AS_WELL, "Jogok ürítése", FormElementType.CHECKBOX,
             note = "Ez mindenkinek a jogosultságait klireseteli",
-            required = true, permanent = false, defaultValue = "false"
+            required = true,
+            defaultValue = "false",
         ),
     )
 

@@ -5,6 +5,7 @@ import hu.bme.sch.cmsch.service.AdminMenuService
 import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.StaffPermissions
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -45,10 +46,10 @@ class ScriptsLogsDashboard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, component.component,
+                "GET /$view/$scriptResultId", showPermission.permissionString
+            )
         }
 
         val scriptEntity = platformTransactionManager.transaction(readOnly = true) {
@@ -71,7 +72,7 @@ class ScriptsLogsDashboard(
         val user = auth?.getUser()
             ?: error("Unauthorized")
         if (showPermission.validate(user).not()) {
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
+            auditLog.admin403(user, component.component, "GET /api/$view/$scriptResultId", showPermission.permissionString)
             error("Unauthorized")
         }
 
@@ -92,10 +93,10 @@ class ScriptsLogsDashboard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLog, component.component,
+                "GET /$view/$scriptResultId/artifact/$artifactId", showPermission.permissionString
+            )
         }
 
         val (scriptResultEntity, scriptEntity) = platformTransactionManager.transaction(readOnly = true) {

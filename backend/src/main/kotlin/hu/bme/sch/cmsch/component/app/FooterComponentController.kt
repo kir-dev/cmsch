@@ -1,10 +1,7 @@
 package hu.bme.sch.cmsch.component.app
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -13,23 +10,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/footer")
 @ConditionalOnBean(ApplicationComponent::class)
 class FooterComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: FooterComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    FooterComponent::class.java,
+    services,
     component,
     ControlPermissions.PERMISSION_CONTROL_FOOTER,
     componentMenuName = "Lábléc",
     componentMenuIcon = "footprint",
-    menuService = menuService,
     insertComponentCategory = false,
     componentCategory = ApplicationComponent.STYLING_CATEGORY,
-    auditLogService = auditLogService,
-    storageService = storageService,
+    documentationMenuName = "Lábléc Dokumentáció",
     documentationMarkdown = """
 A **Lábléc** a felhasználói oldalak alján minden oldalon megjelenő sáv. A beállításai a **Stílus** kategória **Lábléc** menüpontjában találhatók, a színei (**Footer színe**, **Footer alsó sáv színe**, **A footerre alkalmazott filter**) viszont a **Stílus beállítások** menüpontban állíthatók, világos és sötét témához külön.
 

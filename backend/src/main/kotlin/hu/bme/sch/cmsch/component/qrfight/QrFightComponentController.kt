@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.qrfight
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import hu.bme.sch.cmsch.util.getUserOrNull
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.security.core.Authentication
@@ -17,22 +14,15 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/qrFight")
 @ConditionalOnBean(QrFightComponent::class)
 class QrFightComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: QrFightComponent,
-    menuService: MenuService,
     private val qrFightService: QrFightService,
-    private val auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    QrFightComponent::class.java,
+    services,
     component,
         ControlPermissions.PERMISSION_CONTROL_QR_FIGHT,
         "QR Fight",
         "QR Fight beállítások",
-        auditLogService = auditLogService,
-        menuService = menuService,
-        storageService = storageService,
         documentationMarkdown = """
     A **QR Fight** egy területfoglalós játék: a résztvevők QR kódokat olvasnak be, amivel szinteket teljesítenek, és tornyokat foglalnak el egymástól. A játék oldala a `/qr-fight` címen érhető el, a menüben a **Menü neve** szerinti néven.
 

@@ -1,22 +1,22 @@
 package hu.bme.sch.cmsch.component.task
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.INVALID_ID_ERROR
 import hu.bme.sch.cmsch.controller.admin.TwoDeepEntityPage
+import hu.bme.sch.cmsch.controller.admin.renderDetailsPage
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.markdownToHtml
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.*
 import org.springframework.web.multipart.MultipartRequest
+import kotlin.jvm.optionals.getOrNull
 
 @Controller
 @RequestMapping("/admin/control/rate-tasks")
@@ -24,14 +24,8 @@ import org.springframework.web.multipart.MultipartRequest
 class TaskAdminRateController(
     private val submittedRepository: SubmittedTaskRepository,
     private val taskRepository: TaskEntityRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TaskComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService,
+    services: EntityPageServices,
     private val clock: TimeService
 ) : TwoDeepEntityPage<GradedTaskGroupDto, SubmittedTaskEntity>(
     "rate-tasks",
@@ -40,7 +34,7 @@ class TaskAdminRateController(
     "Értékelés", "Értékelések",
     "A beadott feladatok értékelése",
 
-    transactionManager,
+    services,
     object : ManualRepository<GradedTaskGroupDto, Int>() {
         override fun findAll(): MutableIterable<GradedTaskGroupDto> {
             val aggregatedResults = submittedRepository.findAllAggregated()
@@ -57,20 +51,13 @@ class TaskAdminRateController(
         }
     },
     submittedRepository,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_RATE_TASKS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission =   StaffPermissions.PERMISSION_RATE_TASKS,
     deletePermission = StaffPermissions.PERMISSION_RATE_TASKS,
 
-    createEnabled = false,
     editEnabled   = true,
     deleteEnabled = true,
     importEnabled = false,
@@ -113,34 +100,25 @@ class TaskAdminRateController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (viewPermission.validate(user).not()) {
-            model.addAttribute("permission", viewPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/rate/$id", viewPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/rate/$id", viewPermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val submissions = transactionManager.transaction(readOnly = true) {
             submittedRepository.findByTask_IdAndRejectedIsFalseAndApprovedIsFalseWithoutLobs(id)
         }
-        model.addAttribute("tableData", descriptor.getTableData(submissions))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", rateControlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", rateControlActions)
-        model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
+        val rows = descriptor.getTableData(submissions)
 
         val taskTitle = submissions.firstOrNull()?.task?.title
             ?: (transactionManager.transaction(readOnly = true) { taskRepository.findById(id) })
                 .orElseThrow()
                 .title
-        model.addAttribute("description", "Feladat: $taskTitle")
-
-        return "overview4"
+        return renderOverview(
+            model, user, columns, rows, rateControlActions, null,
+            withSearchSettings = false,
+            description = "Feladat: $taskTitle",
+            withPermissionInfo = false,
+        )
     }
 
     @GetMapping("/grade/{id}")
@@ -148,29 +126,13 @@ class TaskAdminRateController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/grade/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/grade/$id", editPermission)
         }
-
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("gradeMode", true)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
 
         val entity = transactionManager.transaction(readOnly = true) { submittedRepository.findById(id) }
         if (entity.isEmpty) {
             model.addAttribute("error", INVALID_ID_ERROR)
         } else {
-            model.addAttribute("data", entity.orElseThrow())
             model.addAttribute("taskTitle", entity.orElseThrow().task?.title)
             model.addAttribute("taskDescription", entity.orElseThrow().task?.description?.let { markdownToHtml(it) })
             model.addAttribute("taskSolution", entity.orElseThrow().task?.solution?.let { markdownToHtml(it) })
@@ -178,7 +140,12 @@ class TaskAdminRateController(
             model.addAttribute("comment", "Feladványhoz tartozó max pont: $maxScore")
             model.addAttribute("maxScore", maxScore)
         }
-        return "details"
+        model.addAttribute("gradeMode", true)
+        // No onDetailsView here, and the data attribute is left out when the id is invalid
+        return renderDetailsPage(
+            model, user, view, titleSingular, id, descriptor.getInputs(), entitySourceMapping, entity.getOrNull(),
+            editMode = true, withData = entity.isPresent
+        )
     }
 
     @PostMapping("/grade/{id}")
@@ -191,11 +158,7 @@ class TaskAdminRateController(
     ): String {
         val user = auth.getUser()
         if (editPermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/grade", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/grade/$id", editPermission)
         }
 
         val entity = transactionManager.transaction(readOnly = true) { submittedRepository.findById(id) }

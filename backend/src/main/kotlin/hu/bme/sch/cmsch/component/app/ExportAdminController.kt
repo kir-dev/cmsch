@@ -5,6 +5,8 @@ import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.setting.MutableSetting
 import hu.bme.sch.cmsch.setting.SettingRef
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
@@ -51,10 +53,10 @@ class ExportAdminController(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (permissionControl.validate(user).not()) {
-            model.addAttribute("permission", permissionControl.permissionString)
-            model.addAttribute("user", user)
-            auditLogService.admin403(user, "export", "GET /export", permissionControl.permissionString)
-            return "admin403"
+            return permissionDenied(
+                model, user, adminMenuService, auditLogService, "export",
+                "GET /export", permissionControl.permissionString
+            )
         }
 
         model.addAttribute("settings", generateProperties())
@@ -72,11 +74,8 @@ class ExportAdminController(
         @RequestParam(required = false, defaultValue = "false") useIsoEncoding: Boolean
     ): ByteArray {
         val user = auth.getUser()
-        if (!permissionControl.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
-        response.setHeader("Content-Disposition",
-            "attachment; filename=\"application-live-${clock.getTime()}.properties\"")
+        permissionControl.requireFor(user)
+        response.setDownloadFileName("application-live-${clock.getTime()}.properties")
 
         val charset = if (useIsoEncoding) StandardCharsets.ISO_8859_1 else StandardCharsets.UTF_8
         response.contentType = MediaType(MediaType.APPLICATION_OCTET_STREAM, charset).toString()

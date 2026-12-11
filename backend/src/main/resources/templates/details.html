@@ -8,15 +8,8 @@
     <script th:replace="~{('component/details/' + ${input.second.type}) :: detailsSegmentScript(${ext}) }" th:remove="tag"></script>
 </object>
 
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow" th:text="|${title} szerkesztése|" th:if="${!entityMode && editMode && !readOnly}">View edit</h1>
             <h1 class="narrow" th:text="|${title} megtekintése|" th:if="${!entityMode && editMode && readOnly}">View view</h1>
             <h1 class="narrow" th:text="|${title} létrehozása|" th:if="${!entityMode && !editMode}">View create</h1>
@@ -63,11 +56,7 @@
 
                     <div class="button-group">
                         <object th:if="${not readOnly && not entityMode}" th:remove="tag">
-                            <button type="submit" class="btn btn-primary" id="save-button">
-                                <span class="material-symbols-outlined">save</span>
-                                <ins>MENTÉS</ins>
-                            </button>
-                            <button class="floating-save btn btn-primary"><span class="material-symbols-outlined">save</span></button>
+                            <th:block th:replace="~{fragments/scripts :: saveButtons()}"></th:block>
                         </object>
                         <a href="#" class="btn" th:href="|@{/admin/control}/${view}|">
                             <span class="material-symbols-outlined">undo</span>
@@ -89,45 +78,10 @@
                 </form>
             </div>
         </div>
-    </div>
-</div>
+</th:block>
 
-<script>
-    let hashValue = '';
-    if (window.location.hash !== '') {
-        hashValue = window.location.hash.substring(1);
-        const element = document.getElementById(hashValue);
-        element.classList.add('selected');
-    }
-    window.addEventListener('hashchange', function() {
-        if (hashValue !== '') {
-            const oldElement = document.getElementById(hashValue);
-            oldElement.classList.remove('selected');
-        }
-
-        if (window.location.hash !== '') {
-            hashValue = window.location.hash.substring(1);
-            const element = document.getElementById(hashValue);
-            element.classList.add('selected');
-        } else {
-            hashValue = '';
-        }
-    });
-</script>
-<script>
-    flatpickr(".datetime-picker", {
-        enableTime: true,
-        altInput: true,
-        altFormat: "Y-m-d H:i",
-        dateFormat: "U"
-    });
-    flatpickr(".datetime-picker-sql-date", {
-        enableTime: false,
-        altInput: true,
-        altFormat: "Y-m-d",
-        dateFormat: "Y-m-d"
-    });
-</script>
+<script th:replace="~{fragments/scripts :: hashHighlight()}"></script>
+<script th:replace="~{fragments/scripts :: flatpickrInit(true)}"></script>
 
 </body>
 </html>

@@ -1,14 +1,12 @@
 package hu.bme.sch.cmsch.component.task
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.component.login.CmschUser
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -16,29 +14,17 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(TaskComponent::class)
 class TaskController(
     private val repo: TaskEntityRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: TaskComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<TaskEntity>(
     "task",
     TaskEntity::class, ::TaskEntity,
     "Feladat", "Feladatok",
     "Feladatok kezelése. A feladatok javítására használd a \"Feladatok értékelése\" menüt!",
 
-    transactionManager,
+    services,
     repo,
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission =   StaffPermissions.PERMISSION_SHOW_TASKS,
     createPermission = StaffPermissions.PERMISSION_CREATE_TASKS,
@@ -48,11 +34,8 @@ class TaskController(
     createEnabled = true,
     editEnabled = true,
     deleteEnabled = true,
-    importEnabled = true,
-    exportEnabled = true,
 
     adminMenuIcon = "task",
-    adminMenuPriority = 1,
 
     searchSettings = calculateSearchSettings<TaskEntity>(false)
 ) {

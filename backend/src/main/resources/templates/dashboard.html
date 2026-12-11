@@ -8,21 +8,10 @@
     <script th:replace="~{('component/dashboard/' + ${type}) :: dashboardScript(${components}) }" th:remove="tag"></script>
 </object>
 
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 th:class="${wide ? '' : 'narrow'}"><ins th:text="${title}">Dashboard</ins>
-                <span class="material-symbols-outlined color-yellow star-button"
-                      th:class="|material-symbols-outlined color-yellow star-button ${#lists.contains(userContext.favoriteMenus, title) ? 'favorite' : ''}|"
-                      id="star-page"
-                      th:data-star="${title}"
-                      onclick="toggleStarred(this.getAttribute('data-star')); return false">star</span>
+                <span th:replace="~{layout4 :: starButton(${title})}"></span>
             </h1>
             <div th:class="|details ${wide ? '' : 'narrow'}|" th:text="${description}">Description</div>
 
@@ -35,8 +24,7 @@
             </object>
 
         </div>
-    </div>
-</div>
+</th:block>
 
 </body>
 </html>

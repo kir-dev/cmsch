@@ -1,16 +1,10 @@
 package hu.bme.sch.cmsch.component.debt
 
-import tools.jackson.databind.ObjectMapper
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
-import hu.bme.sch.cmsch.service.ImportService
 import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_SOLD_STATS
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
 
 @Controller
@@ -18,34 +12,22 @@ import org.springframework.web.bind.annotation.RequestMapping
 @ConditionalOnBean(DebtComponent::class)
 class SoldProductStatsController(
     productRepository: SoldProductRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: DebtComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : SimpleEntityPage<ProductGroupVirtualEntity>(
     "track-sold",
     ProductGroupVirtualEntity::class, ::ProductGroupVirtualEntity,
     "Eladott termékek", "Eladott termékek",
     "Az eladott termékek mennyiségei típusra rendezve",
 
-    transactionManager,
+    services,
     { productRepository.findAll()
         .groupBy { it.product }
         .map { ProductGroupVirtualEntity(0, it.key, it.value.size) } },
 
     permission = PERMISSION_SHOW_SOLD_STATS,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "receipt_long",
     adminMenuPriority = 5,

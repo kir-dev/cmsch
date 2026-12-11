@@ -3,15 +3,8 @@
 <head th:replace="~{layout4 :: head(${context.siteName})}">
 </head>
 <body>
-<div th:replace="~{layout4 :: mobile(null)}"></div>
-<div th:replace="~{layout4 :: siteBegin(${userContext}, ${context})}"></div>
-
-<div class="group">
-    <div class="app">
-        <div th:replace="~{layout4 :: menus(${userContext}, ${context})}">
-        </div>
-
-        <div class="content">
+<th:block th:replace="~{layout4 :: page(~{::content})}">
+        <div class="content" th:ref="content">
             <h1 class="narrow"><ins>Beállítások</ins></h1>
 
             <div class="card wide-false">
@@ -133,8 +126,7 @@
             </div>
 
         </div>
-    </div>
-</div>
+</th:block>
 
 </body>
 </html>

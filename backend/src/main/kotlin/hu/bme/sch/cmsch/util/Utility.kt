@@ -6,6 +6,7 @@ import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.model.RoleType
 import hu.bme.sch.cmsch.model.UserEntity
+import hu.bme.sch.cmsch.service.UserNoLongerExistsException
 import hu.bme.sch.cmsch.service.UserService
 import org.commonmark.ext.gfm.tables.TablesExtension
 import org.commonmark.node.Node
@@ -40,7 +41,7 @@ fun Authentication?.getUserOrNull(): CmschUser? {
 }
 
 fun Authentication.getUserEntityFromDatabase(userService: UserService): UserEntity {
-    return userService.getById(this.name)
+    return userService.findByInternalId(this.name).orElseThrow { UserNoLongerExistsException(this.name) }
 }
 
 fun Authentication?.getUserEntityFromDatabaseOrNull(userService: UserService): UserEntity? {

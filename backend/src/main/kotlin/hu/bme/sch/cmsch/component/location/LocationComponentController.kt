@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.location
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/location")
 @ConditionalOnBean(LocationComponent::class)
 class LocationComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: LocationComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    LocationComponent::class.java,
+    services,
     component,
     ControlPermissions.PERMISSION_CONTROL_LOCATION,
     componentCategoryName = "Helymegosztás",
     componentMenuName = "Helymegosztás",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A helymegosztás a **CMSch Bacon** tracker alkalmazással működik: az app a telefon pozícióját küldi a CMSch-nek, a szerver pedig a résztvevők **Térkép** oldalán és az admin követő oldalakon jeleníti meg a jelölőket.
 

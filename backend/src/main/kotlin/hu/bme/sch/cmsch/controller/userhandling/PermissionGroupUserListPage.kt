@@ -1,11 +1,12 @@
 package hu.bme.sch.cmsch.controller.userhandling
 
-import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.GenerateOverview
 import hu.bme.sch.cmsch.admin.OverviewType
 import hu.bme.sch.cmsch.component.app.UserHandlingComponent
 import hu.bme.sch.cmsch.controller.admin.ButtonAction
 import hu.bme.sch.cmsch.controller.admin.ControlAction
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
+import hu.bme.sch.cmsch.controller.admin.INVALID_ID_ERROR
 import hu.bme.sch.cmsch.controller.admin.SimpleEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.model.IdentifiableEntity
@@ -16,15 +17,15 @@ import hu.bme.sch.cmsch.service.StaffPermissions.PERMISSION_SHOW_PERMISSION_GROU
 import hu.bme.sch.cmsch.util.getUser
 import hu.bme.sch.cmsch.util.transaction
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.security.core.Authentication
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.transaction.TransactionDefinition
 import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
+import kotlin.jvm.optionals.getOrNull
 
 data class PermissionGroupsForUsersDto(
     @property:GenerateOverview(renderer = OverviewType.ID, columnName = "ID", order = -1)
@@ -51,14 +52,8 @@ data class PermissionGroupsForUsersDto(
 @RequestMapping("/admin/control/permission-groups-for-users")
 @ConditionalOnBean(UserHandlingComponent::class)
 class PermissionGroupUserListPage(
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: UserHandlingComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    env: Environment,
-    storageService: StorageService,
-    transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     private val userRepository: UserRepository,
     private val permissionGroupRepository: PermissionGroupRepository,
 ) : SimpleEntityPage<PermissionGroupsForUsersDto>(
@@ -67,20 +62,14 @@ class PermissionGroupUserListPage(
     "Jogkör felhasználói", "Jogkör felhasználói",
     "A kiválasztott jogkörhöz tartozó felhasználók",
 
-    transactionManager,
+    services,
     {
         listOf()
     },
 
     permission = PERMISSION_SHOW_PERMISSION_GROUPS,
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     adminMenuIcon = "account_box",
     adminMenuPriority = 4,
@@ -101,7 +90,8 @@ class PermissionGroupUserListPage(
                 removePermission,
                 200,
                 usageString = "Jogkör elvétele",
-                basic = false
+                basic = false,
+                post = true,
             )
         )
         val buttonActionsForView = mutableListOf(
@@ -126,20 +116,17 @@ class PermissionGroupUserListPage(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/$id", showPermission)
         }
 
-        val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).orElseThrow() }
+        val permissionGroup = transactionManager.transaction { permissionGroupRepository.findById(id).getOrNull() }
+        if (permissionGroup == null) {
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
+        }
 
-        model.addAttribute("title", "${permissionGroup.displayName} jogkör felhasználói")
-        model.addAttribute("titleSingular", "${permissionGroup.displayName} jogkör felhasználói")
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) {
             userRepository.findAllByPermissionGroupsNot("")
                 .filter { permissionGroup.key.isNotEmpty() && it.permissionGroups.split(",").contains(permissionGroup.key) }
@@ -153,33 +140,27 @@ class PermissionGroupUserListPage(
                     )
                 }
         }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
-
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActionsForView)
-        model.addAttribute("buttonActions", buttonActionsForView.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
-
-        attachPermissionInfo(model)
-
-        return "overview4"
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(
+            model, user, columns, rows, controlActionsForView, searchSettings,
+            title = "${permissionGroup.displayName} jogkör felhasználói",
+            titleSingular = "${permissionGroup.displayName} jogkör felhasználói",
+            buttons = buttonActionsForView,
+        )
     }
 
-    @GetMapping("/{permissionGroupId}/remove/{userId}")
+    @PostMapping("/{permissionGroupId}/remove/{userId}")
     fun removePermissionGroupFromUser(auth: Authentication, model: Model, @PathVariable permissionGroupId: Int, @PathVariable userId: Int): String {
         val user = auth.getUser()
         if (removePermission.validate(user).not()) {
-            adminMenuService.addPartsForMenu(user, model)
-            model.addAttribute("permission", removePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/$permissionGroupId/remove/$userId", deletePermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/$permissionGroupId/remove/$userId", removePermission)
         }
 
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
-            val userToModify = userRepository.findById(userId).orElseThrow()
-            val permissionGroup = permissionGroupRepository.findById(permissionGroupId).orElseThrow()
+        val found = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
+            val userToModify = userRepository.findById(userId).getOrNull()
+            val permissionGroup = permissionGroupRepository.findById(permissionGroupId).getOrNull()
+            if (userToModify == null || permissionGroup == null)
+                return@transaction false
             userToModify.permissionGroups = userToModify.permissionGroups
                 .split(",")
                 .filter { !it.trim().equals(permissionGroup.key, ignoreCase = true) }
@@ -187,6 +168,13 @@ class PermissionGroupUserListPage(
             userRepository.save(userToModify)
             auditLog.edit(user, component.component, "Removed permission group: ${permissionGroup.key} for user ${userToModify.fullName}")
             adminMenuService.invalidateUser(userToModify.internalId)
+            true
+        }
+        if (!found) {
+            adminMenuService.addPartsForMenu(user, model)
+            model.addAttribute("error", INVALID_ID_ERROR)
+            model.addAttribute("user", user)
+            return "admin404"
         }
 
         return "redirect:/admin/control/$view/${permissionGroupId}"

@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.staticpage
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_STATIC_PAGES
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/staticPage")
 @ConditionalOnBean(StaticPageComponent::class)
 class StaticPageComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: StaticPageComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    StaticPageComponent::class.java,
+    services,
     component,
     PERMISSION_CONTROL_STATIC_PAGES,
     "Statikus Oldalak",
     "Oldalak testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A **Statikus oldalak** komponenssel a látogatóknak szánt, egyszerű tartalmi oldalakat hozhattok létre (GYIK, szabályzat, kapcsolat, program). A tartalom Markdown, az oldal a `/page/{url}` címen nyílik meg (pl. `/page/gyik`). A komponensnek nincs saját látogatói menüpontja: az oldalakat egyenként tehetitek be a menübe.
 

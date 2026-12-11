@@ -1,12 +1,9 @@
 package hu.bme.sch.cmsch.component.news
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
 import hu.bme.sch.cmsch.service.ControlPermissions.PERMISSION_CONTROL_NEWS
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -15,22 +12,15 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/news")
 @ConditionalOnBean(NewsComponent::class)
 class NewsComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: NewsComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService,
     appComponent: ApplicationComponent
 ) : ComponentApiBase(
-    adminMenuService,
-    NewsComponent::class.java,
+    services,
     component,
     PERMISSION_CONTROL_NEWS,
     "Hírek",
     "Hírek testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A **Hírek** komponens hírek és közlemények közzétételére való: a híreket az adminfelületen veszed fel, a látogatók pedig a nyilvános **Hírek** oldalon olvassák. Egy hír csak akkor kerül ki, ha a **Látható a hír** be van kapcsolva, a **Publikálás időpontja** már elmúlt, és a néző rangja eléri a **Minimum rang a megtekintéshez** értékét.
 

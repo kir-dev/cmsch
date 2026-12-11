@@ -11,15 +11,12 @@
 <object th:fragment="detailsSegment (index, data, property, generateInput, editMode, entityMode, duplicateMode, readOnly, ext)" th:remove="tag">
 
     <div th:class="|field-group ${generateInput.style}|" th:id="|_${index}|">
-        <label th:for="|input${index}|"
-               th:text="${generateInput.label}">
-        </label>
-        <div style="clear: both"></div>
+        <th:block th:replace="~{component/details/_label :: fieldLabel(${index}, ${generateInput})}"></th:block>
         <input type="text"
                class="datetime-picker-sql-date"
                th:name="${property.name}"
                th:id="|input${index}|"
-               th:value="${(!editMode) ? generateInput.defaultValue : property.get(data)}"
+               th:value="${(!editMode && !duplicateMode) ? generateInput.defaultValue : property.get(data)}"
                th:disabled="${!generateInput.enabled || readOnly}"
                th:unless="${entityMode}"
                required

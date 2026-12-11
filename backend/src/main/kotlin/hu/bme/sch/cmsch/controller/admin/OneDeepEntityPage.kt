@@ -1,6 +1,7 @@
 package hu.bme.sch.cmsch.controller.admin
 
 import com.fasterxml.jackson.annotation.JsonIgnore
+import com.fasterxml.jackson.annotation.JsonInclude
 import tools.jackson.databind.ObjectMapper
 import hu.bme.sch.cmsch.admin.*
 import hu.bme.sch.cmsch.component.ComponentBase
@@ -10,8 +11,11 @@ import hu.bme.sch.cmsch.model.ManagedEntity
 import hu.bme.sch.cmsch.repository.EntityPageDataSource
 import hu.bme.sch.cmsch.service.*
 import hu.bme.sch.cmsch.service.ImplicitPermissions.PERMISSION_NOBODY
+import hu.bme.sch.cmsch.util.EDIT_PERMISSION_CHECK_AUDIT
 import hu.bme.sch.cmsch.util.getUser
+import hu.bme.sch.cmsch.util.permissionDenied
 import hu.bme.sch.cmsch.util.transaction
+import hu.bme.sch.cmsch.util.setDownloadFileName
 import jakarta.annotation.PostConstruct
 import jakarta.servlet.http.HttpServletResponse
 import org.slf4j.LoggerFactory
@@ -43,7 +47,11 @@ data class ControlAction(
     val order: Int,
     val newPage: Boolean = false,
     var usageString: String = "",
-    var basic: Boolean = false
+    var basic: Boolean = false,
+
+    /** Rendered as a small POST form (with the CSRF token) instead of a link; left out of the JSON while false. */
+    @get:JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    val post: Boolean = false,
 )
 
 data class ButtonAction(
@@ -99,15 +107,9 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     internal val titlePlural: String,
     internal val description: String,
 
-    internal var transactionManager: PlatformTransactionManager,
+    services: EntityPageServices,
     internal val dataSource: EntityPageDataSource<T, Int>,
-    internal val importService: ImportService,
-    internal val adminMenuService: AdminMenuService,
-    internal val storageService: StorageService,
     internal val component: ComponentBase,
-    internal val auditLog: AuditLogService,
-    internal val objectMapper: ObjectMapper,
-    private val env: Environment,
     internal val entitySourceMapping: Map<String, (T?) -> List<String>> =
         mapOf(Nothing::class.simpleName!! to { listOf() }),
 
@@ -134,6 +136,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     internal val searchSettings: SearchSettings? = null
 ) {
 
+    internal var transactionManager: PlatformTransactionManager = services.transactionManager
+    internal val importService: ImportService = services.importService
+    internal val adminMenuService: AdminMenuService = services.adminMenuService
+    internal val storageService: StorageService = services.storageService
+    internal val auditLog: AuditLogService = services.auditLog
+    internal val objectMapper: ObjectMapper = services.objectMapper
+    private val env: Environment = services.env
+
     private val log = LoggerFactory.getLogger(javaClass)
     internal val descriptor = OverviewBuilder(classType)
 
@@ -152,37 +162,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             )
         }
 
-        when {
-            importEnabled && !exportEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Import",
-                    "resource",
-                    createPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
-            !importEnabled && exportEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Export",
-                    "resource",
-                    showPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
-            importEnabled -> {
-                buttonActions.add(ButtonAction(
-                    "Import / Export",
-                    "resource",
-                    createPermission,
-                    200,
-                    "upload_file",
-                    false
-                ))
-            }
+        val resourceButton = when {
+            importEnabled && !exportEnabled -> "Import" to createPermission
+            !importEnabled && exportEnabled -> "Export" to showPermission
+            importEnabled -> "Import / Export" to createPermission
+            else -> null
+        }
+        resourceButton?.let { (name, permission) ->
+            buttonActions.add(ButtonAction(name, "resource", permission, 200, "upload_file", false))
         }
         if (createEnabled) {
             buttonActions.add(ButtonAction(
@@ -268,33 +255,88 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         buttonActions.sortBy { it.order }
     }
 
+    /** Renders admin403 showing [permission] and audits the denial with it. */
+    protected fun forbidden(
+        model: Model,
+        user: CmschUser,
+        endpoint: String,
+        permission: PermissionValidator,
+    ): String = permissionDenied(
+        model, user, adminMenuService, auditLog, component.component, endpoint, permission.permissionString
+    )
+
+    /** Renders admin403 after a failed `editPermissionCheck()`; no permission is shown on the page. */
+    protected fun forbiddenByEditCheck(model: Model, user: CmschUser, endpoint: String): String = permissionDenied(
+        model, user, adminMenuService, auditLog, component.component, endpoint,
+        EDIT_PERMISSION_CHECK_AUDIT, shownPermission = null
+    )
+
+    /** Renders the details form; [id] is left out of the model when null (create, duplicate). */
+    internal fun renderDetails(
+        model: Model,
+        user: CmschUser,
+        data: T?,
+        id: Int?,
+        editMode: Boolean,
+        duplicateMode: Boolean = false,
+        readOnly: Boolean = false,
+    ): String {
+        renderDetailsPage(
+            model, user, view, titleSingular, id, descriptor.getInputs(), entitySourceMapping, data,
+            editMode, duplicateMode, readOnly
+        )
+        onDetailsView(user, model)
+        return "details"
+    }
+
+    private fun notFound(model: Model, user: CmschUser): String {
+        model.addAttribute("error", INVALID_ID_ERROR)
+        model.addAttribute("user", user)
+        return "admin404"
+    }
+
     @GetMapping("")
     open fun view(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view", showPermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("titleSingular", titleSingular)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-
-        model.addAttribute("columnData", descriptor.getColumns())
+        val columns = descriptor.getColumns()
         val overview = transactionManager.transaction(readOnly = true) { fetchOverview(user) }
-        model.addAttribute("tableData", descriptor.getTableData(filterOverview(user, overview)))
+        val rows = descriptor.getTableData(filterOverview(user, overview))
+        return renderOverview(model, user, columns, rows, controlActions, searchSettings)
+    }
 
-        model.addAttribute("user", user)
-        model.addAttribute("controlActions", controlActions.filter { it.permission.validate(user) })
-        model.addAttribute("allControlActions", controlActions)
-        model.addAttribute("buttonActions", buttonActions.filter { it.permission.validate(user) })
-        model.addAttribute("searchSettings", searchSettings)
+    /**
+     * Renders overview4 from already fetched [columns] and [rows]. The search settings attribute is left out when
+     * [withSearchSettings] is false (TwoDeep outer list), the permission attributes when [withPermissionInfo] is false.
+     * [buttons] are filtered by the user's permissions.
+     */
+    internal fun renderOverview(
+        model: Model,
+        user: CmschUser,
+        columns: Any,
+        rows: Any,
+        actions: List<ControlAction>,
+        searchSettings: SearchSettings?,
+        withSearchSettings: Boolean = true,
+        title: String = titlePlural,
+        titleSingular: String = this.titleSingular,
+        description: String = this.description,
+        buttons: List<ButtonAction> = buttonActions,
+        withPermissionInfo: Boolean = true,
+    ): String {
+        renderOverviewPage(
+            model, user, view, title, titleSingular, description, columns, rows,
+            actions, buttons.filter { it.permission.validate(user) }
+        )
+        if (withSearchSettings)
+            model.addAttribute("searchSettings", searchSettings)
 
-        attachPermissionInfo(model)
+        if (withPermissionInfo)
+            attachPermissionInfo(model)
 
         return "overview4"
     }
@@ -321,44 +363,23 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/edit/$id", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/edit/$id", editPermission)
         }
 
         if (!editEnabled)
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            val actualEntity = onPreEdit(entity.orElseThrow())
-            model.addAttribute("data", actualEntity)
-            if (!editPermissionCheck(user, actualEntity, null)) {
-                model.addAttribute("user", user)
-                auditLog.admin403(user, component.component, "GET /$view/edit/$id",
-                    "editPermissionCheck() validation")
-                return "admin403"
-            }
+        if (entity.isEmpty)
+            return notFound(model, user)
+
+        val actualEntity = onPreEdit(entity.orElseThrow())
+        model.addAttribute("data", actualEntity)
+        if (!editPermissionCheck(user, actualEntity, null)) {
+            return forbiddenByEditCheck(model, user, "GET /$view/edit/$id")
         }
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, actualEntity, id, editMode = true)
     }
 
     @GetMapping("/show/{id}")
@@ -366,34 +387,17 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/show/$id", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/show/$id", showPermission)
         }
+
+        if (!showEnabled)
+            return "redirect:/admin/control/$view"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            model.addAttribute("data", entity.orElseThrow())
-        }
+        if (entity.isEmpty)
+            return notFound(model, user)
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", true)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("id", id)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", true)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, entity.orElseThrow(), id, editMode = true, readOnly = true)
     }
 
     @GetMapping("/create")
@@ -401,65 +405,34 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (createPermission.validate(user).not()) {
-            model.addAttribute("permission", createPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/create", createPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/create", createPermission)
         }
 
         if (createEnabled.not())
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", false)
-        model.addAttribute("duplicateMode", false)
-        model.addAttribute("view", view)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("data", null)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, null, null, editMode = false)
     }
 
     @GetMapping("/duplicate/{id}")
     fun duplicate(model: Model, auth: Authentication, @PathVariable id: Int): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
-        if (createPermission.validate(user).not() && showPermission.validate(user).not()) {
-            model.addAttribute("permission", createPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/duplicate/$id", createPermission.permissionString)
-            return "admin403"
+        if (createPermission.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/duplicate/$id", createPermission)
+        }
+        if (showPermission.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/duplicate/$id", showPermission)
         }
 
         if (duplicateEnabled.not())
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            model.addAttribute("data", entity.orElseThrow())
-        }
+        if (entity.isEmpty)
+            return notFound(model, user)
 
-        model.addAttribute("title", titleSingular)
-        model.addAttribute("editMode", false)
-        model.addAttribute("duplicateMode", true)
-        model.addAttribute("view", view)
-        model.addAttribute("inputs", descriptor.getInputs())
-        model.addAttribute("mappings", entitySourceMapping)
-        model.addAttribute("user", user)
-        model.addAttribute("readOnly", false)
-        model.addAttribute("entityMode", false)
-
-        onDetailsView(user, model)
-        return "details"
+        return renderDetails(model, user, entity.orElseThrow(), null, editMode = false, duplicateMode = true)
     }
 
     @GetMapping("/delete/{id}")
@@ -467,11 +440,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (deletePermission.validate(user).not()) {
-            model.addAttribute("permission", deletePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/delete/$id",
-                deletePermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/delete/$id", deletePermission)
         }
 
         if (!deleteEnabled)
@@ -483,19 +452,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         model.addAttribute("user", user)
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
-        if (entity.isEmpty) {
-            model.addAttribute("error", INVALID_ID_ERROR)
-            model.addAttribute("user", user)
-            return "admin404"
-        } else {
-            val actualEntity = entity.orElseThrow()
-            model.addAttribute("item", actualEntity.toString())
-            if (!editPermissionCheck(user, actualEntity, null)) {
-                model.addAttribute("user", user)
-                auditLog.admin403(user, component.component, "GET /$view/delete/$id",
-                    "editPermissionCheck() validation")
-                return "admin403"
-            }
+        if (entity.isEmpty)
+            return notFound(model, user)
+
+        val actualEntity = entity.orElseThrow()
+        model.addAttribute("item", actualEntity.toString())
+        if (!editPermissionCheck(user, actualEntity, null)) {
+            return forbiddenByEditCheck(model, user, "GET /$view/delete/$id")
         }
         return "delete"
     }
@@ -506,78 +469,62 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         adminMenuService.addPartsForMenu(user, model)
 
         if (deletePermission.validate(user).not()) {
-            model.addAttribute("permission", deletePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/delete/$id", deletePermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/delete/$id", deletePermission)
         }
+
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
 
         val result = transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_REPEATABLE_READ) {
             val entity = dataSource.findById(id).getOrNull()
-            if (entity == null) {
-                model.addAttribute("error", INVALID_ID_ERROR)
-                model.addAttribute("user", user)
-                return@transaction "admin404"
-            }
+            if (entity == null)
+                return@transaction notFound(model, user)
             if (!editPermissionCheck(user, entity, null)) {
-                model.addAttribute("user", user)
-                auditLog.admin403(
-                    user,
-                    component.component,
-                    "POST /$view/delete/$id",
-                    "editPermissionCheck() validation"
-                )
-                return@transaction "admin403"
+                return@transaction forbiddenByEditCheck(model, user, "POST /$view/delete/$id")
             }
-
-            if (!deleteEnabled)
-                return@transaction "redirect:/admin/control/$view"
 
             auditLog.delete(user, component.component, "delete ${entity.id} $entity")
             dataSource.delete(entity)
             onEntityDeleted(entity)
             return@transaction "redirect:/admin/control/$view"
         }
-        return "redirect:/admin/control/$view"
+        return result
     }
 
     @GetMapping("/purge")
     fun purge(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
-        if (!deleteEnabled || deletePermission.validate(user).not()) {
-            model.addAttribute("permission", deletePermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/purge", deletePermission.permissionString)
-            return "admin403"
+        if (deletePermission.validate(user).not()) {
+            return forbidden(model, user, "GET /$view/purge", deletePermission)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
+
+        addListPageBasics(model, user)
         return "purge"
     }
 
     @PostMapping("/purge")
     fun purgeConfirmed(model: Model, auth: Authentication): String {
         val user = auth.getUser()
-        if (!deleteEnabled || deletePermission.validate(user).not()) {
+        if (deletePermission.validate(user).not()) {
             log.info("User '{}'#{} wanted to purge view '{}'", user.userName, user.id, view)
             throw IllegalStateException("Insufficient permissions")
         }
 
+        if (!deleteEnabled)
+            return "redirect:/admin/control/$view"
+
         log.info("Purging view '{}' by user '{}'#{}", view, user.userName, user.id)
-        var before = 0L
-        var after = 0L
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
-            before = dataSource.count()
+        val (before, after) = countAround {
             try {
                 purgeAllEntities(user)
             } catch (e: Exception) {
                 auditLog.delete(user, component.component, "purge all in $view failed: ${e.message}")
                 log.error("Purging failed on view '{}'", view, e)
             }
-            after = dataSource.count()
         }
         model.addAttribute("purgedCount", before - after)
         log.info("Purged {} on view '{}'", before - after, view)
@@ -585,11 +532,33 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
 
         onEntitiesPurged()
 
+        addListPageBasics(model, user)
+        adminMenuService.addPartsForMenu(user, model)
+        return "purge"
+    }
+
+    /** Counts the rows before and after [action], all inside one SERIALIZABLE transaction. */
+    private fun countAround(action: () -> Unit): Pair<Long, Long> {
+        var before = 0L
+        var after = 0L
+        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
+            before = dataSource.count()
+            action()
+            after = dataSource.count()
+        }
+        return before to after
+    }
+
+    private fun addListPageBasics(model: Model, user: CmschUser) {
         model.addAttribute("title", titlePlural)
         model.addAttribute("view", view)
         model.addAttribute("user", user)
-        adminMenuService.addPartsForMenu(user, model)
-        return "purge"
+    }
+
+    private fun addResourcePageModel(model: Model, user: CmschUser) {
+        addListPageBasics(model, user)
+        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
+        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
     }
 
     @PostMapping("/create")
@@ -602,19 +571,14 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (createPermission.validate(user).not()) {
-            model.addAttribute("permission", createPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/create", createPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/create", createPermission)
         }
 
         if (!createEnabled)
             return "redirect:/admin/control/$view"
 
         if (!editPermissionCheck(user, null, dto)) {
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/create", "editPermissionCheck() validation")
-            return "admin403"
+            return forbiddenByEditCheck(model, user, "POST /$view/create")
         }
 
         val entity = supplier.get()
@@ -641,10 +605,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (editPermission.validate(user).not()) {
-            model.addAttribute("permission", editPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/edit/$id", editPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "POST /$view/edit/$id", editPermission)
         }
 
         val entity = transactionManager.transaction(readOnly = true) { dataSource.findById(id) }
@@ -653,13 +614,11 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         }
         val actualEntity = entity.orElseThrow()
         if (!editPermissionCheck(user, actualEntity, dto)) {
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "POST /$view/edit/$id", "editPermissionCheck() validation")
-            return "admin403"
+            return forbiddenByEditCheck(model, user, "POST /$view/edit/$id")
         }
 
         if (!editEnabled)
-            return "redirect:/admin/control/$view/"
+            return "redirect:/admin/control/$view"
 
         val newValues = StringBuilder("entity new value: ")
         updateEntity(descriptor, user, actualEntity, dto, newValues, multipartRequest)
@@ -698,13 +657,13 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
                         ?.let { file -> storageService.saveObjectWithRandomName(view, file).getOrNull() }
                         ?: urlInputValue
                     property.setter.call(entity, value)
-                    newValues.append(property.name).append("=").append(value).append(", ")
+                    newValues.appendValue(property.name, value)
                 }
 
                 (input.interpreter == InputInterpreter.INHERIT || input.interpreter == InputInterpreter.SEARCH) && input.type != InputType.IMAGE_URL -> {
                     property.setter.call(entity, property.getter.call(dto))
-                    newValues.append(property.name).append("=").append(property.getter.call(dto)?.toString()
-                        ?.replace("\r", "")?.replace("\n", "") ?: "<null>").append(", ")
+                    newValues.appendValue(property.name, property.getter.call(dto)?.toString()
+                        ?.replace("\r", "")?.replace("\n", "") ?: "<null>")
                 }
 
                 input.interpreter == InputInterpreter.PATH -> {
@@ -714,7 +673,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
                         ?.replace(" ", "-")
                         ?.replace(Regex("[^a-z0-9-.]"), "") ?: "<null>"
                     property.setter.call(entity, value)
-                    newValues.append(property.name).append("=").append(value).append(", ")
+                    newValues.appendValue(property.name, value)
                 }
 
                 input.interpreter == InputInterpreter.CUSTOM -> {
@@ -723,36 +682,30 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
             }
         }
 
+    private fun StringBuilder.appendValue(name: String, value: Any?) {
+        append(name).append("=").append(value).append(", ")
+    }
+
     @GetMapping("/resource")
     fun resource(model: Model, auth: Authentication): String {
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (importEnabled) {
-            if (createPermission.validate(user).not() || showPermission.validate(user).not()) {
-                model.addAttribute("permission", createPermission.permissionString)
-                model.addAttribute("user", user)
-                auditLog.admin403(user, component.component, "GET /$view/resource", createPermission.permissionString)
-                return "admin403"
+            if (createPermission.validate(user).not()) {
+                return forbidden(model, user, "GET /$view/resource", createPermission)
+            }
+            if (showPermission.validate(user).not()) {
+                return forbidden(model, user, "GET /$view/resource", showPermission)
             }
         } else if (exportEnabled) {
             if (showPermission.validate(user).not()) {
-                model.addAttribute("permission", showPermission.permissionString)
-                model.addAttribute("user", user)
-                auditLog.admin403(user, component.component, "GET /$view/resource", showPermission.permissionString)
-                return "admin403"
+                return forbidden(model, user, "GET /$view/resource", showPermission)
             }
         } else {
-            model.addAttribute("permission", PERMISSION_NOBODY.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view/resource", PERMISSION_NOBODY.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/resource", PERMISSION_NOBODY)
         }
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
-        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
-        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
+        addResourcePageModel(model, user)
         return "resource"
     }
 
@@ -763,7 +716,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         if (!exportEnabled || !showPermission.validate(user)) {
             throw IllegalStateException("Insufficient permissions")
         }
-        response.setHeader("Content-Disposition", "attachment; filename=\"$view-export.csv\"")
+        response.setDownloadFileName("$view-export.csv")
         val overview = transactionManager.transaction(readOnly = true) { fetchOverviewForExport(user) }
         return descriptor.exportToCsv(filterOverview(user, overview).toList()).toByteArray()
     }
@@ -771,19 +724,15 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
     @PostMapping("/import/csv")
     fun import(file: MultipartFile?, model: Model, auth: Authentication): String {
         val user = auth.getUser()
-        if (!importEnabled || !createEnabled || !createPermission.validate(user)) {
+        if (!importEnabled || !createEnabled || !createPermission.validate(user) || !showPermission.validate(user)) {
             throw IllegalStateException("Insufficient permissions")
         }
 
         log.info("Importing into {}", view)
-        var before = 0L
-        var after = 0L
-        transactionManager.transaction(readOnly = false, isolation = TransactionDefinition.ISOLATION_SERIALIZABLE) {
-            before = dataSource.count()
+        val (before, after) = countAround {
             file?.inputStream?.let { stream ->
                 importService.importEntities(dataSource, stream, classType)
             }
-            after = dataSource.count()
         }
         onImported()
         model.addAttribute("importedCount", after - before)
@@ -791,11 +740,7 @@ open class OneDeepEntityPage<T : IdentifiableEntity>(
         auditLog.create(user, component.component, action)
         log.info(action)
 
-        model.addAttribute("title", titlePlural)
-        model.addAttribute("view", view)
-        model.addAttribute("user", user)
-        model.addAttribute("importEnabled", importEnabled && createEnabled && createPermission.validate(user))
-        model.addAttribute("exportEnabled", exportEnabled && showPermission.validate(user))
+        addResourcePageModel(model, user)
         adminMenuService.addPartsForMenu(user, model)
         return "resource"
     }

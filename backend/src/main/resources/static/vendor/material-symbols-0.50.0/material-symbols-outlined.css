@@ -1,0 +1,25 @@
+/* Material Symbols Outlined from material-symbols 0.50.0 (Apache 2.0, see LICENSE), cut down to the axes the admin
+   uses: FILL 0-1, wght 100-400, opsz 24-48, GRAD fixed at 0 (see static/vendor/README.md for how it was made).
+   The class rule is the one fonts.googleapis.com serves for Material Symbols Outlined. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 400;
+  src: url(./material-symbols-outlined-fill-wght100-400-opsz24-48-grad0.woff2) format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

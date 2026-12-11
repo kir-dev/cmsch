@@ -7,9 +7,8 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.admin.dashboard.DashboardPermissionCard
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.app.ApplicationComponent
-import hu.bme.sch.cmsch.component.form.FormElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.service.AdminMenuService
@@ -85,12 +84,7 @@ class QrExporterDashboard(
         }
     }
 
-    private val permissionCard = DashboardPermissionCard(
-        id = 1,
-        permission = showPermission.permissionString,
-        description = "Ez a jog szükséges ennek az oldalnak az olvasásához.",
-        wide = false
-    )
+    private val permissionCard = permissionCard()
 
     override fun getComponents(user: CmschUser, requestParams: Map<String, String>): List<DashboardComponent> {
         return listOf(
@@ -106,35 +100,36 @@ class QrExporterDashboard(
             title = "QR kódok kigenerálása",
             description = "Az összes tokenből generál egy QR kódot, amit egy zipben le lehet tölteni.",
             content = listOf(
-                FormElement(
-                    fieldName = ADD_BASE_URL, label = "Oldal URL-jének csatolása", type = FormElementType.CHECKBOX,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    ADD_BASE_URL, "Oldal URL-jének csatolása", FormElementType.CHECKBOX,
                     note = "Az oldal URL-je: ${tokenComponent.qrFrontendBaseUrl} Ha nem ez, állítsd át a komponens testreszabásánal.",
-                    required = true, permanent = false, defaultValue = "true"
+                    required = true,
+                    defaultValue = "true",
                 ),
-                FormElement(
-                    fieldName = CORRECTION_LEVEL, label = "Hibajavító kódolás", type = FormElementType.SELECT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "L,M,Q,H",
+                formElement(
+                    CORRECTION_LEVEL, "Hibajavító kódolás", FormElementType.SELECT,
+                    values = "L,M,Q,H",
                     note = "L = ~7%, M = ~15%, Q = ~25%, H = ~30% hibajavítás.",
-                    required = true, permanent = false, defaultValue = "M"
+                    required = true,
+                    defaultValue = "M",
                 ),
-                FormElement(
-                    fieldName = EXTENSION, label = "Hibajavító kódolás", type = FormElementType.SELECT,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "png,jpg",
-                    note = "",
-                    required = true, permanent = false, defaultValue = "png"
+                formElement(
+                    EXTENSION, "Hibajavító kódolás", FormElementType.SELECT,
+                    values = "png,jpg",
+                    required = true,
+                    defaultValue = "png",
                 ),
-                FormElement(
-                    fieldName = SIZE, label = "Képek mérete", type = FormElementType.NUMBER,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    SIZE, "Képek mérete", FormElementType.NUMBER,
                     note = "Pixelben meghatározva, ettől picit eltérhet.",
-                    required = true, permanent = false, defaultValue = "1000"
+                    required = true,
+                    defaultValue = "1000",
                 ),
-                FormElement(
-                    fieldName = EXTRA_TEXT, label = "Extra szöveg", type = FormElementType.NUMBER,
-                    formatRegex = ".*", invalidFormatMessage = "", values = "",
+                formElement(
+                    EXTRA_TEXT, "Extra szöveg", FormElementType.NUMBER,
                     note = "A QR alján fog megjelenni",
-                    required = true, permanent = false, defaultValue = applicationComponent.siteName
+                    required = true,
+                    defaultValue = applicationComponent.siteName,
                 ),
             ),
             buttonCaption = "Generálás",
@@ -147,7 +142,7 @@ class QrExporterDashboard(
     @PostMapping("/download", produces = ["application/zip"])
     fun downloadAndGenerateQrs(auth: Authentication, @RequestParam allRequestParams: Map<String, String>): ResponseEntity<ByteArrayResource> {
         val user = auth.getUser()
-        check (showPermission.validate(user)) { "Insufficient permissions" }
+        showPermission.requireFor(user)
 
         val addBaseUrl = allRequestParams.getOrDefault(ADD_BASE_URL, "off").equals("on", ignoreCase = true)
         val correctionLevel = ErrorCorrectionLevel.valueOf(allRequestParams.getOrDefault(CORRECTION_LEVEL, "").trim())

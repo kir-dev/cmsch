@@ -1,11 +1,8 @@
 package hu.bme.sch.cmsch.component.leaderboard
 
 import hu.bme.sch.cmsch.component.ComponentApiBase
-import hu.bme.sch.cmsch.component.app.MenuService
-import hu.bme.sch.cmsch.service.AdminMenuService
-import hu.bme.sch.cmsch.service.AuditLogService
+import hu.bme.sch.cmsch.component.app.ComponentApiServices
 import hu.bme.sch.cmsch.service.ControlPermissions
-import hu.bme.sch.cmsch.service.StorageService
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
 import org.springframework.stereotype.Controller
 import org.springframework.web.bind.annotation.RequestMapping
@@ -14,21 +11,14 @@ import org.springframework.web.bind.annotation.RequestMapping
 @RequestMapping("/admin/control/component/leaderboard")
 @ConditionalOnBean(LeaderBoardComponent::class)
 class LeaderBoardComponentController(
-    adminMenuService: AdminMenuService,
+    services: ComponentApiServices,
     component: LeaderBoardComponent,
-    menuService: MenuService,
-    auditLogService: AuditLogService,
-    storageService: StorageService
 ) : ComponentApiBase(
-    adminMenuService,
-    LeaderBoardComponent::class.java,
+    services,
     component,
     ControlPermissions.PERMISSION_CONTROL_LEADERBOARD,
     componentCategoryName = "Toplista",
     componentMenuName = "Toplista testreszabása",
-    menuService = menuService,
-    auditLogService = auditLogService,
-    storageService = storageService,
     documentationMarkdown = """
 A **Toplista** a **Feladatok**, **Riddle-ök**, **Beadások** és **QR Kódok** komponensekben szerzett pontokat összesíti, és rangsorba állítja a résztvevőket és a csoportokat. A pontok nem élőben számolódnak, hanem egy gyorsítótárból jönnek, amit újra kell számoltatni.
 

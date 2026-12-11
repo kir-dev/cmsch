@@ -3,7 +3,7 @@ package hu.bme.sch.cmsch.component.script
 import hu.bme.sch.cmsch.admin.dashboard.DashboardComponent
 import hu.bme.sch.cmsch.admin.dashboard.DashboardFormCard
 import hu.bme.sch.cmsch.admin.dashboard.DashboardPage
-import hu.bme.sch.cmsch.component.form.FormElement
+import hu.bme.sch.cmsch.admin.dashboard.formElement
 import hu.bme.sch.cmsch.component.form.FormElementType
 import hu.bme.sch.cmsch.component.login.CmschUser
 import hu.bme.sch.cmsch.repository.UserRepository
@@ -63,10 +63,7 @@ class ScriptRunnerDashboard(
         val user = auth.getUser()
         adminMenuService.addPartsForMenu(user, model)
         if (showPermission.validate(user).not()) {
-            model.addAttribute("permission", showPermission.permissionString)
-            model.addAttribute("user", user)
-            auditLog.admin403(user, component.component, "GET /$view", showPermission.permissionString)
-            return "admin403"
+            return forbidden(model, user, "GET /$view/$scriptId", showPermission)
         }
 
         val scriptEntity = platformTransactionManager.transaction(readOnly = true) {
@@ -74,68 +71,44 @@ class ScriptRunnerDashboard(
                 ?: throw IllegalStateException("No script found")
         }
 
-        model.addAttribute("title", title)
-        model.addAttribute("description", description)
-        model.addAttribute("view", view)
-        model.addAttribute("wide", wide)
-        model.addAttribute("components", listOf(getExecuteCard(scriptEntity)))
-        model.addAttribute("user", user)
-        model.addAttribute("card", requestParams.getOrDefault("card", "-1").toIntOrNull())
-        model.addAttribute("message", requestParams.getOrDefault("message", ""))
-
-        return "dashboard"
+        return renderDashboard(model, user, listOf(getExecuteCard(scriptEntity)), requestParams)
     }
 
     fun getExecuteCard(script: ScriptEntity): DashboardFormCard {
         val content = mutableListOf(
-            FormElement(
-                fieldName = "_name", label = "Script neve", type = FormElementType.INFO_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
-                values = "",
+            formElement(
+                "_name", "Script neve", FormElementType.INFO_BOX,
                 note = script.name,
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ),
-            FormElement(
-                fieldName = "_description", label = "Leírás", type = FormElementType.INFO_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
-                values = "",
+            formElement(
+                "_description", "Leírás", FormElementType.INFO_BOX,
                 note = script.description,
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ),
         )
 
         if (!script.entities.isEmpty()) {
             if (script.entities.trim() == "*") {
-                content.add(FormElement(
-                    fieldName = "_entities", label = "Használt adatbázis entitások", type = FormElementType.WARNING_BOX,
-                    formatRegex = ".*", invalidFormatMessage = "",
+                content.add(formElement(
+                    "_entities", "Használt adatbázis entitások", FormElementType.WARNING_BOX,
                     values = "Az összes",
-                    note = "",
-                    required = true, permanent = false,
-                    defaultValue = ""
+                    required = true,
                 ))
             } else {
-                content.add(FormElement(
-                    fieldName = "_entities", label = "Használt adatbázis entitások", type = FormElementType.INFO_BOX,
-                    formatRegex = ".*", invalidFormatMessage = "",
-                    values = "",
+                content.add(formElement(
+                    "_entities", "Használt adatbázis entitások", FormElementType.INFO_BOX,
                     note = script.entities,
-                    required = true, permanent = false,
-                    defaultValue = ""
+                    required = true,
                 ))
             }
         }
 
         if (!script.readOnly) {
-            content.add(FormElement(
-                fieldName = "_notReadOnly", label = "FIGYELEM", type = FormElementType.WARNING_BOX,
-                formatRegex = ".*", invalidFormatMessage = "",
+            content.add(formElement(
+                "_notReadOnly", "FIGYELEM", FormElementType.WARNING_BOX,
                 values = "Ez a script képes az adatbázis és beállítások módosítására!",
-                note = "",
-                required = true, permanent = false,
-                defaultValue = ""
+                required = true,
             ))
         }
 
@@ -155,9 +128,7 @@ class ScriptRunnerDashboard(
     @PostMapping("/{scriptId}/execute")
     fun sendTemplate(auth: Authentication, @PathVariable scriptId: Int, @RequestParam allRequestParams: Map<String, String>): String {
         val user = auth.getUserEntityFromDatabase(userService)
-        if (!showPermission.validate(user)) {
-            throw IllegalStateException("Insufficient permissions")
-        }
+        showPermission.requireFor(user)
 
         val scriptEntity = platformTransactionManager.transaction(readOnly = true) {
             scriptRepository.findById(scriptId).getOrNull()

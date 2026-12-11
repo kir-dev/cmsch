@@ -1,15 +1,13 @@
 package hu.bme.sch.cmsch.component.bounty
 
+import hu.bme.sch.cmsch.controller.admin.EntityPageServices
 import hu.bme.sch.cmsch.controller.admin.OneDeepEntityPage
 import hu.bme.sch.cmsch.controller.admin.calculateSearchSettings
 import hu.bme.sch.cmsch.repository.ManualRepository
 import hu.bme.sch.cmsch.service.*
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean
-import org.springframework.core.env.Environment
 import org.springframework.stereotype.Controller
-import org.springframework.transaction.PlatformTransactionManager
 import org.springframework.web.bind.annotation.RequestMapping
-import tools.jackson.databind.ObjectMapper
 
 @Controller
 @RequestMapping("/admin/control/bounty-points")
@@ -17,21 +15,15 @@ import tools.jackson.databind.ObjectMapper
 class BountyTeamPointsController(
     private val bountyTeamRepository: BountyTeamRepository,
     private val bountyKillRepository: BountyKillRepository,
-    importService: ImportService,
-    adminMenuService: AdminMenuService,
     component: BountyComponent,
-    auditLog: AuditLogService,
-    objectMapper: ObjectMapper,
-    transactionManager: PlatformTransactionManager,
-    env: Environment,
-    storageService: StorageService
+    services: EntityPageServices,
 ) : OneDeepEntityPage<BountyTeamPointsVirtualEntity>(
     "bounty-points",
     BountyTeamPointsVirtualEntity::class, ::BountyTeamPointsVirtualEntity,
     "Pontszám", "Pontszámok",
     "A Fejvadászat pontszámainak összesítése körönként és csapatonként",
 
-    transactionManager,
+    services,
     object : ManualRepository<BountyTeamPointsVirtualEntity, Int>() {
 
         override fun findAll(): MutableList<BountyTeamPointsVirtualEntity> {
@@ -57,24 +49,14 @@ class BountyTeamPointsController(
 
     },
 
-    importService,
-    adminMenuService,
-    storageService,
     component,
-    auditLog,
-    objectMapper,
-    env,
 
     showPermission = StaffPermissions.PERMISSION_SHOW_BOUNTY_TEAMS,
     createPermission = ImplicitPermissions.PERMISSION_NOBODY,
     editPermission = ImplicitPermissions.PERMISSION_NOBODY,
     deletePermission = ImplicitPermissions.PERMISSION_NOBODY,
 
-    createEnabled = false,
-    editEnabled = false,
-    deleteEnabled = false,
     importEnabled = false,
-    exportEnabled = true,
 
     adminMenuIcon = "leaderboard",
     adminMenuPriority = 5,
